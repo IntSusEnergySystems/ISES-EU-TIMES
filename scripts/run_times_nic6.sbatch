@@ -2,6 +2,7 @@
 # Run one JRC-EU-TIMES case with TIMES-OS + Gurobi on nic6.
 #   sbatch --job-name=JRC_BAU run_times_nic6.sbatch JRC_BAU
 #   sbatch --job-name=JRC_NetZero run_times_nic6.sbatch JRC_NetZero
+#   sbatch --job-name=JRC_BAU_ucfix run_times_nic6.sbatch JRC_BAU_ucfix      (after make_ucfix_case.py)
 # 64 cores x 1.9 GB = ~120 GB: the reference run peaked at 34 GB (preprocessor + Julia) plus the solver's copy.
 #SBATCH --output=/scratch/ulg/thermlab/squoilin/TIMES/logs/%x_%j.out
 #SBATCH --ntasks=1
@@ -16,7 +17,10 @@ cd $TIMESOS
 echo "case $CASE on $(hostname), $SLURM_CPUS_PER_TASK cpus, start $(date)"
 
 # Barrier without crossover, as the case's cplex.opt does with CPLEX (lpmethod 4, barcrossalg -1).
-python TIMES.py run $MODELS/JRC-EU-TIMES/$CASE \
+# the published cases are in the models repository, the corrected ones (make_ucfix_case.py) in cases/
+RUNDIR=$MODELS/JRC-EU-TIMES/$CASE
+[ -d $TIMES_ROOT/cases/$CASE ] && RUNDIR=$TIMES_ROOT/cases/$CASE
+python TIMES.py run $RUNDIR \
     --gurobi --threads $SLURM_CPUS_PER_TASK \
     --solver-option Method=2 --solver-option Crossover=0 --solver-option Threads=$SLURM_CPUS_PER_TASK \
     --out $TIMES_ROOT/runs

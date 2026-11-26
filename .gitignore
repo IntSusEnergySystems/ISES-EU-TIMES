@@ -8,3 +8,4 @@ __pycache__/
 # generated data (rebuilt by the scripts; see README)
 data/*/
 runs/
+cases/

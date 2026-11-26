@@ -16,7 +16,7 @@ import pandas as pd
 
 # ---- commodities --------------------------------------------------------------------------------------------
 # (regex on the code, carrier, carrier_detail); first match wins. Sector prefixes are stripped before matching.
-SECTOR_PREFIX = re.compile(r"^(AGR|COM|RSD|TRA|IND|ELC|SUP|BRF|REF|HET|PUMP|SE_TRA)(?=[A-Z0-9])")
+SECTOR_PREFIX = re.compile(r"^(AGR|COM|RSD|TRA|IND|ELC|SUP|BRF|REF|PUMP|SE_TRA)(?=[A-Z0-9])")
 CARRIER_RULES = [
     (r"^(HIG|HIGG|MED|LOW|INT|ELC|ELC_EV|ELC_V2G|ForPeak|G2BIO)$", "Electricity", "Electricity"),
     (r"^ELC", "Electricity", "Electricity"),
@@ -46,7 +46,7 @@ CARRIER_RULES = [
     (r"^(BIO)?(DST|BDL|EMHV|HVO|RME|FTB|BTLFTDSL|LIQ|DME|MtaH|GLY)$|BDL$|FTB$", "Bioenergy", "Liquid biofuels"),
     (r"^(BIO)?(MUN|SLU)$|MUN$|SLU$", "Bioenergy", "Waste"),
     (r"^BIO|WOO$|BLQ$|^RAGOILFS$", "Bioenergy", "Solid biomass"),
-    (r"^I[A-Z]{2}(HTH|PRC|ELE|MCH|STM|OTH)$|^(HTH|LTH|COO)$|^AGR_", "Useful energy", "Useful energy (process heat, drives, cooling)"),
+    (r"^I[A-Z]{2}(HTH|PRC|ELE|MCH|STM|OTH)$|^(HTH|LTH|COO)$|^AGR_", "Process heat & services", "Process heat, steam, drives, cooling (useful energy)"),
     (r"^(HET|HETHTH|DH)$", "Heat", "District / derived heat"),
     (r"^(REN)?SOL$", "Solar", "Solar"),
     (r"^(REN)?WIN$", "Wind", "Wind"),
@@ -56,6 +56,13 @@ CARRIER_RULES = [
     (r"^(TID|WAV)$", "Ocean", "Ocean energy"),
     (r"^NUC|^URN|^U235", "Nuclear", "Nuclear fuel"),
 ]
+# PJ per unit of the energy commodities not counted in PJ (lower heating values), so that the Sankey can follow the
+# fuel blending chain: OILDST (PJ) -> BRF_PJ2Kt-DST -> OILDSTkt (kt) -> BLDDSL (+ FAME, kt) -> TRADST (PJ).
+# The fossil factors are those of the model's own PJ-to-kt processes; the biofuel ones are standard LHVs, with which
+# the blending processes balance within 0.3 %. Biomass feedstocks in kt (crops, oilseeds) have no factor: left out.
+PJ_PER_KT = {"OILDSTkt": 0.0431, "OILGSLkt": 0.0432, "OILKERkt": 0.0432, "SYNDSTkt": 0.0440, "BIOEMHV": 0.0372,
+             "BIOHVO": 0.0440, "BIOETHA": 0.0268, "BIOETBE": 0.0360, "BIOBTLFTDSL": 0.0440, "BIONAPHTA": 0.0440,
+             "BIOPROP": 0.0464}
 SECTOR_NAMES = {"AGR": "Agriculture", "COM": "Commercial", "RSD": "Residential", "TRA": "Transport", "IND": "Industry",
                 "ELC": "Power sector", "SUP": "Supply sector", "BRF": "Biorefineries", "REF": "Refineries"}
 DUMMY = re.compile(r"dummy var|^Dmy |^Dum |Dummy", re.I)
@@ -121,6 +128,10 @@ def process_sector(code: str, desc: str, prc_map: str, in_sectors: set, out_type
         if prc_map == "HPL" or "heat plant" in d or "boiler" in d and "district" in d:
             return ("Power and heat", "Heat plants")
         return ("Power and heat", "Power plants")
+    if code.startswith("BLD") or "blending" in d:
+        return ("Fuel blending", "Fuel blending")
+    if code.startswith("NEUDEMAND") or "non energy use" in d:
+        return ("Non-energy use", "Non-energy use")
     if code.startswith("BRF") or "biofuel" in d or "biorefin" in d:
         return ("Biofuels and biomass conversion", "Biofuel production")
     if "refiner" in d or code.startswith(("SUPREF", "REF")):
@@ -191,7 +202,9 @@ def main(folder: str):
     for c in coms:
         typ, desc = ct.get(c, ""), cd.get(c, "")
         car, det = carrier_of(c, typ, desc)
-        crow.append(("commodity", c, desc, typ, cu.get(c, ""), car, det, csector_of(c), "", "", ""))
+        unit = cu.get(c, "")
+        pj = 1.0 if unit == "PJ" else PJ_PER_KT.get(c)
+        crow.append(("commodity", c, desc, typ, unit, car, det, csector_of(c), "", "", "", pj))
 
     # processes: topology tells what each takes in
     pdsc = s[s.set == "PRC_DESC"].groupby("d2")["text"].agg(mode)
@@ -206,12 +219,12 @@ def main(folder: str):
     for p in sorted(set(pdsc.index) | set(pmap.index)):
         desc, pm = pdsc.get(p, ""), pmap.get(p, "")
         sec, sub = process_sector(p, desc, pm, ins.get(p, set()), outs.get(p, set()))
-        prow.append(("process", p, desc, pm, punit.get(p, ""), "", "", "", sec, sub, ""))
+        prow.append(("process", p, desc, pm, punit.get(p, ""), "", "", "", sec, sub, "", None))
 
     ucs = s[s.set == "UC_N"].groupby("d1")["text"].agg(mode)
-    urow = [("uc", u, t, "", "", "", "", "", "", "", "") for u, t in ucs.items()]
+    urow = [("uc", u, t, "", "", "", "", "", "", "", "", None) for u, t in ucs.items()]
     df = pd.DataFrame(crow + prow + urow, columns=["kind", "code", "desc", "type", "unit", "carrier", "carrier_detail",
-                                                   "csector", "sector", "subsector", "note"])
+                                                   "csector", "sector", "subsector", "note", "pj_per_unit"])
     df.to_parquet(f / "names.parquet", index=False)
     print(df.groupby("kind").size().to_dict())
     print(df[df.kind == "commodity"].carrier.value_counts().to_dict())

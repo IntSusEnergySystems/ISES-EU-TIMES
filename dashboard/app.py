@@ -21,9 +21,23 @@ ALL = "__ALL__"
 app = Dash(__name__, title="JRC-EU-TIMES explorer", suppress_callback_exceptions=True)
 server = app.server
 
+CASE_INFO = {
+    "JRC_BAU": "Business as usual, DD files as published: reproduces the GAMS objective, but its user constraints "
+               "can be violated at no cost (see README)",
+    "JRC_NetZero": "Net-zero 2050, DD files as published: reproduces the GAMS objective, but its user constraints "
+                   "can be violated at no cost (see README)",
+    "JRC_BAU_ucfix": "Business as usual, corrected: violating a user constraint costs 2222 MEUR per unit (recommended)",
+    "JRC_NetZero_ucfix": "Net-zero 2050, corrected: violating a user constraint costs 2222 MEUR per unit (recommended)",
+}
 CASES = D.cases()
 RCASES = D.result_cases() or CASES
+# the corrected cases first: they are the ones to look at
+RCASES = sorted(RCASES, key=lambda c: (not c.endswith("_ucfix"), c))
 CASE0 = RCASES[0] if RCASES else None
+
+
+def case_options(cases):
+    return [{"label": c, "value": c, "title": CASE_INFO.get(c, "")} for c in cases]
 
 
 # ---- helpers ------------------------------------------------------------------------------------------------
@@ -83,8 +97,11 @@ def tab_overview():
         html.Div([html.Label("Region"), dcc.Dropdown(id="ov-region", options=region_options(CASE0), value=ALL, clearable=False)],
                  className="ctl"),
         html.Div(id="ov-objective", className="kpis"),
-        dcc.Loading(html.Div([dcc.Graph(id="ov-co2"), dcc.Graph(id="ov-elc"), dcc.Graph(id="ov-fin"), dcc.Graph(id="ov-prim")],
-                             className="grid2")),
+        dcc.Loading(html.Div([dcc.Graph(id="ov-co2"), dcc.Graph(id="ov-elc"), dcc.Graph(id="ov-fin"), dcc.Graph(id="ov-prim"),
+                              dcc.Graph(id="ov-slack")], className="grid2")),
+        html.P(["Last chart: use of IMPDUCZ, the slack Veda adds to every user constraint (UC). Each unit is a unit of "
+                "violation of that UC (kt CO2, PJ, GW... depending on the UC). In the cases as published it costs nothing, "
+                "so the model ignores UCs it finds expensive; in the _ucfix cases it costs 2222 MEUR per unit."], className="hint"),
     ])
 
 
@@ -96,7 +113,7 @@ def tab_sankey():
                 ": what produces and what consumes one commodity. Hover a node or a link: the largest processes "
                 "behind it are listed with their descriptions."], className="hint"),
         html.Div([
-            html.Div([html.Label("Scenario"), dcc.Dropdown(id="sk-case", options=RCASES, value=CASE0, clearable=False)], className="ctl"),
+            html.Div([html.Label("Scenario"), dcc.Dropdown(id="sk-case", options=case_options(RCASES), value=CASE0, clearable=False)], className="ctl"),
             html.Div([html.Label("Period"), dcc.Dropdown(id="sk-period", clearable=False)], className="ctl"),
             html.Div([html.Label("Region"), dcc.Dropdown(id="sk-region", options=region_options(CASE0), value=ALL, clearable=False)], className="ctl"),
             html.Div([html.Label("View"), dcc.RadioItems(id="sk-mode", options=[
@@ -119,7 +136,7 @@ def tab_results():
         html.P("Any result attribute of the Veda result file, filtered and summed as you choose. The table "
                "below the chart shows the records; hover a code for its description.", className="hint"),
         html.Div([
-            html.Div([html.Label("Scenario(s)"), dcc.Dropdown(id="rs-case", options=RCASES, value=RCASES[:1], multi=True)], className="ctl"),
+            html.Div([html.Label("Scenario(s)"), dcc.Dropdown(id="rs-case", options=case_options(RCASES), value=RCASES[:1], multi=True)], className="ctl"),
             html.Div([html.Label("Attribute"), dcc.Dropdown(id="rs-attr", value="VAR_FOut", clearable=False)], className="ctl wide"),
             html.Div([html.Label("Region"), dcc.Dropdown(id="rs-region", options=region_options(CASE0), value=ALL, clearable=False)], className="ctl"),
             html.Div([html.Label("Commodity"), dcc.Dropdown(id="rs-com", multi=True, placeholder="any (type a code or words)")], className="ctl wide"),
@@ -146,7 +163,7 @@ def tab_inputs():
                "index, the value of the last file that sets it (later files override earlier ones, as in TIMES). "
                "Compare scenarios to see what a scenario file changes.", className="hint"),
         html.Div([
-            html.Div([html.Label("Scenario(s)"), dcc.Dropdown(id="in-case", options=CASES, value=CASES[:1], multi=True)], className="ctl"),
+            html.Div([html.Label("Scenario(s)"), dcc.Dropdown(id="in-case", options=case_options(CASES), value=CASES[:1], multi=True)], className="ctl"),
             html.Div([html.Label("Parameter or set"), dcc.Dropdown(id="in-param", value="NCAP_COST", clearable=False)], className="ctl wide"),
             html.Div([html.Label("Region"), dcc.Dropdown(id="in-region", options=region_options(CASES[0]) if CASES else [], value=ALL, clearable=False)], className="ctl"),
             html.Div([html.Label("Process / commodity / text filter"), dcc.Dropdown(id="in-code", multi=True,
@@ -163,7 +180,7 @@ def tab_lookup():
     return html.Div([
         html.P("Type any code or words: parameters, result attributes, processes, commodities, user constraints and "
                "index names are searched by code and description.", className="hint"),
-        html.Div([html.Div([html.Label("Scenario"), dcc.Dropdown(id="lk-case", options=CASES, value=CASE0, clearable=False)], className="ctl"),
+        html.Div([html.Div([html.Label("Scenario"), dcc.Dropdown(id="lk-case", options=case_options(CASES), value=CASE0, clearable=False)], className="ctl"),
                   html.Div([html.Label("Search"), dcc.Input(id="lk-q", type="text", value="electricity", debounce=True,
                                                             style={"width": "100%"})], className="ctl wide")], className="ctls"),
         dcc.Loading(html.Div(id="lk-out")),
@@ -197,14 +214,14 @@ def _flows_by(cases, region, where, by, io=None):
         f = D.q(sql + " GROUP BY ALL")
         f = S.annotate(f, n)
         f = f[where(f)]
-        g = f.groupby(["period", by]).value.sum().reset_index()
+        g = f.groupby(["period", by]).pj.sum().rename("value").reset_index()
         g["case"] = c
         frames.append(g)
     return pd.concat(frames) if frames else pd.DataFrame()
 
 
 @app.callback(Output("ov-objective", "children"), Output("ov-co2", "figure"), Output("ov-elc", "figure"),
-              Output("ov-fin", "figure"), Output("ov-prim", "figure"), Input("ov-region", "value"))
+              Output("ov-fin", "figure"), Output("ov-prim", "figure"), Output("ov-slack", "figure"), Input("ov-region", "value"))
 def overview(region):
     cases = RCASES
     kpis = []
@@ -213,25 +230,32 @@ def overview(region):
             continue
         o = D.q(f"SELECT sum(value) v FROM {D.pq(c, 'results')} WHERE attribute = 'ObjZ'")
         v = o.v.iloc[0] if len(o) else None
-        kpis.append(html.Div([html.Div(c, className="k"), html.Div(f"{v:,.0f} MEUR" if v == v and v is not None else "–", className="v"),
-                              html.Div("total discounted system cost (objective)", className="d")], className="kpi"))
-    # CO2: net emissions of the total CO2 commodity of the model
+        kpis.append(html.Div([html.Div(c, className="k", title=CASE_INFO.get(c, "")), html.Div(f"{v:,.0f} MEUR" if v == v and v is not None else "–", className="v"),
+                              html.Div("total discounted system cost (objective)", className="d"),
+                              html.Div(CASE_INFO.get(c, ""), className="d")], className="kpi"))
+    # CO2: the model's sector emission commodities (VAR_Comnet, kt -> Mt) stacked, and its total TOTCO2 as a line
     co2 = []
     for c in cases:
         if not D.has(c, "results"):
             continue
-        co2c = _co2_commodity(c)
-        if not co2c:
-            continue
-        df = D.q(f"""SELECT CAST(period AS INT) period, sum(value)/1000 AS value FROM {D.pq(c, 'results')}
-                     WHERE attribute = 'VAR_Comnet' AND commodity = ? {region_where(region)} AND regexp_matches(period,'^[0-9]+$')
-                     GROUP BY 1 ORDER BY 1""", [co2c])
+        df = D.q(f"""SELECT CAST(period AS INT) period, commodity, sum(value)/1000 AS value FROM {D.pq(c, 'results')}
+                     WHERE attribute = 'VAR_Comnet' AND commodity IN ({','.join('?' * len(CO2_SECTORS))}) {region_where(region)}
+                     AND regexp_matches(period,'^[0-9]+$') GROUP BY 1, 2 ORDER BY 1""", list(CO2_SECTORS))
+        df["sector"] = df.commodity.map(CO2_SECTORS)
         df["case"] = c
         co2.append(df)
     co2 = pd.concat(co2) if co2 else pd.DataFrame()
-    f1 = (px.line(co2, x="period", y="value", color="case", markers=True,
-                  title=f"CO2 emissions (Mt/yr, net production of {_co2_commodity(cases[0]) if cases else ''})")
-          if len(co2) else empty_fig("CO2 emissions: no data"))
+    if len(co2):
+        sec = co2[co2.sector != "Total"].groupby(["case", "period", "sector"]).value.sum().reset_index()
+        f1 = px.bar(sec, x="period", y="value", color="sector", facet_col="case",
+                    title="CO2 emissions by sector (Mt/yr; line: model total TOTCO2)",
+                    hover_data={"value": ":.0f"}, labels={"value": "Mt CO2"})
+        for i, c in enumerate(sorted(co2.case.unique())):
+            tot = co2[(co2.case == c) & (co2.sector == "Total")]
+            f1.add_scatter(x=tot.period, y=tot.value, mode="lines+markers", line=dict(color="black"), name="Total (TOTCO2)",
+                           showlegend=i == 0, row=1, col=i + 1)
+    else:
+        f1 = empty_fig("CO2 emissions: no data")
 
     elc = _flows_by(cases, region, lambda f: (f.c_carrier == "Electricity") & (f.p_sector == "Power and heat") & (f.io == "out"),
                     "p_subsector")
@@ -243,19 +267,42 @@ def overview(region):
 
     fin = _flows_by(cases, region, lambda f: (f.io == "in") & f.p_sector.isin(["Residential", "Commercial", "Industry",
                                                                                  "Transport", "Agriculture"])
-                    & ~f.c_carrier.isin(S.NON_ENERGY | {"Useful energy"}) & (f.c_unit.fillna("PJ") == "PJ"), "p_sector")
+                    & ~f.c_carrier.isin(S.NON_ENERGY | {"Process heat & services"}) & f.pj.notna(), "p_sector")
     f3 = (px.bar(fin, x="period", y="value", color="p_sector", facet_col="case",
                  title="Final energy consumption by sector (PJ/yr)", labels={"p_sector": "sector"})
           if len(fin) else empty_fig("Final energy: no data"))
 
     prim = _flows_by(cases, region, lambda f: (f.io == "out") & f.p_sector.isin(["Primary production", "Imports"])
-                     & ~f.c_carrier.isin(S.NON_ENERGY) & (f.c_unit.fillna("PJ") == "PJ"), "c_carrier")
+                     & ~f.c_carrier.isin(S.NON_ENERGY) & f.pj.notna(), "c_carrier")
     f4 = (px.bar(prim, x="period", y="value", color="c_carrier", facet_col="case", color_discrete_map=S.CARRIER_COLORS,
                  title="Primary supply: domestic production + imports from outside the model (PJ/yr)", labels={"c_carrier": "carrier"})
           if len(prim) else empty_fig("Primary supply: no data"))
-    for f in (f2, f3, f4):
+    slack = []
+    for c in cases:
+        if not D.has(c, "flows"):
+            continue
+        df = D.q(f"""SELECT period, regexp_replace(commodity, '[-_]$', '') AS uc, sum(value) AS value FROM {D.pq(c, 'flows')}
+                     WHERE process = 'IMPDUCZ' {region_where(region)} GROUP BY ALL""")
+        df["case"] = c
+        slack.append(df)
+    slack = pd.concat(slack) if slack else pd.DataFrame()
+    if len(slack) and slack.value.abs().sum() > 0:
+        top = slack.groupby("uc").value.sum().sort_values(ascending=False).index[:12]
+        slack["uc"] = slack.uc.where(slack.uc.isin(top), "other UCs")
+        slack = slack.groupby(["case", "period", "uc"]).value.sum().reset_index()
+        slack["about"] = [D.describe(cases[0], u, "uc") for u in slack.uc]
+        f5 = px.bar(slack, x="period", y="value", color="uc", facet_col="case", hover_data={"about": True}, log_y=False,
+                    title="User-constraint violations: slack IMPDUCZ used (units of each UC)")
+    else:
+        f5 = empty_fig("No user-constraint violation (IMPDUCZ unused)")
+    for f in (f1, f2, f3, f4, f5):
         f.update_layout(height=420)
-    return kpis, f1, f2, f3, f4
+    return kpis, f1, f2, f3, f4, f5
+
+
+CO2_SECTORS = {"ELCCO2N": "Power and heat", "ELCCO2P": "Power and heat", "INDCO2N": "Industry", "INDCO2P": "Industry",
+               "TRACO2N": "Transport", "TRACO2P": "Transport", "RSDCO2N": "Residential", "COMCO2N": "Commercial",
+               "AGRCO2N": "Agriculture", "SUPCO2N": "Fuel supply", "SUPCO2P": "Fuel supply", "TOTCO2": "Total"}
 
 
 def _co2_commodity(case):

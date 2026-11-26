@@ -18,7 +18,7 @@ CARRIER_COLORS = {
     "Electricity": "#f2c12e", "Heat": "#e4572e", "Natural gas": "#5b8def", "Coal": "#4a4a4a", "Crude oil": "#7a4f2a",
     "Oil products": "#a0522d", "Bioenergy": "#4caf50", "Hydrogen": "#00bcd4", "Synthetic fuels": "#9c27b0",
     "Nuclear": "#ff9800", "Solar": "#ffd54f", "Wind": "#90caf9", "Hydro": "#1565c0", "Geothermal": "#bf360c",
-    "Ambient heat": "#ef9a9a", "Ocean": "#26a69a", "Useful energy": "#bdbdbd", "Other energy": "#9e9e9e",
+    "Ambient heat": "#ef9a9a", "Ocean": "#26a69a", "Process heat & services": "#bdbdbd", "Other energy": "#9e9e9e",
 }
 SECTOR_COLOR = "#607d8b"
 
@@ -29,13 +29,14 @@ def _alpha(hex_color: str, a: float) -> str:
 
 
 def annotate(flows: pd.DataFrame, names: pd.DataFrame) -> pd.DataFrame:
-    com = names.loc["commodity"][["desc", "carrier", "carrier_detail", "unit"]].add_prefix("c_")
+    com = names.loc["commodity"][["desc", "carrier", "carrier_detail", "unit", "pj_per_unit"]].add_prefix("c_")
     prc = names.loc["process"][["desc", "sector", "subsector"]].add_prefix("p_")
     f = flows.merge(com, left_on="commodity", right_index=True, how="left").merge(prc, left_on="process", right_index=True, how="left")
     f["c_carrier"] = f["c_carrier"].fillna("Other energy")
     f["c_carrier_detail"] = f["c_carrier_detail"].fillna(f["c_carrier"])
     f["p_sector"] = f["p_sector"].fillna("Other")
     f["p_subsector"] = f["p_subsector"].fillna(f["p_sector"])
+    f["pj"] = f["value"] * f["c_pj_per_unit"]          # NaN for commodities not measured in energy
     return f
 
 
@@ -48,7 +49,8 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool) -> pd.DataFra
     nuc = nuc_out.groupby(["process", "p_desc", "p_sector", "p_subsector"], dropna=False).value.sum().reset_index()
     nuc = nuc.assign(commodity="(nuclear heat)", io="in", value=nuc.value / 0.33, c_desc="Nuclear heat (electricity / 0.33)",
                      c_carrier="Nuclear", c_carrier_detail="Nuclear heat", c_unit="PJ")
-    f = f[~f.c_carrier.isin(NON_ENERGY) & (f.c_unit.fillna("PJ") == "PJ")]
+    f = f[~f.c_carrier.isin(NON_ENERGY) & f.pj.notna()].assign(value=lambda x: x.pj)
+    nuc["pj"] = nuc["value"]
     f = pd.concat([f, nuc[[c for c in f.columns if c in nuc.columns]]], ignore_index=True)
     if all_regions:
         f = f[f.p_sector != "Trade"]
