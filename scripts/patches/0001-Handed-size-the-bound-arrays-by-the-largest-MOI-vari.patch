@@ -1,0 +1,37 @@
+From 05ab08a533f1fce842922bbeeeb424186da18a27 Mon Sep 17 00:00:00 2001
+From: Sylvain Quoilin <squoilin@ulg.ac.be>
+Date: Thu, 26 Nov 2026 19:01:44 +0100
+Subject: [PATCH] Handed: size the bound arrays by the largest MOI variable
+ index
+
+JuMP variable indices can have gaps (columns deleted after creation). JRC-EU-TIMES JRC_BAU
+has 6,906,431 columns but an index 6,906,432, and the direct hand-over to Gurobi stopped with
+a BoundsError in Handed(m).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ times_eq/src/solution.jl | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/times_eq/src/solution.jl b/times_eq/src/solution.jl
+index 59f5c86..94fe953 100644
+--- a/times_eq/src/solution.jl
++++ b/times_eq/src/solution.jl
+@@ -72,9 +72,12 @@ end
+ 
+ function Handed(m::Model)
+     jm = m.jump
+-    n = JuMP.num_variables(jm)
++    # by MOI index: the indices can have gaps (columns deleted after they were made), so the largest index, not the
++    # number of variables, sizes the arrays
++    vars = JuMP.all_variables(jm)
++    n = isempty(vars) ? 0 : maximum(JuMP.index(x).value for x in vars)
+     lo, up, has = fill(-Inf, n), fill(Inf, n), zeros(UInt8, n)
+-    for x in JuMP.all_variables(jm)
++    for x in vars
+         i = JuMP.index(x).value
+         if JuMP.is_fixed(x)
+             lo[i] = up[i] = JuMP.fix_value(x); has[i] = 0x04
+-- 
+2.43.0
+

@@ -50,6 +50,7 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 | Gurobi through `--gurobi` (gurobipy), barrier **without crossover** (`Method=2 Crossover=0`) | Gurobi is the licensed solver on nic6. The case's `cplex.opt` solves by barrier without crossover too (`lpmethod 4, barcrossalg -1`), so the solve is the same kind as the reference; crossover on 5–7 M rows would only add time. |
 | Gurobi module 13.0.1 (not the default 14.0.0) | The CÉCI licence was tested with 13.0.1; TIMES-OS installs the `gurobipy` of the Gurobi version it finds. |
 | 40 cores / 76 GB (BAU) and 48 cores / 91 GB (NetZero), 4–5 h | The published runs peaked at 34 GB (BAU) and 43 GB (NetZero) for preprocessor + Julia, plus 15–23 GB for the solver. nic6 caps memory at 1.9 GB per core, so memory sets the core count; a smaller request than 64 cores let the jobs start without waiting hours in the queue. |
+| **Patch TIMES-OS** (`scripts/patches/0001-*.patch`, committed in the local clones here and on nic6) | TIMES-OS 1.4.x hands the model to Gurobi "directly" and first copies the bounds of every column into arrays sized by the *number* of columns. In both JRC cases the column indices have a gap (6,906,431 columns but an index 6,906,432), so the first runs stopped with `BoundsError` right after the model was built. The patch sizes the arrays by the largest index (5 lines in `times_eq/src/solution.jl`, `Handed`). After patching, TimesEq was recompiled once on the login node (`julia --project=.julia_env -e "using TimesEq"`, 6 min) so the jobs do not spend time compiling. The alternative, `TIMES_LP_DIRECT=0`, would keep JuMP's copy of the model in memory through the solve. |
 | Setup on the login node, runs on compute nodes | Setup needs internet (pip, Julia packages). The login node limits threads: the example run at the end of setup failed there with `can't start new thread`; on a compute node it passes. Login and compute nodes have the same CPU (AMD EPYC 9655), so the natively compiled Julia code is valid on both. |
 | All files on the large disk | `/` is 95 % full. Locally everything (venv, pip cache, DuckDB temp, data) is under this folder on `/sylvain/mount`; on nic6 under `$GLOBALSCRATCH` (`TMPDIR`, pip and Julia caches set in `nic6_env.sh`). |
 | Dashboard in Plotly **Dash**, data in **parquet + DuckDB** | The results are tens of millions of records: DuckDB queries the parquet files on disk without loading them in memory (the local machine has 15 GB). Dash gives Plotly charts, including the Sankey, with interactive filters. |
@@ -64,6 +65,7 @@ cd $GLOBALSCRATCH/TIMES
 git clone https://github.com/kanors-emr/TIMES-OS.git
 git clone --filter=blob:none --sparse https://github.com/kanors-emr/TIMES-OS-models.git
 (cd TIMES-OS-models && git sparse-checkout set JRC-EU-TIMES)
+(cd TIMES-OS && git am ../0001-Handed-size-the-bound-arrays-by-the-largest-MOI-vari.patch)   # the fix (section 3)
 source nic6_env.sh && python $TIMESOS/TIMES.py setup      # ~30 min; the example at its end fails on the login node only
 sbatch test_demo_nic6.sbatch                                 # optional smoke test on a compute node
 # the two scenarios
