@@ -94,8 +94,11 @@ def tab_overview():
     return html.Div([
         html.P("Main indicators of each scenario, per model period. Hover any series for the meaning of its code.",
                className="hint"),
-        html.Div([html.Label("Region"), dcc.Dropdown(id="ov-region", options=region_options(CASE0), value=ALL, clearable=False)],
-                 className="ctl"),
+        html.Div([html.Div([html.Label("Scenarios"), dcc.Dropdown(id="ov-cases", options=case_options(RCASES), multi=True,
+                                                                  value=[c for c in RCASES if c.endswith("_ucfix")] or RCASES[:1])],
+                           className="ctl wide"),
+                  html.Div([html.Label("Region"), dcc.Dropdown(id="ov-region", options=region_options(CASE0), value=ALL, clearable=False)],
+                           className="ctl")], className="ctls"),
         html.Div(id="ov-objective", className="kpis"),
         dcc.Loading(html.Div([dcc.Graph(id="ov-co2"), dcc.Graph(id="ov-elc"), dcc.Graph(id="ov-fin"), dcc.Graph(id="ov-prim"),
                               dcc.Graph(id="ov-slack")], className="grid2")),
@@ -221,17 +224,21 @@ def _flows_by(cases, region, where, by, io=None):
 
 
 @app.callback(Output("ov-objective", "children"), Output("ov-co2", "figure"), Output("ov-elc", "figure"),
-              Output("ov-fin", "figure"), Output("ov-prim", "figure"), Output("ov-slack", "figure"), Input("ov-region", "value"))
-def overview(region):
-    cases = RCASES
+              Output("ov-fin", "figure"), Output("ov-prim", "figure"), Output("ov-slack", "figure"), Input("ov-region", "value"), Input("ov-cases", "value"))
+def overview(region, cases):
+    cases = [c for c in RCASES if c in (cases or [])]
     kpis = []
     for c in cases:
         if not D.has(c, "results"):
             continue
         o = D.q(f"SELECT sum(value) v FROM {D.pq(c, 'results')} WHERE attribute = 'ObjZ'")
         v = o.v.iloc[0] if len(o) else None
+        pen = D.q(f"SELECT sum(value) v FROM {D.pq(c, 'results')} WHERE attribute = 'Cost_NPV' AND process = 'IMPDUCZ'").v.iloc[0]
+        pen = 0.0 if pen != pen or pen is None else pen
         kpis.append(html.Div([html.Div(c, className="k", title=CASE_INFO.get(c, "")), html.Div(f"{v:,.0f} MEUR" if v == v and v is not None else "–", className="v"),
                               html.Div("total discounted system cost (objective)", className="d"),
+                              html.Div(f"of which penalty for violated user constraints: {pen:,.0f} MEUR" if pen else
+                                       "no penalty for violated user constraints", className="d"),
                               html.Div(CASE_INFO.get(c, ""), className="d")], className="kpi"))
     # CO2: the model's sector emission commodities (VAR_Comnet, kt -> Mt) stacked, and its total TOTCO2 as a line
     co2 = []

@@ -128,6 +128,8 @@ def process_sector(code: str, desc: str, prc_map: str, in_sectors: set, out_type
         if prc_map == "HPL" or "heat plant" in d or "boiler" in d and "district" in d:
             return ("Power and heat", "Heat plants")
         return ("Power and heat", "Power plants")
+    if code.startswith("PTBIO") or code.startswith("PTRAG"):     # biomass (PJ) -> biorefinery feedstock (kt)
+        return ("Biofuels and biomass conversion", "Biofuel feedstock preparation")
     if code.startswith("BLD") or "blending" in d:
         return ("Fuel blending", "Fuel blending")
     if code.startswith("NEUDEMAND") or "non energy use" in d:

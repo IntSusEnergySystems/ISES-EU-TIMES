@@ -17,13 +17,15 @@ cd $TIMESOS
 echo "case $CASE on $(hostname), $SLURM_CPUS_PER_TASK cpus, start $(date)"
 
 # Barrier without crossover, as the case's cplex.opt does with CPLEX (lpmethod 4, barcrossalg -1).
+# GRB_EXTRA adds solver options, e.g. for NetZero, whose default barrier stops with numerical trouble:
+#   GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option NumericFocus=1" sbatch ... JRC_NetZero
 # the published cases are in the models repository, the corrected ones (make_ucfix_case.py) in cases/
 RUNDIR=$MODELS/JRC-EU-TIMES/$CASE
 [ -d $TIMES_ROOT/cases/$CASE ] && RUNDIR=$TIMES_ROOT/cases/$CASE
 python TIMES.py run $RUNDIR \
     --gurobi --threads $SLURM_CPUS_PER_TASK \
     --solver-option Method=2 --solver-option Crossover=0 --solver-option Threads=$SLURM_CPUS_PER_TASK \
-    --out $TIMES_ROOT/runs
+    ${GRB_EXTRA:-} --out $TIMES_ROOT/runs
 
 echo "end $(date)"
 head -40 $TIMES_ROOT/runs/$CASE/report_$CASE.txt
