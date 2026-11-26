@@ -125,7 +125,31 @@ def commodity_links(f: pd.DataFrame, commodity: str, top: int = 25) -> pd.DataFr
     return pd.DataFrame(rows, columns=["source", "target", "value", "members"])
 
 
-def figure(links: pd.DataFrame, node_desc: dict, color_of, title: str, unit: str = "PJ", min_share: float = 0.0):
+# columns of the system view, left to right: where energy comes from, primary carriers, conversion, final carriers,
+# end uses; a node of the detailed view takes the column of its coarse group
+SOURCES = {"Primary production", "Imports", "Imports from other regions"}
+PRIMARY = {"Crude oil", "Coal", "Natural gas", "Bioenergy", "Nuclear", "Wind", "Solar", "Hydro", "Geothermal",
+           "Ambient heat", "Ocean"}
+CONVERSION = {"Refineries", "Power and heat", "Hydrogen and synfuels", "Fuel blending", "Biofuels and biomass conversion",
+              "Other conversion", "Storage", "CO2 capture and storage", "Other"}
+COLUMN_X = {"source": 0.01, "primary": 0.22, "conversion": 0.45, "final": 0.7, "end": 0.99}
+
+
+def column(coarse: str) -> str:
+    if coarse in SOURCES:
+        return "source"
+    if coarse in PRIMARY:
+        return "primary"
+    if coarse in CONVERSION:
+        return "conversion"
+    if coarse in CARRIER_COLORS:
+        return "final"
+    return "end"
+
+
+def figure(links: pd.DataFrame, node_desc: dict, color_of, title: str, unit: str = "PJ", min_share: float = 0.0,
+           coarse_of=None):
+    """coarse_of(node) -> its coarse sector or carrier: pins the node to a column (system views)."""
     if links.empty:
         return go.Figure().update_layout(title="No flows for this selection")
     if min_share > 0:
@@ -137,9 +161,25 @@ def figure(links: pd.DataFrame, node_desc: dict, color_of, title: str, unit: str
     ncolor = [color_of(n) for n in nodes]
     ncustom = [f"in {inflow.get(n, 0):,.1f} / out {outflow.get(n, 0):,.1f} {unit}<br>{node_desc.get(n, '')}" for n in nodes]
     lcolor = [_alpha(CARRIER_COLORS.get(getattr(r, "carrier", ""), "#9e9e9e"), 0.45) for r in links.itertuples()]
+    pos = {}
+    if coarse_of is not None:
+        # x by column; y stacked by size within the column, so that plotly starts from a readable layout
+        size = {n: max(inflow.get(n, 0), outflow.get(n, 0)) for n in nodes}
+        cols = {}
+        for n in nodes:
+            cols.setdefault(column(coarse_of(n)), []).append(n)
+        for c, members in cols.items():
+            members.sort(key=lambda n: -size[n])
+            tot = sum(size[n] for n in members) or 1.0
+            y = 0.01
+            for n in members:
+                h = 0.9 * size[n] / tot
+                pos[n] = (COLUMN_X[c], min(0.99, y + h / 2))
+                y += h + 0.08 / max(1, len(members))
     fig = go.Figure(go.Sankey(
         arrangement="snap",
         node=dict(label=nodes, color=ncolor, pad=14, thickness=16, line=dict(width=0.3, color="#555"),
+                  **({"x": [pos[n][0] for n in nodes], "y": [pos[n][1] for n in nodes]} if pos else {}),
                   customdata=ncustom, hovertemplate="<b>%{label}</b><br>%{customdata}<extra></extra>"),
         link=dict(source=[idx[s] for s in links.source], target=[idx[t] for t in links.target], value=links.value,
                   color=lcolor, customdata=links.members,

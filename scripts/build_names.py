@@ -139,9 +139,9 @@ def process_sector(code: str, desc: str, prc_map: str, in_sectors: set, out_type
     if "refiner" in d or code.startswith(("SUPREF", "REF")):
         return ("Refineries", "Refineries")
     if "hydrogen" in d or "electrolys" in d or code.startswith(("SH2", "H2", "SYNH2")) or "H2" in code[:6]:
-        return ("Hydrogen and synfuels", "Hydrogen")
+        return ("Hydrogen and synfuels", "Hydrogen production")
     if code.startswith("SYN") or "fischer" in d or "methanol" in d or "power-to" in d or "p2g" in d:
-        return ("Hydrogen and synfuels", "Synthetic fuels")
+        return ("Hydrogen and synfuels", "Synthetic fuel production")
     if "ccs" in d or "co2 storage" in d or "direct air" in d or code.startswith(("CCS", "DAC")):
         return ("CO2 capture and storage", "CO2 capture and storage")
     # end-use: by the sector of what it takes in (RSDELC -> Residential), else by code prefix

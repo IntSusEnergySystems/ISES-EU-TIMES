@@ -12,7 +12,7 @@ diagrams of the energy flows, with plain-language explanations of TIMES's crypti
 | `JRC_BAU` (as published) | SAME OBJECTIVE | 47,007,790.08 | 47,007,789.71 (rel. diff. 7.9e-9) | 5.02 M × 6.91 M | 696 s, 256 barrier it. | 35 GB |
 | `JRC_NetZero` (as published) | SAME OBJECTIVE | 54,575,413.10 | 54,575,398.05 (rel. diff. 2.8e-7) | 6.73 M × 9.27 M | 896 s, 174 it. (homogeneous barrier) | 39 GB |
 | `JRC_BAU_ucfix` (corrected, section 4) | SOLVED | 76,177,387 (of which 5,106,981 penalty) | – | 5.02 M × 6.94 M | 835 s, 303 it. | 36 GB |
-| `JRC_NetZero_ucfix` (corrected) | <!-- NZFIX --> | | – | | | |
+| `JRC_NetZero_ucfix` (corrected) | NOT SOLVED to 1e-8: Gurobi "sub-optimal termination", **within 0.01 %** of the optimum (primal 84,669,110, dual bound ≈ 84,660,300) | 84,669,110 (of which 8,358,993 penalty) | – | 6.73 M × 9.31 M | 3,621 s, 534 it. (homogeneous barrier + noise cleanup) | 39 GB |
 
 Both published cases are reproduced by the open toolchain: same matrix size as TIMES v4.9.8 in GAMS and the
 same objective within the barrier's tolerance. **But the published DD files let the model violate every user
@@ -20,7 +20,26 @@ constraint for free** (section 4), which makes the published results meaningless
 electricity in BAU 2050 and 81,000 TWh in NetZero 2050, mostly to make synthetic fuels for export). The corrected
 `_ucfix` cases fix that with a penalty on the violations; they are the ones to look at in the dashboard.
 
-<!-- SUMMARY -->
+Key numbers (all 31 regions; electricity = gross output of power and CHP plants; final energy = flows into the
+end-use sectors as in the Sankey; `scripts/summary.py`):
+
+| Case | Objective (MEUR) | of which UC penalty | CO2 2020 / 2030 / 2050 (Mt) | Electricity 2020 / 2050 (TWh) | Final energy 2020 / 2050 (EJ) |
+|---|--:|--:|--:|--:|--:|
+| JRC_BAU | 47,007,790 | 0 | 4,034 / 3,533 / 3,942 | 3,395 / 8,859 | 51.3 / 58.0 |
+| JRC_BAU_ucfix | 76,177,387 | 5,106,981 | 3,472 / 2,741 / 2,421 | 3,798 / 4,927 | 45.3 / 45.4 |
+| JRC_NetZero | 54,575,413 | 0 | 4,033 / 4,955 / -314 | 3,484 / 80,853 | 50.6 / 51.5 |
+| JRC_NetZero_ucfix | 84,669,110 | 8,358,993 | 3,472 / 2,284 / -0 | 3,946 / 13,730 | 45.3 / 40.2 |
+
+In the corrected cases, BAU reduces CO2 by 40 % by 2050 (the `co2_040` scenario file) with roughly stable final
+energy and electricity growing by 30 %; NetZero reaches zero net CO2 in 2050 with final energy down 11 % and
+electricity production of 13,700 TWh gross (12,100 TWh net of the power sector's own use, as in the Sankey), 57 % of which goes to hydrogen and synthetic fuels.
+
+**About `JRC_NetZero_ucfix`.** Gurobi's barrier closes the gap to 0.01 % and then stops making progress; four
+attempts were made (section 3, "Formulation before solver tuning"), and the best — with the noise bounds set to
+0 — is the one used. Its results are those of a point 0.01 % from optimal, without crossover: fine for the
+energy balances and costs shown in the dashboard, less so for marginal values (prices) of nearly
+non-binding constraints.
+
 
 
 
@@ -130,7 +149,20 @@ sbatch --job-name=JRC_NetZero_ucfix --cpus-per-task=48 --time=0-05:00:00 run_tim
 squeue -u $USER; tail -f logs/JRC_BAU_<jobid>.out
 ```
 
+**Following a run.** `scripts/progress_nic6.sh [case ...]` (from this machine) prints the queue and, for each run,
+its stage and the last line of Gurobi's log: barrier iteration, primal and dual objective, primal and dual
+infeasibility, complementarity, time — or the pushes left in crossover — and the verdict when done. A barrier that
+converges shows the two objectives meeting and the infeasibilities falling by orders of magnitude; one that
+stalls keeps them flat for tens of iterations. `scripts/uc_slack_report.sh <file.vd>` lists the user constraints a
+run violates; `scripts/lp_coef_report.py <run>/gamslp` (during a solve) and `scripts/db3_bounds_report.py
+<run>/solution.db3` show the magnitudes in the LP, by TIMES name for the latter.
+
 `nic6_env.sh`, `run_times_nic6.sbatch` and `test_demo_nic6.sbatch` are copies of the files in `scripts/` here.
+Options of `run_times_nic6.sbatch` through the environment: `GRB_EXTRA` (more Gurobi options), `OUTDIR` (result
+folder), `CASES_DIR` (where the corrected cases are), `TIMES_GRB_TINY` (default 1e-12; 0 turns the cleanup off).
+The corrected NetZero as used: `OUTDIR=$GLOBALSCRATCH/TIMES/runs_tiny GRB_EXTRA="--solver-option BarHomogeneous=1"
+sbatch --job-name=JRC_NetZero_ucfix --cpus-per-task=48 --time=0-04:00:00 run_times_nic6.sbatch JRC_NetZero_ucfix`
+(fetch with `REMOTE_RUNS=/scratch/ulg/thermlab/squoilin/TIMES/runs_tiny scripts/prepare_case.sh JRC_NetZero_ucfix`).
 Results land in `$GLOBALSCRATCH/TIMES/runs/<case>/`: `report_<case>.txt` (first line: the verdict, then time and
 memory, then the comparison with the GAMS objective), `jrc_*_julia.vd/.vde/.vds` (Veda result files),
 `solution.db3` (every column and row with level and marginal), `julia.log`, `gamslp.log` (Gurobi's log).
@@ -188,7 +220,10 @@ in doubt):
   blending...) and, for end uses, the sector of the fuels they take in;
 - a process whose energy inputs and outputs are one carrier (grids, distribution, `RSDELC00`) is skipped, and
   two opposite links between the same nodes are netted, so the diagram shows conversions, not bookkeeping;
-- fuels counted in kilotonnes (blending stocks, biofuels) are converted with their heating values (section 4 of
-  `build_names.py`); nuclear heat = electricity / 0.33.
+- fuels counted in kilotonnes (blending stocks, biofuels) are converted with their heating values
+  (`PJ_PER_KT` in `build_names.py`); nuclear heat = electricity / 0.33;
+- nodes are pinned to five columns — sources (production, imports), primary carriers, conversion (power, refineries,
+  hydrogen, blending, storage), final carriers, end uses — so that only real loops (power-to-X-to-power) go
+  backwards.
 
 

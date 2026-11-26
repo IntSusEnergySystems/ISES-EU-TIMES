@@ -28,7 +28,8 @@ CASE_INFO = {
     "JRC_NetZero": "Net-zero 2050, DD files as published: reproduces the GAMS objective, but its user constraints "
                    "can be violated at no cost (see README)",
     "JRC_BAU_ucfix": "Business as usual, corrected: violating a user constraint costs 2222 MEUR per unit (recommended)",
-    "JRC_NetZero_ucfix": "Net-zero 2050, corrected: violating a user constraint costs 2222 MEUR per unit (recommended)",
+    "JRC_NetZero_ucfix": "Net-zero 2050, corrected: violating a user constraint costs 2222 MEUR per unit (recommended; "
+                         "solved to within 0.01 % of the optimum, see README)",
 }
 CASES = D.cases()
 RCASES = D.result_cases() or CASES
@@ -402,7 +403,10 @@ def sk_fig(case, period, region, mode, com, minpct):
     sub2car = n.loc["commodity"].groupby("carrier_detail").carrier.first().to_dict()
     nd = links.attrs.get("nodes", {})
     color = lambda x: (S.CARRIER_COLORS.get(sub2car.get(x, x), "#9e9e9e") if x in carriers else S.SECTOR_COLOR)
-    fig = S.figure(links, nd, color, f"Energy flows · {case} · {period} · {where} (PJ/yr)", "PJ", minpct / 100)
+    sub2sec = n.loc["process"].groupby("subsector").sector.first().to_dict()
+    sub2sec.update({"Imports from other regions": "Imports from other regions", "Exports to other regions": "Exports"})
+    coarse = lambda x: sub2car.get(x, sub2sec.get(x, x))
+    fig = S.figure(links, nd, color, f"Energy flows · {case} · {period} · {where} (PJ/yr)", "PJ", minpct / 100, coarse)
     note = ("Coloured nodes are energy carriers, grey nodes are groups of processes. Flows in PJ per year. "
             "Imports/exports 'from/to other regions' are trade between model regions; 'Imports' and 'Exports' "
             "are with the world outside the model.")
