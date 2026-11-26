@@ -8,6 +8,7 @@ tooltips, and in the "Look up a code" tab.
 """
 import argparse
 import re
+from functools import lru_cache
 
 import pandas as pd
 import plotly.express as px
@@ -226,7 +227,11 @@ def _flows_by(cases, region, where, by, io=None):
 @app.callback(Output("ov-objective", "children"), Output("ov-co2", "figure"), Output("ov-elc", "figure"),
               Output("ov-fin", "figure"), Output("ov-prim", "figure"), Output("ov-slack", "figure"), Input("ov-region", "value"), Input("ov-cases", "value"))
 def overview(region, cases):
-    cases = [c for c in RCASES if c in (cases or [])]
+    return _overview(region, tuple(c for c in RCASES if c in (cases or [])))
+
+
+@lru_cache(maxsize=64)
+def _overview(region, cases):
     kpis = []
     for c in cases:
         if not D.has(c, "results"):
@@ -272,11 +277,9 @@ def overview(region, cases):
     f2 = (px.bar(elc, x="period", y="value", color="fuel", facet_col="case", title="Electricity generation by fuel (PJ/yr)",
                  color_discrete_map=S.CARRIER_COLORS) if len(elc) else empty_fig("Electricity generation: no data"))
 
-    fin = _flows_by(cases, region, lambda f: (f.io == "in") & f.p_sector.isin(["Residential", "Commercial", "Industry",
-                                                                                 "Transport", "Agriculture"])
-                    & ~f.c_carrier.isin(S.NON_ENERGY | {"Process heat & services"}) & f.pj.notna(), "p_sector")
-    f3 = (px.bar(fin, x="period", y="value", color="p_sector", facet_col="case",
-                 title="Final energy consumption by sector (PJ/yr)", labels={"p_sector": "sector"})
+    fin = _final_energy(cases, region)
+    f3 = (px.bar(fin, x="period", y="value", color="carrier", facet_col="case", color_discrete_map=S.CARRIER_COLORS,
+                 hover_data={"sector": True}, title="Final energy consumption by carrier (PJ/yr; end-use sectors, as in the Sankey)")
           if len(fin) else empty_fig("Final energy: no data"))
 
     prim = _flows_by(cases, region, lambda f: (f.io == "out") & f.p_sector.isin(["Primary production", "Imports"])
@@ -310,6 +313,21 @@ def overview(region, cases):
 CO2_SECTORS = {"ELCCO2N": "Power and heat", "ELCCO2P": "Power and heat", "INDCO2N": "Industry", "INDCO2P": "Industry",
                "TRACO2N": "Transport", "TRACO2P": "Transport", "RSDCO2N": "Residential", "COMCO2N": "Commercial",
                "AGRCO2N": "Agriculture", "SUPCO2N": "Fuel supply", "SUPCO2P": "Fuel supply", "TOTCO2": "Total"}
+
+
+def _final_energy(cases, region):
+    frames = []
+    for c in cases:
+        if not D.has(c, "flows"):
+            continue
+        f = D.q(f"SELECT period, process, commodity, io, sum(value) AS value FROM {D.pq(c, 'flows')} WHERE 1=1 {region_where(region)} GROUP BY ALL")
+        f = S.annotate(f, D.names(c))
+        for per, g in f.groupby("period"):
+            fe = S.final_energy(g, region == ALL).groupby(["carrier"]).agg(value=("value", "sum"),
+                                                                          sector=("sector", lambda s: ", ".join(sorted(set(s)))))
+            fe = fe.reset_index().assign(period=per, case=c)
+            frames.append(fe)
+    return pd.concat(frames) if frames else pd.DataFrame()
 
 
 def _co2_commodity(case):
@@ -557,7 +575,7 @@ def in_view(cases, pv, region, codes, eff):
     tips = {r: D.glossary()["dims"].get(r, "") for r in ncols}
     tips.update({"value": pi["desc"], "file": "DD file the record comes from", "case": "Scenario"})
     code_cols = [c for c in ncols if c in ("PRC", "COM", "COM_GRP", "P", "C", "CG", "UC_N", "ITEM")]
-    return info, fig, table(df.head(2000), "in-tab", cases[0], code_cols, tips)
+    return info, fig, table(df.head(500), "in-tab", cases[0], code_cols, tips)
 
 
 # ---- look-up ------------------------------------------------------------------------------------------------

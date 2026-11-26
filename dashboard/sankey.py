@@ -40,7 +40,7 @@ def annotate(flows: pd.DataFrame, names: pd.DataFrame) -> pd.DataFrame:
     return f
 
 
-def system_links(f: pd.DataFrame, detail: bool, all_regions: bool) -> pd.DataFrame:
+def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool = True) -> pd.DataFrame:
     """Links (source, target, carrier, value, members) of the system Sankey from annotated flows."""
     # nuclear fuel is counted in tonnes of uranium: draw it as the heat of the reactor, electricity output / 0.33
     # (the physical energy content method of Eurostat), and leave out the fuel chain (mining, enrichment) in tU
@@ -69,11 +69,14 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool) -> pd.DataFra
     f["node_c"] = f[ccol]
     f["node_p"] = f[pcol]
     rows = []
-    for (io, pn, cn, car), g in f.groupby(["io", "node_p", "node_c", "c_carrier"]):
-        v = g.value.sum()
-        top = g.groupby(["process", "p_desc"]).value.sum().sort_values(ascending=False).head(6)
-        members = "<br>".join(f"  {p}: {d} ({x:,.1f})" for (p, d), x in top.items())
-        rows.append((cn, pn, car, v, members) if io == "in" else (pn, cn, car, v, members))
+    if members:
+        for (io, pn, cn, car), g in f.groupby(["io", "node_p", "node_c", "c_carrier"]):
+            top = g.groupby(["process", "p_desc"]).value.sum().sort_values(ascending=False).head(6)
+            txt = "<br>".join(f"  {p}: {d} ({x:,.1f})" for (p, d), x in top.items())
+            rows.append((cn, pn, car, g.value.sum(), txt) if io == "in" else (pn, cn, car, g.value.sum(), txt))
+    else:
+        for (io, pn, cn, car), v in f.groupby(["io", "node_p", "node_c", "c_carrier"]).value.sum().items():
+            rows.append((cn, pn, car, v, "") if io == "in" else (pn, cn, car, v, ""))
     links = pd.DataFrame(rows, columns=["source", "target", "carrier", "value", "members"])
     # net the two directions between the same pair of nodes
     key = links.set_index(["source", "target"]).value
@@ -84,6 +87,8 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool) -> pd.DataFra
         if net > 1e-6:
             out.append(r._replace(value=net))
     res = pd.DataFrame(out, columns=links.columns)
+    if not members:
+        return res
     # what is behind each node, for its hover text: the largest processes of a sector, commodities of a carrier
     nodes = {}
     for n, g in f.groupby("node_p"):
@@ -94,6 +99,17 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool) -> pd.DataFra
         nodes[n] = "main commodities (produced, PJ):<br>" + "<br>".join(f"  {c}: {d} ({x:,.0f})" for (c, d), x in top.items())
     res.attrs["nodes"] = nodes
     return res
+
+
+END_USE = ["Residential", "Commercial", "Industry", "Transport", "Agriculture"]
+
+
+def final_energy(f: pd.DataFrame, all_regions: bool) -> pd.DataFrame:
+    """Final energy by end-use sector and carrier (PJ): the system Sankey's links into the end-use sectors, so that
+    distribution steps (RSDELC00: grid electricity -> residential electricity) are not counted twice."""
+    links = system_links(f, False, all_regions, members=False)
+    links = links[links.target.isin(END_USE) & (links.carrier != "Process heat & services")]
+    return links.rename(columns={"target": "sector"})[["sector", "carrier", "value"]]
 
 
 def commodity_links(f: pd.DataFrame, commodity: str, top: int = 25) -> pd.DataFrame:
