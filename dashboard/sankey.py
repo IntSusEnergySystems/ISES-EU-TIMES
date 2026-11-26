@@ -83,7 +83,17 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool) -> pd.DataFra
         net = r.value - back
         if net > 1e-6:
             out.append(r._replace(value=net))
-    return pd.DataFrame(out, columns=links.columns)
+    res = pd.DataFrame(out, columns=links.columns)
+    # what is behind each node, for its hover text: the largest processes of a sector, commodities of a carrier
+    nodes = {}
+    for n, g in f.groupby("node_p"):
+        top = g[g.io == "in"].groupby(["process", "p_desc"]).value.sum().sort_values(ascending=False).head(8)
+        nodes[n] = "largest processes (input, PJ):<br>" + "<br>".join(f"  {p}: {d} ({x:,.0f})" for (p, d), x in top.items())
+    for n, g in f.groupby("node_c"):
+        top = g[g.io == "out"].groupby(["commodity", "c_desc"]).value.sum().sort_values(ascending=False).head(8)
+        nodes[n] = "main commodities (produced, PJ):<br>" + "<br>".join(f"  {c}: {d} ({x:,.0f})" for (c, d), x in top.items())
+    res.attrs["nodes"] = nodes
+    return res
 
 
 def commodity_links(f: pd.DataFrame, commodity: str, top: int = 25) -> pd.DataFrame:
@@ -109,7 +119,7 @@ def figure(links: pd.DataFrame, node_desc: dict, color_of, title: str, unit: str
     inflow = links.groupby("target").value.sum()
     outflow = links.groupby("source").value.sum()
     ncolor = [color_of(n) for n in nodes]
-    ncustom = [f"{node_desc.get(n, '')}<br>in {inflow.get(n, 0):,.1f} / out {outflow.get(n, 0):,.1f} {unit}" for n in nodes]
+    ncustom = [f"in {inflow.get(n, 0):,.1f} / out {outflow.get(n, 0):,.1f} {unit}<br>{node_desc.get(n, '')}" for n in nodes]
     lcolor = [_alpha(CARRIER_COLORS.get(getattr(r, "carrier", ""), "#9e9e9e"), 0.45) for r in links.itertuples()]
     fig = go.Figure(go.Sankey(
         arrangement="snap",

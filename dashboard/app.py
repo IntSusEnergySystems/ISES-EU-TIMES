@@ -375,12 +375,9 @@ def sk_fig(case, period, region, mode, com, minpct):
     links = S.system_links(f, detail, region == ALL)
     carriers = set(n.loc["commodity"]["carrier_detail" if detail else "carrier"])
     sub2car = n.loc["commodity"].groupby("carrier_detail").carrier.first().to_dict()
-    nd = {}
-    for r in links.itertuples():
-        nd.setdefault(r.source, r.members)
-        nd.setdefault(r.target, r.members)
+    nd = links.attrs.get("nodes", {})
     color = lambda x: (S.CARRIER_COLORS.get(sub2car.get(x, x), "#9e9e9e") if x in carriers else S.SECTOR_COLOR)
-    fig = S.figure(links, {k: "" for k in nd}, color, f"Energy flows · {case} · {period} · {where} (PJ/yr)", "PJ", minpct / 100)
+    fig = S.figure(links, nd, color, f"Energy flows · {case} · {period} · {where} (PJ/yr)", "PJ", minpct / 100)
     note = ("Coloured nodes are energy carriers, grey nodes are groups of processes. Flows in PJ per year. "
             "Imports/exports 'from/to other regions' are trade between model regions; 'Imports' and 'Exports' "
             "are with the world outside the model.")

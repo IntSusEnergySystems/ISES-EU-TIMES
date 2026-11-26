@@ -18,6 +18,7 @@ diagrams of the energy flows, with plain-language explanations of TIMES's crypti
 | `data/<case>/` | parquet tables of one scenario, built by the scripts (not in git; rebuild with `scripts/prepare_case.sh`) |
 | `runs/<case>/` | Veda result files and run reports fetched from nic6 (not in git) |
 | `TIMES-OS/` | clone of [kanors-emr/TIMES-OS](https://github.com/kanors-emr/TIMES-OS) (open TIMES in Python/Julia) |
+| `cases/<case>_ucfix/` | the corrected cases: links to the published DD files + `zz_ucdummy_cost.dd` (section 4; rebuilt by `scripts/make_ucfix_case.py`) |
 | `TIMES-OS-models/` | sparse clone of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models), only `JRC-EU-TIMES/` |
 | `.venv/` | local Python environment of the dashboard (on the large disk) |
 | `tmp/` | all temporary files (pip cache, DuckDB spill files) — on the large disk, never on `/` |
@@ -56,7 +57,38 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 | Dashboard in Plotly **Dash**, data in **parquet + DuckDB** | The results are tens of millions of records: DuckDB queries the parquet files on disk without loading them in memory (the local machine has 15 GB). Dash gives Plotly charts, including the Sankey, with interactive filters. |
 | Descriptions from the model itself + the TIMES source | Process and commodity texts come from the DD files (`PRC_DESC`, `COM_DESC`, `UC_N`); parameter texts from the TIMES v4.9.8 declarations shipped with TIMES-OS; result attributes and index names from a curated glossary (`scripts/glossary_curated.json`, after the TIMES documentation). |
 
-## 4. How to run the model (nic6)
+## 4. Missing data found: user constraints can be violated for free
+
+The first BAU results looked wrong from 2040 on: extra-EU exports of gasoline grow from 2,500 PJ (2020) to
+45,000 PJ (2050) and 793,000 PJ (2060), paid for by hydro, nuclear and electrolysers far beyond any potential;
+CO2 in 2060 is 30 Gt. Tracing it:
+
+1. Gasoline exports (`EXPOILGSL`) have a world price (`IRE_PRICE`) and no bound of their own. The source workbook
+   `SuppXLS/Scen_REFINERIES_Lim.xlsx` limits them with a user constraint, `UC_Refineries_Lim` (exports ≤ 20–25 %
+   of refinery activity), which is in the DD files (`refineries_lim.dd`).
+2. Veda gives every user constraint (UC) a slack: the dummy import process `IMPDUCZ`, whose flows (commodities
+   `<UC>-` and `<UC>_`) enter the UC with −1/+1. Its cost has to come from the model's settings, like the other
+   dummies': the source `SysSettings.xlsx` sets `ACT_COST` 2222 for `IMPNRGZ` and `IMPMATZ` and 5555 for `IMPDEMZ`,
+   **but nothing for `IMPDUCZ`**, and no DD file gives it a cost.
+3. So every UC of the model (CO2 targets, renewable targets, limits on refineries, exports, coal, potentials, car
+   CO2 standards...) can be violated at no cost, and the solution does: `IMPDUCZ` is used 145 million units in
+   BAU, e.g. `UC_Refineries_Lim` by 796,000 PJ in 2060 and `CO2TargetAllSectors2030` by 28 Gt.
+
+This is in the published DD files, not in TIMES-OS: the objective is that of TIMES in GAMS to 8e-9. The runs of
+the cases **as published** (`JRC_BAU`, `JRC_NetZero`) are kept, as the check that the open toolchain reproduces
+the reference. For results that mean something, two **corrected cases** are run as well, `JRC_BAU_ucfix` and
+`JRC_NetZero_ucfix` (`scripts/make_ucfix_case.py`): the same DD files (linked, not copied) plus
+`zz_ucdummy_cost.dd`, which sets `ACT_COST` of `IMPDUCZ` to 2222 MEUR per unit in every region — the cost Veda's
+settings give the energy dummy `IMPNRGZ`. A UC is then violated only when it cannot be met at all, and the
+dashboard shows how much each one is (overview, last chart).
+
+Other observations (model data, left as they are):
+- In BAU the model imports up to 171 Mt/yr of bioethanol (`IMPBIOETH`, 670 EUR/t ≈ 25 EUR/GJ, no import bound)
+  for E85 in large cars. Whether this survives the corrected UCs (`uc-biofuel.dd`) is visible in the corrected run.
+- Nuclear fuel is counted in tonnes of uranium (`tU`); the Sankey draws nuclear plants with a heat input of
+  electricity / 0.33 (Eurostat's physical energy content method).
+
+## 5. How to run the model (nic6)
 
 ```bash
 ssh nic6
@@ -71,6 +103,10 @@ sbatch test_demo_nic6.sbatch                                 # optional smoke te
 # the two scenarios
 sbatch --job-name=JRC_BAU     --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU
 sbatch --job-name=JRC_NetZero --cpus-per-task=48 --time=0-05:00:00 run_times_nic6.sbatch JRC_NetZero
+# the corrected cases (section 4): build them, then run them the same way
+for c in JRC_BAU JRC_NetZero; do python make_ucfix_case.py $MODELS/JRC-EU-TIMES/$c cases/${c}_ucfix; done
+sbatch --job-name=JRC_BAU_ucfix     --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU_ucfix
+sbatch --job-name=JRC_NetZero_ucfix --cpus-per-task=48 --time=0-05:00:00 run_times_nic6.sbatch JRC_NetZero_ucfix
 squeue -u $USER; tail -f logs/JRC_BAU_<jobid>.out
 ```
 
@@ -79,7 +115,7 @@ Results land in `$GLOBALSCRATCH/TIMES/runs/<case>/`: `report_<case>.txt` (first 
 memory, then the comparison with the GAMS objective), `jrc_*_julia.vd/.vde/.vds` (Veda result files),
 `solution.db3` (every column and row with level and marginal), `julia.log`, `gamslp.log` (Gurobi's log).
 
-## 5. How to build the dashboard data and start the dashboard (local machine)
+## 6. How to build the dashboard data and start the dashboard (local machine)
 
 ```bash
 cd /sylvain/mount/git/TIMES
@@ -87,7 +123,52 @@ python3 -m venv .venv && .venv/bin/pip install pandas pyarrow "duckdb<2" plotly 
 .venv/bin/python scripts/build_glossary.py TIMES-OS data/glossary.json                # once
 scripts/prepare_case.sh JRC_BAU          # inputs + fetch results from nic6 + convert
 scripts/prepare_case.sh JRC_NetZero
+for c in JRC_BAU JRC_NetZero; do .venv/bin/python scripts/make_ucfix_case.py TIMES-OS-models/JRC-EU-TIMES/$c cases/${c}_ucfix; done
+scripts/prepare_case.sh JRC_BAU_ucfix
+scripts/prepare_case.sh JRC_NetZero_ucfix
 .venv/bin/python dashboard/app.py        # then open http://127.0.0.1:8050
 ```
 
-<!-- DASHBOARD -->
+## 7. The dashboard
+
+`.venv/bin/python dashboard/app.py` serves it at http://127.0.0.1:8050 (`--host 0.0.0.0 --port <n>` to share it
+on the network). Scenario selectors list the corrected cases (`_ucfix`) first; hovering a scenario name shows what
+it is.
+
+| Tab | What it shows |
+|---|---|
+| **Overview** | Objective of each scenario; CO2 emissions by sector (with the model's total `TOTCO2`); electricity generation by fuel; final energy by sector; primary supply; and the use of the user-constraint slack `IMPDUCZ` (section 4). For the EU total or one country. |
+| **Energy flows (Sankey)** | Plotly Sankey of one scenario, period and region. *System* views (sectors & carriers, or sub-sectors & fuels) and a *one commodity* view (what produces and consumes e.g. `ELCHIG`). Hovering a node lists the largest processes or commodities behind it, with their descriptions; hovering a link lists the processes making it. |
+| **Results explorer** | Any of the 42 result attributes of the Veda file (`VAR_FOut`, `VAR_Cap`, `EQ_CombalM`...), filtered by region, commodity, process, sector or carrier, summed by the dimension of your choice, as stacked bars or lines, for one or several scenarios; the records below in a sortable, filterable table (CSV export). |
+| **Inputs explorer** | Every parameter and set of the DD files (`NCAP_COST`, `ACT_EFF`, `COM_PROJ`, `TOP`...), effective values (last file wins, as in TIMES) or every record with the file it comes from; a chart by year; several scenarios side by side to see what a scenario file changes. |
+| **Look up a code** | Free-text search over parameters, result attributes, processes, commodities, user constraints and index names, by code or by words; for a single process or commodity, its topology (what goes in and out, with descriptions). |
+
+**Making sense of TIMES names.** Every code carries its meaning wherever it appears:
+- *dropdowns* show `CODE — description` and can be searched by either (type "heat pump" to find `RSD...` processes);
+- *chart legends and hover texts* show the code with its description;
+- *tables* have tooltips on code cells (the description) and on column headers (what the index means:
+  `ALLYEAR` = year or vintage, `CUR` = currency, `BD` = bound type...), and input tables rename the `d1..d8`
+  columns to the parameter's index names (`REG, ALLYEAR, PRC, CUR` for `NCAP_COST`);
+- an *info box* explains the selected parameter or result attribute in plain words (e.g. `EQ_CombalM`: the
+  commodity's shadow price, MEUR/PJ = EUR/GJ; for CO2 the carbon price).
+
+The meanings come from: the model's own descriptions (`PRC_DESC`, `COM_DESC`, `UC_N` in the DD files, ~2,800
+processes, ~1,400 commodities, ~350 user constraints); the TIMES v4.9.8 declarations (short text of all ~1,200
+TIMES parameters and sets); and `scripts/glossary_curated.json`, hand-written explanations of the 58 Veda result
+attributes, the index dimensions and the most used input parameters (after the TIMES documentation).
+
+**How the Sankey groups things** (`scripts/build_names.py`, `dashboard/sankey.py`; check the hover texts when
+in doubt):
+- commodities → *carriers* by the JRC-EU-TIMES naming convention: a sector prefix (`RSD`, `COM`, `TRA`, `IND`,
+  `AGR`, `ELC`, `SUP`...) and a fuel code (`ELC`, `GAS`, `DST`, `GSL`, `BIO`, `H2`...): `RSDGAS` is natural gas used
+  in the residential sector. Emissions, materials, demand services and the dummy commodities of user
+  constraints are left out;
+- processes → *sectors* from their TIMES type (`PRC_MAP`: ELE, CHP, HPL, STG, IRE...), their code (`MIN*`
+  production, `IMP*`/`EXP*` trade with the rest of the world, `TB_*`/`TU_*` trade between regions, `BLD*`
+  blending...) and, for end uses, the sector of the fuels they take in;
+- a process whose energy inputs and outputs are one carrier (grids, distribution, `RSDELC00`) is skipped, and
+  two opposite links between the same nodes are netted, so the diagram shows conversions, not bookkeeping;
+- fuels counted in kilotonnes (blending stocks, biofuels) are converted with their heating values (section 4 of
+  `build_names.py`); nuclear heat = electricity / 0.33.
+
+
