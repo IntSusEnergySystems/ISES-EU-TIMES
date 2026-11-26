@@ -1,7 +1,7 @@
 """Make a corrected copy of a JRC-EU-TIMES case: the same DD files plus one that gives the user-constraint slack
 process IMPDUCZ a cost.
 
-    python scripts/make_ucfix_case.py <case folder> <new case folder> [cost, default 2222]
+    python scripts/make_ucfix_case.py <case folder> <new case folder> [cost, default 2222] [--var-uc-no]
 
 Why: Veda writes, for every user constraint (UC), a dummy import process IMPDUCZ whose flows (commodities
 <UC name>- and <UC name>_) enter the constraint with -1/+1, so that an infeasible UC does not make the model
@@ -11,6 +11,9 @@ published DD files every UC (CO2 targets, renewable targets, limits on refinerie
 relaxed for free, and the solution does relax them: e.g. oil product exports grow without limit after 2040.
 This adds zz_ucdummy_cost.dd (ACT_COST of IMPDUCZ = 2222 MEUR per unit, the cost of IMPNRGZ) after the other DD
 files. The DD files themselves are linked, not copied.
+--var-uc-no: also set $SET VAR_UC NO in the run file (Veda writes YES "so that non-binding constraints appear in
+results"): the UCs are then plain rows instead of a free variable plus an equality row each (205,000 of them), the
+TIMES default; same optimum, a better conditioned LP.
 """
 import os
 import re
@@ -18,7 +21,7 @@ import sys
 from pathlib import Path
 
 
-def main(src: str, dst: str, cost: float = 2222.0):
+def main(src: str, dst: str, cost: float = 2222.0, var_uc_no: bool = False):
     s, d = Path(src).resolve(), Path(dst)
     d.mkdir(parents=True, exist_ok=True)
     run = next(s.glob("*.run"))
@@ -44,6 +47,9 @@ def main(src: str, dst: str, cost: float = 2222.0):
     new = text[:at] + "$BATINCLUDE zz_ucdummy_cost.dd" + nl + text[at:]
     name = d.name.lower()
     new = re.sub(r"(\$SET RUN_NAME ')[^']*(')", lambda mm: mm.group(1) + name + mm.group(2), new)
+    if var_uc_no:
+        new, k = re.subn(r"^\$SET VAR_UC YES", "$SET VAR_UC NO", new, flags=re.M)
+        assert k == 1, "no $SET VAR_UC YES line in the run file"
     with (d / f"{name}.run").open("w", newline="") as f:
         f.write(new)
     for opt in s.glob("*.opt"):
@@ -55,4 +61,5 @@ def main(src: str, dst: str, cost: float = 2222.0):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], *(float(x) for x in sys.argv[3:4]))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0], args[1], *(float(x) for x in args[2:3]), var_uc_no="--var-uc-no" in sys.argv)

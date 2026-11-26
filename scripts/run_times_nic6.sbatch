@@ -21,7 +21,7 @@ echo "case $CASE on $(hostname), $SLURM_CPUS_PER_TASK cpus, start $(date)"
 #   GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option NumericFocus=1" sbatch ... JRC_NetZero
 # the published cases are in the models repository, the corrected ones (make_ucfix_case.py) in cases/
 RUNDIR=$MODELS/JRC-EU-TIMES/$CASE
-[ -d $TIMES_ROOT/cases/$CASE ] && RUNDIR=$TIMES_ROOT/cases/$CASE
+[ -d ${CASES_DIR:-$TIMES_ROOT/cases}/$CASE ] && RUNDIR=${CASES_DIR:-$TIMES_ROOT/cases}/$CASE      # CASES_DIR: variants of the cases
 python TIMES.py run $RUNDIR \
     --gurobi --threads $SLURM_CPUS_PER_TASK \
     --solver-option Method=2 --solver-option Crossover=0 --solver-option Threads=$SLURM_CPUS_PER_TASK \
