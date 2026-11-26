@@ -13,6 +13,9 @@
 set -euo pipefail
 CASE=${1:-JRC_BAU}
 source $GLOBALSCRATCH/TIMES/nic6_env.sh
+# bounds and right-hand sides below 1e-12 (floating-point leftovers of the data, e.g. PRC_RESID = 1e-20) are set to 0
+# before Gurobi sees them (patch 0002): without it the barrier stalls at a 0.2 % gap on JRC_NetZero_ucfix
+export TIMES_GRB_TINY=${TIMES_GRB_TINY:-1e-12}
 cd $TIMESOS
 echo "case $CASE on $(hostname), $SLURM_CPUS_PER_TASK cpus, start $(date)"
 
