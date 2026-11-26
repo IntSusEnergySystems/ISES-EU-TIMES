@@ -1,0 +1,10 @@
+# third-party clones (their own git history)
+TIMES-OS/
+TIMES-OS-models/
+# local environment and scratch
+.venv/
+tmp/
+__pycache__/
+# generated data (rebuilt by the scripts; see README)
+data/*/
+runs/
