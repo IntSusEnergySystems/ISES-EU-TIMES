@@ -1,0 +1,38 @@
+From ad0d6906557b44551380c6d84e06592cf2d0d813 Mon Sep 17 00:00:00 2001
+From: Sylvain Quoilin <squoilin@ulg.ac.be>
+Date: Thu, 26 Nov 2026 22:31:46 +0100
+Subject: [PATCH] gurobilp: optional TIMES_GRB_TINY sets tiny bounds and
+ right-hand sides to 0
+
+Floating-point leftovers in the data (residual capacities of 1e-20) become bounds such as x <= 1e-18,
+which the barrier has to resolve. Off by default.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ times_eq/solvers/gurobilp.py | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/times_eq/solvers/gurobilp.py b/times_eq/solvers/gurobilp.py
+index bc38be6..2d94b4c 100644
+--- a/times_eq/solvers/gurobilp.py
++++ b/times_eq/solvers/gurobilp.py
+@@ -63,6 +63,16 @@ def main(argv):
+     rlo, rup = rd("rows_lower.f64", "<f8"), rd("rows_upper.f64", "<f8")
+     xlo, xup = rd("cols_lower.f64", "<f8"), rd("cols_upper.f64", "<f8")
+     c = rd("c.f64", "<f8")
++    # TIMES_GRB_TINY=<eps>: bounds and right-hand sides smaller than eps in magnitude are floating-point leftovers of
++    # the data (residual capacities of 1e-20, "x <= 1e-18"); set them to 0 so that the barrier does not chase them
++    tiny = float(os.environ.get("TIMES_GRB_TINY", "0") or 0)
++    if tiny > 0:
++        n = 0
++        for v in (rlo, rup, xlo, xup):
++            small = (v != 0) & (np.abs(v) < tiny)
++            n += int(small.sum())
++            v[small] = 0.0
++        print(f"TIMES_GRB_TINY={tiny:g}: {n} bounds and right-hand sides set to 0", file=sys.stderr)
+ 
+     eq = rlo == rup
+     ge = ~eq & np.isfinite(rlo)
+-- 
+2.43.0
+
