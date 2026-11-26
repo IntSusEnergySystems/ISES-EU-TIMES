@@ -5,7 +5,24 @@ toolchain only — no GAMS, no Veda — on the ULiège/CÉCI cluster **nic6** wi
 interactive **dashboard** (Plotly Dash) to explore both the model inputs and the results, including Sankey
 diagrams of the energy flows, with plain-language explanations of TIMES's cryptic names.
 
-<!-- RESULTS -->
+## 0. Status and results in short
+
+| Case | Verdict | Objective (MEUR) | Reference (GAMS + CPLEX) | Rows × columns | Gurobi | Peak memory |
+|---|---|--:|--:|--:|--:|--:|
+| `JRC_BAU` (as published) | SAME OBJECTIVE | 47,007,790.08 | 47,007,789.71 (rel. diff. 7.9e-9) | 5.02 M × 6.91 M | 696 s, 256 barrier it. | 35 GB |
+| `JRC_NetZero` (as published) | SAME OBJECTIVE | 54,575,413.10 | 54,575,398.05 (rel. diff. 2.8e-7) | 6.73 M × 9.27 M | 896 s, 174 it. (homogeneous barrier) | 39 GB |
+| `JRC_BAU_ucfix` (corrected, section 4) | SOLVED | 76,177,387 (of which 5,106,981 penalty) | – | 5.02 M × 6.94 M | 835 s, 303 it. | 36 GB |
+| `JRC_NetZero_ucfix` (corrected) | <!-- NZFIX --> | | – | | | |
+
+Both published cases are reproduced by the open toolchain: same matrix size as TIMES v4.9.8 in GAMS and the
+same objective within the barrier's tolerance. **But the published DD files let the model violate every user
+constraint for free** (section 4), which makes the published results meaningless after ~2040 (e.g. 8,900 TWh of
+electricity in BAU 2050 and 81,000 TWh in NetZero 2050, mostly to make synthetic fuels for export). The corrected
+`_ucfix` cases fix that with a penalty on the violations; they are the ones to look at in the dashboard.
+
+<!-- SUMMARY -->
+
+
 
 ## 1. What is where
 

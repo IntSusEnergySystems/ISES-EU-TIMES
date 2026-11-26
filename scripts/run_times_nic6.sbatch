@@ -25,7 +25,7 @@ RUNDIR=$MODELS/JRC-EU-TIMES/$CASE
 python TIMES.py run $RUNDIR \
     --gurobi --threads $SLURM_CPUS_PER_TASK \
     --solver-option Method=2 --solver-option Crossover=0 --solver-option Threads=$SLURM_CPUS_PER_TASK \
-    ${GRB_EXTRA:-} --out $TIMES_ROOT/runs
+    ${GRB_EXTRA:-} --out ${OUTDIR:-$TIMES_ROOT/runs}
 
 echo "end $(date)"
-head -40 $TIMES_ROOT/runs/$CASE/report_$CASE.txt
+head -40 ${OUTDIR:-$TIMES_ROOT/runs}/$CASE/report_$CASE.txt

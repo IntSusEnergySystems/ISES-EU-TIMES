@@ -11,7 +11,7 @@ export TMPDIR=$HERE/tmp
 RUNDIR=$HERE/TIMES-OS-models/JRC-EU-TIMES/$CASE
 [ -d "$HERE/cases/$CASE" ] && RUNDIR=$HERE/cases/$CASE      # corrected cases (make_ucfix_case.py)
 OUT=$HERE/data/$CASE
-REMOTE=nic6:/scratch/ulg/thermlab/squoilin/TIMES/runs/$CASE
+REMOTE=nic6:${REMOTE_RUNS:-/scratch/ulg/thermlab/squoilin/TIMES/runs}/$CASE      # REMOTE_RUNS: another result folder on nic6
 
 $PY $HERE/scripts/dd2parquet.py "$RUNDIR" "$OUT"
 $PY $HERE/scripts/build_names.py "$OUT"
