@@ -14,7 +14,7 @@ diagrams of the energy flows, with plain-language explanations of TIMES's crypti
 | `JRC_BAU_ucfix` (corrected, section 4) | SOLVED | 76,177,387 (of which 5,106,981 penalty) | – | 5.02 M × 6.94 M | 835 s, 303 it. | 36 GB |
 | `JRC_NetZero_ucfix` (corrected) | NOT SOLVED to 1e-8: Gurobi "sub-optimal termination", **within 0.01 %** of the optimum (primal 84,669,110, dual bound ≈ 84,660,300) | 84,669,110 (of which 8,358,993 penalty) | – | 6.73 M × 9.31 M | 3,621 s, 534 it. (homogeneous barrier + noise cleanup) | 39 GB |
 | `JRC_BAU_v2` (corrected v2, section 4.3) | SOLVED | 73,140,622 (of which 2,617,689 penalty) | – | 5.02 M × 6.94 M | 278 it. | – |
-| `JRC_NetZero_v2` (corrected v2) | NOT SOLVED to 1e-8: "sub-optimal termination", **within 0.009 %** (primal 78,127,281, dual bound 78,120,646) | 78,127,281 (of which 2,651,097 penalty) | – | 6.73 M × 9.31 M | 2,906 s, 683 it. (homogeneous barrier) | – |
+| `JRC_NetZero_v2` (corrected v2) | NOT SOLVED to 1e-8, but **within 7e-7** of the optimum: "sub-optimal termination" with primal 78,126,835 and dual bound 78,126,777 | 78,126,855 (of which 2,634,463 penalty) | – | 6.73 M × 9.31 M | 5,906 s, 1,075 it. (homogeneous barrier + infinite stand-ins `TIMES_GRB_INF`) | – |
 
 Both published cases are reproduced by the open toolchain: same matrix size as TIMES v4.9.8 in GAMS and the
 same objective within the barrier's tolerance. **But the published DD files let the model violate every user
@@ -33,7 +33,7 @@ end-use sectors as in the Sankey; `scripts/summary.py`):
 | JRC_BAU_v2 | 73,140,622 | 2,617,689 | 3,472 / 2,741 / 2,421 | 3,823 / 4,896 | 45.1 / 44.7 | 375 / 9 |
 | JRC_NetZero | 54,575,413 | 0 | 4,033 / 4,955 / -314 | 3,484 / 80,853 | 50.6 / 51.5 | 1,739 / 1,177 |
 | JRC_NetZero_ucfix | 84,669,110 | 8,358,993 | 3,472 / 2,284 / -0 | 3,946 / 13,730 | 45.3 / 40.2 | 905 / 87 |
-| JRC_NetZero_v2 | 78,127,281 | 2,651,097 | 3,472 / 2,284 / -0 | 4,012 / 13,805 | 45.0 / 39.4 | 353 / 40 |
+| JRC_NetZero_v2 | 78,126,855 | 2,634,463 | 3,472 / 2,284 / -0 | 4,007 / 13,805 | 45.0 / 39.4 | 172 / 39 |
 
 "Thrown away": energy produced and not consumed (surplus of the commodity balances, renewable resources aside).
 v2 changes the energy system little (CO2 is capped the same way) but halves the UC penalty and removes most of
@@ -41,11 +41,13 @@ the waste. In the corrected cases, BAU reduces CO2 by 40 % by 2050 (the `co2_040
 energy and electricity growing by 30 %; NetZero reaches zero net CO2 in 2050 with final energy down 11 % and
 electricity production of 13,700 TWh gross (12,100 TWh net of the power sector's own use, as in the Sankey), 57 % of which goes to hydrogen and synthetic fuels.
 
-**About `JRC_NetZero_ucfix`.** Gurobi's barrier closes the gap to 0.01 % and then stops making progress; four
-attempts were made (section 3, "Formulation before solver tuning"), and the best — with the noise bounds set to
-0 — is the one used. Its results are those of a point 0.01 % from optimal, without crossover: fine for the
-energy balances and costs shown in the dashboard, less so for marginal values (prices) of nearly
-non-binding constraints.
+**About the NetZero solves.** Gurobi's barrier on `JRC_NetZero_ucfix` and on the first `JRC_NetZero_v2` run
+closed the gap to 0.01 % and stopped. What got past it was a formulation change, not a solver setting (section 3,
+"Formulation before solver tuning", finding 6): the data give net CO2 emissions a lower bound of -9,999,999 kt
+as a stand-in for minus infinity, and making it infinite (`TIMES_GRB_INF`, now the default of the nic6 run script)
+let the same homogeneous barrier reach a relative gap of 7e-7, 100 times closer. It still stops short of
+Gurobi's 1e-8 ("sub-optimal termination"): the last few hundred iterations crawl. The solution has no crossover
+and no marginals: fine for the energy balances and costs shown in the dashboard; prices (duals) are not reported.
 
 
 
@@ -222,7 +224,7 @@ rsync -a cases/JRC_BAU_v2 cases/JRC_NetZero_v2 nic6:/scratch/ulg/thermlab/squoil
 ```
 
 ```bash
-ssh nic6 'cd $GLOBALSCRATCH/TIMES && sbatch --job-name=JRC_BAU_v2 --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU_v2 && GRB_EXTRA="--solver-option BarHomogeneous=1" sbatch --job-name=JRC_NetZero_v2 --cpus-per-task=48 --time=0-05:00:00 run_times_nic6.sbatch JRC_NetZero_v2'
+ssh nic6 'cd $GLOBALSCRATCH/TIMES && sbatch --job-name=JRC_BAU_v2 --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU_v2 && GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option BarIterLimit=5000" sbatch --job-name=JRC_NetZero_v2 --cpus-per-task=48 --time=0-09:00:00 run_times_nic6.sbatch JRC_NetZero_v2'
 ```
 
 **Following a run.** `scripts/progress_nic6.sh [case ...]` (from this machine) prints the queue and, for each run,
@@ -231,11 +233,14 @@ infeasibility, complementarity, time — or the pushes left in crossover — and
 converges shows the two objectives meeting and the infeasibilities falling by orders of magnitude; one that
 stalls keeps them flat for tens of iterations. `scripts/uc_slack_report.sh <file.vd>` lists the user constraints a
 run violates; `scripts/lp_coef_report.py <run>/gamslp` (during a solve) and `scripts/db3_bounds_report.py
-<run>/solution.db3` show the magnitudes in the LP, by TIMES name for the latter.
+<run>/solution.db3` show the magnitudes in the LP, by TIMES name for the latter; `scripts/db3_violations_report.py
+<run>/solution.db3` lists, by TIMES name, the rows and bounds a non-optimal solution violates most (where the barrier
+is stuck). The `JRC_NetZero_v2` result in the dashboard is the run of `$GLOBALSCRATCH/TIMES/runs_inf2` (fetched with
+`REMOTE_RUNS=/scratch/ulg/thermlab/squoilin/TIMES/runs_inf2 scripts/prepare_case.sh JRC_NetZero_v2`).
 
 `nic6_env.sh`, `run_times_nic6.sbatch` and `test_demo_nic6.sbatch` are copies of the files in `scripts/` here.
 Options of `run_times_nic6.sbatch` through the environment: `GRB_EXTRA` (more Gurobi options), `OUTDIR` (result
-folder), `CASES_DIR` (where the corrected cases are), `TIMES_GRB_TINY` (default 1e-12; 0 turns the cleanup off), `TIMES_GRB_INF` (off by default; 9.99e6 makes the data's ±9,999,999 stand-ins infinite, patch `0003`; it applies to row bounds too, so it must stay above every real bound: the largest in JRC-EU-TIMES is the EU CO2 cap of 3.8 million kt).
+folder), `CASES_DIR` (where the corrected cases are), `TIMES_GRB_TINY` (default 1e-12; 0 turns the cleanup off), `TIMES_GRB_INF` (default 9.99e6, 0 turns it off; it makes the data's ±9,999,999 stand-ins infinite, patch `0003`; it applies to row bounds too, so it must stay above every real bound: the largest in JRC-EU-TIMES is the EU CO2 cap of 3.8 million kt).
 The corrected NetZero as used: `OUTDIR=$GLOBALSCRATCH/TIMES/runs_tiny GRB_EXTRA="--solver-option BarHomogeneous=1"
 sbatch --job-name=JRC_NetZero_ucfix --cpus-per-task=48 --time=0-04:00:00 run_times_nic6.sbatch JRC_NetZero_ucfix`
 (fetch with `REMOTE_RUNS=/scratch/ulg/thermlab/squoilin/TIMES/runs_tiny scripts/prepare_case.sh JRC_NetZero_ucfix`).

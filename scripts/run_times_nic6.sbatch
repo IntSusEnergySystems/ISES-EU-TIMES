@@ -16,6 +16,10 @@ source $GLOBALSCRATCH/TIMES/nic6_env.sh
 # bounds and right-hand sides below 1e-12 (floating-point leftovers of the data, e.g. PRC_RESID = 1e-20) are set to 0
 # before Gurobi sees them (patch 0002): without it the barrier stalls at a 0.2 % gap on JRC_NetZero_ucfix
 export TIMES_GRB_TINY=${TIMES_GRB_TINY:-1e-12}
+# bounds at or beyond -/+9,999,999 are the data's stand-ins for infinity (COM_BNDNET LO -9999999 of the CO2
+# commodities) and are made infinite (patch 0003): it is what let JRC_NetZero_v2 get past a 0.01 % gap. Keep it
+# above every real bound (the largest in JRC-EU-TIMES: the EU CO2 cap, 3.8 million kt); 0 turns it off
+export TIMES_GRB_INF=${TIMES_GRB_INF:-9.99e6}
 cd $TIMESOS
 echo "case $CASE on $(hostname), $SLURM_CPUS_PER_TASK cpus, start $(date)"
 
