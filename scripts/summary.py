@@ -1,4 +1,5 @@
-"""Key numbers of each converted case (data/<case>/), as a Markdown table for the README.
+"""Key numbers of each converted case (data/<case>/), as a Markdown table for the README. Thrown away: surplus of the
+balances of the energy commodities other than renewable resources (EQ_Combal), in PJ.
 
     .venv/bin/python scripts/summary.py
 """
@@ -24,6 +25,12 @@ def one(case: str) -> dict:
         out[f"co2_{y}"] = q(f"SELECT sum(value)/1000 FROM {r} WHERE attribute='VAR_Comnet' AND commodity='TOTCO2' AND period='{y}'")
     fl = D.q(f"SELECT period, process, commodity, io, sum(value) AS value FROM {f} WHERE period IN (2020, 2050) GROUP BY ALL")
     fl = S.annotate(fl, D.names(case))
+    n = D.names(case).loc["commodity"]
+    u = D.q(f"SELECT commodity, period, sum(value) AS v FROM {r} WHERE attribute='EQ_Combal' AND period IN ('2030', '2050') GROUP BY ALL")
+    u["pj"] = u.v.clip(lower=0) * u.commodity.map(n.pj_per_unit)
+    u = u[~u.commodity.map(n.carrier).isin(S.NON_ENERGY | S.RENEWABLE)]
+    for y in ("2030", "2050"):
+        out[f"unused_{y}"] = u[u.period == y].pj.sum()
     for y in (2020, 2050):
         g = fl[(fl.period == y) & (fl.p_sector == "Power and heat") & (fl.io == "out") & (fl.c_carrier == "Electricity")]
         out[f"elc_{y}"] = g.value.sum() / 3.6           # PJ -> TWh
@@ -33,11 +40,13 @@ def one(case: str) -> dict:
 
 def main():
     rows = [one(c) for c in D.result_cases()]
-    print("| Case | Objective (MEUR) | of which UC penalty | CO2 2020 / 2030 / 2050 (Mt) | Electricity 2020 / 2050 (TWh) | Final energy 2020 / 2050 (EJ) |")
-    print("|---|--:|--:|--:|--:|--:|")
+    print("| Case | Objective (MEUR) | of which UC penalty | CO2 2020 / 2030 / 2050 (Mt) | Electricity 2020 / 2050 (TWh) "
+          "| Final energy 2020 / 2050 (EJ) | Thrown away 2030 / 2050 (PJ) |")
+    print("|---|--:|--:|--:|--:|--:|--:|")
     for o in rows:
         print(f"| {o['case']} | {o['objective']:,.0f} | {o['penalty']:,.0f} | {o['co2_2020']:,.0f} / {o['co2_2030']:,.0f} / {o['co2_2050']:,.0f} "
-              f"| {o['elc_2020']:,.0f} / {o['elc_2050']:,.0f} | {o['fin_2020']:,.1f} / {o['fin_2050']:,.1f} |")
+              f"| {o['elc_2020']:,.0f} / {o['elc_2050']:,.0f} | {o['fin_2020']:,.1f} / {o['fin_2050']:,.1f} "
+              f"| {o['unused_2030']:,.0f} / {o['unused_2050']:,.0f} |")
 
 
 if __name__ == "__main__":

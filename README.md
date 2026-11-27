@@ -13,24 +13,31 @@ diagrams of the energy flows, with plain-language explanations of TIMES's crypti
 | `JRC_NetZero` (as published) | SAME OBJECTIVE | 54,575,413.10 | 54,575,398.05 (rel. diff. 2.8e-7) | 6.73 M × 9.27 M | 896 s, 174 it. (homogeneous barrier) | 39 GB |
 | `JRC_BAU_ucfix` (corrected, section 4) | SOLVED | 76,177,387 (of which 5,106,981 penalty) | – | 5.02 M × 6.94 M | 835 s, 303 it. | 36 GB |
 | `JRC_NetZero_ucfix` (corrected) | NOT SOLVED to 1e-8: Gurobi "sub-optimal termination", **within 0.01 %** of the optimum (primal 84,669,110, dual bound ≈ 84,660,300) | 84,669,110 (of which 8,358,993 penalty) | – | 6.73 M × 9.31 M | 3,621 s, 534 it. (homogeneous barrier + noise cleanup) | 39 GB |
+| `JRC_BAU_v2` (corrected v2, section 4.3) | SOLVED | 73,140,622 (of which 2,617,689 penalty) | – | 5.02 M × 6.94 M | 278 it. | – |
+| `JRC_NetZero_v2` (corrected v2) | NOT SOLVED to 1e-8: "sub-optimal termination", **within 0.009 %** (primal 78,127,281, dual bound 78,120,646) | 78,127,281 (of which 2,651,097 penalty) | – | 6.73 M × 9.31 M | 2,906 s, 683 it. (homogeneous barrier) | – |
 
 Both published cases are reproduced by the open toolchain: same matrix size as TIMES v4.9.8 in GAMS and the
 same objective within the barrier's tolerance. **But the published DD files let the model violate every user
 constraint for free** (section 4), which makes the published results meaningless after ~2040 (e.g. 8,900 TWh of
 electricity in BAU 2050 and 81,000 TWh in NetZero 2050, mostly to make synthetic fuels for export). The corrected
-`_ucfix` cases fix that with a penalty on the violations; they are the ones to look at in the dashboard.
+`_ucfix` cases fix that with a penalty on the violations, and the `_v2` cases also fix data errors that the energy
+balance of the Sankey revealed (section 4.2–4.3); `_v2` are the ones to look at in the dashboard.
 
 Key numbers (all 31 regions; electricity = gross output of power and CHP plants; final energy = flows into the
 end-use sectors as in the Sankey; `scripts/summary.py`):
 
-| Case | Objective (MEUR) | of which UC penalty | CO2 2020 / 2030 / 2050 (Mt) | Electricity 2020 / 2050 (TWh) | Final energy 2020 / 2050 (EJ) |
-|---|--:|--:|--:|--:|--:|
-| JRC_BAU | 47,007,790 | 0 | 4,034 / 3,533 / 3,942 | 3,395 / 8,859 | 51.3 / 58.0 |
-| JRC_BAU_ucfix | 76,177,387 | 5,106,981 | 3,472 / 2,741 / 2,421 | 3,798 / 4,927 | 45.3 / 45.4 |
-| JRC_NetZero | 54,575,413 | 0 | 4,033 / 4,955 / -314 | 3,484 / 80,853 | 50.6 / 51.5 |
-| JRC_NetZero_ucfix | 84,669,110 | 8,358,993 | 3,472 / 2,284 / -0 | 3,946 / 13,730 | 45.3 / 40.2 |
+| Case | Objective (MEUR) | of which UC penalty | CO2 2020 / 2030 / 2050 (Mt) | Electricity 2020 / 2050 (TWh) | Final energy 2020 / 2050 (EJ) | Thrown away 2030 / 2050 (PJ) |
+|---|--:|--:|--:|--:|--:|--:|
+| JRC_BAU | 47,007,790 | 0 | 4,034 / 3,533 / 3,942 | 3,395 / 8,859 | 51.3 / 58.0 | 2,018 / 1,398 |
+| JRC_BAU_ucfix | 76,177,387 | 5,106,981 | 3,472 / 2,741 / 2,421 | 3,798 / 4,927 | 45.3 / 45.4 | 738 / 1,050 |
+| JRC_BAU_v2 | 73,140,622 | 2,617,689 | 3,472 / 2,741 / 2,421 | 3,823 / 4,896 | 45.1 / 44.7 | 375 / 9 |
+| JRC_NetZero | 54,575,413 | 0 | 4,033 / 4,955 / -314 | 3,484 / 80,853 | 50.6 / 51.5 | 1,739 / 1,177 |
+| JRC_NetZero_ucfix | 84,669,110 | 8,358,993 | 3,472 / 2,284 / -0 | 3,946 / 13,730 | 45.3 / 40.2 | 905 / 87 |
+| JRC_NetZero_v2 | 78,127,281 | 2,651,097 | 3,472 / 2,284 / -0 | 4,012 / 13,805 | 45.0 / 39.4 | 353 / 40 |
 
-In the corrected cases, BAU reduces CO2 by 40 % by 2050 (the `co2_040` scenario file) with roughly stable final
+"Thrown away": energy produced and not consumed (surplus of the commodity balances, renewable resources aside).
+v2 changes the energy system little (CO2 is capped the same way) but halves the UC penalty and removes most of
+the waste. In the corrected cases, BAU reduces CO2 by 40 % by 2050 (the `co2_040` scenario file) with roughly stable final
 energy and electricity growing by 30 %; NetZero reaches zero net CO2 in 2050 with final energy down 11 % and
 electricity production of 13,700 TWh gross (12,100 TWh net of the power sector's own use, as in the Sankey), 57 % of which goes to hydrogen and synthetic fuels.
 
@@ -144,6 +151,8 @@ Every carrier node and every conversion node of the system Sankey balances (`das
   (wood → black liquor in pulp mills, pig iron → converter gas, CO2 → coal-bed methane);
 - *Energy created (check data)* — energy out above energy in at a process with no such input: an efficiency above
   100 % in the data; *Used, not produced (check data)* — a deficit, which a TIMES solution should never have.
+- *Dummy imports (infeasibility)* — energy from Veda's dummy import processes (`IMPNRGZ`...), which exist so that a
+  balance the model cannot meet does not make it infeasible: energy from nowhere at 2222 MEUR/PJ.
 
 The table "Energy balance checks" under the Sankey lists each of these by process or commodity. What it found in
 the published data (BAU_ucfix, 2030 unless said):
@@ -154,6 +163,7 @@ the published data (BAU_ucfix, 2030 unless said):
 | Existing CHP plants giving out more energy than they take in (`ECHP_HFO_thermal` 130 %, `ECHP_naturalgas_thermal` 110 %...) | ~10 PJ/yr | `power_from_jrc-idees-2015.dd` updates the heat-to-power ratio `NCAP_CHPR` (all vintages) and the electrical efficiency of vintage 2010 only; the older vintages keep the base.dd efficiencies (29–39 % electrical), up to 178 % in total with the new ratio (417 vintage values, 8 plant types) | C4 |
 | Refinery heat (`SUPREFHTH00`) with no input | 6.5 PJ/yr | its input `HETHTH` has no efficiency (`ACT_EFF`) | not yet |
 | Coal mined and thrown away (`COABRO`, `COALIG`, `ELCCOL` in 2020–2025), `SUPCOA` and coke over-produced, refinery co-products (`SUPRPP`, `OILNAP`) | 0.2–1 EJ/yr until 2030 | minimum activity bounds of mines and coke ovens, fixed output shares of refineries | not yet |
+| Dummy imports of energy, demand services and materials (`IMPNRGZ`, `IMPDEMZ`, `IMPMATZ`), Veda's last-resort slacks at 2222–5555 MEUR per unit | 112 (region, period, commodity) in BAU_v2, mostly 2010–2016: geothermal resource, space cooling and heating services of buildings, paper and aluminium demand; NetZero also raw iron in 2050 (18 Mt) | the base-year data cannot be balanced by the model's processes (e.g. existing devices too small for the base-year demand) | not yet |
 | Blast-furnace and coke-oven gas thrown away | 20–40 PJ/yr | by-products, flared: plausible | – |
 | Bioenergy feedstocks in kt (`BIOLGCFS`, `BIOSUGFS`...) and isobutylene for ETBE had no PJ factor in the Sankey | – | a gap of the Sankey itself: factors added in `build_names.py` from the model's own preparation processes (`PTBIOLGC`: 1,790 PJ of wood → 99,461 kt = 0.018 PJ/kt) | dashboard |
 

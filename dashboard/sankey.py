@@ -48,9 +48,11 @@ UNUSED = "Produced, not used"
 GAIN_MAT = "Energy in material inputs"
 CREATED = "Energy created (check data)"
 DEFICIT = "Used, not produced (check data)"
+DUMMY = "Dummy imports (infeasibility)"
+DUMMIES = {"IMPNRGZ", "IMPMATZ", "IMPDEMZ"}
 NUC_HEAT = "Primary production"
 BALANCE_COLORS = {LOSS_CONV: "#b0b0b0", LOSS_GRID: "#cfcfcf", UNUSED: "#e91e63", GAIN_MAT: "#8d6e63",
-                  CREATED: "#d50000", DEFICIT: "#d50000"}
+                  CREATED: "#d50000", DEFICIT: "#d50000", DUMMY: "#d50000"}
 BALANCE_DESC = {
     LOSS_CONV: "energy in minus energy out of the conversion processes (power plants, refineries, electrolysers, "
                "biofuel plants...) and the energy used by processes without an energy output (CO2 capture)",
@@ -63,9 +65,11 @@ BALANCE_DESC = {
               "pulp gives black liquor, pig iron gives converter gas)",
     CREATED: "energy out above energy in, at processes with no other input: an efficiency above 100 % in the data",
     DEFICIT: "consumed above what is produced: should not happen in a TIMES solution (a unit or conversion error)",
+    DUMMY: "the dummy imports Veda adds so that a commodity balance that cannot be met does not make the model "
+           "infeasible (IMPNRGZ for energy, 2222 MEUR/PJ): energy from nowhere, used where the data are inconsistent",
 }
 SINK_SECTORS = {"Imports", "Imports from other regions", "Primary production", "Exports", "Exports to other regions",
-                "Trade", "Non-energy use"}
+                "Trade", "Non-energy use", DUMMY}
 
 
 def _top(g: pd.DataFrame, by, value="value", n=6) -> str:
@@ -89,6 +93,9 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
     # processes with inputs that carry energy not counted in PJ (materials, nuclear fuel aside)
     unmeasured = f[(f.io == "in") & ((f.c_carrier == "Materials") | (~f.c_carrier.isin(NON_ENERGY) & f.pj.isna()
                                                                       & (f.c_carrier != "Nuclear")))]
+    # dummy imports of any commodity (energy, demand services, materials), for the checks
+    dummies = f[f.process.isin(DUMMIES) & (f.io == "out")].groupby(["commodity", "c_desc", "c_carrier", "c_unit", "process"],
+                                                                     dropna=False).value.sum()
     f = f[~f.c_carrier.isin(NON_ENERGY) & f.pj.notna()].assign(value=lambda x: x.pj)
     nuc["pj"] = nuc["value"]
     f = pd.concat([f, nuc[[c for c in f.columns if c in nuc.columns]]], ignore_index=True)
@@ -96,6 +103,7 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
     pcol = "p_subsector" if detail else "p_sector"
     f["node_c"] = f[ccol]
     f["node_p"] = f[pcol]
+    f.loc[f.process.isin(DUMMIES), "node_p"] = DUMMY
     trade = f.p_sector == "Trade"
     # surplus of each commodity over all its producers and consumers (before any process is hidden)
     cb = f[f.commodity != "(nuclear heat)"].pivot_table(index=["commodity", "c_desc", "node_c", "c_carrier", "c_pj_per_unit"], columns="io",
@@ -182,7 +190,8 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
         for cn, g in nh.groupby("node_c"):
             add(NUC_HEAT, cn, g, "value", ["process", "p_desc"])
     res = pd.concat([res, pd.DataFrame(extra, columns=res.columns)], ignore_index=True)
-    res.attrs["checks"] = {"processes": pp, "hidden": tp, "commodities": cb}
+    res.attrs["checks"] = {"processes": pp, "hidden": tp, "commodities": cb,
+                           "dummies": dummies}
     if not members:
         return res
     # what is behind each node, for its hover text: the largest processes of a sector, commodities of a carrier
@@ -229,6 +238,12 @@ def checks(links: pd.DataFrame, forced: set = frozenset(), tol: float = 0.5) -> 
                 else "unused renewable potential, at no cost: with the barrier and no crossover the amount is arbitrary"
                 if r.c_carrier in RENEWABLE else "surplus of the balance production >= consumption")
         rows.append(("Produced, not used", r.commodity, r.c_desc, r.c_carrier, r.unused, 100 * r.unused / max(r.out, 1e-9), note))
+    dm = ck.get("dummies", pd.Series(dtype=float))
+    cost = {"IMPNRGZ": 2222, "IMPMATZ": 2222, "IMPDEMZ": 5555}
+    for (com, desc, car, unit, prc), v in dm[dm > 1e-3].items():
+        rows.append(("Dummy import", com, desc, car, v if unit == "PJ" else float("nan"), float("nan"),
+                     f"{v:,.3g} {unit} from {prc} ({cost.get(prc, '')} MEUR per unit): the model's processes cannot "
+                     "meet this balance, the data are inconsistent here"))
     for r in cb[cb.deficit > tol].itertuples(index=False):
         rows.append(("Used, not produced", r.commodity, r.c_desc, r.c_carrier, r.deficit,
                      100 * r.deficit / max(r[cb.columns.get_loc("in")], 1e-9), "unit or conversion factor (PJ_PER_KT) error"))
@@ -264,7 +279,7 @@ def commodity_links(f: pd.DataFrame, commodity: str, top: int = 25) -> pd.DataFr
 
 # columns of the system view, left to right: where energy comes from, primary carriers, conversion, final carriers,
 # end uses; a node of the detailed view takes the column of its coarse group
-SOURCES = {"Primary production", "Imports", "Imports from other regions", GAIN_MAT, CREATED, DEFICIT}
+SOURCES = {"Primary production", "Imports", "Imports from other regions", GAIN_MAT, CREATED, DEFICIT, DUMMY}
 PRIMARY = {"Crude oil", "Coal", "Natural gas", "Bioenergy", "Nuclear", "Wind", "Solar", "Hydro", "Geothermal",
            "Ambient heat", "Ocean"}
 CONVERSION = {"Refineries", "Power and heat", "Hydrogen and synfuels", "Fuel blending", "Biofuels and biomass conversion",
