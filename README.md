@@ -55,6 +55,7 @@ non-binding constraints.
 | `runs/<case>/` | Veda result files and run reports fetched from nic6 (not in git) |
 | `TIMES-OS/` | clone of [kanors-emr/TIMES-OS](https://github.com/kanors-emr/TIMES-OS) (open TIMES in Python/Julia) |
 | `cases/<case>_ucfix/` | the corrected cases: links to the published DD files + `zz_ucdummy_cost.dd` (section 4; rebuilt by `scripts/make_ucfix_case.py`) |
+| `cases/<case>_v2/` | the corrected cases v2: as `_ucfix` plus data fixes (section 4.3; rebuilt by `scripts/make_corrected_case.py`) |
 | `TIMES-OS-models/` | sparse clone of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models), only `JRC-EU-TIMES/` |
 | `.venv/` | local Python environment of the dashboard (on the large disk) |
 | `tmp/` | all temporary files (pip cache, DuckDB spill files) — on the large disk, never on `/` |
@@ -96,7 +97,9 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 | Dashboard in Plotly **Dash**, data in **parquet + DuckDB** | The results are tens of millions of records: DuckDB queries the parquet files on disk without loading them in memory (the local machine has 15 GB). Dash gives Plotly charts, including the Sankey, with interactive filters. |
 | Descriptions from the model itself + the TIMES source | Process and commodity texts come from the DD files (`PRC_DESC`, `COM_DESC`, `UC_N`); parameter texts from the TIMES v4.9.8 declarations shipped with TIMES-OS; result attributes and index names from a curated glossary (`scripts/glossary_curated.json`, after the TIMES documentation). |
 
-## 4. Missing data found: user constraints can be violated for free
+## 4. Data problems found, and the corrected cases
+
+### 4.1 Missing data: user constraints can be violated for free
 
 The first BAU results looked wrong from 2040 on: extra-EU exports of gasoline grow from 2,500 PJ (2020) to
 45,000 PJ (2050) and 793,000 PJ (2060), paid for by hydro, nuclear and electrolysers far beyond any potential;
@@ -127,6 +130,56 @@ Other observations (model data, left as they are):
 - Nuclear fuel is counted in tonnes of uranium (`tU`); the Sankey draws nuclear plants with a heat input of
   electricity / 0.33 (Eurostat's physical energy content method).
 
+### 4.2 The energy balance of the Sankey as a validation tool
+
+Every carrier node and every conversion node of the system Sankey balances (`dashboard/sankey.py`,
+`system_links`); what does not flow from one node to the next is drawn explicitly:
+- *Conversion losses & own use* — energy in minus energy out of the conversion processes (power plants,
+  refineries, electrolysers, biofuel plants), and the energy used by processes with no energy output (CO2 capture);
+- *Transport, distribution & storage losses* — the grid losses TIMES applies through `COM_IE` (`ELCHIG` 0.85–0.99,
+  `HETHTH` 0.79–0.99), trade between regions, storage, and the distribution steps that are not drawn;
+- *Produced, not used* — the surplus of a commodity balance: TIMES balances commodities as production ≥ consumption
+  and throws the surplus away (`EQ_Combal` in the results);
+- *Energy in material inputs* — energy out above energy in at processes that also take inputs not counted in PJ
+  (wood → black liquor in pulp mills, pig iron → converter gas, CO2 → coal-bed methane);
+- *Energy created (check data)* — energy out above energy in at a process with no such input: an efficiency above
+  100 % in the data; *Used, not produced (check data)* — a deficit, which a TIMES solution should never have.
+
+The table "Energy balance checks" under the Sankey lists each of these by process or commodity. What it found in
+the published data (BAU_ucfix, 2030 unless said):
+
+| Finding | Size | Cause | Fixed in v2 |
+|---|---|---|---|
+| Final fuels produced and thrown away: residential coal, gas, biomass, district heat; commercial coal, gas | 0.5–0.8 EJ/yr 2016–2030; residential biomass up to 1.1 EJ/yr in BAU 2060 | `zatemp_calibration.dd` sets minimum production bounds (`COM_BNDPRD LO`) on 13 final fuels for 2015 and 2030 (and, with interpolation option 5, the 2030 one up to 2060 for RSDBIO, COMBIO, RSDHET, COMHET). A minimum on *production* that the end uses do not consume is thrown away at no cost | C2 |
+| Existing CHP plants giving out more energy than they take in (`ECHP_HFO_thermal` 130 %, `ECHP_naturalgas_thermal` 110 %...) | ~10 PJ/yr | `power_from_jrc-idees-2015.dd` updates the heat-to-power ratio `NCAP_CHPR` (all vintages) and the electrical efficiency of vintage 2010 only; the older vintages keep the base.dd efficiencies (29–39 % electrical), up to 178 % in total with the new ratio (417 vintage values, 8 plant types) | C4 |
+| Refinery heat (`SUPREFHTH00`) with no input | 6.5 PJ/yr | its input `HETHTH` has no efficiency (`ACT_EFF`) | not yet |
+| Coal mined and thrown away (`COABRO`, `COALIG`, `ELCCOL` in 2020–2025), `SUPCOA` and coke over-produced, refinery co-products (`SUPRPP`, `OILNAP`) | 0.2–1 EJ/yr until 2030 | minimum activity bounds of mines and coke ovens, fixed output shares of refineries | not yet |
+| Blast-furnace and coke-oven gas thrown away | 20–40 PJ/yr | by-products, flared: plausible | – |
+| Bioenergy feedstocks in kt (`BIOLGCFS`, `BIOSUGFS`...) and isobutylene for ETBE had no PJ factor in the Sankey | – | a gap of the Sankey itself: factors added in `build_names.py` from the model's own preparation processes (`PTBIOLGC`: 1,790 PJ of wood → 99,461 kt = 0.018 PJ/kt) | dashboard |
+
+Also visible: wave and tidal "potential" thrown away in NetZero 2025–2035 (~21 PJ in every region, landlocked
+ones too). The resource processes have no cost and no bound, so any amount is optimal; the barrier without
+crossover returns a point inside that set. It is not a data error, and the table says so.
+
+### 4.3 The corrected cases v2
+
+`JRC_BAU_v2` and `JRC_NetZero_v2` (`scripts/make_corrected_case.py <published case> cases/<case>_v2
+data/<case>`): the published DD files (linked), two of them as filtered copies of the same name, plus two files
+included after the others:
+
+| | Correction | Where | Why |
+|---|---|---|---|
+| C1 | `IMPDUCZ` costs 2222 MEUR per unit | `zz_ucdummy_cost.dd` | section 4.1 (as `_ucfix`) |
+| C2 | the 1,020 `COM_BNDPRD LO` lines are dropped; the upper bounds are kept | `zatemp_calibration.dd` (copy) | they force fuel to be produced and thrown away rather than consumed (4.2): where the end uses take less, the rest is waste. Dropping them removes the waste, and the floor where the end uses did take that much (industry, transport fuels). Turning them into real consumption floors (equality balance) is the alternative; it may make the model infeasible where the end-use devices cannot take that much |
+| C3 | the floors on the share of district heat in commercial space heating (`RCUC-Lo_C_ES-SH-*_HET`) are dropped in the 76 (region, UC) pairs where the `_ucfix` BAU optimum violates them (`scripts/corrections/dh_floors_dropped.csv`) | `uc_rsd-com.dd` (copy, `UC_R_EACH`) | they need more commercial district heat than the calibrated maximum (`COM_BNDPRD UP` of `COMHET`) allows, already in 2016: e.g. DE, offices alone need 18 % of 222 PJ while all commercial district heat is capped at 61–72 PJ. They were the largest UC violation of `_ucfix` (55–75 % of the penalty). Where they can be met they bind (dual > 1 MEUR/PJ in most regions) and are kept |
+| C4 | the 417 base.dd efficiencies of existing CHP vintages that exceed 100 % with the JRC-IDEES ratio get the JRC-IDEES-2015 efficiency of the same plant | `zz_corrections.dd` | 4.2 |
+
+Not corrected yet (the next candidates): the refinery heat without input; forced mining and coke production;
+the remaining UC violations of `_ucfix` (base-year calibration UCs for 2010–2016: `UCE_Base-*`,
+`TUC_EU-ElcTransCons-R`, `UC_VARI_MINDISP`; capacities of the existing fleet above their bounds:
+`AU_ELC_HYPCAP`, `UC_VARU_CAP_EEPP_*`, `UC_AUCoalWithoutCCS`; pumped-storage discharge floors); the bioethanol
+imports without bound.
+
 ## 5. How to run the model (nic6)
 
 ```bash
@@ -147,6 +200,18 @@ for c in JRC_BAU JRC_NetZero; do python make_ucfix_case.py $MODELS/JRC-EU-TIMES/
 sbatch --job-name=JRC_BAU_ucfix     --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU_ucfix
 sbatch --job-name=JRC_NetZero_ucfix --cpus-per-task=48 --time=0-05:00:00 run_times_nic6.sbatch JRC_NetZero_ucfix
 squeue -u $USER; tail -f logs/JRC_BAU_<jobid>.out
+```
+
+The corrected cases v2 (section 4.3) are built on this machine, which has the parsed DD data (`data/<case>/`), and
+copied to nic6 (the links to the published DD files are relative and resolve in the same layout there):
+
+```bash
+for c in JRC_BAU JRC_NetZero; do .venv/bin/python scripts/make_corrected_case.py TIMES-OS-models/JRC-EU-TIMES/$c cases/${c}_v2 data/$c; done
+rsync -a cases/JRC_BAU_v2 cases/JRC_NetZero_v2 nic6:/scratch/ulg/thermlab/squoilin/TIMES/cases/
+```
+
+```bash
+ssh nic6 'cd $GLOBALSCRATCH/TIMES && sbatch --job-name=JRC_BAU_v2 --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU_v2 && GRB_EXTRA="--solver-option BarHomogeneous=1" sbatch --job-name=JRC_NetZero_v2 --cpus-per-task=48 --time=0-05:00:00 run_times_nic6.sbatch JRC_NetZero_v2'
 ```
 
 **Following a run.** `scripts/progress_nic6.sh [case ...]` (from this machine) prints the queue and, for each run,
@@ -222,6 +287,9 @@ in doubt):
   two opposite links between the same nodes are netted, so the diagram shows conversions, not bookkeeping;
 - fuels counted in kilotonnes (blending stocks, biofuels) are converted with their heating values
   (`PJ_PER_KT` in `build_names.py`); nuclear heat = electricity / 0.33;
+- every carrier and conversion node balances: losses, energy produced and thrown away, and energy that appears
+  from nowhere are drawn as links to or from their own nodes (section 4.2), and listed in the table under the
+  diagram;
 - nodes are pinned to five columns — sources (production, imports), primary carriers, conversion (power, refineries,
   hydrogen, blending, storage), final carriers, end uses — so that only real loops (power-to-X-to-power) go
   backwards.

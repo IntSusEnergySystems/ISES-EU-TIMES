@@ -59,10 +59,15 @@ CARRIER_RULES = [
 # PJ per unit of the energy commodities not counted in PJ (lower heating values), so that the Sankey can follow the
 # fuel blending chain: OILDST (PJ) -> BRF_PJ2Kt-DST -> OILDSTkt (kt) -> BLDDSL (+ FAME, kt) -> TRADST (PJ).
 # The fossil factors are those of the model's own PJ-to-kt processes; the biofuel ones are standard LHVs, with which
-# the blending processes balance within 0.3 %. Biomass feedstocks in kt (crops, oilseeds) have no factor: left out.
+# the blending processes balance within 0.3 %. Biomass feedstocks in kt: the factor of the model's own preparation
+# process (PTBIOLGC: 1790 PJ of BIOWOO -> 99461 kt of BIOLGCFS = 0.0180 PJ/kt; PTBIOSTA, PTBIOSUG, PTRAGOIL alike);
+# vegetable oil and isobutylene (the fossil half of ETBE, imported as a material): standard LHVs.
 PJ_PER_KT = {"OILDSTkt": 0.0431, "OILGSLkt": 0.0432, "OILKERkt": 0.0432, "SYNDSTkt": 0.0440, "BIOEMHV": 0.0372,
              "BIOHVO": 0.0440, "BIOETHA": 0.0268, "BIOETBE": 0.0360, "BIOBTLFTDSL": 0.0440, "BIONAPHTA": 0.0440,
-             "BIOPROP": 0.0464}
+             "BIOPROP": 0.0464, "BIOLGCFS": 0.0180, "BIOSTAFS": 0.0170, "BIOSUGFS": 0.0163, "RAGOILFS": 0.0263,
+             "BIOOILFS": 0.0370, "ISOBUTYL": 0.0451}
+# materials (MAT) that carry energy into an energy chain: counted as that carrier
+ENERGY_MATERIALS = {"ISOBUTYL": ("Oil products", "Other oil products")}
 SECTOR_NAMES = {"AGR": "Agriculture", "COM": "Commercial", "RSD": "Residential", "TRA": "Transport", "IND": "Industry",
                 "ELC": "Power sector", "SUP": "Supply sector", "BRF": "Biorefineries", "REF": "Refineries"}
 DUMMY = re.compile(r"dummy var|^Dmy |^Dum |Dummy", re.I)
@@ -76,6 +81,8 @@ def carrier_of(code: str, ctype: str, desc: str):
         return ("Energy services", "Energy services")
     if re.match(r"^(ELC)?NUC(?!H2)", code):          # nuclear fuel (MAT, in tU): drawn as primary nuclear heat
         return ("Nuclear", "Nuclear fuel")
+    if code in ENERGY_MATERIALS:
+        return ENERGY_MATERIALS[code]
     if ctype == "MAT":
         return ("Materials", "Materials")
     if DUMMY.search(desc or "") or UC_LIKE.match(code):

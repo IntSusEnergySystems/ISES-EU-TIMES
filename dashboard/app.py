@@ -28,13 +28,17 @@ CASE_INFO = {
     "JRC_NetZero": "Net-zero 2050, DD files as published: reproduces the GAMS objective, but its user constraints "
                    "can be violated at no cost (see README)",
     "JRC_BAU_ucfix": "Business as usual, corrected: violating a user constraint costs 2222 MEUR per unit (recommended)",
-    "JRC_NetZero_ucfix": "Net-zero 2050, corrected: violating a user constraint costs 2222 MEUR per unit (recommended; "
-                         "solved to within 0.01 % of the optimum, see README)",
+    "JRC_NetZero_ucfix": "Net-zero 2050, corrected: violating a user constraint costs 2222 MEUR per unit "
+                         "(solved to within 0.01 % of the optimum, see README)",
+    "JRC_BAU_v2": "Business as usual, corrected v2: _ucfix plus fixes of data errors found with the energy balance "
+                  "(no forced fuel thrown away, CHP efficiencies, infeasible district heat floors; README section 4)",
+    "JRC_NetZero_v2": "Net-zero 2050, corrected v2: _ucfix plus fixes of data errors found with the energy balance "
+                      "(no forced fuel thrown away, CHP efficiencies, infeasible district heat floors; README section 4)",
 }
 CASES = D.cases()
 RCASES = D.result_cases() or CASES
 # the corrected cases first: they are the ones to look at
-RCASES = sorted(RCASES, key=lambda c: (not c.endswith("_ucfix"), c))
+RCASES = sorted(RCASES, key=lambda c: (not c.endswith("_v2"), not c.endswith("_ucfix"), c))
 CASE0 = RCASES[0] if RCASES else None
 
 
@@ -97,7 +101,7 @@ def tab_overview():
         html.P("Main indicators of each scenario, per model period. Hover any series for the meaning of its code.",
                className="hint"),
         html.Div([html.Div([html.Label("Scenarios"), dcc.Dropdown(id="ov-cases", options=case_options(RCASES), multi=True,
-                                                                  value=[c for c in RCASES if c.endswith("_ucfix")] or RCASES[:1])],
+                                                                  value=[c for c in RCASES if c.endswith("_v2")] or [c for c in RCASES if c.endswith("_ucfix")] or RCASES[:1])],
                            className="ctl wide"),
                   html.Div([html.Label("Region"), dcc.Dropdown(id="ov-region", options=region_options(CASE0), value=ALL, clearable=False)],
                            className="ctl")], className="ctls"),
@@ -106,7 +110,7 @@ def tab_overview():
                               dcc.Graph(id="ov-slack")], className="grid2")),
         html.P(["Last chart: use of IMPDUCZ, the slack Veda adds to every user constraint (UC). Each unit is a unit of "
                 "violation of that UC (kt CO2, PJ, GW... depending on the UC). In the cases as published it costs nothing, "
-                "so the model ignores UCs it finds expensive; in the _ucfix cases it costs 2222 MEUR per unit."], className="hint"),
+                "so the model ignores UCs it finds expensive; in the _ucfix and _v2 cases it costs 2222 MEUR per unit."], className="hint"),
     ])
 
 
@@ -133,6 +137,14 @@ def tab_sankey():
         ], className="ctls"),
         dcc.Loading(dcc.Graph(id="sk-fig", config={"toImageButtonOptions": {"format": "svg"}})),
         html.Div(id="sk-note", className="hint"),
+        html.H4("Energy balance checks"),
+        html.P(["Every carrier and every conversion node of the system view balances: what goes in comes out, or "
+                "is drawn as a loss, as energy produced and not used, or as energy that appears from nowhere. "
+                "The table lists what points at the model data: processes giving out more energy than they take in, "
+                "energy produced and thrown away (TIMES balances commodities as production ≥ consumption), energy "
+                "used and not produced. Shares: of the process output, or of the commodity production."],
+               className="hint"),
+        dcc.Loading(html.Div(id="sk-checks")),
     ])
 
 
@@ -372,12 +384,12 @@ def sk_case(case, period):
     return [{"label": str(p), "value": p} for p in ps], val, code_options(case, "commodity", coms)
 
 
-@app.callback(Output("sk-fig", "figure"), Output("sk-note", "children"),
+@app.callback(Output("sk-fig", "figure"), Output("sk-note", "children"), Output("sk-checks", "children"),
               Input("sk-case", "value"), Input("sk-period", "value"), Input("sk-region", "value"),
               Input("sk-mode", "value"), Input("sk-com", "value"), Input("sk-min", "value"))
 def sk_fig(case, period, region, mode, com, minpct):
     if not case or period is None or not D.has(case, "flows"):
-        return empty_fig("No results for this scenario yet"), ""
+        return empty_fig("No results for this scenario yet"), "", ""
     f = D.q(f"SELECT process, commodity, io, sum(value) AS value FROM {D.pq(case, 'flows')} WHERE period = ? "
             f"{region_where(region)} GROUP BY ALL", [period])
     n = D.names(case)
@@ -385,7 +397,7 @@ def sk_fig(case, period, region, mode, com, minpct):
     where = "EU (all regions)" if region == ALL else region
     if mode == "com":
         if not com:
-            return empty_fig("Choose a commodity"), ""
+            return empty_fig("Choose a commodity"), "", ""
         links = S.commodity_links(f, com)
         cd = n.loc["commodity"].loc[com] if com in n.loc["commodity"].index else None
         unit = (cd["unit"] if cd is not None else "") or "PJ"
@@ -396,21 +408,35 @@ def sk_fig(case, period, region, mode, com, minpct):
         links["carrier"] = car
         fig = S.figure(links, nd, lambda x: S.CARRIER_COLORS.get(car, "#888") if x == com else S.SECTOR_COLOR,
                        f"{com} — {nd[com]} · {case} · {period} · {where}", unit, minpct / 100)
-        return fig, f"Producers on the left, consumers on the right, in {unit} per year (summed over timeslices and vintages)."
+        return fig, f"Producers on the left, consumers on the right, in {unit} per year (summed over timeslices and vintages).", ""
     detail = mode == "sysd"
-    links = S.system_links(f, detail, region == ALL)
+    unused = D.q(f"SELECT commodity, sum(value) AS value FROM {D.pq(case, 'results')} WHERE attribute = 'EQ_Combal' "
+                 f"AND period = ? {region_where(region)} GROUP BY 1", [str(period)]).set_index("commodity").value
+    links = S.system_links(f, detail, region == ALL, unused=unused)
     carriers = set(n.loc["commodity"]["carrier_detail" if detail else "carrier"])
     sub2car = n.loc["commodity"].groupby("carrier_detail").carrier.first().to_dict()
     nd = links.attrs.get("nodes", {})
-    color = lambda x: (S.CARRIER_COLORS.get(sub2car.get(x, x), "#9e9e9e") if x in carriers else S.SECTOR_COLOR)
+    color = lambda x: (S.CARRIER_COLORS.get(sub2car.get(x, x), "#9e9e9e") if x in carriers
+                       else S.BALANCE_COLORS.get(x, S.SECTOR_COLOR))
     sub2sec = n.loc["process"].groupby("subsector").sector.first().to_dict()
     sub2sec.update({"Imports from other regions": "Imports from other regions", "Exports to other regions": "Exports"})
     coarse = lambda x: sub2car.get(x, sub2sec.get(x, x))
     fig = S.figure(links, nd, color, f"Energy flows · {case} · {period} · {where} (PJ/yr)", "PJ", minpct / 100, coarse)
     note = ("Coloured nodes are energy carriers, grey nodes are groups of processes. Flows in PJ per year. "
             "Imports/exports 'from/to other regions' are trade between model regions; 'Imports' and 'Exports' "
-            "are with the world outside the model.")
-    return fig, note
+            "are with the world outside the model. Light grey on the right: losses; pink: produced and thrown "
+            "away; red on the left: energy that appears from nowhere (a data error); brown: energy that enters "
+            "with material inputs (wood, pig iron). Hover a node for what it means.")
+    forced = set(D.q(f"SELECT DISTINCT d3 FROM {D.pq(case, 'inputs_params')} WHERE param = 'COM_BNDPRD' AND d5 = 'LO'"
+                     f"{region_where(region, 'd1')}").d3)
+    ck = S.checks(links, forced)
+    tips = {"check": "Energy created: energy out above energy in at a process (efficiency above 100 %). Energy in "
+                     "material inputs: the same at a process that also takes inputs not counted in PJ. Produced, "
+                     "not used: the surplus of a commodity balance (EQ_Combal). Used, not produced: a deficit.",
+            "PJ": "PJ per year", "share %": "of the process output (processes) or of the commodity production"}
+    tbl = (table(ck, "sk-checks-t", case, code_cols=("code",), header_tips=tips, page_size=15) if len(ck)
+           else html.P("No imbalance above 0.5 PJ.", className="hint"))
+    return fig, note, tbl
 
 
 # ---- results explorer ---------------------------------------------------------------------------------------
