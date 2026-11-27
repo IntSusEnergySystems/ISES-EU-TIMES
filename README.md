@@ -17,6 +17,8 @@ diagrams of the energy flows, with plain-language explanations of TIMES's crypti
 | `JRC_NetZero_v2` (corrected v2) | NOT SOLVED to 1e-8, but **within 7e-7** of the optimum: "sub-optimal termination" with primal 78,126,835 and dual bound 78,126,777 | 78,126,855 (of which 2,634,463 penalty) | – | 6.73 M × 9.31 M | 5,906 s, 1,075 it. (homogeneous barrier + infinite stand-ins `TIMES_GRB_INF`) | – |
 | `JRC_BAU_v3` (penalty-free, section 4.4) | SOLVED | 70,244,605 (UC penalty 147: numerical noise) | – | 5.02 M × 6.94 M | default barrier, `TIMES_GRB_INF=0` | – |
 | `JRC_NetZero_v3` (penalty-free) | NOT SOLVED to 1e-8, but **within 3e-7**: "sub-optimal termination" with primal 75,288,059 and dual bound 75,288,037 | 75,288,061 (UC penalty 605: numerical noise) | – | 6.73 M × 9.31 M | 5,820 s, 935 it. (homogeneous barrier + `TIMES_GRB_INF`) | – |
+| `JRC_BAU_v4` (no dummy imports, section 4.5) | SOLVED | 70,645,077 (UC penalty 223; dummy imports left: 7.6 units, 356,885 at the ×10 price) | – | 5.02 M × 6.94 M | 308 it. (homogeneous barrier + `TIMES_GRB_INF`) | – |
+| `JRC_NetZero_v4` (no dummy imports) | NOT SOLVED: "sub-optimal termination" after 537 iterations, gap **3e-4** (primal 75,545,853, dual 75,568,990), primal infeasibility 0.24 — **preliminary**; a rerun with `Seed=7` is queued (`runs_v4e`) | 75,545,853 (UC penalty 6,168) | – | 6.73 M × 9.31 M | 3,603 s, 537 it. (homogeneous barrier + `TIMES_GRB_INF`) | – |
 
 Both published cases are reproduced by the open toolchain: same matrix size as TIMES v4.9.8 in GAMS and the
 same objective within the barrier's tolerance. **But the published DD files let the model violate every user
@@ -25,7 +27,10 @@ electricity in BAU 2050 and 81,000 TWh in NetZero 2050, mostly to make synthetic
 `_ucfix` cases fix that with a penalty on the violations, and the `_v2` cases also fix data errors that the energy
 balance of the Sankey revealed (section 4.2–4.3). The `_v3` cases are v2 with the user constraints that cannot be
 met relaxed to what the model reaches, so that no penalty is paid and the objective is the system cost
-(section 4.4); `_v2` and `_v3` are the ones to look at in the dashboard.
+(section 4.4). The `_v4` cases are v3 with the base-year data made consistent (existing stocks, demands that the
+region cannot produce) so that Veda's dummy imports, energy from nowhere at 2222 MEUR/PJ, are no longer used: 83–91 %
+less, the rest being listed data gaps of a few small regions (section 4.5). `_v4` and `_v3` are the ones to look at
+in the dashboard.
 
 Key numbers (all 31 regions; electricity = gross output of power and CHP plants; final energy = flows into the
 end-use sectors as in the Sankey; `scripts/summary.py`):
@@ -40,6 +45,8 @@ end-use sectors as in the Sankey; `scripts/summary.py`):
 | JRC_NetZero_v2 | 78,126,855 | 2,634,463 | 3,472 / 2,284 / -0 | 4,007 / 13,805 | 45.0 / 39.4 | 172 / 39 |
 | JRC_BAU_v3 | 70,244,605 | 147 | 3,472 / 2,741 / 2,421 | 3,824 / 4,895 | 45.1 / 44.7 | 377 / 9 |
 | JRC_NetZero_v3 | 75,288,061 | 605 | 3,472 / 2,284 / -0 | 4,004 / 13,805 | 45.0 / 39.4 | 165 / 39 |
+| JRC_BAU_v4 | 70,645,077 | 223 | 3,472 / 2,741 / 2,421 | 3,823 / 4,890 | 45.1 / 44.7 | 376 / 9 |
+| JRC_NetZero_v4 (preliminary, gap 3e-4) | 75,545,853 | 6,168 | 3,472 / 2,284 / -0 | 4,013 / 13,844 | 45.0 / 39.3 | 302 / 43 |
 
 "Thrown away": energy produced and not consumed (surplus of the commodity balances, renewable resources aside).
 v2 changes the energy system little (CO2 is capped the same way) but halves the UC penalty and removes most of
@@ -71,6 +78,7 @@ and no marginals: fine for the energy balances and costs shown in the dashboard;
 | `TIMES-OS/` | clone of [kanors-emr/TIMES-OS](https://github.com/kanors-emr/TIMES-OS) (open TIMES in Python/Julia) |
 | `cases/<case>_ucfix/` | the corrected cases: links to the published DD files + `zz_ucdummy_cost.dd` (section 4; rebuilt by `scripts/make_ucfix_case.py`) |
 | `cases/<case>_v2/` | the corrected cases v2: as `_ucfix` plus data fixes (section 4.3; rebuilt by `scripts/make_corrected_case.py`) |
+| `cases/<case>_v3/`, `cases/<case>_v4/` | v2 without UC penalty (4.4), and v3 without dummy imports (4.5); same script, with the lists of `scripts/corrections/` |
 | `TIMES-OS-models/` | sparse clone of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models), only `JRC-EU-TIMES/` |
 | `.venv/` | local Python environment of the dashboard (on the large disk) |
 | `tmp/` | all temporary files (pip cache, DuckDB spill files) — on the large disk, never on `/` |
@@ -109,6 +117,7 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 | **Patch TIMES-OS** (`scripts/patches/0001-*.patch`, committed in the local clones here and on nic6) | TIMES-OS 1.4.x hands the model to Gurobi "directly" and first copies the bounds of every column into arrays sized by the *number* of columns. In both JRC cases the column indices have a gap (6,906,431 columns but an index 6,906,432), so the first runs stopped with `BoundsError` right after the model was built. The patch sizes the arrays by the largest index (5 lines in `times_eq/src/solution.jl`, `Handed`). After patching, TimesEq was recompiled once on the login node (`julia --project=.julia_env -e "using TimesEq"`, 6 min) so the jobs do not spend time compiling. The alternative, `TIMES_LP_DIRECT=0`, would keep JuMP's copy of the model in memory through the solve. |
 | Setup on the login node, runs on compute nodes | Setup needs internet (pip, Julia packages). The login node limits threads: the example run at the end of setup failed there with `can't start new thread`; on a compute node it passes. Login and compute nodes have the same CPU (AMD EPYC 9655), so the natively compiled Julia code is valid on both. |
 | All files on the large disk | `/` is 95 % full. Locally everything (venv, pip cache, DuckDB temp, data) is under this folder on `/sylvain/mount`; on nic6 under `$GLOBALSCRATCH` (`TMPDIR`, pip and Julia caches set in `nic6_env.sh`). |
+| v4: dummy imports removed by scaling existing stocks and lowering demands, with the slacks kept at 10× their price | A dummy import is a data inconsistency, so the data are corrected where the run's shadow prices point to (the existing stock at its limit, or a demand nothing in the region can make), rather than the dummies being deleted: deleting them would make the LP infeasible wherever a gap is left, with no indication of where. Kept at 10× (22,220–55,550 MEUR/unit), they are not used where a real technology can serve, however expensive (cold-country air conditioners at 2–5 full-load hours a year cost about as much per PJ as the old dummy price), and the few left are visible and listed. Demands are lowered only when no capacity scaling explains the gap, and through a chain of processes only for a cut of at most 30 %: a larger cut means a missing supply route, which is left visible (section 4.5) |
 | Dashboard in Plotly **Dash**, data in **parquet + DuckDB** | The results are tens of millions of records: DuckDB queries the parquet files on disk without loading them in memory (the local machine has 15 GB). Dash gives Plotly charts, including the Sankey, with interactive filters. |
 | Descriptions from the model itself + the TIMES source | Process and commodity texts come from the DD files (`PRC_DESC`, `COM_DESC`, `UC_N`); parameter texts from the TIMES v4.9.8 declarations shipped with TIMES-OS; result attributes and index names from a curated glossary (`scripts/glossary_curated.json`, after the TIMES documentation). |
 
@@ -248,8 +257,62 @@ few millionths of the objective. The energy system is that of v2: CO2, electrici
 Veda's other dummies are still there: the imports `IMPNRGZ`, `IMPDEMZ`, `IMPMATZ` (2222–5555 MEUR per unit) that keep
 an unbalanceable commodity from making the model infeasible. They are used mostly in the base years (building
 heating and cooling services, geothermal resource, paper and aluminium demand; section 4.2) and also by the published
-GAMS reference. Removing them is base-year calibration work, process by process (the next step for a v4); their
-cost is shown separately below.
+GAMS reference. Removing them is base-year calibration work, process by process (done in v4, section 4.5).
+
+### 4.5 The cases without dummy imports v4
+
+`JRC_BAU_v4` and `JRC_NetZero_v4`: v3 plus C6–C8, so that (nearly) nothing comes from Veda's dummy imports: no
+energy, material or demand service from nowhere. In v3 they supplied 44 (BAU) and 49 (NetZero) units, in 300 and
+358 (region, period, commodity), at 2222–5555 MEUR per unit. Each dummy import was traced, with the shadow prices of
+the v3 run (`scripts/binding_db3.py` on nic6: the rows of the producers that bind), to what keeps the model's own
+processes from supplying the commodity. Three causes cover most of it:
+
+| | Cause | Correction | Where |
+|---|---|---|---|
+| C6 | the **existing stock is too small for the base-year demand**: in 2010–2016 the existing devices or plants (`PRC_RESID`) are at their capacity limit and new ones cannot be built yet, e.g. the Italian flat air conditioners make 14.1 of the 15.6 PJ of cooling the dwelling stock needs in 2010, Swiss "other electric" appliances 12.2 of 13.4 PJ, the Icelandic commercial heating stock a quarter of what the buildings need | the `PRC_RESID` series of the 273 processes concerned is scaled up by what the shortfall needs (× 1.01; median factor 1.06, a tenth of them above 2.4; Icelandic commercial heating 3.9, its electric heaters 12–20). A shortfall whose producers are not at their own limit is traced up their inputs (two steps), when an input is short (all its producers at their limit, or a shadow price at least half that of the dummy) | `scripts/dummy_relaxation.py` → `scripts/corrections/resid_v4_<case>.csv` → `zz_dummy_fix.dd` |
+| C7 | **a real technology exists but costs more than the dummy**: the residential coolers of cold countries have annual availabilities of 0.0003–0.0006 (2–5 full-load hours a year: PL, RO, HU...), so a PJ of cooling costs about 2,300 MEUR in new devices, as much as the dummy (2222) | the last-resort slacks cost 10 times more: `IMPNRGZ`, `IMPMATZ` 22,220, `IMPDEMZ` 55,550, and the UC slack `IMPDUCZ` 22,220 MEUR per unit, so that a demand is met by real devices however expensive. This also removed the NetZero dummy raw iron of 2050 (7.8 Mt in 10 regions) | `zz_dummy_fix.dd` |
+| C8 | **the region cannot produce the demand at all in that period** (no plant, or the plants' inputs are missing): e.g. Norwegian and Latvian steel in 2016 (the existing finishing plant has no crude steel to work), Maltese aviation and navigation in 2016, Slovak industry in 2025 (coke-oven gas) | the demand (`COM_PROJ` of that year) is lowered to what the region's plants produce (× 1.01): 16 demands in BAU, 18 in NetZero; also when the dummy feeds the demand through a chain of processes (followed down to the final demand, output per input), but only for a cut of at most 30 % of the demand and not through general carriers such as electricity | `scripts/dummy_relaxation.py --downstream` → `scripts/corrections/demand_v4_<case>.csv` → `zz_dummy_fix.dd` |
+
+The UC relaxation (C5) was redone once from the v4 runs (`scripts/corrections/uc_relax_v4_<case>.csv`). The passes:
+v3 → v4a (C6 from v3, C7) → v4b (C6 a second time, from v4a, and C8) → v4c/v4d (C8 through chains, UC pass).
+
+| Case | Objective (MEUR) | UC penalty | Dummy imports, units (v3 → v4) | Dummy imports (MEUR, NPV, at the v4 price) | System cost without dummies and UC slack |
+|---|--:|--:|--:|--:|--:|
+| JRC_BAU_v3 | 70,244,605 | 147 | 44.0 | 239,121 | 70,005,337 |
+| JRC_BAU_v4 | 70,645,077 | 223 | 7.6 | 356,885 | 70,287,969 |
+| JRC_NetZero_v3 | 75,288,061 | 605 | 49.1 | 284,540 | 75,002,916 |
+| JRC_NetZero_v4 (preliminary: gap 3e-4) | 75,545,853 | 6,168 | 4.3 | – (the iterate has negative demand-dummy flows, −1.9 units in all) | – |
+
+The energy system hardly moves (section 0): the dummies were a few PJ in a 45 EJ system. The system cost rises by
+0.2–0.4 % because real devices now replace energy from nowhere. In the Sankey's balance checks, the energy from dummy
+imports in BAU falls from 19.4 to 2.1 PJ in 2010, 2.3 to 1.4 PJ in 2016 and 2.6 to 1.0 PJ in 2050. "Produced, not used"
+grows by 370 PJ in BAU 2016, but not because of v4: it is Norwegian pipeline gas in the summer timeslice (328 PJ) and
+coke, whose production costs nothing at the margin there (shadow price 0), so that the barrier's interior point
+throws some away or not (v3's did not) at the same cost — a tie to break with a small cost on the surplus, not a
+data error of the kind of section 4.2.
+
+The NetZero v4 run stopped early (gap 3e-4, where v3 and the v4b pass reached 3e-7 and 5e-7): its point is not
+clean (slightly negative demand-dummy flows, a UC penalty of 6,168 and 300 PJ "thrown away" in 2030 that are
+numerical), so its objective and costs are preliminary; the dummy volumes above 1e-3 are reliable, and they are those
+of the v4b pass. The same case is queued again with another `Seed` (`runs_v4e`), which changes the barrier's path
+and nothing else.
+
+**What is left** (a few units, listed by `scripts/dummy_relaxation.py`; data gaps of small regions that a scaling or a
+demand cut would not fix without distorting the region, left visible rather than hidden):
+
+| What | Where (BAU v4) | Units | Why it is left |
+|---|---|--:|---|
+| space heat of buildings, 2010 (`NR_ES-*-SpHeat`, `R_ES-*-SpHeat*`) | IS | 2.2 PJ | Iceland's building stock is used at a fixed rate (`NCAP_AF` FX 1), and the heat its 2010 services need is more than the heating stock and the calibrated district heat/geothermal supply give; scaling the devices (C6, up to 20×) only moves the gap to the heat supply, and the demands cannot be lowered (the stock is used whatever the demand) |
+| residential space heat, 2030–2060 (`R_ES-SD-SpHeat`, `R_ES-DH-70-SpHeat`) | LU, CY | 2.4 PJ | not a base-year matter: the combined space/water heaters available have a minimum utilisation (`NCAP_AFA LO` of `hdd.dd`) and a cap on space heat per capacity, so that even at 22,220 MEUR/PJ no mix of new devices delivers the last few PJ; a device-data question for those two regions |
+| raw iron, 2016 (`MISRIR`) | LU | 0.9 Mt | Luxembourg's arc furnace has spare capacity but not enough scrap; the oxygen-steel route left needs raw iron, which nothing in Luxembourg makes. Lowering the steel demand would cut it by 87 % |
+| industrial fuels, 2016–2025 (`IOIOTH`, `INMOTH`, `BIOSLU`, `INDSLU`) | LU | 0.9 PJ | the "other industries" process uses only coke-oven gas (`INDCOB`), which Luxembourg does not have, and the non-metallic minerals one a coal/sewage-sludge mix whose sludge supply is bounded at 0 (`MINBIOSLU1`): missing supply routes, not too much demand |
+| peak capacity of the low-availability plants, 2016 (`LowAF_Peak_LowAF`) | LU, EE (DK in NetZero) | 0.8 | the peak-contribution term of the "LowAF" power plants in a calibration year |
+| hydrogen coaches, 2016–2020 (`TRAGH2`) | MT | 0.2 PJ | a share of Malta's coaches runs on hydrogen, which Malta has no supply of |
+| alumina, copper scrap (`MALCAL`, `MCUSCU`), all periods | IS, CY | 0.25 Mt | material flows with no supplier in the region (alumina for Icelandic aluminium: lowering the aluminium demand would remove all of it) |
+
+NetZero v4 keeps the same kinds, smaller: Icelandic building heat in 2010 (2.2 PJ), the Danish low-availability peak
+term in 2016 (0.9), Luxembourg's industrial fuels (0.6), Maltese hydrogen coaches (0.2), Icelandic alumina (0.3);
+no Luxembourg/Cypriot heating after 2030 and no raw iron.
 
 ## 5. How to run the model (nic6)
 
@@ -303,6 +366,26 @@ A new relaxation pass, after a run: list the UCs whose slack the run uses, read 
 rebuild. With the infinite stand-ins (`TIMES_GRB_INF`, the default) Gurobi's default barrier breaks down on BAU v3,
 the homogeneous one does not; without them the default one solves it. The dashboard's v3 results are those of
 `runs_v3d` (BAU) and `runs_nz3c` (NetZero) on nic6.
+
+The cases without dummy imports v4 (section 4.5), from the lists in `scripts/corrections/` (`*_v4_<case>.csv`):
+
+```bash
+for c in JRC_BAU JRC_NetZero; do .venv/bin/python scripts/make_corrected_case.py TIMES-OS-models/JRC-EU-TIMES/$c cases/${c}_v4 data/$c --relax scripts/corrections/uc_relax_v4_$c.csv --resid scripts/corrections/resid_v4_$c.csv --demand scripts/corrections/demand_v4_$c.csv --dummy-cost 10; done
+rsync -a cases/JRC_BAU_v4 cases/JRC_NetZero_v4 nic6:/scratch/ulg/thermlab/squoilin/TIMES/cases/
+```
+
+```bash
+ssh nic6 'cd $GLOBALSCRATCH/TIMES && export OUTDIR=$PWD/runs_v4d GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option BarIterLimit=5000" && sbatch --job-name=JRC_BAU_v4 --cpus-per-task=40 --time=0-05:00:00 run_times_nic6.sbatch JRC_BAU_v4 && sbatch --job-name=JRC_NetZero_v4 --cpus-per-task=48 --time=0-09:00:00 run_times_nic6.sbatch JRC_NetZero_v4'
+```
+
+A pass of the dummy-import corrections, after a run with duals (BAU): `dummy_relaxation.py --pairs <case> pairs.txt`
+lists the dummy-supplied commodities, their producers, their inputs' producers and their consumers' sibling routes;
+`python binding_db3.py <run>/solution.db3 pairs.txt bind.csv` (on nic6) extracts their binding rows;
+`dummy_relaxation.py <case> bind.csv resid.csv <previous resid.csv> demand.csv` scales the existing stocks (C6) and
+lowers the demands no plant can make (C8); `dummy_relaxation.py --downstream <case> demand.csv` lowers the final
+demands fed by what is left (30 % at most). NetZero ends without duals ("sub-optimal termination"): it takes the
+stock list of BAU (the base years are the same data) and its own `--downstream` cuts. The UC slack left is relaxed
+as for v3. The v4 results of the dashboard are those of `runs_v4d` on nic6.
 
 **Following a run.** `scripts/progress_nic6.sh [case ...]` (from this machine) prints the queue and, for each run,
 its stage and the last line of Gurobi's log: barrier iteration, primal and dual objective, primal and dual
