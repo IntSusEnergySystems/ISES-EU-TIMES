@@ -2,7 +2,7 @@
 errors found with the energy balance of the Sankey (README, section 4). The published DD files are linked; the two
 that change are written as filtered copies of the same name, and zz_corrections.dd is included after the others.
 
-    .venv/bin/python scripts/make_corrected_case.py <published case folder> <new case folder> <data/<case>>
+    .venv/bin/python scripts/make_corrected_case.py <published case folder> <new case folder> <data/<case>> [--relax <csv>]
 
   C1  UC slack IMPDUCZ costs 2222 MEUR per unit (as make_ucfix_case.py).
   C2  zatemp_calibration.dd: the minimum production bounds COM_BNDPRD LO of 13 final fuels (RSDCOA, COMGAS,
@@ -17,6 +17,10 @@ that change are written as filtered copies of the same name, and zz_corrections.
       NCAP_CHPR (all vintages) and the electrical efficiency of vintage 2010 only; the older vintages keep the
       efficiencies of base.dd, which with the new ratio give up to 178 % (the Sankey's "energy created"). Those
       vintages get the JRC-IDEES-2015 efficiency of the same plant (34 to 88 % in total).
+  C5  (--relax <csv>, the v3 cases) the user constraints that the v2 optimum violates get, region by region, the
+      right-hand sides of scripts/uc_relaxation.py: relaxed to what the model can reach, so that no penalty is paid.
+      Their original lines are removed from the DD files that have them (UC_RHSRT, UC_RHSRTS), and the new series
+      are in zz_uc_relax.dd, with interpolation option -1 (the value of each period as written).
 """
 import os
 import re
@@ -75,7 +79,53 @@ def chp_efficiencies(data: Path) -> list[tuple]:
     return duckdb.sql(sql).fetchall()
 
 
-def main(src: str, dst: str, data: str):
+def relax_ucs(d: Path, csv: Path) -> str:
+    """C5: replace the right-hand sides of the (region, UC) pairs listed in csv (scripts/uc_relaxation.py)"""
+    import pandas as pd
+    r = pd.read_csv(csv, dtype={"period": str, "timeslice": str}, keep_default_na=False)
+    key = {t: {(a.upper(), b.upper()) for a, b in zip(g.region, g.uc)} for t, g in r.groupby("table")}
+    heads = {"VAR_UCRT": "UC_RHSRT ", "VAR_UCRTS": "UC_RHSRTS "}
+    pat = re.compile(r"^'([^']+)'\.'([^']+)'\.")
+    dropped = 0
+    for f in sorted(d.glob("*.dd")):
+        if f.name.startswith("zz_"):
+            continue
+        text = f.open(newline="", errors="replace").read()
+        if not any(h in text for h in heads.values()):
+            continue
+        for t, h in heads.items():
+            ks = key.get(t, set())
+            m = lambda ln, ks=ks: (lambda mm: bool(mm) and (mm.group(1).upper(), mm.group(2).upper()) in ks)(pat.match(ln))
+            text, n = block_filter(text, h, m)
+            if n:
+                dropped += n
+                if f.is_symlink():
+                    f.unlink()
+                with f.open("w", newline="") as fh:
+                    fh.write(text)
+    lines = ["$ONEMPTY", "$ONEPS", "$ONWARNING", "",
+             "* C5: right-hand sides of the user constraints the v2 optimum violates, relaxed (scripts/uc_relaxation.py)"]
+    for t, h in heads.items():
+        g = r[r.table == t]
+        if g.empty:
+            continue
+        lines += ["PARAMETER", "", f"{h}' '/"]
+        ts = (lambda x: f".{x}") if t == "VAR_UCRTS" else (lambda x: "")
+        for (reg, uc, s, bd), _ in g[g.bd != "N"].groupby(["region", "uc", "timeslice", "bd"]):
+            lines.append(f"'{reg}'.'{uc}'.0{ts(s)}.{bd} -1")
+        lines += [f"'{x.region}'.'{x.uc}'.{x.period}{ts(x.timeslice)}.{x.bd} {x.value!r}" for x in g.itertuples(index=False)]
+        lines += ["/;", ""]
+    (d / "zz_uc_relax.dd").write_text("\n".join(lines))
+    run = next(d.glob("*.run"))
+    text = run.open(newline="").read()
+    nl = "\r\n" if "\r\n" in text else "\n"
+    at = re.search(r"^\$BATINCLUDE\s+zz_corrections\.dd[^\n]*\n", text, flags=re.M | re.I).end()
+    with run.open("w", newline="") as fh:
+        fh.write(text[:at] + "$BATINCLUDE zz_uc_relax.dd" + nl + text[at:])
+    return f"; C5: {dropped} UC right-hand sides replaced by {len(r)} ({len(set(zip(r.region, r.uc)))} region-UC pairs)"
+
+
+def main(src: str, dst: str, data: str, relax: str = ""):
     s, d, data = Path(src).resolve(), Path(dst), Path(data)
     ucfix(src, dst)                                                  # C1, links, run file
     # C2
@@ -100,9 +150,11 @@ def main(src: str, dst: str, data: str):
     at = re.search(r"^\$BATINCLUDE\s+zz_ucdummy_cost\.dd[^\n]*\n", text, flags=re.M | re.I).end()
     with run.open("w", newline="") as f:
         f.write(text[:at] + "$BATINCLUDE zz_corrections.dd" + nl + text[at:])
+    c5 = relax_ucs(d, Path(relax)) if relax else ""
     print(f"C2: {n2} COM_BNDPRD LO lines dropped; C3: {n3} UC_R_EACH entries dropped ({len(pairs)} listed); "
-          f"C4: {len(rows)} ACT_EFF vintages replaced")
+          f"C4: {len(rows)} ACT_EFF vintages replaced" + c5)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    args = [a for a in sys.argv[1:] if a != "--relax"]
+    main(*args[:3], relax=args[3] if "--relax" in sys.argv else "")
