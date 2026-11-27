@@ -38,11 +38,16 @@ CASE_INFO = {
                   "no UC penalty is paid; the objective is the system cost (README section 4.4)",
     "JRC_NetZero_v3": "Net-zero 2050, v3: v2 with the user constraints it cannot meet relaxed to what it reaches, so that "
                       "no UC penalty is paid; the objective is the system cost (README section 4.4)",
+    "JRC_BAU_v4": "Business as usual, v4: v3 with the base-year data made consistent (existing stocks, base-year "
+                  "demands), so that no energy, material or demand comes from Veda's dummy imports (README section 4.5)",
+    "JRC_NetZero_v4": "Net-zero 2050, v4: v3 with the base-year data made consistent (existing stocks, base-year "
+                      "demands), so that no energy, material or demand comes from Veda's dummy imports (README section 4.5)",
 }
 CASES = D.cases()
 RCASES = D.result_cases() or CASES
 # the corrected cases first: they are the ones to look at
-RCASES = sorted(RCASES, key=lambda c: (not c.endswith("_v3"), not c.endswith("_v2"), not c.endswith("_ucfix"), c))
+RCASES = sorted(RCASES, key=lambda c: (not c.endswith("_v4"), not c.endswith("_v3"), not c.endswith("_v2"),
+                                        not c.endswith("_ucfix"), c))
 CASE0 = RCASES[0] if RCASES else None
 
 
@@ -105,7 +110,7 @@ def tab_overview():
         html.P("Main indicators of each scenario, per model period. Hover any series for the meaning of its code.",
                className="hint"),
         html.Div([html.Div([html.Label("Scenarios"), dcc.Dropdown(id="ov-cases", options=case_options(RCASES), multi=True,
-                                                                  value=([c for c in RCASES if c.endswith("_v3")] or [c for c in RCASES if c.endswith("_v2")]
+                                                                  value=([c for c in RCASES if c.endswith("_v4")] or [c for c in RCASES if c.endswith("_v3")]
                                                                         or RCASES[:1]))],
                            className="ctl wide"),
                   html.Div([html.Label("Region"), dcc.Dropdown(id="ov-region", options=region_options(CASE0), value=ALL, clearable=False)],
@@ -116,7 +121,8 @@ def tab_overview():
         html.P(["Last chart: use of IMPDUCZ, the slack Veda adds to every user constraint (UC). Each unit is a unit of "
                 "violation of that UC (kt CO2, PJ, GW... depending on the UC). In the cases as published it costs nothing, "
                 "so the model ignores UCs it finds expensive; in the _ucfix and _v2 cases it costs 2222 MEUR per unit; in "
-                "the _v3 cases the UCs that cannot be met are relaxed to what the model reaches, so it is (nearly) unused."], className="hint"),
+                "the _v3 and _v4 cases the UCs that cannot be met are relaxed to what the model reaches, so it is (nearly) "
+                "unused (in _v4 it costs 22,220 MEUR per unit, as the dummy imports do)."], className="hint"),
     ])
 
 

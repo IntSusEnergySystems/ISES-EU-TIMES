@@ -1,8 +1,9 @@
-"""Make a corrected version (v2) of a JRC-EU-TIMES case: the corrections of make_ucfix_case.py plus fixes of data
+"""Make a corrected version (v2, v3, v4) of a JRC-EU-TIMES case: the corrections of make_ucfix_case.py plus fixes of data
 errors found with the energy balance of the Sankey (README, section 4). The published DD files are linked; the two
 that change are written as filtered copies of the same name, and zz_corrections.dd is included after the others.
 
     .venv/bin/python scripts/make_corrected_case.py <published case folder> <new case folder> <data/<case>> [--relax <csv>]
+                     [--resid <csv>] [--demand <csv>] [--dummy-cost <k>]
 
   C1  UC slack IMPDUCZ costs 2222 MEUR per unit (as make_ucfix_case.py).
   C2  zatemp_calibration.dd: the minimum production bounds COM_BNDPRD LO of 13 final fuels (RSDCOA, COMGAS,
@@ -21,6 +22,14 @@ that change are written as filtered copies of the same name, and zz_corrections.
       right-hand sides of scripts/uc_relaxation.py: relaxed to what the model can reach, so that no penalty is paid.
       Their original lines are removed from the DD files that have them (UC_RHSRT, UC_RHSRTS), and the new series
       are in zz_uc_relax.dd, with interpolation option -1 (the value of each period as written).
+  C6  (--resid <csv>, the v4 cases) the existing capacities (PRC_RESID) that the base-year demands need, from
+      scripts/dummy_relaxation.py: the whole series of each listed process scaled by its factor, in zz_dummy_fix.dd.
+  C8  (--demand <csv>, the v4 cases) the demands that the region's plants cannot meet in a period, whatever their
+      capacity (an input is short, or there is no plant), lowered to what they produce (COM_PROJ of that year, from
+      scripts/dummy_relaxation.py): mostly base years, in zz_dummy_fix.dd.
+  C7  (--dummy-cost <k>, the v4 cases) the last-resort slacks cost k times more: Veda's dummy imports IMPNRGZ,
+      IMPMATZ (2222 MEUR per unit) and IMPDEMZ (5555), and the UC slack IMPDUCZ (2222, C1), so that a demand is met by
+      a real technology however expensive, rather than from nowhere (zz_dummy_fix.dd).
 """
 import os
 import re
@@ -125,7 +134,51 @@ def relax_ucs(d: Path, csv: Path) -> str:
     return f"; C5: {dropped} UC right-hand sides replaced by {len(r)} ({len(set(zip(r.region, r.uc)))} region-UC pairs)"
 
 
-def main(src: str, dst: str, data: str, relax: str = ""):
+def dummy_fix(d: Path, data: Path, resid: str, k: float, demand: str = "") -> str:
+    """C6 and C7, in zz_dummy_fix.dd, included last"""
+    import pandas as pd
+    lines = ["$ONEMPTY", "$ONEPS", "$ONWARNING", "", "* C6 to C8 (see scripts/make_corrected_case.py)", ""]
+    msg = ""
+    if resid:
+        f = pd.read_csv(resid)
+        duckdb.register("f", f.assign(R=f.region.str.upper(), P=f.process.str.upper()))
+        rows = duckdb.sql(f"""SELECT d1, d2, d3, value * f.factor v FROM (SELECT *, row_number() OVER
+                                  (PARTITION BY upper(d1), d2, upper(d3) ORDER BY seq DESC) k
+                              FROM read_parquet('{data / 'inputs_params.parquet'}') WHERE param = 'PRC_RESID')
+                              JOIN f ON upper(d1) = f.R AND upper(d3) = f.P WHERE k = 1 AND d2 != '0' ORDER BY 1, 3, 2""").fetchall()
+        lines += ["* C6: existing capacities scaled to the base-year demands (scripts/dummy_relaxation.py)", "PARAMETER",
+                  "PRC_RESID ' '/"]
+        lines += [f"'{r}'.{y}.'{p}' {v!r}" for r, y, p, v in rows]
+        lines += ["/;", ""]
+        msg += f"; C6: {len(f)} existing capacities scaled ({len(rows)} PRC_RESID values)"
+    if demand:
+        dm = pd.read_csv(demand, dtype={"year": str})
+        lines += ["* C8: demands lowered to what the region's plants can produce (scripts/dummy_relaxation.py)",
+                  "PARAMETER", "COM_PROJ ' '/"]
+        lines += [f"'{x.region}'.{x.year}.'{x.commodity}' {x.value!r}" for x in dm.itertuples(index=False)]
+        lines += ["/;", ""]
+        msg += f"; C8: {len(dm)} demands lowered"
+    if k:
+        cost = []
+        for name, base in (("syssettings.dd", None), ("zz_ucdummy_cost.dd", None)):
+            text = (d / name).open(errors="replace").read()
+            cost += re.findall(r"^'([^']+)'\.(\d+)\.'(IMP(?:NRG|MAT|DEM|DUC)Z)'\.'([^']+)'\s+([\d.eE+-]+)\s*$", text, flags=re.M)
+        last = {(r, y, p, c): float(v) for r, y, p, c, v in cost}
+        lines += [f"* C7: last-resort slacks x {k:g}", "PARAMETER", "ACT_COST ' '/"]
+        lines += [f"'{r}'.{y}.'{p}'.'{c}' {v * k!r}" for (r, y, p, c), v in sorted(last.items())]
+        lines += ["/;", ""]
+        msg += f"; C7: {len(last)} dummy costs x {k:g}"
+    (d / "zz_dummy_fix.dd").write_text("\n".join(lines))
+    run = next(d.glob("*.run"))
+    text = run.open(newline="").read()
+    nl = "\r\n" if "\r\n" in text else "\n"
+    at = list(re.finditer(r"^\$BATINCLUDE\s+zz_[^\n]*\n", text, flags=re.M | re.I))[-1].end()
+    with run.open("w", newline="") as fh:
+        fh.write(text[:at] + "$BATINCLUDE zz_dummy_fix.dd" + nl + text[at:])
+    return msg
+
+
+def main(src: str, dst: str, data: str, relax: str = "", resid: str = "", dummy_cost: float = 0.0, demand: str = ""):
     s, d, data = Path(src).resolve(), Path(dst), Path(data)
     ucfix(src, dst)                                                  # C1, links, run file
     # C2
@@ -151,10 +204,13 @@ def main(src: str, dst: str, data: str, relax: str = ""):
     with run.open("w", newline="") as f:
         f.write(text[:at] + "$BATINCLUDE zz_corrections.dd" + nl + text[at:])
     c5 = relax_ucs(d, Path(relax)) if relax else ""
+    c67 = dummy_fix(d, data, resid, dummy_cost, demand) if resid or dummy_cost or demand else ""
     print(f"C2: {n2} COM_BNDPRD LO lines dropped; C3: {n3} UC_R_EACH entries dropped ({len(pairs)} listed); "
-          f"C4: {len(rows)} ACT_EFF vintages replaced" + c5)
+          f"C4: {len(rows)} ACT_EFF vintages replaced" + c5 + c67)
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--relax"]
-    main(*args[:3], relax=args[3] if "--relax" in sys.argv else "")
+    a = sys.argv[1:]
+    opt = lambda k: a[a.index(k) + 1] if k in a else ""
+    main(*a[:3], relax=opt("--relax"), resid=opt("--resid"), dummy_cost=float(opt("--dummy-cost") or 0),
+         demand=opt("--demand"))

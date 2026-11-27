@@ -5,7 +5,7 @@
 ssh nic6 'bash -s' -- "$@" <<'REMOTE'
 cd /scratch/ulg/thermlab/squoilin/TIMES
 squeue -u $USER -o "%.8i %.24j %.2t %.10M %.6C %R"
-for d in runs runs_x runs_alt runs_tiny runs_dflt runs_scale runs_inf runs_inf2 runs_infd runs_inf3 runs_v3h runs_v3noinf runs_v3b runs_nz3a runs_nz3b runs_v3c runs_v3d runs_nz3c runs_nz3d; do
+for d in runs runs_x runs_alt runs_tiny runs_dflt runs_scale runs_inf runs_inf2 runs_infd runs_inf3 runs_v3h runs_v3noinf runs_v3b runs_nz3a runs_nz3b runs_v3c runs_v3d runs_nz3c runs_nz3d runs_v4a runs_v4b runs_v4c runs_v4d runs_v4e; do
   for r in $d/*/; do
     c=$(basename $r); [ $# -gt 0 ] && [[ ! " $* " =~ " $c " ]] && continue
     v=$(grep -h "^VERDICT" $r/report_*.txt 2>/dev/null | cut -c1-90)
