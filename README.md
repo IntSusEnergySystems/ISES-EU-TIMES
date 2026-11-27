@@ -15,13 +15,17 @@ diagrams of the energy flows, with plain-language explanations of TIMES's crypti
 | `JRC_NetZero_ucfix` (corrected) | NOT SOLVED to 1e-8: Gurobi "sub-optimal termination", **within 0.01 %** of the optimum (primal 84,669,110, dual bound ≈ 84,660,300) | 84,669,110 (of which 8,358,993 penalty) | – | 6.73 M × 9.31 M | 3,621 s, 534 it. (homogeneous barrier + noise cleanup) | 39 GB |
 | `JRC_BAU_v2` (corrected v2, section 4.3) | SOLVED | 73,140,622 (of which 2,617,689 penalty) | – | 5.02 M × 6.94 M | 278 it. | – |
 | `JRC_NetZero_v2` (corrected v2) | NOT SOLVED to 1e-8, but **within 7e-7** of the optimum: "sub-optimal termination" with primal 78,126,835 and dual bound 78,126,777 | 78,126,855 (of which 2,634,463 penalty) | – | 6.73 M × 9.31 M | 5,906 s, 1,075 it. (homogeneous barrier + infinite stand-ins `TIMES_GRB_INF`) | – |
+| `JRC_BAU_v3` (penalty-free, section 4.4) | SOLVED | 70,244,605 (UC penalty 147: numerical noise) | – | 5.02 M × 6.94 M | default barrier, `TIMES_GRB_INF=0` | – |
+| `JRC_NetZero_v3` (penalty-free) | NOT SOLVED to 1e-8, but **within 3e-7**: "sub-optimal termination" with primal 75,288,059 and dual bound 75,288,037 | 75,288,061 (UC penalty 605: numerical noise) | – | 6.73 M × 9.31 M | 5,820 s, 935 it. (homogeneous barrier + `TIMES_GRB_INF`) | – |
 
 Both published cases are reproduced by the open toolchain: same matrix size as TIMES v4.9.8 in GAMS and the
 same objective within the barrier's tolerance. **But the published DD files let the model violate every user
 constraint for free** (section 4), which makes the published results meaningless after ~2040 (e.g. 8,900 TWh of
 electricity in BAU 2050 and 81,000 TWh in NetZero 2050, mostly to make synthetic fuels for export). The corrected
 `_ucfix` cases fix that with a penalty on the violations, and the `_v2` cases also fix data errors that the energy
-balance of the Sankey revealed (section 4.2–4.3); `_v2` are the ones to look at in the dashboard.
+balance of the Sankey revealed (section 4.2–4.3). The `_v3` cases are v2 with the user constraints that cannot be
+met relaxed to what the model reaches, so that no penalty is paid and the objective is the system cost
+(section 4.4); `_v2` and `_v3` are the ones to look at in the dashboard.
 
 Key numbers (all 31 regions; electricity = gross output of power and CHP plants; final energy = flows into the
 end-use sectors as in the Sankey; `scripts/summary.py`):
@@ -34,6 +38,8 @@ end-use sectors as in the Sankey; `scripts/summary.py`):
 | JRC_NetZero | 54,575,413 | 0 | 4,033 / 4,955 / -314 | 3,484 / 80,853 | 50.6 / 51.5 | 1,739 / 1,177 |
 | JRC_NetZero_ucfix | 84,669,110 | 8,358,993 | 3,472 / 2,284 / -0 | 3,946 / 13,730 | 45.3 / 40.2 | 905 / 87 |
 | JRC_NetZero_v2 | 78,126,855 | 2,634,463 | 3,472 / 2,284 / -0 | 4,007 / 13,805 | 45.0 / 39.4 | 172 / 39 |
+| JRC_BAU_v3 | 70,244,605 | 147 | 3,472 / 2,741 / 2,421 | 3,824 / 4,895 | 45.1 / 44.7 | 377 / 9 |
+| JRC_NetZero_v3 | 75,288,061 | 605 | 3,472 / 2,284 / -0 | 4,004 / 13,805 | 45.0 / 39.4 | 165 / 39 |
 
 "Thrown away": energy produced and not consumed (surplus of the commodity balances, renewable resources aside).
 v2 changes the energy system little (CO2 is capped the same way) but halves the UC penalty and removes most of
@@ -220,6 +226,25 @@ the regions not covered by C3, industrial structure UCs (`TUC_Istruc_*`), electr
 (`UC_VARI_CAP_Electrol_*`), one interconnection target (`UC_Interconn_INV_MS_15pct`), geothermal limits
 (`AU_ELC_GEOMIN`).
 
+The relaxation was run in passes (v2 → v3, then twice from v3), because once the penalty is gone the optimum
+moves a little. One UC needed more than its own slack: the geothermal cap `AU_ELC_GEOMIN` in the base periods
+(2010–2012, AT, FR, IS). There the calibrated geothermal use (district heat `EEHP_DistHeating`, agriculture) is above
+the cap, and the model covers the gap with dummy imports of `RENGEO`, `ELCGEO`, `AGRGEO` or with the UC slack
+indifferently (both cost 2222 MEUR/PJ), so each pass moved more of it to the slack. The cap is raised by the whole
+gap (`scripts/corrections/geo_baseyear_<case>.csv`, the extra input of `uc_relaxation.py`), which removes the
+geothermal dummy imports as well: e.g. IS 2010, 23.7 PJ used for a cap of 12.4 PJ.
+
+| Case | Objective (MEUR) | UC penalty | Dummy imports `IMPNRGZ` / `IMPDEMZ` / `IMPMATZ` (MEUR, NPV) |
+|---|--:|--:|--:|
+| JRC_BAU_v2 | 73,140,622 | 2,617,689 | 398,919 / 99,332 / 9,776 |
+| JRC_BAU_v3 | 70,244,605 | 147 | 134,779 / 94,633 / 9,709 |
+| JRC_NetZero_v2 | 78,126,855 | 2,634,463 | 311,291 / 144,684 / 27,164 |
+| JRC_NetZero_v3 | 75,288,061 | 605 | 124,292 / 134,330 / 25,918 |
+
+The UC penalty left in v3 is numerical: the barrier without crossover leaves every variable slightly positive, and
+the slack's tiny values (at most 0.008 units, 0.07 in all for NetZero) times 2222 MEUR give a few hundred MEUR, a
+few millionths of the objective. The energy system is that of v2: CO2, electricity and final energy do not move.
+
 Veda's other dummies are still there: the imports `IMPNRGZ`, `IMPDEMZ`, `IMPMATZ` (2222–5555 MEUR per unit) that keep
 an unbalanceable commodity from making the model infeasible. They are used mostly in the base years (building
 heating and cooling services, geothermal resource, paper and aluminium demand; section 4.2) and also by the published
@@ -260,6 +285,24 @@ rsync -a cases/JRC_BAU_v2 cases/JRC_NetZero_v2 nic6:/scratch/ulg/thermlab/squoil
 ```bash
 ssh nic6 'cd $GLOBALSCRATCH/TIMES && sbatch --job-name=JRC_BAU_v2 --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU_v2 && GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option BarIterLimit=5000" sbatch --job-name=JRC_NetZero_v2 --cpus-per-task=48 --time=0-09:00:00 run_times_nic6.sbatch JRC_NetZero_v2'
 ```
+
+The penalty-free cases v3 (section 4.4): the relaxation lists are in `scripts/corrections/`; to build and run them:
+
+```bash
+for c in JRC_BAU JRC_NetZero; do .venv/bin/python scripts/make_corrected_case.py TIMES-OS-models/JRC-EU-TIMES/$c cases/${c}_v3 data/$c --relax scripts/corrections/uc_relax_$c.csv; done
+rsync -a cases/JRC_BAU_v3 cases/JRC_NetZero_v3 nic6:/scratch/ulg/thermlab/squoilin/TIMES/cases/
+```
+
+```bash
+ssh nic6 'cd $GLOBALSCRATCH/TIMES && TIMES_GRB_INF=0 sbatch --job-name=JRC_BAU_v3 --cpus-per-task=40 --time=0-04:00:00 run_times_nic6.sbatch JRC_BAU_v3 && GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option BarIterLimit=5000" sbatch --job-name=JRC_NetZero_v3 --cpus-per-task=48 --time=0-09:00:00 run_times_nic6.sbatch JRC_NetZero_v3'
+```
+
+A new relaxation pass, after a run: list the UCs whose slack the run uses, read their bounds from its
+`solution.db3` on nic6 (`python uc_bounds_db3.py <run>/solution.db3 ucs.txt bounds.csv`, with TIMES-OS's Python), then
+`.venv/bin/python scripts/uc_relaxation.py <case> bounds.csv new.csv scripts/corrections/uc_relax_<case>.csv` and
+rebuild. With the infinite stand-ins (`TIMES_GRB_INF`, the default) Gurobi's default barrier breaks down on BAU v3,
+the homogeneous one does not; without them the default one solves it. The dashboard's v3 results are those of
+`runs_v3d` (BAU) and `runs_nz3c` (NetZero) on nic6.
 
 **Following a run.** `scripts/progress_nic6.sh [case ...]` (from this machine) prints the queue and, for each run,
 its stage and the last line of Gurobi's log: barrier iteration, primal and dual objective, primal and dual
