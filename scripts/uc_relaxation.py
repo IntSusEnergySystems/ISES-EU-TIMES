@@ -1,7 +1,7 @@
 """Right-hand sides of the user constraints (UC) that a solution violates, relaxed to what that solution reached, so
 that the case solves without using the UC slack IMPDUCZ (no penalty in the objective).
 
-    .venv/bin/python scripts/uc_relaxation.py <case> <bounds.csv> <out.csv> [<previous out.csv>]
+    .venv/bin/python scripts/uc_relaxation.py <case> <bounds.csv> <out.csv> [<previous out.csv> [<extra.csv>]]
 
 <case>        a solved case in data/ (its results give the slack used: VAR_FOut of IMPDUCZ, commodities <UC>_ and <UC>-)
 <bounds.csv>  the bounds of the UC variables of that run (VAR_UCRT, VAR_UCRTS of solution.db3: the right-hand sides
@@ -14,7 +14,9 @@ The slack is an annual flow; in a UC at a timeslice level it counts with the tim
 which is the relaxation used there. make_corrected_case.py --relax <out.csv> writes the series in place of the
 original ones (with interpolation option -1: no inter-/extrapolation, the values are those of each period).
 <previous out.csv>: a second pass, from a case built with that list: the series of the (region, UC) pairs violated
-again replace theirs (they start from the bounds already relaxed), the others are kept.
+again replace theirs (they start from the bounds already relaxed), the others are kept ("" for none).
+<extra.csv>: more relaxation (uc, side, region, period, v), added to the slack: for a UC whose shortfall the model
+covers with a dummy import of the same cost instead (geothermal, scripts/corrections/README in section 4.4).
 """
 import sys
 from pathlib import Path
@@ -26,12 +28,14 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 INF = 1e299
 
 
-def main(case: str, bounds_csv: str, out: str, previous: str = ""):
+def main(case: str, bounds_csv: str, out: str, previous: str = "", extra: str = ""):
     d = DATA / case
     viol = duckdb.sql(f"""SELECT left(commodity, length(commodity) - 1) uc, right(commodity, 1) side, region, period,
                                  sum(value) v
                           FROM read_parquet('{d / 'results.parquet'}')
                           WHERE attribute = 'VAR_FOut' AND process = 'IMPDUCZ' GROUP BY ALL HAVING sum(value) > 1e-6""").df()
+    if extra:
+        viol = pd.concat([viol, pd.read_csv(extra, dtype={"period": str})], ignore_index=True)
     frac = duckdb.sql(f"""SELECT upper(d1) R, upper(d2) S, last(value ORDER BY seq) f FROM read_parquet('{d / 'inputs_params.parquet'}')
                           WHERE param = 'G_YRFR' GROUP BY ALL""").df().set_index(["R", "S"]).f
     b = pd.read_csv(bounds_csv, dtype={"period": str, "timeslice": str})
@@ -76,4 +80,4 @@ def main(case: str, bounds_csv: str, out: str, previous: str = ""):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])
