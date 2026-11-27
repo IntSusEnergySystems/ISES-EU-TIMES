@@ -199,7 +199,8 @@ cd $GLOBALSCRATCH/TIMES
 git clone https://github.com/kanors-emr/TIMES-OS.git
 git clone --filter=blob:none --sparse https://github.com/kanors-emr/TIMES-OS-models.git
 (cd TIMES-OS-models && git sparse-checkout set JRC-EU-TIMES)
-(cd TIMES-OS && git am ../0001-Handed-size-the-bound-arrays-by-the-largest-MOI-vari.patch)   # the fix (section 3)
+(cd TIMES-OS && git am --keep-cr ../patches/000[123]-*.patch)   # scripts/patches: the fix of section 3, the optional
+                                                              # noise cleanup and infinite stand-ins of the Gurobi interface
 source nic6_env.sh && python $TIMESOS/TIMES.py setup      # ~30 min; the example at its end fails on the login node only
 sbatch test_demo_nic6.sbatch                                 # optional smoke test on a compute node
 # the two scenarios
