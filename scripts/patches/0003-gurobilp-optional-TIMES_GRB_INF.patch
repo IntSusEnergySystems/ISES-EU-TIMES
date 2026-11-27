@@ -1,0 +1,34 @@
+From 2461ea336398a73aa79db8e01e3383bf772bbe8a Mon Sep 17 00:00:00 2001
+From: Sylvain <squoilin@ulg.ac.be>
+Date: Fri, 27 Nov 2026 07:02:39 +0100
+Subject: [PATCH] gurobilp: optional TIMES_GRB_INF, data stand-ins for infinity
+ made infinite
+
+---
+ times_eq/solvers/gurobilp.py | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/times_eq/solvers/gurobilp.py b/times_eq/solvers/gurobilp.py
+index 2d94b4c..c868f64 100644
+--- a/times_eq/solvers/gurobilp.py
++++ b/times_eq/solvers/gurobilp.py
+@@ -73,6 +73,16 @@ def main(argv):
+             n += int(small.sum())
+             v[small] = 0.0
+         print(f"TIMES_GRB_TINY={tiny:g}: {n} bounds and right-hand sides set to 0", file=sys.stderr)
++    # TIMES_GRB_INF=<big>: lower bounds <= -big and upper bounds >= big are stand-ins for infinity in the data (Veda
++    # writes COM_BNDNET LO -9999999 so that net emissions may be negative); make them infinite
++    big = float(os.environ.get("TIMES_GRB_INF", "0") or 0)
++    if big > 0:
++        n = 0
++        for v, sign in ((rlo, -1), (xlo, -1), (rup, 1), (xup, 1)):
++            huge = np.isfinite(v) & (sign * v >= big)
++            n += int(huge.sum())
++            v[huge] = sign * np.inf
++        print(f"TIMES_GRB_INF={big:g}: {n} bounds and right-hand sides made infinite", file=sys.stderr)
+ 
+     eq = rlo == rup
+     ge = ~eq & np.isfinite(rlo)
+-- 
+2.43.0
+
