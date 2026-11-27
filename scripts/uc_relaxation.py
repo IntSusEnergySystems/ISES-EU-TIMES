@@ -1,7 +1,7 @@
 """Right-hand sides of the user constraints (UC) that a solution violates, relaxed to what that solution reached, so
 that the case solves without using the UC slack IMPDUCZ (no penalty in the objective).
 
-    .venv/bin/python scripts/uc_relaxation.py <case> <bounds.csv> <out.csv>
+    .venv/bin/python scripts/uc_relaxation.py <case> <bounds.csv> <out.csv> [<previous out.csv>]
 
 <case>        a solved case in data/ (its results give the slack used: VAR_FOut of IMPDUCZ, commodities <UC>_ and <UC>-)
 <bounds.csv>  the bounds of the UC variables of that run (VAR_UCRT, VAR_UCRTS of solution.db3: the right-hand sides
@@ -13,6 +13,8 @@ that the case solves without using the UC slack IMPDUCZ (no penalty in the objec
 The slack is an annual flow; in a UC at a timeslice level it counts with the timeslice's share of the year (G_YRFR),
 which is the relaxation used there. make_corrected_case.py --relax <out.csv> writes the series in place of the
 original ones (with interpolation option -1: no inter-/extrapolation, the values are those of each period).
+<previous out.csv>: a second pass, from a case built with that list: the series of the (region, UC) pairs violated
+again replace theirs (they start from the bounds already relaxed), the others are kept.
 """
 import sys
 from pathlib import Path
@@ -24,7 +26,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 INF = 1e299
 
 
-def main(case: str, bounds_csv: str, out: str):
+def main(case: str, bounds_csv: str, out: str, previous: str = ""):
     d = DATA / case
     viol = duckdb.sql(f"""SELECT left(commodity, length(commodity) - 1) uc, right(commodity, 1) side, region, period,
                                  sum(value) v
@@ -62,10 +64,16 @@ def main(case: str, bounds_csv: str, out: str):
         if hi < INF:
             rows.append(key + ("UP", hi + dr))
     res = pd.DataFrame(rows, columns=["table", "region", "uc", "period", "timeslice", "bd", "value"])
+    if previous:
+        prev = pd.read_csv(previous, dtype={"period": str, "timeslice": str}, keep_default_na=False)
+        again = set(zip(res.table, res.region.str.upper(), res.uc.str.upper()))
+        keep = [k not in again for k in zip(prev.table, prev.region.str.upper(), prev.uc.str.upper())]
+        res = pd.concat([prev[keep], res.fillna({"timeslice": ""})], ignore_index=True)
+        print(f"merged with {previous}: {sum(keep)} right-hand sides kept from it")
     res.to_csv(out, index=False)
     n = (up_relax > 0).sum() + (dn_relax > 0).sum()
     print(f"{len(pairs)} (UC, region) pairs, {len(res)} right-hand sides written, {n} of them relaxed -> {out}")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

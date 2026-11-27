@@ -192,6 +192,40 @@ the remaining UC violations of `_ucfix` (base-year calibration UCs for 2010–20
 `AU_ELC_HYPCAP`, `UC_VARU_CAP_EEPP_*`, `UC_AUCoalWithoutCCS`; pumped-storage discharge floors); the bioethanol
 imports without bound.
 
+### 4.4 The penalty-free cases v3
+
+`JRC_BAU_v3` and `JRC_NetZero_v3`: v2 plus C5, so that no user-constraint penalty is paid and the objective is the
+system cost. The UCs v2 cannot meet are not dropped but **relaxed to what the model reaches**: for each (region, UC,
+period[, timeslice]) whose slack `IMPDUCZ` the v2 optimum uses, the right-hand side moves by that slack, plus 1 %
+and 0.001 (a lower bound down for `<UC>_`, an upper bound up for `<UC>-`; an equality becomes a range from its old
+value to the relaxed one); the other periods and regions of the same UC keep their values.
+
+- `scripts/uc_bounds_db3.py` (on nic6) reads, from the run's `solution.db3`, the right-hand sides TIMES-OS applied
+  (the bounds of `VAR_UCRT`/`VAR_UCRTS`, after interpolation); `scripts/uc_relaxation.py` computes the relaxed
+  series, period by period, into `scripts/corrections/uc_relax_<case>.csv` (all 45–66 UCs concerned are regional:
+  `UC_RHSRT`, `UC_RHSRTS`). The slack is an annual flow; in a UC by timeslice it counts with the timeslice's share of
+  the year (`G_YRFR`), and that is the relaxation used there.
+- `make_corrected_case.py ... --relax <csv>` removes the original lines of those (region, UC) pairs from whichever
+  DD files hold them (about twenty) and writes the relaxed series in `zz_uc_relax.dd`, with the interpolation option
+  -1 (each period's value as written).
+- Once the penalty is gone, the optimum moves a little and a few relaxations are no longer enough, or another UC
+  becomes binding: the relaxation is repeated from the v3 solution (`uc_relaxation.py ... <previous csv>` merges the
+  lists) until the slack is gone. The lists in `scripts/corrections/` are the final ones.
+
+What is relaxed, in short (the full list is the CSV): base-year calibration UCs for 2010–2016 (`UCE_Base-*`
+interconnector imports/exports, `TUC_EU-ElcTransCons-R`, `UC_VARI_MINDISP`, `UC_VARU_*` capacities and activities of
+existing plants), capacities of the existing fleet above their caps (`AU_ELC_HYPCAP` hydro, `UC_AUCoalWithoutCCS`),
+pumped-storage discharge floors (`UC_PHS-STG_DischLimit`), commercial district-heat and electricity share floors in
+the regions not covered by C3, industrial structure UCs (`TUC_Istruc_*`), electrolyser capacity floors in NetZero
+(`UC_VARI_CAP_Electrol_*`), one interconnection target (`UC_Interconn_INV_MS_15pct`), geothermal limits
+(`AU_ELC_GEOMIN`).
+
+Veda's other dummies are still there: the imports `IMPNRGZ`, `IMPDEMZ`, `IMPMATZ` (2222–5555 MEUR per unit) that keep
+an unbalanceable commodity from making the model infeasible. They are used mostly in the base years (building
+heating and cooling services, geothermal resource, paper and aluminium demand; section 4.2) and also by the published
+GAMS reference. Removing them is base-year calibration work, process by process (the next step for a v4); their
+cost is shown separately below.
+
 ## 5. How to run the model (nic6)
 
 ```bash
