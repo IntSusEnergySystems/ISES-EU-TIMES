@@ -2,8 +2,10 @@
 
 Status: plan (28 November 2026). Prototype downloads already in place: `datapipe/eurostat.py` (8 Eurostat
 datasets, 2010-2024/25), `scripts/data_inventory.py` (inventory of the model's inputs). Decisions are marked
-**[D#]** and gathered in section 7; D1-D4 were taken on 28 November 2026: **base year 2019**, **rebuild from the
-Veda workbooks**, **own driver-based demand projections**, **technology-data + DEA**.
+**[D#]** and gathered in section 7; all were taken on 28 November 2026: **base year 2019** with milestones 2020,
+2023 and every 5 years to 2050 (+2060), **rebuild from the Veda workbooks** (xl2times), **own driver-based demand
+projections**, **technology-data + DEA**, fuel prices from futures then the EU Reference Scenario 2020, **BAU = laws
+in force**, JRC's hurdle rates kept for now.
 
 ## 1. Why, and what "the data" are
 
@@ -97,7 +99,7 @@ checks found; *Update*: proposed source(s); *How*: automation route; *Effort*: S
 | # | Item | Now | Issues | Update | How | Effort | Prio |
 |---|---|---|---|---|---|---|---|
 | A1 | Regions | 31 active (EU-28 + CH, IS, NO), 6 Balkan inactive | UK out of the EU since 2020; Eurostat has no CH and stops UK in 2019 | keep the 31; UK from DESNZ (DUKES, ECUK), CH from SFOE (pypsa-wal rule), IS/NO from Eurostat | fetchers `ukgov.py`, `sfoe.py` | M | 1 |
-| A2 | Periods and base year | base 2010; 2012, 2016 calibration; BAU 9 periods, NZ 11 | the historic periods are projections today (see section 1) | base year 2019 (decided **[D1]**); milestones e.g. 2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 (**[D10]**) | SysSettings (`TimePeriods`), base-year templates rebuilt (B1-B8) | L | 1 |
+| A2 | Periods and base year | base 2010; 2012, 2016 calibration; BAU 9 periods, NZ 11 | the historic periods are projections today (see section 1) | base year 2019 (decided **[D1]**); milestones 2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 (decided **[D10]**) | SysSettings (`TimePeriods`), base-year templates rebuilt (B1-B8) | L | 1 |
 | A3 | Timeslices | 12 (season × D/N/P; peak ≈ 1 % each) | too coarse for VRES integration (strategy later, as agreed) | keep for now; prepare the hourly data any future strategy needs (F1-F3) | — | — | (later) |
 | A4 | Discount rates | `sepdb-zietassumptions_drate.dd` (NCAP_DRATE, 101,658 records: technology-specific hurdle rates), G_DRATE 5 % | hurdle rates of 2016 | **[D7]** keep JRC's sector hurdle rates, or country WACC for power (EU country WACC dataset, Climatic Change 2021; AURES II; IRENA 2023; Steffen et al. 2025, Scientific Data), with the EU RS 2020 hurdle rates (its section 2.6.1) as the reference | builder from a small CSV | S | 3 |
 
@@ -203,7 +205,7 @@ zero or explained).
 - **TIMES_PyPSA** (`/sylvain/git/TIMES_PyPSA`): its `.vd` reader and annualisation could feed the validation; its
   soft-link (TIMES demands into PyPSA) is one of the options for phase 3.
 - **A one-off Veda import** of the CSV-regenerated workbooks, if a Veda licence is at hand: a second check of phase 0.
-## 7. Decisions
+## 7. Decisions (all taken on 28 November 2026)
 
 | # | Decision | Options | Status |
 |---|---|---|---|
@@ -211,12 +213,12 @@ zero or explained).
 | D2 | Build route | overlays on the published DD / rebuild from the Veda workbooks (xl2times) / both | **decided: rebuild from the workbooks** |
 | D3 | Demand projections | EU RS 2020 rescaled / own driver-based / 2040 impact assessment | **decided: own driver-based** (EUROPOP2023, GDP, elasticities; RS 2020 as a cross-check) |
 | D4 | Technology data | technology-data (+DEA) / DEA only / keep JRC and fix outliers | **decided: technology-data + DEA** |
-| D5 | Fuel prices | RS 2020 / IEA WEO (paid) / futures to 2030 then RS 2020 | open; recommended: futures + RS 2020, with a high-price variant |
-| D6 | Policy definitions | which instruments are in BAU (current policies) and in NZ: car standards as amended?, ETS2 from 2028?, Russian gas excluded? | open; recommended: BAU = laws in force at a cut-off date; NZ adds -90 % 2040 and net zero 2050 |
-| D7 | Discount rates | JRC hurdle rates / country WACC / one social rate | open; recommended: keep JRC's in phase 1 |
-| D8 | Weather years | one, several, or a long series (ERA5 1941-2023) | open; recommended: 30 years for degree days, 2010 + 2013 for profiles until phase 3 |
-| D9 | UK and CH sources | DESNZ and SFOE / keep the old data | open; recommended: DESNZ and SFOE (Eurostat covers the UK in 2019, the new base year) |
-| D10 | Milestone years | e.g. 2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 | open; to be set with D1 (more periods: longer solves) |
+| D5 | Fuel prices | RS 2020 / IEA WEO (paid) / futures to 2030 then RS 2020 | **decided: World Bank history, TTF/Brent futures to ~2030, RS 2020 trends after; a high-price variant** |
+| D6 | Policy definitions | which instruments are in BAU (current policies) and in NZ: car standards as amended?, ETS2 from 2028?, Russian gas excluded? | **decided: BAU = laws in force at a cut-off date** (Fit for 55, ETS2 from 2028, HDV standards, car standards as in force then, REPowerEU: no Russian gas); NZ adds -90 % 2040 and net zero 2050 |
+| D7 | Discount rates | JRC hurdle rates / country WACC / one social rate | **decided: keep JRC's hurdle rates in phase 1**, revisit in phase 2 |
+| D8 | Weather years | one, several, or a long series (ERA5 1941-2023) | default taken (no objection): 30 years for degree days, 2010 + 2013 for profiles until phase 3 |
+| D9 | UK and CH sources | DESNZ and SFOE / keep the old data | default taken (no objection): DESNZ and SFOE (Eurostat covers the UK in 2019, the new base year) |
+| D10 | Milestone years | e.g. 2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 | **decided: 2019, 2020, 2023 (calibrated), 2025, 2030, 2035, 2040, 2045, 2050, 2060** (10 periods) |
 ## 8. Sources and versions (checked 28 November 2026)
 
 | Source | Latest | Access | Licence | Already here |
