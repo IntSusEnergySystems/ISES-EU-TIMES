@@ -1,7 +1,7 @@
 From 5e6a1e2321d4774cef3e3fb52ce78dad761279a2 Mon Sep 17 00:00:00 2001
 From: Sylvain Quoilin <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 20:28:32 +0100
-Subject: [PATCH 2/6] JRC-EU-TIMES support: VT book names compared in upper
+Subject: [PATCH 2/7] JRC-EU-TIMES support: VT book names compared in upper
  case; Veda's process sets .PRE./.DMD. and STGTSS/STGIPS
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

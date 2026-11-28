@@ -1,7 +1,7 @@
 From 1b6f796461026d81bb2e7b81549c74c53c8ec796 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 21:37:28 +0100
-Subject: [PATCH 6/6] Veda fidelity (4): no unit VDA_FLOP on the primary output
+Subject: [PATCH 6/7] Veda fidelity (4): no unit VDA_FLOP on the primary output
  (numeric, case-insensitive test), group defaults for FLO_BND, NCAP_AFAC,
  NCAP_AFCS
 

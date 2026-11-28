@@ -48,6 +48,7 @@ in git; its changes in `scripts/patches/xl2times/`, applied with `git am`) repro
 | Region columns override AllRegions in the same row | car load factors (PRC_ACTFLO) |
 | Tables Veda reads and xl2times did not: `~TFM_UPD-N`, `~COMAGG_R1C2`, `~PRCCOMEMI`, `~TFM_TOPINS` | COM_AGG, industry CO2 factors, topology inserts |
 | INPUT/OUTPUT rows with a CommName (base-year templates) are topology | iron and steel processes had no inputs |
+| In base-year templates, a row's flows are in the topology of the regions where the row has a value (a row with no value anywhere declares them everywhere) | industry processes had every fuel of every country as an input |
 | No base-year process in a region where its EFF is 0 | electricity autoproducers exist only where they produce |
 | ACT_EFF 0 on auxiliary flows (Comm-IN-A); no VDA_FLOP of 1 on the primary output; EFFX as FLO_FUNCX; CUM from BOH; end-of-life zero of a zero stock; group defaults of FLO_SHAR, FLO_BND, NCAP_AFAC/AFCS | ambient heat outside heat pumps' efficiency; the rest as written by Veda |
 
@@ -67,9 +68,12 @@ Two regions (AT, BE), JRC_BAU, after each step: values the same as published, of
 | effective commodity in updates, Val_Cond, AllRegions override | 94.0 % | 96.0 % |
 | topology from INPUT/OUTPUT rows | 96.5 % | 99.3 % |
 | Year2 kept, Attrib_Cond | 98.4 % | 99.3 % |
-| auxiliary ACT_EFF, conditional inserts, EFFX, CUM, blank cells, FLO_SHAR/FLO_BND groups | **99.4 %** | **99.3 %** |
+| auxiliary ACT_EFF, conditional inserts, EFFX, CUM, blank cells, FLO_SHAR/FLO_BND groups, regional topology | **99.4 %** | **99.3 %** |
 
-What still differs (AT, BE; 99,399 published values):
+JRC_NetZero, the same chain (`regenerate.sh JRC_NetZero`): 99.4 % of its 100,599 published values (AT, BE), with
+the same differences as BAU plus 8 UC_ACT terms; its `roadtransport_life_shaping.dd` has no workbook but is empty.
+
+What still differs (BAU, AT, BE; 99,399 published values):
 
 | Item | Records | Why | Matters? |
 |---|--:|---|---|
@@ -80,7 +84,7 @@ What still differs (AT, BE; 99,399 published values):
 | VDA_FLOP | 29 extra | zero flows of a supply process | no |
 | PRC_RESID | 25 extra | end-of-life zeros | no |
 | ACT_BND, UC_COMPRD, RCAP_BND, NCAP_DRATE, CAP_BND | 10-20 each | not traced yet | to check |
-| Sets: TOP, COM_GMAP | 271, 266 extra | commodities xl2times adds to processes' topology (groups) | to check |
+| Sets: TOP, COM_GMAP | 233, 227 extra | emission outputs whose factor is 0 (ENV_ACT = 0: Veda writes neither), and fuels of base-year rows whose values are all in regions left out of the two-region test | no |
 
 ## 4. The full model
 
