@@ -2,7 +2,7 @@
 
     .venv/bin/python scripts/xlsx2csv.py <workbook.xlsx | folder> ... --out <folder> [--formulas]
 
-Each workbook becomes <out>/<workbook name>/<sheet>.csv: the values the workbook shows (the cached results of its
+Each workbook becomes <out>/<workbook name>/<sheet>.csv, with _workbook.json (its file name, its sheets in order): the values the workbook shows (the cached results of its
 formulas), trailing empty rows and columns removed, cells written as text exactly as Excel stores them (numbers in
 full precision, dates in ISO form). With --formulas, a cell that holds a formula is written as the formula instead
 (=SUM(...)), which keeps how the workbook computes its values, but not their result.
@@ -10,6 +10,7 @@ A folder is searched for *.xlsx, *.xlsm and *.xls (the latter needs xlrd).
 """
 import csv
 import datetime as dt
+import json
 import re
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ def convert(book: Path, out: Path, formulas: bool = False) -> list[Path]:
     wb = openpyxl.load_workbook(book, read_only=True, data_only=not formulas)
     target = out / book.stem
     target.mkdir(parents=True, exist_ok=True)
-    written = []
+    written, manifest = [], {"file": book.name, "sheets": []}
     for ws in wb.worksheets:
         rows = [[cell_text(v) for v in r] for r in ws.iter_rows(values_only=True)]
         while rows and not any(rows[-1]):
@@ -45,7 +46,10 @@ def convert(book: Path, out: Path, formulas: bool = False) -> list[Path]:
         with path.open("w", newline="", encoding="utf-8") as f:
             csv.writer(f, lineterminator="\n").writerows(r[:width] + [""] * (width - len(r[:width])) for r in rows)
         written.append(path)
+        manifest["sheets"].append({"title": ws.title, "csv": path.name})
     wb.close()
+    # what datapipe/veda/csv2xlsx.py needs to rebuild the workbook: its name and its sheets in their order
+    (target / "_workbook.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
     return written
 
 
