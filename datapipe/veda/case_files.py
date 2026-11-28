@@ -25,7 +25,7 @@ def case_files(run: Path, veda: Path) -> tuple[list[Path], list[str]]:
     always = [veda / "SysSettings.xlsx", veda / "BY_Trans.xlsx"] + sorted(veda.glob("VT_*.xls*")) + sorted(veda.glob("Sets_*.xlsx")) + sorted(veda.glob("SuppXLS/Trades/ScenTrade__Trade_Links.xls*"))
     for dd in dds:
         k = norm(dd)
-        if k in ("base", "syssettings") or k.endswith("ts"):            # base-year templates, settings, timeslices
+        if k in ("base", "syssettings") or dd.lower().endswith("_ts"):  # base-year templates, settings, timeslices
             continue
         hit = by.get(k, []) + by.get(k + "trans", [])
         if not hit:

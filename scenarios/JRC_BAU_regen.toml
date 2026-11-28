@@ -1,0 +1,12 @@
+description = "JRC_BAU regenerated from the Veda workbooks (model/veda, as CSV) with the patched xl2times: phase 0 of docs/data/plan.md, which must give the published JRC_BAU"
+source = "tmp/xl2times/case_bau_full"
+
+[solve]
+options = ["Method=2", "Crossover=0"]
+cpus = 40
+time = "0-05:00:00"
+
+[reference]
+objective = 47007790.0773536
+tolerance = 1e-6
+run = "JRC_BAU as published, TIMES-OS + Gurobi on nic6"

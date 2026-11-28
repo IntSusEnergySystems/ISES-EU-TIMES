@@ -9,5 +9,5 @@ __pycache__/
 data/*/
 runs/
 cases/
-veda-model/
-xl2times/
+/veda-model/
+/xl2times/

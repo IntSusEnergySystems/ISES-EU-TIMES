@@ -12,7 +12,7 @@ from pathlib import Path
 
 import duckdb
 
-KEYS = ", ".join(f"upper(coalesce(d{i}, '')) AS d{i}" for i in range(1, 9))
+KEYS = ", ".join(f"upper(coalesce(CAST(d{i} AS VARCHAR), '')) AS d{i}" for i in range(1, 9))
 ALL_REGIONS = {"AL", "AT", "BA", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE",
                "IS", "IT", "KS", "LT", "LU", "LV", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "SE", "SI", "SK",
                "UK", "IMPEXP", "MINRNW"}
