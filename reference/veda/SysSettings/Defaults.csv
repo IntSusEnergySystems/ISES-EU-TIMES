@@ -1,0 +1,25 @@
+,,,,,,,,,,,
+,~Currencies,,~DefUnits,,,,,,,,
+,Currency,,Option,ELC,FinDEM,,,,~UnitConversion,,
+,EUR10,,Process_ActUnit,PJ,,,,,from_unit,to_unit,multiplier
+,EUR00,,Process_CapUnit,GW,,,,,QBtu,PJ,1055.55
+,EUR07,,Commodity_Unit,PJ,,,,,Billion Kwh,PJ,3.6
+,EUR05,,,,,,,,Mt,Kt,1000
+,EUR09,,,,,,,,B Euro,M Euro,1000
+,EUR11,,,,,,,,TBtu,PJ,1.05555
+,EUR12,,,,,,,,ktoe,PJ,0.041868
+,EUR13,,,,,,,,mtoe,PJ,41.868
+,EUR14,,,,,,,,Gwh,PJ,0.0036
+,EUR15,,,,,,,,Gt,Kt,1000000
+,EUR16,,,,,,,,b$,m$,1000
+,EUR17,,,,,,,,$ per bbl,$ per GJ,0.153846
+,EUR18,,,,,,,,$ per ton,m$ per kt,-0.001
+,USD15,,,,,,,,EJ,PJ,1000
+,,,,,,,,,bcm,PJ,37.6812
+,,,,,,,,,mbpd,PJ,2299
+,,,,,,,,,Cents per Kwh,$ per GJ,2.777777
+,,,,,,,,,Twh,PJ,3.6
+,,,,,,,,,PJ,PJ,1
+,,,,,,,,,GW,MW,1000
+,,,,,,,,,tcf,PJ,1019.367991845056
+,,,,,,,,,bcf,PJ,1.019367991845056

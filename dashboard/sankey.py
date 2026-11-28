@@ -10,8 +10,14 @@ System view: nodes are groups of commodities (carriers) and groups of processes 
   - with all regions together, the trade between model regions cancels out and is left out.
 Commodity view: the processes producing one commodity -> the commodity -> the processes consuming it.
 """
+import sys
+from pathlib import Path
+
 import pandas as pd
 import plotly.graph_objects as go
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from studio import units  # noqa: E402
 
 NON_ENERGY = {"Emissions", "Energy services", "Materials", "Accounting"}
 CARRIER_COLORS = {
@@ -78,8 +84,9 @@ def _top(g: pd.DataFrame, by, value="value", n=6) -> str:
 
 
 def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool = True,
-                 unused: pd.Series | None = None) -> pd.DataFrame:
-    """Links (source, target, carrier, value, members) of the system Sankey from annotated flows.
+                 unused: pd.Series | None = None, unit: str = "PJ") -> pd.DataFrame:
+    """Links (source, target, carrier, value, members) of the system Sankey from annotated flows, in <unit> (the
+    flows are in PJ; TWh: / 3.6, see studio.units). attrs: "checks", "nodes", "unit".
 
     unused: commodity -> surplus of its balance (EQ_Combal, in the commodity's unit), to tell what is thrown away
     from the other surplus (grid losses through COM_IE)."""
@@ -98,6 +105,10 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
                                                                      dropna=False).value.sum()
     f = f[~f.c_carrier.isin(NON_ENERGY) & f.pj.notna()].assign(value=lambda x: x.pj)
     nuc["pj"] = nuc["value"]
+    k = units.factor(unit)                       # PJ per display unit: everything below is in the display unit
+    if k != 1:
+        f = f.assign(value=f.value / k, pj=f.pj / k)
+        nuc = nuc.assign(value=nuc.value / k, pj=nuc.pj / k)
     f = pd.concat([f, nuc[[c for c in f.columns if c in nuc.columns]]], ignore_index=True)
     ccol = "c_carrier_detail" if detail else "c_carrier"
     pcol = "p_subsector" if detail else "p_sector"
@@ -138,7 +149,7 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
     for r in links.itertuples(index=False):
         back = key.get((r.target, r.source), 0.0)
         net = r.value - back
-        if net > 1e-6:
+        if net > 1e-6 / k:                       # (the thresholds are in PJ, whatever the unit shown)
             out.append(r._replace(value=net))
     res = pd.DataFrame(out, columns=links.columns)
 
@@ -147,8 +158,8 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
 
     def add(src, dst, g, col, by):
         """one balance link of value sum(g[col]) over the rows where it is positive"""
-        g = g[g[col] > 1e-9]
-        if len(g) and g[col].sum() > 1e-6:
+        g = g[g[col] > 1e-9 / k]
+        if len(g) and g[col].sum() > 1e-6 / k:
             extra.append((src, dst, src if src in BALANCE_COLORS else dst, g[col].sum(), _top(g, by, col) if members else ""))
 
     # losses of the hidden processes, from their carrier
@@ -176,7 +187,7 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
     # surplus of the commodity balances: thrown away (EQ_Combal), else grid losses (COM_IE); a deficit is an error
     cb["unused"] = 0.0
     if unused is not None and len(unused):
-        u = cb.commodity.map(unused).fillna(0.0).clip(lower=0) * cb.c_pj_per_unit
+        u = cb.commodity.map(unused).fillna(0.0).clip(lower=0) * cb.c_pj_per_unit / k
         cb["unused"] = u.clip(upper=cb.surplus.clip(lower=0))
     cb["ie"] = cb.surplus - cb.unused
     cb["deficit"] = -cb.ie
@@ -192,16 +203,17 @@ def system_links(f: pd.DataFrame, detail: bool, all_regions: bool, members: bool
     res = pd.concat([res, pd.DataFrame(extra, columns=res.columns)], ignore_index=True)
     res.attrs["checks"] = {"processes": pp, "hidden": tp, "commodities": cb,
                            "dummies": dummies}
+    res.attrs["unit"] = unit
     if not members:
         return res
     # what is behind each node, for its hover text: the largest processes of a sector, commodities of a carrier
     nodes = dict(BALANCE_DESC)
     for n, g in f.groupby("node_p"):
         top = g[g.io == "in"].groupby(["process", "p_desc"]).value.sum().sort_values(ascending=False).head(8)
-        nodes[n] = "largest processes (input, PJ):<br>" + "<br>".join(f"  {p}: {d} ({x:,.0f})" for (p, d), x in top.items())
+        nodes[n] = f"largest processes (input, {unit}):<br>" + "<br>".join(f"  {p}: {d} ({x:,.0f})" for (p, d), x in top.items())
     for n, g in f.groupby("node_c"):
         top = g[g.io == "out"].groupby(["commodity", "c_desc"]).value.sum().sort_values(ascending=False).head(8)
-        nodes[n] = "main commodities (produced, PJ):<br>" + "<br>".join(f"  {c}: {d} ({x:,.0f})" for (c, d), x in top.items())
+        nodes[n] = f"main commodities (produced, {unit}):<br>" + "<br>".join(f"  {c}: {d} ({x:,.0f})" for (c, d), x in top.items())
     res.attrs["nodes"] = nodes
     return res
 
@@ -213,10 +225,13 @@ BYPRODUCT_GASES = {"GASBFG", "GASCOG", "GASIIS", "GASBFT", "GASOXY", "GASBOF"}
 
 def checks(links: pd.DataFrame, forced: set = frozenset(), tol: float = 0.5) -> pd.DataFrame:
     """What the balance of the system view points at, from system_links(...).attrs["checks"]: energy created by a
-    process, energy produced and thrown away, energy used and not produced (PJ, above tol).
+    process, energy produced and thrown away, energy used and not produced (in the links' unit; above tol PJ).
     forced: commodities with a minimum production bound (COM_BNDPRD LO)."""
     ck = links.attrs.get("checks")
-    cols = ["check", "code", "description", "group", "PJ", "share %", "note"]
+    U = links.attrs.get("unit", "PJ")
+    k = units.factor(U)
+    tol = tol / k
+    cols = ["check", "code", "description", "group", U, "share %", "note"]
     if not ck:
         return pd.DataFrame(columns=cols)
     rows = []
@@ -226,10 +241,10 @@ def checks(links: pd.DataFrame, forced: set = frozenset(), tol: float = 0.5) -> 
         ein = r[procs.columns.get_loc("in")]
         if r.mat:
             rows.append(("Energy in material inputs", r.process, r.p_desc, r.p_sector, r.gain, 100 * r.gain / r.out,
-                         f"{r.out:,.1f} PJ out for {ein:,.1f} PJ in: the rest comes with inputs not counted in PJ"))
+                         f"{r.out:,.1f} {U} out for {ein:,.1f} {U} in: the rest comes with inputs not counted in energy units"))
         else:
             rows.append(("Energy created", r.process, r.p_desc, r.p_sector, r.gain, 100 * r.gain / r.out,
-                         f"efficiency {r.out / ein * 100:,.0f} % ({r.out:,.1f} PJ out for {ein:,.1f} PJ in): "
+                         f"efficiency {r.out / ein * 100:,.0f} % ({r.out:,.1f} {U} out for {ein:,.1f} {U} in): "
                          "check ACT_EFF, the output shares and the CHP ratio" if ein > 0 else "output without input"))
     cb = ck["commodities"]
     for r in cb[cb.unused > tol].itertuples(index=False):
@@ -241,25 +256,25 @@ def checks(links: pd.DataFrame, forced: set = frozenset(), tol: float = 0.5) -> 
     dm = ck.get("dummies", pd.Series(dtype=float))
     cost = {"IMPNRGZ": 2222, "IMPMATZ": 2222, "IMPDEMZ": 5555}
     for (com, desc, car, unit, prc), v in dm[dm > 1e-3].items():
-        rows.append(("Dummy import", com, desc, car, v if unit == "PJ" else float("nan"), float("nan"),
+        rows.append(("Dummy import", com, desc, car, v / k if unit == "PJ" else float("nan"), float("nan"),
                      f"{v:,.3g} {unit} from {prc} ({cost.get(prc, '')} MEUR per unit): the model's processes cannot "
                      "meet this balance, the data are inconsistent here"))
     for r in cb[cb.deficit > tol].itertuples(index=False):
         rows.append(("Used, not produced", r.commodity, r.c_desc, r.c_carrier, r.deficit,
                      100 * r.deficit / max(r[cb.columns.get_loc("in")], 1e-9), "unit or conversion factor (PJ_PER_KT) error"))
     out = pd.DataFrame(rows, columns=cols)
-    out["PJ"] = out["PJ"].round(1)
+    out[U] = out[U].round(1)
     out["share %"] = out["share %"].round(1)
-    return out.sort_values(["check", "PJ"], ascending=[True, False]).reset_index(drop=True)
+    return out.sort_values(["check", U], ascending=[True, False]).reset_index(drop=True)
 
 
 END_USE = ["Residential", "Commercial", "Industry", "Transport", "Agriculture"]
 
 
-def final_energy(f: pd.DataFrame, all_regions: bool) -> pd.DataFrame:
-    """Final energy by end-use sector and carrier (PJ): the system Sankey's links into the end-use sectors, so that
-    distribution steps (RSDELC00: grid electricity -> residential electricity) are not counted twice."""
-    links = system_links(f, False, all_regions, members=False)
+def final_energy(f: pd.DataFrame, all_regions: bool, unit: str = "PJ") -> pd.DataFrame:
+    """Final energy by end-use sector and carrier (in <unit>): the system Sankey's links into the end-use sectors, so
+    that distribution steps (RSDELC00: grid electricity -> residential electricity) are not counted twice."""
+    links = system_links(f, False, all_regions, members=False, unit=unit)
     links = links[links.target.isin(END_USE) & links.carrier.isin(CARRIER_COLORS) & (links.carrier != "Process heat & services")]
     return links.rename(columns={"target": "sector"})[["sector", "carrier", "value"]]
 

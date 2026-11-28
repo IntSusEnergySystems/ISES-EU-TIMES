@@ -1,0 +1,14 @@
+description = "Business as usual, v3: v2 with the user constraints it cannot meet relaxed to what it reaches: no penalty (README section 4.4)"
+base = "JRC_BAU"
+builder = ["scripts/make_corrected_case.py", "{base_dir}", "{case_dir}", "{base_data}", "--relax", "scripts/corrections/uc_relax_JRC_BAU.csv"]
+
+[solve]
+options = ["Method=2", "Crossover=0"]
+env = { TIMES_GRB_TINY = "1e-12" }
+cpus = 40
+time = "0-05:00:00"
+
+[reference]
+objective = 70244605.219402
+tolerance = 1e-6
+run = "nic6 runs_v3d/JRC_BAU_v3"

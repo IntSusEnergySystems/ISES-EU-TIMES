@@ -1,0 +1,12 @@
+description = "Business as usual, as published in TIMES-OS-models: the user constraints can be violated for free (README section 4.1)"
+source = "TIMES-OS-models/JRC-EU-TIMES/JRC_BAU"
+
+[solve]
+options = ["Method=2", "Crossover=0"]
+cpus = 40
+time = "0-05:00:00"
+
+[reference]
+objective = 47007790.0773536
+tolerance = 1e-6
+run = "nic6 runs/JRC_BAU (GAMS + CPLEX: 47,007,789.71)"

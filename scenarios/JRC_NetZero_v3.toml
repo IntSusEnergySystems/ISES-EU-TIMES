@@ -1,0 +1,14 @@
+description = "Net-zero 2050, v3: v2 with the user constraints it cannot meet relaxed to what it reaches: no penalty (README section 4.4)"
+base = "JRC_NetZero"
+builder = ["scripts/make_corrected_case.py", "{base_dir}", "{case_dir}", "{base_data}", "--relax", "scripts/corrections/uc_relax_JRC_NetZero.csv"]
+
+[solve]
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1", "BarIterLimit=5000"]
+env = { TIMES_GRB_TINY = "1e-12", TIMES_GRB_INF = "9.99e6" }
+cpus = 48
+time = "0-09:00:00"
+
+[reference]
+objective = 75288061.02977742
+tolerance = 1e-6
+run = "nic6 runs_nz3c/JRC_NetZero_v3 (sub-optimal, within 3e-7)"

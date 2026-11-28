@@ -1,0 +1,14 @@
+description = "TIMES-OS's demo model DemoS_012 (one region, a few hundred rows): for trying the studio on this machine (HiGHS, seconds)"
+source = "TIMES-OS/models/DemoS_012"
+
+[solve]
+solver = "highs"
+options = []
+env = {}
+cpus = 4
+time = "0-00:10:00"
+
+[reference]
+objective = 25271809.42808876
+tolerance = 1e-6
+run = "TIMES-OS setup: the objective of the published GAMS run (models/DemoS_012/expected.json)"

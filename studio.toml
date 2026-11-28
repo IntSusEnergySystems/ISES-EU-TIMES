@@ -1,0 +1,26 @@
+# Settings of the studio (./studio, the dashboard's "Scenarios & runs" tab): folders, the defaults of every
+# scenario's [solve], and the backends that can run a scenario. README section 8.
+
+[paths]
+scenarios = "scenarios"     # one TOML file per scenario (and a folder of the same name for its overrides)
+cases = "cases"             # the run folders built from the scenarios (not in git)
+data = "data"               # the dashboard's tables, one folder per scenario (not in git)
+runs = "runs"               # the run registry and the fetched results (not in git)
+tmp = "tmp"
+
+[solve]                     # defaults of a scenario's [solve]; the scenario's own values win
+solver = "gurobi"
+options = ["Method=2", "Crossover=0"]     # barrier without crossover, as the cases' cplex.opt asks of CPLEX
+env = { TIMES_GRB_TINY = "0", TIMES_GRB_INF = "0" }    # patches 0002/0003 of TIMES-OS (README section 3)
+cpus = 40
+time = "0-06:00:00"
+
+[backends.nic6]
+script = "backends/nic6.sh"
+description = "CÉCI cluster nic6: Slurm through ssh, TIMES-OS + Gurobi 13 (JRC-EU-TIMES: 40-48 cores, 15 min to 2 h)"
+env = { NIC6_HOST = "nic6", NIC6_ROOT = "/scratch/ulg/thermlab/squoilin/TIMES" }
+
+[backends.local]
+script = "backends/local.sh"
+description = "this machine: TIMES-OS with HiGHS, for small models (JRC-EU-TIMES needs ~40 GB of memory and Gurobi)"
+env = { TIMES_OS = "TIMES-OS" }

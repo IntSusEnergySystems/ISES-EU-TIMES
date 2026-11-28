@@ -1,0 +1,3 @@
+description = "DemoS_012 with the commercial space-heating demand of REG1 in 2030 set to 300 TWh (1,080 PJ; 465 TWh in the base), given in TWh: an example of a derived scenario"
+base = "DemoS_012"
+overrides = ["scenarios/DemoS_012_test/overrides.csv"]

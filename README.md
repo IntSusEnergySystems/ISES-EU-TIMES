@@ -33,22 +33,23 @@ less, the rest being listed data gaps of a few small regions (section 4.5). `_v4
 in the dashboard.
 
 Key numbers (all 31 regions; electricity = gross output of power and CHP plants; final energy = flows into the
-end-use sectors as in the Sankey; `scripts/summary.py`):
+end-use sectors as in the Sankey; energy in TWh, the model's PJ / 3.6; `scripts/summary.py`):
 
-| Case | Objective (MEUR) | of which UC penalty | CO2 2020 / 2030 / 2050 (Mt) | Electricity 2020 / 2050 (TWh) | Final energy 2020 / 2050 (EJ) | Thrown away 2030 / 2050 (PJ) |
+| Case | Objective (MEUR) | of which UC penalty | CO2 2020 / 2030 / 2050 (Mt) | Electricity 2020 / 2050 (TWh) | Final energy 2020 / 2050 (TWh) | Thrown away 2030 / 2050 (TWh) |
 |---|--:|--:|--:|--:|--:|--:|
-| JRC_BAU | 47,007,790 | 0 | 4,034 / 3,533 / 3,942 | 3,395 / 8,859 | 51.3 / 58.0 | 2,018 / 1,398 |
-| JRC_BAU_ucfix | 76,177,387 | 5,106,981 | 3,472 / 2,741 / 2,421 | 3,798 / 4,927 | 45.3 / 45.4 | 738 / 1,050 |
-| JRC_BAU_v2 | 73,140,622 | 2,617,689 | 3,472 / 2,741 / 2,421 | 3,823 / 4,896 | 45.1 / 44.7 | 375 / 9 |
-| JRC_NetZero | 54,575,413 | 0 | 4,033 / 4,955 / -314 | 3,484 / 80,853 | 50.6 / 51.5 | 1,739 / 1,177 |
-| JRC_NetZero_ucfix | 84,669,110 | 8,358,993 | 3,472 / 2,284 / -0 | 3,946 / 13,730 | 45.3 / 40.2 | 905 / 87 |
-| JRC_NetZero_v2 | 78,126,855 | 2,634,463 | 3,472 / 2,284 / -0 | 4,007 / 13,805 | 45.0 / 39.4 | 172 / 39 |
-| JRC_BAU_v3 | 70,244,605 | 147 | 3,472 / 2,741 / 2,421 | 3,824 / 4,895 | 45.1 / 44.7 | 377 / 9 |
-| JRC_NetZero_v3 | 75,288,061 | 605 | 3,472 / 2,284 / -0 | 4,004 / 13,805 | 45.0 / 39.4 | 165 / 39 |
-| JRC_BAU_v4 | 70,645,077 | 223 | 3,472 / 2,741 / 2,421 | 3,823 / 4,890 | 45.1 / 44.7 | 376 / 9 |
-| JRC_NetZero_v4 | 75,549,236 | 888 | 3,472 / 2,284 / -0 | 4,011 / 13,844 | 45.0 / 39.4 | 367 / 42 |
+| JRC_BAU | 47,007,790 | 0 | 4,034 / 3,533 / 3,942 | 3,395 / 8,859 | 14,255 / 16,099 | 561 / 388 |
+| JRC_BAU_ucfix | 76,177,387 | 5,106,981 | 3,472 / 2,741 / 2,421 | 3,798 / 4,927 | 12,592 / 12,615 | 205 / 292 |
+| JRC_BAU_v2 | 73,140,622 | 2,617,689 | 3,472 / 2,741 / 2,421 | 3,823 / 4,896 | 12,535 / 12,413 | 104 / 2 |
+| JRC_BAU_v3 | 70,244,605 | 147 | 3,472 / 2,741 / 2,421 | 3,824 / 4,895 | 12,537 / 12,412 | 105 / 2 |
+| JRC_BAU_v4 | 70,645,077 | 223 | 3,472 / 2,741 / 2,421 | 3,823 / 4,890 | 12,533 / 12,412 | 104 / 2 |
+| JRC_NetZero | 54,575,413 | 0 | 4,033 / 4,955 / -314 | 3,484 / 80,853 | 14,049 / 14,304 | 483 / 327 |
+| JRC_NetZero_ucfix | 84,669,110 | 8,358,993 | 3,472 / 2,284 / -0 | 3,946 / 13,730 | 12,572 / 11,162 | 251 / 24 |
+| JRC_NetZero_v2 | 78,126,855 | 2,634,463 | 3,472 / 2,284 / -0 | 4,007 / 13,805 | 12,503 / 10,952 | 48 / 11 |
+| JRC_NetZero_v3 | 75,288,061 | 605 | 3,472 / 2,284 / -0 | 4,004 / 13,805 | 12,505 / 10,956 | 46 / 11 |
+| JRC_NetZero_v4 | 75,549,236 | 888 | 3,472 / 2,284 / -0 | 4,011 / 13,844 | 12,507 / 10,932 | 102 / 12 |
 
 "Thrown away": energy produced and not consumed (surplus of the commodity balances, renewable resources aside).
+(Until section 8 the text keeps the PJ in which the analyses were made: 1 TWh = 3.6 PJ, 1 EJ = 278 TWh.)
 v2 changes the energy system little (CO2 is capped the same way) but halves the UC penalty and removes most of
 the waste. In the corrected cases, BAU reduces CO2 by 40 % by 2050 (the `co2_040` scenario file) with roughly stable final
 energy and electricity growing by 30 %; NetZero reaches zero net CO2 in 2050 with final energy down 11 % and
@@ -79,6 +80,11 @@ and no marginals: fine for the energy balances and costs shown in the dashboard;
 | `cases/<case>_ucfix/` | the corrected cases: links to the published DD files + `zz_ucdummy_cost.dd` (section 4; rebuilt by `scripts/make_ucfix_case.py`) |
 | `cases/<case>_v2/` | the corrected cases v2: as `_ucfix` plus data fixes (section 4.3; rebuilt by `scripts/make_corrected_case.py`) |
 | `cases/<case>_v3/`, `cases/<case>_v4/` | v2 without UC penalty (4.4), and v3 without dummy imports (4.5); same script, with the lists of `scripts/corrections/` |
+| `studio/`, `studio.sh`, `studio.toml` | the studio: scenarios, pre-run checks, runs on a backend, results for the dashboard (section 8) |
+| `scenarios/` | one TOML file per scenario (the ten JRC cases, the TIMES-OS demo, yours), and their override CSV files |
+| `backends/` | how a run is started, followed, stopped and fetched: `nic6.sh` (Slurm through ssh), `local.sh`, `TEMPLATE.sh` |
+| `tests/`, `pytest.ini` | the tests (section 8.6) |
+| `reference/veda/` | the Veda workbooks used for reference (`SysSettings`...), one CSV per sheet (`scripts/xlsx2csv.py`) |
 | `TIMES-OS-models/` | sparse clone of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models), only `JRC-EU-TIMES/` |
 | `.venv/` | local Python environment of the dashboard (on the large disk) |
 | `tmp/` | all temporary files (pip cache, DuckDB spill files) — on the large disk, never on `/` |
@@ -118,6 +124,9 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 | Setup on the login node, runs on compute nodes | Setup needs internet (pip, Julia packages). The login node limits threads: the example run at the end of setup failed there with `can't start new thread`; on a compute node it passes. Login and compute nodes have the same CPU (AMD EPYC 9655), so the natively compiled Julia code is valid on both. |
 | All files on the large disk | `/` is 95 % full. Locally everything (venv, pip cache, DuckDB temp, data) is under this folder on `/sylvain/mount`; on nic6 under `$GLOBALSCRATCH` (`TMPDIR`, pip and Julia caches set in `nic6_env.sh`). |
 | v4: dummy imports removed by scaling existing stocks and lowering demands, with the slacks kept at 10× their price | A dummy import is a data inconsistency, so the data are corrected where the run's shadow prices point to (the existing stock at its limit, or a demand nothing in the region can make), rather than the dummies being deleted: deleting them would make the LP infeasible wherever a gap is left, with no indication of where. Kept at 10× (22,220–55,550 MEUR/unit), they are not used where a real technology can serve, however expensive (cold-country air conditioners at 2–5 full-load hours a year cost about as much per PJ as the old dummy price), and the few left are visible and listed. Demands are lowered only when no capacity scaling explains the gap, and through a chain of processes only for a cut of at most 30 %: a larger cut means a missing supply route, which is left visible (section 4.5) |
+| Energy **shown in TWh, computed in PJ** | The model's data, its coefficients (`PRC_CAPACT` 31.536 PJ/GW, emission factors in kt/PJ, costs in MEUR/PJ) and the GAMS reference are in PJ. Rescaling the LP to TWh would touch hundreds of parameters, each by its own unit logic, for results identical by construction, and would cut the comparison with the reference. The units are converted at the edges instead (`studio/units.py`): the dashboard (a TWh/PJ switch, TWh by default), the reports, and the scenario overrides (a value may be given in TWh, MEUR/TWh...). Tested: every TWh figure is the PJ figure / 3.6 (section 8.6). |
+| **CSV instead of Excel** | There is no Excel in the model's inputs: TIMES-OS reads the DD and RUN files Veda wrote, which are text and diff well. The four Veda workbooks used for reference (`tmp/src_xlsx`, e.g. the dummy costs of `SysSettings`) are kept as CSV, one file per sheet (`reference/veda/`, `scripts/xlsx2csv.py`, which converts any workbook). Everything the studio reads or writes is TOML or CSV. |
+| **The studio: Python + a bash script per backend; Dash kept** | TIMES-OS has a command line (`setup`, `run`, `verify`) but no tool to manage scenarios, runs or results, and KanORS's other repositories are Veda (proprietary, Windows) and documentation: nothing to reuse. A backend is a short bash script with six verbs (start, status, log, follow, stop, fetch), which a user can read and change for another cluster or server without touching Python; the rest (scenarios, checks, registry, conversions) is one Python package used by the command line and the dashboard alike. Dash already serves the dashboard and does what the new tab needs (editable tables, polling for live logs); Streamlit reruns the whole page on every event, which suits long-running jobs badly, and a separate web front end would be more code for the same result. |
 | Dashboard in Plotly **Dash**, data in **parquet + DuckDB** | The results are tens of millions of records: DuckDB queries the parquet files on disk without loading them in memory (the local machine has 15 GB). Dash gives Plotly charts, including the Sankey, with interactive filters. |
 | Descriptions from the model itself + the TIMES source | Process and commodity texts come from the DD files (`PRC_DESC`, `COM_DESC`, `UC_N`); parameter texts from the TIMES v4.9.8 declarations shipped with TIMES-OS; result attributes and index names from a curated glossary (`scripts/glossary_curated.json`, after the TIMES documentation). |
 
@@ -316,6 +325,9 @@ no Luxembourg/Cypriot heating after 2030 and no raw iron.
 
 ## 5. How to run the model (nic6)
 
+The studio (section 8) does all of this for any scenario: `./studio.sh run <scenario> --on nic6`. What follows
+is how it was done by hand, and what the studio's nic6 backend automates.
+
 ```bash
 ssh nic6
 cd $GLOBALSCRATCH/TIMES
@@ -425,8 +437,11 @@ scripts/prepare_case.sh JRC_NetZero_ucfix
 ## 7. The dashboard
 
 `.venv/bin/python dashboard/app.py` serves it at http://127.0.0.1:8050 (`--host 0.0.0.0 --port <n>` to share it
-on the network). Scenario selectors list the corrected cases (`_ucfix`) first; hovering a scenario name shows what
-it is.
+on the network). Scenario selectors list the latest corrected cases first; hovering a scenario name shows what
+it is. **Energy units**: the switch in the header shows energy in TWh (default) or in the model's PJ: Sankey,
+overview charts, balance checks, and in the results explorer the flows and balances of energy commodities, the
+activities of processes measured in PJ and the prices per unit of energy (MEUR/TWh); capacities, costs, materials
+and emissions keep their units.
 
 | Tab | What it shows |
 |---|---|
@@ -434,6 +449,7 @@ it is.
 | **Energy flows (Sankey)** | Plotly Sankey of one scenario, period and region. *System* views (sectors & carriers, or sub-sectors & fuels) and a *one commodity* view (what produces and consumes e.g. `ELCHIG`). Hovering a node lists the largest processes or commodities behind it, with their descriptions; hovering a link lists the processes making it. |
 | **Results explorer** | Any of the 42 result attributes of the Veda file (`VAR_FOut`, `VAR_Cap`, `EQ_CombalM`...), filtered by region, commodity, process, sector or carrier, summed by the dimension of your choice, as stacked bars or lines, for one or several scenarios; the records below in a sortable, filterable table (CSV export). |
 | **Inputs explorer** | Every parameter and set of the DD files (`NCAP_COST`, `ACT_EFF`, `COM_PROJ`, `TOP`...), effective values (last file wins, as in TIMES) or every record with the file it comes from; a chart by year; several scenarios side by side to see what a scenario file changes. |
+| **Scenarios & runs** | The studio (section 8): the scenarios and their state; build one, run its **pre-run checks**, start it on a backend; the runs with their state and progress, the selected run's live solver log and barrier progress, stop or kill it, fetch its results for the other tabs, verify it against its reference; a form for a new scenario with its parameter overrides. |
 | **Look up a code** | Free-text search over parameters, result attributes, processes, commodities, user constraints and index names, by code or by words; for a single process or commodity, its topology (what goes in and out, with descriptions). |
 
 **Making sense of TIMES names.** Every code carries its meaning wherever it appears:
@@ -471,3 +487,161 @@ in doubt):
   backwards.
 
 
+
+## 8. The studio: define, check, run and explore scenarios
+
+The studio (`studio/`) is one tool for the whole cycle, from the command line (`./studio.sh`) or from the
+dashboard's **Scenarios & runs** tab: a scenario is defined in a text file, built into a run folder, checked before
+it is run, run on a backend (nic6, this machine, any server you describe in a short script), followed live,
+stopped if needed, and its results are fetched into the dashboard.
+
+### 8.1 In five commands
+
+```bash
+./studio.sh scenarios                                  # what there is: built? data? last run?
+./studio.sh check JRC_BAU_v4                           # the pre-run checks (8.3)
+./studio.sh run JRC_BAU_v4 --on nic6                   # build if needed, upload, submit; prints the run id
+./studio.sh status JRC_BAU_v4                          # state, stage, Gurobi's last barrier line, verdict
+./studio.sh log -f JRC_BAU_v4                          # Gurobi's log, live (--console: TIMES-OS's output)
+```
+
+```bash
+./studio.sh fetch JRC_BAU_v4 && ./studio.sh verify JRC_BAU_v4     # results into data/JRC_BAU_v4/, objective vs reference
+```
+
+A run is named by its id (`JRC_BAU_v4-20261128-134748`), by its scenario (its last run) or `last`. `./studio.sh
+stop <run>` interrupts Gurobi, which stops and keeps its best point (the run then writes its results as for an
+iteration limit, TIMES-OS patch 0004); `--hard` kills the run. `./studio.sh batch <scenario> ... --on nic6` starts
+several. `./studio.sh <command> --help` for the options (`--option Seed=7` for one more solver option, `--solver
+highs`, `--cpus`, `--time`, `--dry-run` to see what would be sent).
+
+### 8.2 Scenarios
+
+`scenarios/<name>.toml`, one of two kinds:
+
+```toml
+# a published case, run as it is
+description = "Business as usual, as published in TIMES-OS-models ..."
+source = "TIMES-OS-models/JRC-EU-TIMES/JRC_BAU"
+[solve]                                   # how it is run (defaults: studio.toml [solve])
+options = ["Method=2", "Crossover=0"]
+env = { TIMES_GRB_TINY = "0", TIMES_GRB_INF = "0" }
+cpus = 40
+time = "0-05:00:00"
+[reference]                               # what a verified run gave: `studio verify` compares with it
+objective = 47007790.0773536
+tolerance = 1e-6
+run = "nic6 runs/JRC_BAU (GAMS + CPLEX: 47,007,789.71)"
+```
+
+```toml
+# derived from another scenario
+description = "..."
+base = "JRC_BAU_v4"
+builder = ["scripts/make_corrected_case.py", "{base_dir}", "{case_dir}", "{base_data}", "--relax", "..."]  # optional
+overrides = ["scenarios/my_case/overrides.csv"]   # optional: parameter values that replace the base's
+extra_dd = ["scenarios/my_case/more.dd"]          # optional: DD files added to the run
+```
+
+A derived scenario's run folder (`cases/<name>/`) links the base's DD files (resolved to the published ones), copies
+its run file under the new name, and writes the overrides into `zz_overrides.dd`, included after every other file
+so that its values win. The **overrides CSV** has the columns `parameter, indices, value, unit, comment`; the indices
+are those of the TIMES parameter, in its order, dot-separated (`COM_PROJ`: `region.year.commodity`, e.g.
+`AT.2030.TCAR`; the Inputs explorer shows any parameter's dimensions and current values); a value given in `TWh`,
+`MEUR/TWh`, `kt/TWh`, `GWh`, `EJ`, `Mtoe`... is converted to the model's PJ, without unit it is taken as it is; lines
+whose parameter starts with `#` are comments. `[solve]` is inherited from the base unless set. `./studio.sh new
+<name> --base <scenario> [--overrides <csv>]` (or the dashboard's form) writes a new scenario and a template CSV.
+
+The catalogue: the ten JRC cases (published, `_ucfix`, `_v2`, `_v3`, `_v4` of BAU and NetZero, with the exact solver
+settings and the objective of the run the dashboard shows), and `DemoS_012` (TIMES-OS's demo model, one region,
+seconds with HiGHS on this machine) with `DemoS_012_test` (a demand changed in TWh, the example of a derived
+scenario).
+
+### 8.3 Pre-run checks
+
+`./studio.sh check <scenario>` (or the tab's button) reads the run folder's DD files (converted to
+`data/<scenario>/inputs_*.parquet` if needed) and reports what will make the model fall back on Veda's dummy imports
+or on the user-constraint slack, throw energy away or trouble the solver: each check is a lesson of section 4, with
+the evidence and the fix the corrected cases used (`studio/checks.py`).
+
+| Check | Severity | Finds | In JRC_BAU (published) | In JRC_BAU_v4 |
+|---|---|---|--:|--:|
+| C01 | error | dummy imports or UC slack without a cost: a constraint violated for free (4.1) | `IMPDUCZ` free in 31 regions | none |
+| C02 | error | a demand nothing in its region produces | none | none |
+| C03 | warning | base-year demand above what the existing stock can deliver (stock × availability vs demand + the services the fixed-use building stock needs), no investment possible yet (4.5, C6) | 33 (region, commodity), 7.3 units | 1 (0.0003) |
+| C04 | warning | a technology whose output costs more than the dummy (near-zero availability: 2-5 full-load hours) (4.5, C7) | 474 | 189 (at ×10 price) |
+| C05 | warning | an input no process and no trade supplies in its region | none | none |
+| C06 | warning | production floors `COM_BNDPRD LO`: thrown away when not consumed (4.2, C2) | 317 (region, commodity) | none |
+| C07 | warning | CHP vintages above 100 % in total (efficiency and heat-to-power ratio from different files) (4.2, C4) | 426, up to 178 % | 9, up to 116 % |
+| C08 | info | bounds at ±9,999,999 (run with `TIMES_GRB_INF`) | 124 `COM_BNDNET` | same |
+| C09 | info | bounds and stocks below 1e-12 (run with `TIMES_GRB_TINY`) | 20 | same |
+| C10 | info | the dummies' prices, `VAR_UC` | 2222 / 5555, VAR_UC YES | 22,220 / 55,550 |
+
+How well C03 foresees: of the 34 base-year shortfalls it lists on the published BAU, 33 were met by a dummy import
+in the v3 run (the 34th is 0.0003 units); it finds the stock-limited cases, 7.3 of the 25.3 units of 2010 dummy
+imports, but not those limited further up an input chain (Icelandic geothermal heat, Swedish pulp), which only a
+solve shows: the Sankey's balance checks and `scripts/dummy_relaxation.py` (4.5) take over there. A check is a sign,
+not a proof: the model may find another way.
+
+### 8.4 Backends
+
+A backend is a script, declared in `studio.toml`, that answers six verbs; the contract and a plain-ssh example are in
+`backends/TEMPLATE.sh`:
+
+| Verb | Does | Prints |
+|---|---|---|
+| `start <run_id> <case_dir>` | puts the run folder where TIMES-OS runs, starts the run | `JOB <id>` |
+| `status <run_id>` | asks the scheduler or the process, reads the run folder | `STATE`, `STAGE`, `PROGRESS` (last barrier line), `VERDICT`, `OBJECTIVE` |
+| `log <run_id> <n> [solver\|console]` | the last lines of Gurobi's log (or HiGHS's in `julia.log`), or of TIMES-OS's output | the lines |
+| `follow <run_id> [solver\|console]` | the same, live | |
+| `stop <run_id> --soft\|--hard` | interrupt the solver (it keeps its best point) / kill the run | |
+| `fetch <run_id> <dir>` | copy the report, Veda files, logs (and `solution.db3` with `--db3`) | |
+
+The studio passes the scenario's settings as environment variables (`STUDIO_SOLVER`, `STUDIO_SOLVER_OPTIONS`,
+`STUDIO_ENV`, `STUDIO_CPUS`, `STUDIO_TIME`...) and the backend's own `env` from `studio.toml`; `backends/lib.sh` has
+the TIMES-OS command line (`times_args`) and the reading of a run's stage and progress (`run_status`).
+
+- `nic6` (`backends/nic6.sh`): rsync of the run folder to `$NIC6_ROOT/studio/cases/` (links to the published DD files
+  copied as files), a job script written next to the run, `sbatch`; `squeue`/`sacct` for the state; `srun --overlap
+  pkill -INT` to interrupt Gurobi inside the job; `scancel`. For another Slurm cluster: copy it, change the host, the
+  root, the environment script and the `sbatch` line.
+- `local` (`backends/local.sh`): TIMES-OS on this machine (`TIMES-OS/`, installed with `python TIMES.py setup`, which
+  puts Julia, its packages and a Python environment in that folder), detached with `setsid`; signals to the process
+  group to stop it. This machine has 15 GB: JRC-EU-TIMES (40 GB, Gurobi) runs on nic6; the local backend is for
+  small models (DemoS_012 solves in seconds with HiGHS) and for testing.
+
+### 8.5 Runs and results
+
+Each run has a record in `runs/registry/<run_id>.json` (scenario, backend, job, options, state, progress, verdict,
+objective). `fetch` copies the results to `runs/<run_id>/` and converts them with the run folder's inputs into
+`data/<scenario>/` (`--as <name>` for another name, e.g. to keep two runs of one scenario side by side): the other
+tabs of the dashboard list it at the next change of tab. `verify` compares the objective with the scenario's
+`[reference]`.
+
+### 8.6 Tests
+
+```bash
+.venv/bin/python -m pytest                 # 21 tests, ~20 s
+.venv/bin/python -m pytest -m slow         # + 2 real TIMES-OS runs of the demo model on this machine (~30 s)
+```
+
+- `test_units.py`: PJ, TWh and compound units (MEUR/TWh, kt/TWh), both ways;
+- `test_xlsx2csv.py`: one CSV per sheet, values as stored, trailing empty cells, formulas, the reference workbooks;
+- `test_scenarios.py`: the catalogue, the chain of bases and their solve settings, a derived run folder (links,
+  run file, overrides in TWh converted to PJ, no `expected.json` carried over), refused inputs;
+- `test_runs.py`: the life of a run through a fake backend (`tests/fake_backend.sh`) that writes what a Gurobi run
+  leaves, read by `backends/lib.sh`; the command line; `lib.sh`'s TIMES-OS command line and run stages;
+- `test_checks.py`: what each check finds in the published BAU and that v4 fixed it; C03 against v3's dummy imports;
+- `test_dashboard.py`: the Sankey, its balance checks, the final energy and the overview charts in TWh are the PJ
+  ones / 3.6; the results explorer's units (flows, prices per TWh, activities, capacities untouched); the new tab;
+- `test_local_run.py` (slow): DemoS_012 run, verified against its published objective, fetched; a run killed.
+
+The tests use the folders of this project's data where they exist (`data/<case>/`) and are skipped where they do
+not; their temporary files go to `tmp/pytest` (`pytest.ini`), not to `/tmp`.
+
+### 8.7 The ten scenarios run again through the studio
+
+All ten JRC cases were submitted to nic6 with `./studio.sh run JRC_BAU --on nic6` and `./studio.sh batch ...`, with
+the settings recorded in their TOML files, and verified against the runs the dashboard shows:
+
+(pending: the ten runs were queued on 28 November at 13:47; this table is filled in as they finish.)

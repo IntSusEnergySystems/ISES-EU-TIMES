@@ -1,0 +1,14 @@
+description = "Net-zero 2050, violating a user constraint costs 2222 MEUR per unit (README section 4.1)"
+base = "JRC_NetZero"
+builder = ["scripts/make_ucfix_case.py", "{base_dir}", "{case_dir}"]
+
+[solve]
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1"]
+env = { TIMES_GRB_TINY = "1e-12" }
+cpus = 48
+time = "0-09:00:00"
+
+[reference]
+objective = 84669109.7579843
+tolerance = 1e-6
+run = "nic6 runs_tiny/JRC_NetZero_ucfix (sub-optimal, within 0.01 %)"

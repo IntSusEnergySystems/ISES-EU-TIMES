@@ -1,0 +1,13 @@
+description = "Business as usual, violating a user constraint costs 2222 MEUR per unit (README section 4.1)"
+base = "JRC_BAU"
+builder = ["scripts/make_ucfix_case.py", "{base_dir}", "{case_dir}"]
+
+[solve]
+options = ["Method=2", "Crossover=0"]
+cpus = 40
+time = "0-05:00:00"
+
+[reference]
+objective = 76177387.31723733
+tolerance = 1e-6
+run = "nic6 runs/JRC_BAU_ucfix"

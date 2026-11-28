@@ -1,0 +1,14 @@
+description = "Net-zero 2050, v4: v3 with the base-year data made consistent, so that Veda's dummy imports are not used (README section 4.5)"
+base = "JRC_NetZero"
+builder = ["scripts/make_corrected_case.py", "{base_dir}", "{case_dir}", "{base_data}", "--relax", "scripts/corrections/uc_relax_v4_JRC_NetZero.csv", "--resid", "scripts/corrections/resid_v4_JRC_NetZero.csv", "--demand", "scripts/corrections/demand_v4_JRC_NetZero.csv", "--dummy-cost", "10"]
+
+[solve]
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1", "BarIterLimit=5000", "Seed=7"]
+env = { TIMES_GRB_TINY = "1e-12", TIMES_GRB_INF = "9.99e6" }
+cpus = 48
+time = "0-09:00:00"
+
+[reference]
+objective = 75549236.05164468
+tolerance = 1e-6
+run = "nic6 runs_v4e/JRC_NetZero_v4 (sub-optimal, within 1e-5)"

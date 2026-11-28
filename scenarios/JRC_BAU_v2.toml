@@ -1,0 +1,14 @@
+description = "Business as usual, v2: _ucfix plus fixes of data errors found with the energy balance (README section 4.3)"
+base = "JRC_BAU"
+builder = ["scripts/make_corrected_case.py", "{base_dir}", "{case_dir}", "{base_data}"]
+
+[solve]
+options = ["Method=2", "Crossover=0"]
+env = { TIMES_GRB_TINY = "1e-12" }
+cpus = 40
+time = "0-05:00:00"
+
+[reference]
+objective = 73140621.78199393
+tolerance = 1e-6
+run = "nic6 runs/JRC_BAU_v2"

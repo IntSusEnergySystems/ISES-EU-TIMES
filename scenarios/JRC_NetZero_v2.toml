@@ -1,0 +1,14 @@
+description = "Net-zero 2050, v2: _ucfix plus fixes of data errors found with the energy balance (README section 4.3)"
+base = "JRC_NetZero"
+builder = ["scripts/make_corrected_case.py", "{base_dir}", "{case_dir}", "{base_data}"]
+
+[solve]
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1", "BarIterLimit=5000"]
+env = { TIMES_GRB_TINY = "1e-12", TIMES_GRB_INF = "9.99e6" }
+cpus = 48
+time = "0-09:00:00"
+
+[reference]
+objective = 78126855.36078902
+tolerance = 1e-6
+run = "nic6 runs_inf2/JRC_NetZero_v2 (sub-optimal, within 7e-7)"

@@ -17,6 +17,8 @@ from dash import Dash, Input, Output, State, dash_table, dcc, html, no_update
 
 import data as D
 import sankey as S
+import studio_tab
+from studio import units
 
 ALL = "__ALL__"
 app = Dash(__name__, title="JRC-EU-TIMES explorer", suppress_callback_exceptions=True)
@@ -218,7 +220,12 @@ def tab_lookup():
 
 app.layout = html.Div([
     html.Div([html.H2("JRC-EU-TIMES explorer"),
-              html.Span("TIMES-OS + Gurobi runs of the open JRC-EU-TIMES model (31 regions, 2005–2060)", className="sub")],
+              html.Span("TIMES-OS + Gurobi runs of the open JRC-EU-TIMES model (31 regions, 2005–2060)", className="sub"),
+              html.Div([html.Span("energy in ", className="sub"),
+                        dcc.RadioItems(id="unit", options=["TWh", "PJ"], value=units.DISPLAY, inline=True,
+                                       className="unitsel")],
+                       className="unitbox", title="The model computes in PJ; 1 TWh = 3.6 PJ. Shown converted: flows, "
+                       "balances, demands, prices per unit of energy; capacities and costs as they are.")],
              className="top"),
     dcc.Tabs(id="tabs", value="ov", children=[
         dcc.Tab(label="Overview", value="ov", children=tab_overview()),
@@ -226,8 +233,20 @@ app.layout = html.Div([
         dcc.Tab(label="Results explorer", value="rs", children=tab_results()),
         dcc.Tab(label="Inputs explorer", value="in", children=tab_inputs()),
         dcc.Tab(label="Look up a code", value="lk", children=tab_lookup()),
+        dcc.Tab(label="Scenarios & runs", value="st", children=studio_tab.layout()),
     ]),
 ])
+studio_tab.register(app)
+
+
+@app.callback(Output("ov-cases", "options"), Output("sk-case", "options"), Output("rs-case", "options"),
+              Output("in-case", "options"), Output("lk-case", "options"), Input("tabs", "value"))
+def refresh_cases(_tab):
+    """the scenarios with data, again at each change of tab: a run fetched in "Scenarios & runs" shows at once"""
+    rc = sorted(D.result_cases() or D.cases(), key=lambda c: (not c.endswith("_v4"), not c.endswith("_v3"),
+                                                            not c.endswith("_v2"), not c.endswith("_ucfix"), c))
+    ic = D.cases()
+    return case_options(rc), case_options(rc), case_options(rc), case_options(ic), case_options(ic)
 
 
 # ---- overview -----------------------------------------------------------------------------------------------
@@ -250,13 +269,15 @@ def _flows_by(cases, region, where, by, io=None):
 
 
 @app.callback(Output("ov-objective", "children"), Output("ov-co2", "figure"), Output("ov-elc", "figure"),
-              Output("ov-fin", "figure"), Output("ov-prim", "figure"), Output("ov-slack", "figure"), Input("ov-region", "value"), Input("ov-cases", "value"))
-def overview(region, cases):
-    return _overview(region, tuple(c for c in RCASES if c in (cases or [])))
+              Output("ov-fin", "figure"), Output("ov-prim", "figure"), Output("ov-slack", "figure"), Input("ov-region", "value"),
+              Input("ov-cases", "value"), Input("unit", "value"))
+def overview(region, cases, unit):
+    return _overview(region, tuple(c for c in RCASES if c in (cases or [])), unit or units.DISPLAY)
 
 
 @lru_cache(maxsize=64)
-def _overview(region, cases):
+def _overview(region, cases, unit="PJ"):
+    k = units.factor(unit)                   # the flows are in PJ
     kpis = []
     for c in cases:
         if not D.has(c, "results"):
@@ -298,19 +319,23 @@ def _overview(region, cases):
                     "p_subsector")
     if len(elc):
         # electricity by the main fuel of the plant: the carrier of its inputs
-        elc = _elc_by_fuel(cases, region)
-    f2 = (px.bar(elc, x="period", y="value", color="fuel", facet_col="case", title="Electricity generation by fuel (PJ/yr)",
+        elc = _elc_by_fuel(cases, region).assign(value=lambda x: x.value / k)
+    f2 = (px.bar(elc, x="period", y="value", color="fuel", facet_col="case", title=f"Electricity generation by fuel ({unit}/yr)",
                  color_discrete_map=S.CARRIER_COLORS) if len(elc) else empty_fig("Electricity generation: no data"))
 
     fin = _final_energy(cases, region)
+    if len(fin):
+        fin["value"] = fin.value / k
     f3 = (px.bar(fin, x="period", y="value", color="carrier", facet_col="case", color_discrete_map=S.CARRIER_COLORS,
-                 hover_data={"sector": True}, title="Final energy consumption by carrier (PJ/yr; end-use sectors, as in the Sankey)")
+                 hover_data={"sector": True}, title=f"Final energy consumption by carrier ({unit}/yr; end-use sectors, as in the Sankey)")
           if len(fin) else empty_fig("Final energy: no data"))
 
     prim = _flows_by(cases, region, lambda f: (f.io == "out") & f.p_sector.isin(["Primary production", "Imports"])
                      & ~f.c_carrier.isin(S.NON_ENERGY) & f.pj.notna(), "c_carrier")
+    if len(prim):
+        prim["value"] = prim.value / k
     f4 = (px.bar(prim, x="period", y="value", color="c_carrier", facet_col="case", color_discrete_map=S.CARRIER_COLORS,
-                 title="Primary supply: domestic production + imports from outside the model (PJ/yr)", labels={"c_carrier": "carrier"})
+                 title=f"Primary supply: domestic production + imports from outside the model ({unit}/yr)", labels={"c_carrier": "carrier"})
           if len(prim) else empty_fig("Primary supply: no data"))
     slack = []
     for c in cases:
@@ -398,8 +423,9 @@ def sk_case(case, period):
 
 @app.callback(Output("sk-fig", "figure"), Output("sk-note", "children"), Output("sk-checks", "children"),
               Input("sk-case", "value"), Input("sk-period", "value"), Input("sk-region", "value"),
-              Input("sk-mode", "value"), Input("sk-com", "value"), Input("sk-min", "value"))
-def sk_fig(case, period, region, mode, com, minpct):
+              Input("sk-mode", "value"), Input("sk-com", "value"), Input("sk-min", "value"), Input("unit", "value"))
+def sk_fig(case, period, region, mode, com, minpct, unit):
+    unit = unit or units.DISPLAY
     if not case or period is None or not D.has(case, "flows"):
         return empty_fig("No results for this scenario yet"), "", ""
     f = D.q(f"SELECT process, commodity, io, sum(value) AS value FROM {D.pq(case, 'flows')} WHERE period = ? "
@@ -412,19 +438,23 @@ def sk_fig(case, period, region, mode, com, minpct):
             return empty_fig("Choose a commodity"), "", ""
         links = S.commodity_links(f, com)
         cd = n.loc["commodity"].loc[com] if com in n.loc["commodity"].index else None
-        unit = (cd["unit"] if cd is not None else "") or "PJ"
+        cunit = (cd["unit"] if cd is not None else "") or "PJ"
+        if units.factor(cunit) != 1 or cunit == "PJ":        # an energy unit: shown in the chosen one
+            links["value"] = links.value * units.factor(cunit) / units.factor(unit)
+            cunit = unit
         nd = {r.source: r.members for r in links.itertuples() if r.target == com}
         nd.update({r.target: r.members for r in links.itertuples() if r.source == com})
         nd[com] = D.describe(case, com, "commodity")
         car = cd["carrier"] if cd is not None else ""
         links["carrier"] = car
         fig = S.figure(links, nd, lambda x: S.CARRIER_COLORS.get(car, "#888") if x == com else S.SECTOR_COLOR,
-                       f"{com} — {nd[com]} · {case} · {period} · {where}", unit, minpct / 100)
-        return fig, f"Producers on the left, consumers on the right, in {unit} per year (summed over timeslices and vintages).", ""
+                       f"{com} — {nd[com]} · {case} · {period} · {where}", cunit, minpct / 100)
+        return fig, (f"Producers on the left, consumers on the right, in {cunit} per year (summed over timeslices and "
+                     "vintages; the hover lists keep the model's PJ)."), ""
     detail = mode == "sysd"
     unused = D.q(f"SELECT commodity, sum(value) AS value FROM {D.pq(case, 'results')} WHERE attribute = 'EQ_Combal' "
                  f"AND period = ? {region_where(region)} GROUP BY 1", [str(period)]).set_index("commodity").value
-    links = S.system_links(f, detail, region == ALL, unused=unused)
+    links = S.system_links(f, detail, region == ALL, unused=unused, unit=unit)
     carriers = set(n.loc["commodity"]["carrier_detail" if detail else "carrier"])
     sub2car = n.loc["commodity"].groupby("carrier_detail").carrier.first().to_dict()
     nd = links.attrs.get("nodes", {})
@@ -433,8 +463,8 @@ def sk_fig(case, period, region, mode, com, minpct):
     sub2sec = n.loc["process"].groupby("subsector").sector.first().to_dict()
     sub2sec.update({"Imports from other regions": "Imports from other regions", "Exports to other regions": "Exports"})
     coarse = lambda x: sub2car.get(x, sub2sec.get(x, x))
-    fig = S.figure(links, nd, color, f"Energy flows · {case} · {period} · {where} (PJ/yr)", "PJ", minpct / 100, coarse)
-    note = ("Coloured nodes are energy carriers, grey nodes are groups of processes. Flows in PJ per year. "
+    fig = S.figure(links, nd, color, f"Energy flows · {case} · {period} · {where} ({unit}/yr)", unit, minpct / 100, coarse)
+    note = (f"Coloured nodes are energy carriers, grey nodes are groups of processes. Flows in {unit} per year. "
             "Imports/exports 'from/to other regions' are trade between model regions; 'Imports' and 'Exports' "
             "are with the world outside the model. Light grey on the right: losses; pink: produced and thrown "
             "away; red on the left: energy that appears from nowhere (a data error); brown: energy that enters "
@@ -445,13 +475,33 @@ def sk_fig(case, period, region, mode, com, minpct):
     tips = {"check": "Energy created: energy out above energy in at a process (efficiency above 100 %). Energy in "
                      "material inputs: the same at a process that also takes inputs not counted in PJ. Produced, "
                      "not used: the surplus of a commodity balance (EQ_Combal). Used, not produced: a deficit.",
-            "PJ": "PJ per year", "share %": "of the process output (processes) or of the commodity production"}
+            unit: f"{unit} per year", "share %": "of the process output (processes) or of the commodity production"}
     tbl = (table(ck, "sk-checks-t", case, code_cols=("code",), header_tips=tips, page_size=15) if len(ck)
-           else html.P("No imbalance above 0.5 PJ.", className="hint"))
+           else html.P(f"No imbalance above {0.5 / units.factor(unit):.2g} {unit}.", className="hint"))
     return fig, note, tbl
 
 
 # ---- results explorer ---------------------------------------------------------------------------------------
+# result attributes in the unit of their commodity, of their process's activity, or per unit of either (prices)
+COMMODITY_ATTRS = {"VAR_FIn", "VAR_FOut", "VAR_Comnet", "VAR_Comprd", "EQ_Combal", "VAR_Eout", "VAR_POut", "VAR_SIn",
+                   "VAR_SOut", "VAR_IMP", "VAR_EXP"}
+COMMODITY_PRICES = {"EQ_CombalM", "VAR_ComnetM", "VAR_ComprdM", "EQ_PeakM"}
+ACTIVITY_ATTRS, ACTIVITY_PRICES = {"VAR_Act"}, {"VAR_ActM"}
+
+
+def _in_unit(df, attr, names, unit):
+    """the values of a result attribute in the chosen energy unit, with a column of their unit"""
+    if attr in COMMODITY_ATTRS | COMMODITY_PRICES and "commodity" in names.index.get_level_values(0):
+        model = df.commodity.map(names.loc["commodity"]["unit"]).fillna("")
+    elif attr in ACTIVITY_ATTRS | ACTIVITY_PRICES:
+        model = df.process.map(names.loc["process"]["unit"]).fillna("")
+    else:
+        return df
+    price = attr in COMMODITY_PRICES | ACTIVITY_PRICES
+    model = ("MEUR/" + model).where(model != "", "") if price else model
+    f = {u: units.display_factor(u, unit) for u in model.unique()}
+    df = df.assign(value=df.value * model.map(f), unit=model.map(lambda u: units.label(u, unit)))
+    return df
 @app.callback(Output("rs-attr", "options"), Output("rs-com", "options"), Output("rs-prc", "options"),
               Output("rs-sector", "options"), Output("rs-carrier", "options"), Input("rs-case", "value"))
 def rs_opts(cases):
@@ -472,8 +522,9 @@ def rs_opts(cases):
 @app.callback(Output("rs-info", "children"), Output("rs-fig", "figure"), Output("rs-table", "children"),
               Input("rs-case", "value"), Input("rs-attr", "value"), Input("rs-region", "value"), Input("rs-com", "value"),
               Input("rs-prc", "value"), Input("rs-sector", "value"), Input("rs-carrier", "value"), Input("rs-by", "value"),
-              Input("rs-kind", "value"))
-def rs_fig(cases, attr, region, coms, prcs, sectors, carriers, by, kind):
+              Input("rs-kind", "value"), Input("unit", "value"))
+def rs_fig(cases, attr, region, coms, prcs, sectors, carriers, by, kind, unit):
+    unit = unit or units.DISPLAY
     if not cases or not attr:
         return "", empty_fig("Choose a scenario and an attribute"), ""
     g = D.glossary()["vd_attributes"].get(attr, {})
@@ -498,6 +549,7 @@ def rs_fig(cases, attr, region, coms, prcs, sectors, carriers, by, kind):
         com = n.loc["commodity"][["carrier", "carrier_detail"]] if "commodity" in n.index.get_level_values(0) else None
         prc = n.loc["process"][["sector", "subsector"]]
         df = df.merge(com, left_on="commodity", right_index=True, how="left").merge(prc, left_on="process", right_index=True, how="left")
+        df = _in_unit(df, attr, n, unit)
         if sectors:
             df = df[df.sector.isin(sectors)]
         if carriers:
@@ -520,8 +572,9 @@ def rs_fig(cases, attr, region, coms, prcs, sectors, carriers, by, kind):
     agg["legend"] = [label(x, a, 40) if kindcode else x for x, a in zip(agg[by], agg["about"])]
     facet = "case" if len(cases) > 1 and by != "case" else None
     plot = px.bar if kind == "bar" else px.line
+    shown = sorted(set(df["unit"].dropna())) if "unit" in df else []
     fig = plot(agg, x="period", y="value", color="legend", facet_col=facet, hover_data={"about": True, "legend": False},
-               title=f"{attr} ({g.get('label', '')}) by {by}")
+               title=f"{attr} ({g.get('label', '')}) by {by}" + (f" — {', '.join(u for u in shown if u)}" if shown else ""))
     fig.update_layout(height=520, legend_title_text=by, legend=dict(font=dict(size=10)))
     show = df.drop(columns=[c for c in ("carrier_detail", "subsector") if c in df]).head(3000)
     tips = {c: D.glossary()["vd_dims"].get(c.capitalize(), "") for c in show.columns}
