@@ -18,7 +18,7 @@ diagrams of the energy flows, with plain-language explanations of TIMES's crypti
 | `JRC_BAU_v3` (penalty-free, section 4.4) | SOLVED | 70,244,605 (UC penalty 147: numerical noise) | – | 5.02 M × 6.94 M | default barrier, `TIMES_GRB_INF=0` | – |
 | `JRC_NetZero_v3` (penalty-free) | NOT SOLVED to 1e-8, but **within 3e-7**: "sub-optimal termination" with primal 75,288,059 and dual bound 75,288,037 | 75,288,061 (UC penalty 605: numerical noise) | – | 6.73 M × 9.31 M | 5,820 s, 935 it. (homogeneous barrier + `TIMES_GRB_INF`) | – |
 | `JRC_BAU_v4` (no dummy imports, section 4.5) | SOLVED | 70,645,077 (UC penalty 223; dummy imports left: 7.6 units, 356,885 at the ×10 price) | – | 5.02 M × 6.94 M | 308 it. (homogeneous barrier + `TIMES_GRB_INF`) | – |
-| `JRC_NetZero_v4` (no dummy imports) | NOT SOLVED: "sub-optimal termination" after 537 iterations, gap **3e-4** (primal 75,545,853, dual 75,568,990), primal infeasibility 0.24 — **preliminary**; a rerun with `Seed=7` is queued (`runs_v4e`) | 75,545,853 (UC penalty 6,168) | – | 6.73 M × 9.31 M | 3,603 s, 537 it. (homogeneous barrier + `TIMES_GRB_INF`) | – |
+| `JRC_NetZero_v4` (no dummy imports) | NOT SOLVED to 1e-8, but **within 1e-5**: "sub-optimal termination" with primal 75,549,223 and dual 75,549,946 (the first run, without `Seed`, stopped at 3e-4) | 75,549,236 (UC penalty 888: numerical noise) | – | 6.73 M × 9.31 M | 4,174 s, 835 it. (homogeneous barrier + `TIMES_GRB_INF`, `Seed=7`) | – |
 
 Both published cases are reproduced by the open toolchain: same matrix size as TIMES v4.9.8 in GAMS and the
 same objective within the barrier's tolerance. **But the published DD files let the model violate every user
@@ -46,7 +46,7 @@ end-use sectors as in the Sankey; `scripts/summary.py`):
 | JRC_BAU_v3 | 70,244,605 | 147 | 3,472 / 2,741 / 2,421 | 3,824 / 4,895 | 45.1 / 44.7 | 377 / 9 |
 | JRC_NetZero_v3 | 75,288,061 | 605 | 3,472 / 2,284 / -0 | 4,004 / 13,805 | 45.0 / 39.4 | 165 / 39 |
 | JRC_BAU_v4 | 70,645,077 | 223 | 3,472 / 2,741 / 2,421 | 3,823 / 4,890 | 45.1 / 44.7 | 376 / 9 |
-| JRC_NetZero_v4 (preliminary, gap 3e-4) | 75,545,853 | 6,168 | 3,472 / 2,284 / -0 | 4,013 / 13,844 | 45.0 / 39.3 | 302 / 43 |
+| JRC_NetZero_v4 | 75,549,236 | 888 | 3,472 / 2,284 / -0 | 4,011 / 13,844 | 45.0 / 39.4 | 367 / 42 |
 
 "Thrown away": energy produced and not consumed (surplus of the commodity balances, renewable resources aside).
 v2 changes the energy system little (CO2 is capped the same way) but halves the UC penalty and removes most of
@@ -281,7 +281,7 @@ v3 → v4a (C6 from v3, C7) → v4b (C6 a second time, from v4a, and C8) → v4c
 | JRC_BAU_v3 | 70,244,605 | 147 | 44.0 | 239,121 | 70,005,337 |
 | JRC_BAU_v4 | 70,645,077 | 223 | 7.6 | 356,885 | 70,287,969 |
 | JRC_NetZero_v3 | 75,288,061 | 605 | 49.1 | 284,540 | 75,002,916 |
-| JRC_NetZero_v4 (preliminary: gap 3e-4) | 75,545,853 | 6,168 | 4.3 | – (the iterate has negative demand-dummy flows, −1.9 units in all) | – |
+| JRC_NetZero_v4 | 75,549,236 | 888 | 4.3 | 234,171 | 75,314,177 |
 
 The energy system hardly moves (section 0): the dummies were a few PJ in a 45 EJ system. The system cost rises by
 0.2–0.4 % because real devices now replace energy from nowhere. In the Sankey's balance checks, the energy from dummy
@@ -291,11 +291,11 @@ coke, whose production costs nothing at the margin there (shadow price 0), so th
 throws some away or not (v3's did not) at the same cost — a tie to break with a small cost on the surplus, not a
 data error of the kind of section 4.2.
 
-The NetZero v4 run stopped early (gap 3e-4, where v3 and the v4b pass reached 3e-7 and 5e-7): its point is not
-clean (slightly negative demand-dummy flows, a UC penalty of 6,168 and 300 PJ "thrown away" in 2030 that are
-numerical), so its objective and costs are preliminary; the dummy volumes above 1e-3 are reliable, and they are those
-of the v4b pass. The same case is queued again with another `Seed` (`runs_v4e`), which changes the barrier's path
-and nothing else.
+NetZero v4 ends within 1e-5 of the optimum ("sub-optimal termination", as v3); a first run without `Seed=7`
+stopped at 3e-4 with a point that was not clean (negative demand-dummy flows), so the case was run again with another
+`Seed`, which changes the barrier's path and nothing else (`runs_v4e`). The UC penalty left (888 MEUR) is the slack's
+noise at the new price. Its "thrown away" of 2030 grows by 200 PJ, but those are building-retrofit elements
+(`Bldg_*`, not energy) and Polish coal at a shadow price of 0, the tie described above.
 
 **What is left** (a few units, listed by `scripts/dummy_relaxation.py`; data gaps of small regions that a scaling or a
 demand cut would not fix without distorting the region, left visible rather than hidden):
@@ -375,7 +375,7 @@ rsync -a cases/JRC_BAU_v4 cases/JRC_NetZero_v4 nic6:/scratch/ulg/thermlab/squoil
 ```
 
 ```bash
-ssh nic6 'cd $GLOBALSCRATCH/TIMES && export OUTDIR=$PWD/runs_v4d GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option BarIterLimit=5000" && sbatch --job-name=JRC_BAU_v4 --cpus-per-task=40 --time=0-05:00:00 run_times_nic6.sbatch JRC_BAU_v4 && sbatch --job-name=JRC_NetZero_v4 --cpus-per-task=48 --time=0-09:00:00 run_times_nic6.sbatch JRC_NetZero_v4'
+ssh nic6 'cd $GLOBALSCRATCH/TIMES && export OUTDIR=$PWD/runs_v4d GRB_EXTRA="--solver-option BarHomogeneous=1 --solver-option BarIterLimit=5000" && sbatch --job-name=JRC_BAU_v4 --cpus-per-task=40 --time=0-05:00:00 run_times_nic6.sbatch JRC_BAU_v4 && OUTDIR=$PWD/runs_v4e GRB_EXTRA="$GRB_EXTRA --solver-option Seed=7" sbatch --job-name=JRC_NetZero_v4 --cpus-per-task=48 --time=0-09:00:00 run_times_nic6.sbatch JRC_NetZero_v4'
 ```
 
 A pass of the dummy-import corrections, after a run with duals (BAU): `dummy_relaxation.py --pairs <case> pairs.txt`
@@ -385,7 +385,7 @@ lists the dummy-supplied commodities, their producers, their inputs' producers a
 lowers the demands no plant can make (C8); `dummy_relaxation.py --downstream <case> demand.csv` lowers the final
 demands fed by what is left (30 % at most). NetZero ends without duals ("sub-optimal termination"): it takes the
 stock list of BAU (the base years are the same data) and its own `--downstream` cuts. The UC slack left is relaxed
-as for v3. The v4 results of the dashboard are those of `runs_v4d` on nic6.
+as for v3. The v4 results of the dashboard are those of `runs_v4d` (BAU) and `runs_v4e` (NetZero, `Seed=7`) on nic6.
 
 **Following a run.** `scripts/progress_nic6.sh [case ...]` (from this machine) prints the queue and, for each run,
 its stage and the last line of Gurobi's log: barrier iteration, primal and dual objective, primal and dual
