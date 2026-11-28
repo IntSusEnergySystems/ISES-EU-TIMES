@@ -85,6 +85,10 @@ and no marginals: fine for the energy balances and costs shown in the dashboard;
 | `backends/` | how a run is started, followed, stopped and fetched: `nic6.sh` (Slurm through ssh), `local.sh`, `TEMPLATE.sh` |
 | `tests/`, `pytest.ini` | the tests (section 8.6) |
 | `reference/veda/` | the Veda workbooks used for reference (`SysSettings`...), one CSV per sheet (`scripts/xlsx2csv.py`) |
+| `model/veda/` | all 154 Veda workbooks of the model as CSV, one file per sheet (the model's inputs in git: `docs/data/phase0.md`) |
+| `datapipe/`, `Snakefile` | the data pipeline: fetchers (Eurostat, pypsa-wal's downloads), the workbooks → DD chain (`datapipe/veda/`), the validation against statistics (`docs/data/plan.md`, `docs/data/phase0.md`) |
+| `docs/data/` | the data plan, phase 0's notes, the input inventory, the validation pages |
+| `veda-model/`, `xl2times/` | clones of the Veda workbooks repository and of xl2times (patched: `scripts/patches/xl2times/`); not in git |
 | `TIMES-OS-models/` | sparse clone of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models), only `JRC-EU-TIMES/` |
 | `.venv/` | local Python environment of the dashboard (on the large disk) |
 | `tmp/` | all temporary files (pip cache, DuckDB spill files) — on the large disk, never on `/` |
@@ -107,13 +111,19 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 4. **Run both JRC-EU-TIMES cases** with Gurobi (`scripts/run_times_nic6.sbatch`).
 5. **Convert** inputs (DD files) and results (`.vd`) to parquet, build the glossary and the code/group tables.
 6. **Dashboard** with overview, Sankey, results explorer, inputs explorer and code look-up.
+7. **Corrected cases** v2-v4 (section 4) and the **studio** (section 8): scenarios, pre-run checks, runs on any
+   backend, units in TWh at the edges.
+8. **Data plan** (`docs/data/plan.md`): every input reviewed, sources and versions, decisions D1-D10 taken.
+9. **Phase 0 of the plan** (`docs/data/phase0.md`): the workbooks as CSV in `model/veda/`, regenerated into DD files
+   by a patched xl2times (`datapipe/veda/regenerate.sh`), compared value by value with the published ones (two
+   regions: 99.4 % of the parameter values the same); the pipeline skeleton (`Snakefile`, `datapipe/`).
 
 ## 3. Decisions (and why)
 
 | Decision | Why |
 |---|---|
 | TIMES-OS instead of GAMS TIMES | The task asks for the open-source versions; there is no GAMS on nic6. TIMES-OS reproduces TIMES v4.9.8's matrix exactly for these two cases (`report_*_matrix.txt` in the models repository). |
-| Use the DD files of `TIMES-OS-models` as they are | They are what Veda 2.0 wrote from the official workbooks; re-generating them with the open Excel parser (`xl2times`) would add an unverified step. No data was missing: the 85/93 DD files of each case are complete, and the results are checked against the published GAMS objective. |
+| Use the DD files of `TIMES-OS-models` as they are | They are what Veda 2.0 wrote from the official workbooks; re-generating them with the open Excel parser (`xl2times`) would add an unverified step. No data was missing: the 85/93 DD files of each case are complete, and the results are checked against the published GAMS objective. *Superseded by decision D2 of the data plan: the data are now rebuilt from the workbooks with a patched xl2times, checked against these DD files (`docs/data/phase0.md`).* |
 | Gurobi through `--gurobi` (gurobipy), barrier **without crossover** (`Method=2 Crossover=0`) | Gurobi is the licensed solver on nic6. The case's `cplex.opt` solves by barrier without crossover too (`lpmethod 4, barcrossalg -1`), so the solve is the same kind as the reference; crossover on 5–7 M rows would only add time. |
 | NetZero: homogeneous barrier (`BarHomogeneous=1 NumericFocus=1`) | With Gurobi's default barrier, `JRC_NetZero` came within 20 % of the optimum after 200 iterations, then stopped with "Numerical trouble encountered" (its log recommends the homogeneous algorithm). With `BarHomogeneous=1` it solved in 174 iterations (896 s). Passed with `GRB_EXTRA` to the sbatch script. |
 | `JRC_NetZero_ucfix`: crossover | The corrected NetZero has the 2222 penalty costs beside ordinary costs of ~1–100, which the barrier handles badly: the homogeneous barrier stalled at a 0.2 % gap after 509 iterations ("sub-optimal termination", folder `runs/JRC_NetZero_ucfix_suboptimal_homogeneous` on nic6). It was re-run with crossover after the homogeneous barrier (`BarHomogeneous=1 Crossover=-1`, folder `runs_x/`): Gurobi turns the near-optimal interior point into a basis and finishes with simplex. A parallel attempt with `NumericFocus=2 ScaleFlag=2` (`runs_alt/`) needed ~60 s per barrier iteration and was cancelled. |

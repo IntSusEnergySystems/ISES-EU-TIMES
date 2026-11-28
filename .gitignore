@@ -5,6 +5,7 @@ TIMES-OS-models/
 .venv/
 tmp/
 __pycache__/
+.snakemake/
 # generated data (rebuilt by the scripts; see README)
 data/*/
 runs/
