@@ -639,9 +639,21 @@ tabs of the dashboard list it at the next change of tab. `verify` compares the o
 The tests use the folders of this project's data where they exist (`data/<case>/`) and are skipped where they do
 not; their temporary files go to `tmp/pytest` (`pytest.ini`), not to `/tmp`.
 
-### 8.7 The ten scenarios run again through the studio
+### 8.7 The scenarios run again through the studio
 
-All ten JRC cases were submitted to nic6 with `./studio.sh run JRC_BAU --on nic6` and `./studio.sh batch ...`, with
-the settings recorded in their TOML files, and verified against the runs the dashboard shows:
+To validate the studio end to end (build, upload, Slurm, follow, fetch, verify), the JRC cases were submitted to
+nic6 with `./studio.sh run JRC_BAU --on nic6` and `./studio.sh batch ...`, with the settings recorded in their TOML
+files, and compared with the runs the dashboard shows. One run per scenario; at the user's request the runs of the
+intermediate versions still queued or running were cancelled (`./studio.sh stop <run> --hard`), keeping the
+published BAU, `_ucfix` and the last version, v4:
 
-(pending: the ten runs were queued on 28 November at 13:47; this table is filled in as they finish.)
+| Scenario | Rerun | Objective (MEUR) | Reference | Relative difference |
+|---|---|--:|---|--:|
+| JRC_BAU | `JRC_BAU-20261128-133716` | 47,007,790.077354 | nic6 `runs/JRC_BAU` | 0 (SAME) |
+| JRC_BAU_ucfix | `JRC_BAU_ucfix-20261128-134735` | 76,177,387.317237 | nic6 `runs/JRC_BAU_ucfix` | 0 (SAME) |
+| JRC_BAU_v4 | `JRC_BAU_v4-20261128-134748` | 70,645,076.601465 | nic6 `runs_v4d/JRC_BAU_v4` | 0 (SAME) |
+| JRC_NetZero_v4 | `JRC_NetZero_v4-20261128-134810` | (running) | nic6 `runs_v4e/JRC_NetZero_v4` | |
+
+The same settings give the same objective to the last digit: the solver's path is deterministic for a given
+number of threads, so a scenario's TOML file is enough to reproduce its result. The published BAU's rerun was also
+fetched through the studio (`./studio.sh fetch JRC_BAU`, 34 s): its dashboard data are those of this run.
