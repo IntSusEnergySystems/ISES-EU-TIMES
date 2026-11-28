@@ -1,8 +1,9 @@
 # Updating and automating the input data of JRC-EU-TIMES — plan
 
 Status: plan (28 November 2026). Prototype downloads already in place: `datapipe/eurostat.py` (8 Eurostat
-datasets, 2010-2024/25), `scripts/data_inventory.py` (inventory of the model's inputs). Decisions still open are
-marked **[D#]** and gathered in section 7.
+datasets, 2010-2024/25), `scripts/data_inventory.py` (inventory of the model's inputs). Decisions are marked
+**[D#]** and gathered in section 7; D1-D4 were taken on 28 November 2026: **base year 2019**, **rebuild from the
+Veda workbooks**, **own driver-based demand projections**, **technology-data + DEA**.
 
 ## 1. Why, and what "the data" are
 
@@ -46,23 +47,26 @@ definitions is the first work item (B1): without it neither a recalibration nor 
 
 1. **One pipeline, from the source to the run folder, rerun at will.** Each source has a fetcher (`datapipe/<source>.py`)
    that writes tidy tables to `data/sources/<source>/` with a provenance record (what was asked, when, which
-   release: `<dataset>.json`) and caches the raw answers under `data/raw/`. Builders turn the tables into TIMES
-   parameters (`datapipe/build_<item>.py`, CSV in the model's units and names), and a writer turns those into
-   DD files (`zz_data_<item>.dd`). A scenario of the studio (`scenarios/JRC_*_v5.toml`) includes them after the
-   published files; the pre-run checks (studio C01-C10), the Sankey's balance and a comparison with the statistics
-   gate each step. *Why:* every number traceable to a source and a date, every step testable, and the published
+   release: `<dataset>.json`) and caches the raw answers under `data/raw/`. Builders turn the tables into the
+   model's input tables (`datapipe/build_<item>.py`: the CSV versions of the Veda workbooks, in the model's units and
+   names), xl2times turns those into DD files, and a scenario of the studio (`scenarios/JRC_*_v5.toml`) runs them; the
+   pre-run checks (studio C01-C10), the Sankey's balance and a comparison with the statistics gate each step. *Why:* every number traceable to a source and a date, every step testable, and the published
    model kept as the reference it is.
-2. **Overlays on the published DD files, not a rebuild from the Veda workbooks** (for phase 1-2; **[D2]**). The DD
-   files are the model as TIMES reads it (verified coefficient by coefficient against GAMS); an overlay changes the
-   values of chosen parameters and leaves the structure, so each update is small, reviewable and reversible, and
-   needs neither Veda (proprietary, Windows) nor a VedaTL parser. Its limit is structure: new technologies,
-   commodities or regions need set declarations (TOP, PRC, COM...) written in DD too — possible (the corrections
-   v2-v4 did it for parameters), heavier for large structural changes. The alternative, converting the 148 workbooks
-   to CSV and generating the DD files with an open VedaTL parser (`xl2times`, etsap-TIMES), would make the whole model
-   editable as text; whether xl2times reads this model is unknown and is a side track worth testing (section 6).
+2. **The model is rebuilt from its Veda workbooks, kept as text** (decided, **[D2]**). The 148 workbooks of
+   [EU_TIMES_Veda2.0](https://github.com/KanORS-E4SMA/EU_TIMES_Veda2.0) are converted to CSV (one file per table:
+   `scripts/xlsx2csv.py` gives one file per sheet; a VedaTL-aware split per tag `~FI_T`, `~TFM_INS`, `~UC_T`... is the
+   next step) and versioned in git; an open VedaTL parser, **xl2times** (etsap-TIMES), generates the DD and RUN files
+   from them; TIMES-OS runs them. The data pipeline then writes its values into those tables, not into DD files, so
+   that data and structure (new technologies, commodities, the 2019 base year) are edited the same way, as text.
+   *Gate before any data change* (phase 0): the regenerated model must be the published one — the same DD content
+   (`scripts/dd2parquet.py` on both, compared parameter by parameter) and the same objective with TIMES-OS. Where
+   xl2times does not read a feature of this model, either it is extended (an open project), or the feature is
+   written by our own converter for those tables; a one-off Veda import remains possible to cross-check.
+   *Why this route* (the user's choice over overlays): the base-year move to 2019 rebuilds the base-year templates
+   anyway, and a model kept as text tables is reviewable and diffable as a whole.
 3. **Snakemake for the data pipeline**, as in pypsa-wal: a DAG of fetch → build → write rules, partial reruns, the
    same tool the group already uses. The studio stays the tool for scenarios and runs; the pipeline's last rule
-   writes the overlay files a scenario includes.
+   writes the model's CSV tables, then xl2times the DD files a scenario of the studio runs.
 4. **Reuse pypsa-wal, do not depend on it.** Its data (3.1 GB, full Europe: Eurostat balances to 2024, JRC-IDEES
    2023, powerplantmatching 0.8.1, technology-data v0.14.0, ENSPRESO biomass, ERA5 cutouts 2010/2013, ENTSO-E/OPSD
    load, ERA5 HDD and runoff 1941-2023, CO2Stop, SciGRID gas, SFOE Swiss balances) is read from
@@ -76,8 +80,9 @@ definitions is the first work item (B1): without it neither a recalibration nor 
    MEUR2010...) and say so; the studio shows TWh (`studio/units.py`). **Currency**: the model is in EUR2010 (`EUR10`);
    every cost is converted with the Eurostat HICP/GDP deflator (`prc_hicp_aind` / `nama_10_gdp`), the deflator and
    base year stated in the builder.
-6. **Statistics win over projections for the past.** Periods up to the latest statistics (2016, 2020, and a new
-   2023/2024 milestone) are calibrated to Eurostat/JRC-IDEES; projections start after.
+6. **Statistics win over projections for the past.** The base year is 2019 (decided, **[D1]**: the last year
+   before COVID and the energy crisis, covered by JRC-IDEES 2023, by Eurostat for all countries but CH, and still by
+   Eurostat for the UK); 2020-2023/24 are calibration milestones from the statistics; projections start after.
 7. **Each item is updated, run, checked and compared before the next one** (a v5a, v5b... chain of scenarios in the
    studio), so that a change in results can be attributed.
 
@@ -92,7 +97,7 @@ checks found; *Update*: proposed source(s); *How*: automation route; *Effort*: S
 | # | Item | Now | Issues | Update | How | Effort | Prio |
 |---|---|---|---|---|---|---|---|
 | A1 | Regions | 31 active (EU-28 + CH, IS, NO), 6 Balkan inactive | UK out of the EU since 2020; Eurostat has no CH and stops UK in 2019 | keep the 31; UK from DESNZ (DUKES, ECUK), CH from SFOE (pypsa-wal rule), IS/NO from Eurostat | fetchers `ukgov.py`, `sfoe.py` | M | 1 |
-| A2 | Periods and base year | base 2010; 2012, 2016 calibration; BAU 9 periods, NZ 11 | the historic periods are projections today (see section 1) | **[D1]**: keep 2010 and recalibrate 2016/2020 + add 2023 (phase 1), or move the base year to 2019 or 2023 (phase 3) | run file `MILESTONYR`, `G_DYEAR`; calibration bounds | S / L | 1 |
+| A2 | Periods and base year | base 2010; 2012, 2016 calibration; BAU 9 periods, NZ 11 | the historic periods are projections today (see section 1) | base year 2019 (decided **[D1]**); milestones e.g. 2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 (**[D10]**) | SysSettings (`TimePeriods`), base-year templates rebuilt (B1-B8) | L | 1 |
 | A3 | Timeslices | 12 (season × D/N/P; peak ≈ 1 % each) | too coarse for VRES integration (strategy later, as agreed) | keep for now; prepare the hourly data any future strategy needs (F1-F3) | — | — | (later) |
 | A4 | Discount rates | `sepdb-zietassumptions_drate.dd` (NCAP_DRATE, 101,658 records: technology-specific hurdle rates), G_DRATE 5 % | hurdle rates of 2016 | **[D7]** keep JRC's sector hurdle rates, or country WACC for power (EU country WACC dataset, Climatic Change 2021; AURES II; IRENA 2023; Steffen et al. 2025, Scientific Data), with the EU RS 2020 hurdle rates (its section 2.6.1) as the reference | builder from a small CSV | S | 3 |
 
@@ -100,7 +105,7 @@ checks found; *Update*: proposed source(s); *How*: automation route; *Effort*: S
 
 | # | Item | Now | Issues | Update | How | Effort | Prio |
 |---|---|---|---|---|---|---|---|
-| B1 | Energy balance mapping | `base.dd` (VDA_FLOP, ACT_BND, PRC_RESID of supply and sector "fuel tech" processes `*00`), `zatemp_calibration.dd` (COM_BNDPRD, FLO_BND, NCAP_AFA for 2012-2016) | forced production thrown away (C2); demand vs stock gaps (C6/C8); sector definitions not those of Eurostat | a mapping table Eurostat `nrg_bal` × `siec` → TIMES commodity × sector (and JRC-IDEES end uses below it), with bunkers, own use, blast furnaces, non-energy use explicit; then the calibration bounds of 2016, 2020 and 2023 regenerated from it | `datapipe/eurostat.py` (done) + `build_calibration.py`; pypsa-wal `build_eurostat_balances.py` | M | 1 |
+| B1 | Energy balance mapping | `base.dd` (VDA_FLOP, ACT_BND, PRC_RESID of supply and sector "fuel tech" processes `*00`), `zatemp_calibration.dd` (COM_BNDPRD, FLO_BND, NCAP_AFA for 2012-2016) | forced production thrown away (C2); demand vs stock gaps (C6/C8); sector definitions not those of Eurostat | a mapping table Eurostat `nrg_bal` × `siec` → TIMES commodity × sector (and JRC-IDEES end uses below it), with bunkers, own use, blast furnaces, non-energy use explicit; then the 2019 base year and the calibration milestones 2020-2023/24 built from it | `datapipe/eurostat.py` (done) + `build_calibration.py`; pypsa-wal `build_eurostat_balances.py` | M | 1 |
 | B2 | Transformation efficiencies and losses | `zusetrneff_from_eurostat.dd` (COM_IE, ACT_EFF of grids) | Eurostat 2010-2012 | regenerate from `nrg_bal_c` (losses, own use) for 2016-2024 | builder | S | 2 |
 | B3 | Power and CHP fleet | `base.dd` PRC_RESID, `power_from_jrc-idees-2015.dd` (NCAP_PASTI, CAP_BND, NCAP_AFA, ACT_EFF, NCAP_CHPR) | CHP vintages above 100 % (C4, still 9 in v4: checks C07) | JRC-IDEES 2023 power module (EU-27; units by vintage), powerplantmatching (all 31 countries, dates in/out, efficiencies; 0.9.1 of Oct 2026, pypsa-wal has 0.8.1), Eurostat `nrg_inf_epc` and `nrg_bal_peh` (2024) for totals, Ember (API, CC BY 4.0) and IRENA capacity statistics 2026 as cross-checks; JRC-PPDB-OPEN (2019) is stale | `build_powerplants.py` logic; vintage = DateIn | M | 1 |
 | B4 | Building stock | `newhouses_and_retrofits.dd` (COM_PROJ of floor area/dwellings, NCAP_PASTI, CAP_BND), `32_`, `31_` buildings | used at a fixed rate (NCAP_AF FX): demand cuts do nothing (v4, Iceland) | JRC-IDEES 2023 residential/tertiary (stock, floor area, useful energy by end use), EU Building Stock Observatory (2026 refresh), Hotmaps; FORECAST replaced by own projection or EU RS 2020 | fetcher `jrc_idees.py`; BSO bulk XLSX → CSV | M | 2 |
@@ -181,12 +186,10 @@ zero or explained).
 
 | Phase | Content | Done when |
 |---|---|---|
-| 0 | Pipeline skeleton: Snakemake, fetchers for Eurostat (done), JRC-IDEES 2023, SFOE, DESNZ, World Bank, pypsa-wal data reuse; provenance | `snakemake data` reproduces `data/sources/` from nothing |
-| 1 | Recalibration and policy: B1 mapping, calibration of 2016/2020 + a 2023 milestone, B3, B5, C1, C3, G1, G3, H2, H3, H5, H6 → scenarios `v5a`... | the model's 2016-2023 within a few % of the statistics by sector and fuel, checks clean, BAU and NZ solved |
-| 2 | Technologies and potentials: D1-D9, E1, E2, E5, B4, B6, B7, C2, H4, H7, G4 | each item's change run and explained |
-| 3 | Base year moved (if **[D1]** says so): new base-year templates from the statistics | base year 2019 or 2023 |
-| 4 | Time resolution and VRES integration (strategy to be decided, as agreed) | — |
-
+| 0 | (a) The workbooks as text: the 148 Veda workbooks to CSV in git, per VedaTL table; (b) xl2times regenerates the published DD files from them (or our converter for what it does not read); (c) pipeline skeleton: Snakemake, fetchers for Eurostat (done), JRC-IDEES 2023, SFOE, DESNZ, World Bank, pypsa-wal data reuse; provenance; (d) `datapipe/validate.py` (model vs statistics, B1 definitions) | the regenerated published BAU and NetZero give the same DD content and objective as today; `snakemake data` rebuilds `data/sources/` from nothing |
+| 1 | Base year 2019: the base-year templates (`VT_EUReg_*`) rebuilt from 2019 statistics — balances (B1, B2), power fleet (B3), buildings (B4, B5), industry (B6), transport (B7), supply (B8) — with milestones 2020-2023/24 calibrated; driver-based demands (C1-C3); prices (G1); 2030/2040/2050 policy (H2, H3, H5, H6) → scenarios `v5` BAU and NetZero | 2019-2023 within a few % of the statistics by sector, fuel and country; checks clean; BAU and NZ solved without dummies or penalties |
+| 2 | Technologies (D1-D9: technology-data + DEA), potentials (E1-E5), trade and grid (G3, G4), transport standards (H4), the other UCs (H7) | each item's change run and explained |
+| 3 | Time resolution and VRES integration (strategy to be decided, as agreed), from the hourly data prepared in F1-F3 | — |
 ## 5. Validation
 
 - Backcast: model 2016/2020/2023 vs Eurostat by sector × fuel × country (the table of section 1, automated:
@@ -197,25 +200,23 @@ zero or explained).
 
 ## 6. Side tracks
 
-- **xl2times on the Veda workbooks** (open VedaTL parser): if it reads JRC-EU-TIMES, the 148 workbooks could become
-  CSV in git and the DD files generated from them, making structural changes as easy as data changes (**[D2]**).
 - **TIMES_PyPSA** (`/sylvain/git/TIMES_PyPSA`): its `.vd` reader and annualisation could feed the validation; its
-  soft-link (TIMES demands into PyPSA) is one of the options for phase 4.
+  soft-link (TIMES demands into PyPSA) is one of the options for phase 3.
+- **A one-off Veda import** of the CSV-regenerated workbooks, if a Veda licence is at hand: a second check of phase 0.
+## 7. Decisions
 
-## 7. Decisions still open
-
-| # | Decision | Options | Recommendation |
+| # | Decision | Options | Status |
 |---|---|---|---|
-| D1 | Base year | keep 2010 and recalibrate 2016/2020/2023 / move to 2019 / move to 2023 | keep 2010 in phase 1, decide on a move once phase 1 shows how much the history explains |
-| D2 | Build route | overlays on the published DD / rebuild from the Veda workbooks with xl2times / both | overlays now, xl2times as a side track |
-| D3 | Demand projections | EU RS 2020 rescaled to 2023 / own driver-based projection / 2040 impact assessment scenarios | own driver-based (EUROPOP2023, GDP), with RS 2020 as a cross-check |
-| D4 | Technology data | PyPSA technology-data (+DEA) / JRC ETRI-CETO / keep JRC and update outliers | technology-data, shared with pypsa-wal |
-| D5 | Fuel prices | RS 2020 / IEA WEO (paid) / futures to 2030 then RS 2020 | futures + RS 2020, with a high-price variant |
-| D6 | Policy definitions | which instruments are in BAU (current policies) and in NZ: car standards as amended?, ETS2 from 2028?, Russian gas excluded? | BAU = laws in force at the cut-off date, NZ adds -90 % 2040 and net zero 2050 |
-| D7 | Discount rates | JRC hurdle rates / country WACC / one social rate | keep JRC's for phase 1 |
-| D8 | Weather years | one (2010, 2013 in pypsa-wal), several, or a long series (ERA5 1941-2023) for HDD/CDD and later VRES | 30 years for degree days (cheap); 2010 + 2013 for profiles until phase 4 |
-| D9 | UK and CH sources | DESNZ (DUKES, ECUK) and SFOE / keep the old data for them | DESNZ and SFOE |
-
+| D1 | Base year | keep 2010 and recalibrate / move to 2019 / move to 2023 | **decided: 2019** |
+| D2 | Build route | overlays on the published DD / rebuild from the Veda workbooks (xl2times) / both | **decided: rebuild from the workbooks** |
+| D3 | Demand projections | EU RS 2020 rescaled / own driver-based / 2040 impact assessment | **decided: own driver-based** (EUROPOP2023, GDP, elasticities; RS 2020 as a cross-check) |
+| D4 | Technology data | technology-data (+DEA) / DEA only / keep JRC and fix outliers | **decided: technology-data + DEA** |
+| D5 | Fuel prices | RS 2020 / IEA WEO (paid) / futures to 2030 then RS 2020 | open; recommended: futures + RS 2020, with a high-price variant |
+| D6 | Policy definitions | which instruments are in BAU (current policies) and in NZ: car standards as amended?, ETS2 from 2028?, Russian gas excluded? | open; recommended: BAU = laws in force at a cut-off date; NZ adds -90 % 2040 and net zero 2050 |
+| D7 | Discount rates | JRC hurdle rates / country WACC / one social rate | open; recommended: keep JRC's in phase 1 |
+| D8 | Weather years | one, several, or a long series (ERA5 1941-2023) | open; recommended: 30 years for degree days, 2010 + 2013 for profiles until phase 3 |
+| D9 | UK and CH sources | DESNZ and SFOE / keep the old data | open; recommended: DESNZ and SFOE (Eurostat covers the UK in 2019, the new base year) |
+| D10 | Milestone years | e.g. 2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 | open; to be set with D1 (more periods: longer solves) |
 ## 8. Sources and versions (checked 28 November 2026)
 
 | Source | Latest | Access | Licence | Already here |
