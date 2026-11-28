@@ -1,0 +1,121 @@
+From 2934a44cfc4340d4d382218772f27dc3af412e7a Mon Sep 17 00:00:00 2001
+From: Sylvain <squoilin@ulg.ac.be>
+Date: Sat, 28 Nov 2026 23:50:17 +0100
+Subject: [PATCH 10/11] Veda fidelity (8): PRC_AOFF/FOFF/NOFF written as sets
+ from attribute rows (END as PRC_NOFF from the year after to EOH), year ranges
+ written as BOH/EOH, FLO_CUM from BOH to EOH
+
+---
+ xl2times/config/veda-attr-defaults.json |  1 +
+ xl2times/datatypes.py                   | 19 +++++++++++++++-
+ xl2times/transforms.py                  | 30 ++++++++++++++++++++++---
+ 3 files changed, 46 insertions(+), 4 deletions(-)
+
+diff --git a/xl2times/config/veda-attr-defaults.json b/xl2times/config/veda-attr-defaults.json
+index 2a05d8c..14f1a69 100644
+--- a/xl2times/config/veda-attr-defaults.json
++++ b/xl2times/config/veda-attr-defaults.json
+@@ -624,6 +624,7 @@
+   },
+   "FLO_CUM": {
+     "defaults": {
++      "year2": "EOH",
+       "limtype": "UP"
+     }
+   },
+diff --git a/xl2times/datatypes.py b/xl2times/datatypes.py
+index 6d0b587..0c4c96b 100644
+--- a/xl2times/datatypes.py
++++ b/xl2times/datatypes.py
+@@ -327,6 +327,10 @@ class TimesModel:
+         return veda_cgs
+ 
+ 
++# multi-dimensional sets that the workbooks give as attributes (rows of FI_T or TFM tables)
++ATTRIBUTE_SETS = {"PRC_AOFF", "PRC_FOFF", "PRC_NOFF"}
++
++
+ class Config:
+     """Encapsulates all configuration options for a run of the tool, including the
+     mapping betwen excel tables and output tables, categories of tables, etc.
+@@ -450,7 +454,7 @@ class Config:
+         attributes = {
+             item["name"].upper()
+             for item in table_info
+-            if item["gams-cat"] == "parameter"
++            if item["gams-cat"] == "parameter" or item["name"] in ATTRIBUTE_SETS
+         }
+ 
+         # Determine the attributes by type
+@@ -515,6 +519,19 @@ class Config:
+             if x["gams-cat"] == "parameter"
+             and "type" not in x  # TODO Generalise derived parameters?
+         ]
++        # Sets given as attributes in the workbooks (PRC_FOFF, END as PRC_NOFF...): written as sets
++        param_mappings += [
++            TimesXlMap(
++                times_name=x["name"],
++                times_cols=x["indexes"],
++                xl_name="Attributes",
++                xl_cols=x["mapping"],
++                col_map=dict(zip(x["indexes"], x["mapping"])),
++                filter_rows={"attribute": x["name"]},
++            )
++            for x in table_info
++            if x["name"] in ATTRIBUTE_SETS
++        ]
+ 
+         return dd_table_order, attributes, attr_by_type, attr_by_index, param_mappings
+ 
+diff --git a/xl2times/transforms.py b/xl2times/transforms.py
+index b384415..1aa42f9 100644
+--- a/xl2times/transforms.py
++++ b/xl2times/transforms.py
+@@ -19,7 +19,14 @@ from pandas.core.frame import DataFrame
+ from tqdm import tqdm
+ 
+ from . import utils
+-from .datatypes import Config, DataModule, EmbeddedXlTable, Tag, TimesModel
++from .datatypes import (
++    ATTRIBUTE_SETS,
++    Config,
++    DataModule,
++    EmbeddedXlTable,
++    Tag,
++    TimesModel,
++)
+ from .utils import max_workers
+ 
+ csets_ordered_for_pcg = ["DEM", "MAT", "NRG", "ENV", "FIN"]
+@@ -4050,9 +4057,26 @@ def apply_final_fixup(
+         _populate_defaults(Tag.fi_t, df, col, config, "original_attr")
+     _populate_calculated_defaults(df, model)
+ 
+-    # Veda's CUM with no first year given (here the default start year) runs from BOH to EOH
++    # Veda's END (last year of new capacity) is PRC_NOFF from the year after to EOH
++    i = df["original_attr"].astype(str).str.upper() == "END"
++    if i.any():
++        df.loc[i, "year"] = pd.to_numeric(df.loc[i, "value"], errors="coerce") + 1
++        df.loc[i, "year2"] = 9999
++        df = df[~(i & df["year"].isna())]
++    # Sets given as attributes: a zero value turns the record off
++    off = df["attribute"].isin(ATTRIBUTE_SETS) & (pd.to_numeric(df["value"], errors="coerce") == 0)
++    df = df[~off]
++    # A year range "BOH-EOH" (kept as 0-9999 so far) is written with TIMES's labels BOH and EOH
++    ranged = df["year2"].notna()
++    if ranged.any():
++        df["year"] = df["year"].astype(object)
++        df["year2"] = df["year2"].astype(object)
++        df.loc[ranged & (pd.to_numeric(df["year"], errors="coerce") == 0), "year"] = "BOH"
++        df.loc[pd.to_numeric(df["year2"], errors="coerce") == 9999, "year2"] = "EOH"
++
++    # Veda's cumulative bounds with no first year given (here the default start year) run from BOH to EOH
+     i = (
+-        (df["original_attr"].astype(str).str.upper() == "CUM")
++        df["original_attr"].astype(str).str.upper().isin({"CUM", "ACT_CUM", "FLO_CUM"})
+         & (df["year2"] == "EOH")
+         & (pd.to_numeric(df["year"], errors="coerce") == model.start_year)
+     )
+-- 
+2.43.0
+

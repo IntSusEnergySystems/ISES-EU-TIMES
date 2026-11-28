@@ -51,6 +51,11 @@ in git; its changes in `scripts/patches/xl2times/`, applied with `git am`) repro
 | In base-year templates, a row's flows are in the topology of the regions where the row has a value (a row with no value anywhere declares them everywhere) | industry processes had every fuel of every country as an input |
 | No base-year process in a region where its EFF is 0 | electricity autoproducers exist only where they produce |
 | ACT_EFF 0 on auxiliary flows (Comm-IN-A); no VDA_FLOP of 1 on the primary output; EFFX as FLO_FUNCX; CUM from BOH; end-of-life zero of a zero stock; group defaults of FLO_SHAR, FLO_BND, NCAP_AFAC/AFCS | ambient heat outside heat pumps' efficiency; the rest as written by Veda |
+| Default timeslice levels: CHP DAYNITE, heat plants SEASON (xl2times knew only ELE) | 868 CHP and 837 heat plants (full model) ran on annual averages |
+| A process whose ACTFLO is given on a default group (CommName DEMO) has that group as PCG | the base-year road vehicles' occupancy was ignored (717 processes) |
+| An IRE process in no trade link is an import from IMPEXP (or an export); dummy imports for every declared NRG/MAT commodity; UC slack commodities declared in every region | ambient and ground heat for heat pumps (MINRENAHT, MINRENGHT) had no supply |
+| Sets given as attributes are written (PRC_FOFF; END as PRC_NOFF from the year after to EOH); year ranges keep the labels BOH and EOH (year 0 would be an interpolation option); FLO_CUM from BOH to EOH | new nuclear units closed after their END year; the gas-network dummy imports off; no shale gas (FLO_CUM 0) |
+| Wildcards on outputs see emission outputs, including those inserted by an earlier scenario (Scen_EmisCO2 → ZIETASSUMPTIONS: START 2030 for `*SCO2N` producers) | CCS plants from 2030, not 2025 |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
 timeslice file), so `newhouses_and_retrofits` was missing.
@@ -68,7 +73,11 @@ Two regions (AT, BE), JRC_BAU, after each step: values the same as published, of
 | effective commodity in updates, Val_Cond, AllRegions override | 94.0 % | 96.0 % |
 | topology from INPUT/OUTPUT rows | 96.5 % | 99.3 % |
 | Year2 kept, Attrib_Cond | 98.4 % | 99.3 % |
-| auxiliary ACT_EFF, conditional inserts, EFFX, CUM, blank cells, FLO_SHAR/FLO_BND groups, regional topology | **99.4 %** | **99.3 %** |
+| auxiliary ACT_EFF, conditional inserts, EFFX, CUM, blank cells, FLO_SHAR/FLO_BND groups, regional topology | 99.4 % | 99.3 % |
+| timeslice levels, PCG of vehicles, IRE imports, OFF sets, FLO_CUM, emission outputs in wildcards | **99.5 %** | **99.4 %** |
+
+The full model (31 regions, BAU) before the last two rows: 99.5 % of 1,526,163 parameter values, 99.2 % of 772,828
+set records; the two-region test does not show trade between other regions, nor sets declared only elsewhere.
 
 JRC_NetZero, the same chain (`regenerate.sh JRC_NetZero`): 99.4 % of its 100,599 published values (AT, BE), with
 the same differences as BAU plus 8 UC_ACT terms; its `roadtransport_life_shaping.dd` has no workbook but is empty.
@@ -79,19 +88,20 @@ What still differs (BAU, AT, BE; 99,399 published values):
 |---|--:|---|---|
 | UC_IRE | 400 | trade links to regions outside the two-region test, and dummy-import terms of a few UCs | no (test artefact) |
 | FLO_EMIS | 385 extra, 18 missing | ENV_ACT = 0 written by xl2times, not by Veda | no (zeros) |
-| NCAP_START | 52 | CCS and some hydrogen processes start 2025/2100 instead of 2030; not traced yet | a little (CCS from 2030) |
+| NCAP_START, NCAP_DRATE | 10, 6 | a few processes of scenario-inserted data not traced yet | a little |
 | FLO_BND | 36 extra | bounds on flows not in the topology (commercial retrofits) | no (TIMES ignores them) |
 | VDA_FLOP | 29 extra | zero flows of a supply process | no |
 | PRC_RESID | 25 extra | end-of-life zeros | no |
-| ACT_BND, UC_COMPRD, RCAP_BND, NCAP_DRATE, CAP_BND | 10-20 each | not traced yet | to check |
+| ACT_BND, UC_COMPRD, RCAP_BND, CAP_BND | 10-20 each | coke-oven bounds FX vs UP, a few industry UC coefficients 0, retirement years of a few power plants, trade-line bounds 0: not traced yet | to check |
 | Sets: TOP, COM_GMAP | 233, 227 extra | emission outputs whose factor is 0 (ENV_ACT = 0: Veda writes neither), and fuels of base-year rows whose values are all in regions left out of the two-region test | no |
 
 ## 4. The full model
 
-The 31 regions need ~30 GB of memory: nic5's hmem partition (`tmp/run_bau_full.sbatch`, also kept at
+The 31 regions need ~75 GB of memory and 35 minutes with the patches (30 GB before: the update queries copy the
+data table per module; worth optimising): nic5's hmem partition (`tmp/run_bau_full.sbatch`, also kept at
 `nic5:/scratch/ulg/thermlab/squoilin/TIMES/xl2times-runs/`): the fork is copied there (`rsync --exclude .git`), the
 workbook list (`case_files.py`) too, and the job writes `xl2times-runs/bau_full/`. The run folder is built locally with
-`run_folder.py` (`tmp/xl2times/case_bau_full`) and solved with the studio: `./studio.sh run JRC_BAU_regen --on nic6`
+`run_folder.py` (`tmp/regen/JRC_BAU/case`, the layout of `regenerate.sh`) and solved with the studio: `./studio.sh run JRC_BAU_regen --on nic6`
 (`scenarios/JRC_BAU_regen.toml`: the published objective as reference).
 
 ## 5. The pipeline skeleton

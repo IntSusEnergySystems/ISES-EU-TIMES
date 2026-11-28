@@ -1,8 +1,8 @@
 From 2c4c38b0fdc8d5ce0dc241be32e8afc39703c38a Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 21:34:46 +0100
-Subject: [PATCH 5/7] Veda fidelity (3): Val_Cond comparisons (=, <, >, <=, >=,
- <>) and Attrib_Cond+Val_Cond inserts, conditional inserts on any year,
+Subject: [PATCH 05/11] Veda fidelity (3): Val_Cond comparisons (=, <, >, <=,
+ >=, <>) and Attrib_Cond+Val_Cond inserts, conditional inserts on any year,
  ACT_EFF 0 on auxiliary flows, EFFX/NCAP_EFFX as FLO_FUNCX, CUM from BOH,
  whitespace-only cells empty, FLO_SHAR group default, debug log of update
  queries (XL2TIMES_DEBUG_ATTR)
