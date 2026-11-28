@@ -652,8 +652,8 @@ published BAU, `_ucfix` and the last version, v4:
 | JRC_BAU | `JRC_BAU-20261128-133716` | 47,007,790.077354 | nic6 `runs/JRC_BAU` | 0 (SAME) |
 | JRC_BAU_ucfix | `JRC_BAU_ucfix-20261128-134735` | 76,177,387.317237 | nic6 `runs/JRC_BAU_ucfix` | 0 (SAME) |
 | JRC_BAU_v4 | `JRC_BAU_v4-20261128-134748` | 70,645,076.601465 | nic6 `runs_v4d/JRC_BAU_v4` | 0 (SAME) |
-| JRC_NetZero_v4 | `JRC_NetZero_v4-20261128-134810` | (running) | nic6 `runs_v4e/JRC_NetZero_v4` | |
+| JRC_NetZero_v4 | `JRC_NetZero_v4-20261128-134810` | 75,549,236.051645 | nic6 `runs_v4e/JRC_NetZero_v4` | 0 (SAME; "sub-optimal termination" at iteration 835, as the reference) |
 
-The same settings give the same objective to the last digit: the solver's path is deterministic for a given
-number of threads, so a scenario's TOML file is enough to reproduce its result. The published BAU's rerun was also
+The same settings give the same objective to the last digit, even for the NetZero barrier that stops short of
+optimality (same iteration, same point): the solver's path is deterministic for a given number of threads, so a scenario's TOML file is enough to reproduce its result. The published BAU's rerun was also
 fetched through the studio (`./studio.sh fetch JRC_BAU`, 34 s): its dashboard data are those of this run.
