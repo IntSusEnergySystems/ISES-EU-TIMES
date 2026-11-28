@@ -20,6 +20,11 @@ veda-model/*.xlsx                      the workbooks (KanORS-E4SMA/EU_TIMES_Veda
 scripts/dd2parquet.py + datapipe/veda/compare.py   the inputs, compared with the published DD files value by value
 ```
 
+The CSV copy is a faithful source: xl2times on the 154 workbooks rebuilt by `csv2xlsx.py` gives the same DD as on
+the original workbooks (AT, BE: every value equal to 9 significant digits; 28 of 161,000 differ beyond the 10th, from
+how Excel stored formula results), once `csv2xlsx.py` writes a text starting with "=" (Val_Cond `=2006`) as text
+rather than as a formula.
+
 `datapipe/veda/regenerate.sh <case> [AT,BE | all]` runs it all:
 
 ```bash

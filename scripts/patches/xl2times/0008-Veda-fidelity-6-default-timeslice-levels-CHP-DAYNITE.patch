@@ -1,7 +1,7 @@
 From bbf1a3729ae94866e4bd194aa90e0147ac8d973e Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 22:39:09 +0100
-Subject: [PATCH 08/11] Veda fidelity (6): default timeslice levels CHP DAYNITE
+Subject: [PATCH 08/12] Veda fidelity (6): default timeslice levels CHP DAYNITE
  and HPL SEASON (as ELE); a process whose ACTFLO is on a default group (DEMO)
  has that group as PCG
 

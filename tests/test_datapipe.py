@@ -1,8 +1,11 @@
 """The data pipeline's own logic (no network, no xl2times run)."""
+import json
+
+import openpyxl
 import pandas as pd
 
 from datapipe import validate
-from datapipe.veda import case_files
+from datapipe.veda import case_files, csv2xlsx
 
 
 def test_case_files_maps_dd_names_to_workbooks(tmp_path):
@@ -33,3 +36,14 @@ def test_validate_summary_sums_countries_by_sector_and_year():
     assert "| All | 50 / 51 |" in text
     assert "| Transport | – |" in text
     assert "2 countries in both" in text
+
+
+def test_csv2xlsx_keeps_text_starting_with_equals(tmp_path):
+    src = tmp_path / "Book"
+    src.mkdir()
+    (src / "S.csv").write_text(",Attribute,Val_Cond,AllRegions\n,START,=2006,2011\n,EFF,,0.35\n")
+    (src / "_workbook.json").write_text(json.dumps({"file": "Book.xlsx", "sheets": [{"title": "S", "csv": "S.csv"}]}))
+    out = csv2xlsx.build(src, tmp_path / "out")
+    rows = list(openpyxl.load_workbook(out, read_only=True)["S"].iter_rows(values_only=True))
+    assert rows[1][1:4] == ("START", "=2006", 2011)      # a Val_Cond, not a formula
+    assert rows[2][3] == 0.35 and rows[2][2] is None
