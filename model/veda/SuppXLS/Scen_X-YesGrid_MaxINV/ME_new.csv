@@ -1,0 +1,44 @@
+ENTSO-E System Adequacy Forecast 2014 - 2025 ( Database: 20.05.2014 ),,,,,,,,,,
+,,,,,,,,,,
+Country:,MONTENEGRO,,,,,,,,,
+National Representativeness Index (%):,,,,,,,,,,
+Generation Scenario:,Conservative Scenario A,,,,,,,,,
+insert datetime:, 30.01.2014 12:23:00,,,,,,,,,
+update datetime:, 10.02.2014 10:56:00,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+This data may not be used without mentioning the source: 'Data provided by ENTSO-E',,,,,,,,,,
+,,,,,,,,,,
+,2014,,2015,,2016,,2020,,2025,
+National Power Data,January 19:00 pm,July 11:00 am,January 19:00 pm ,July 11:00 am ,January 19:00 pm  ,July 11:00 am  ,January 19:00 pm   ,July 11:00 am   ,January 19:00 pm    ,July 11:00 am    
+Nuclear Power,,,,,,,,,,
+Fossil Fuels,0.21,0.21,0.21,0.21,0.21,0.21,0.21,0.21,0.21,0.21
+Lignite,0.21,0.21,0.21,0.21,0.21,0.21,0.21,0.21,0.21,0.21
+Hard Coal,0,0,0,0,0,0,0,0,0,0
+Gas,0,0,0,0,0,0,0,0,0,0
+Oil,0,0,0,0,0,0,0,0,0,0
+Mixed Fuels,0,0,0,0,0,0,0,0,0,0
+Renewable Energy Sources (other than hydro),0,0,0.05,0.05,0.12,0.12,0.12,0.12,0.27,0.27
+Wind,0,0,0.05,0.05,0.12,0.12,0.12,0.12,0.27,0.27
+of which onshore,0,0,0.05,0.05,0.12,0.12,0.12,0.12,0.27,0.27
+of which offshore,0,0,0,0,0,0,0,0,0,0
+Solar,0,0,0,0,0,0,0,0,0,0
+Biomass,0,0,0,0,0,0,0,0,0,0
+Hydro power (total),0.65,0.65,0.65,0.65,0.71,0.71,0.73,0.73,0.73,0.73
+of which renewable hydro generation,0,0,0,0,0,0,0,0,0,0
+Not Clearly Identifiable Energy Sources,,,,,,,,,,
+Net generating Capacity,0.86,0.86,0.91,0.91,1.04,1.04,1.06,1.06,1.21,1.21
+Non-Usable Capacity,,,,,,,,,,
+Maintenance and Overhauls,,0.05,,0.05,,0.06,,0.1,,0.1
+Outages,,,,,,,,,,
+System Service Reserve,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.15,0.15
+Unavailable Capacity,0.1,0.15,0.1,0.15,0.1,0.16,0.1,0.2,0.15,0.25
+Reliable Available Capacity,0.76,0.71,0.81,0.76,0.94,0.88,0.96,0.86,1.06,0.96
+Load,0.5,0.4,0.5,0.4,0.55,0.48,0.8,0.5,0.85,0.55
+Load Management,,,,,,,,,,
+Remaining Capacity,0.26,0.31,0.31,0.36,0.39,0.4,0.16,0.36,0.21,0.41
+Spare Capacity,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.1,0.1
+Margin Against Seasonal Peak Load,0.05,0.1,0.05,0.1,0.05,0.1,0.18,0.15,0.05,0.1
+Adequacy Reference Margin,0.1,0.15,0.1,0.15,0.1,0.15,0.23,0.2,0.15,0.2
+Import Capacity,1.6,1.6,1.6,1.6,1.8,1.8,2.8,2.8,3.2,3.2
+Export Capacity,1.6,1.6,1.6,1.6,1.8,1.8,2.8,2.8,3.2,3.2

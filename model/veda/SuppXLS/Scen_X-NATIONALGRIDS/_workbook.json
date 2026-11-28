@@ -1,0 +1,41 @@
+{
+ "file": "Scen_X-NATIONALGRIDS.xlsx",
+ "sheets": [
+  {
+   "title": "Info",
+   "csv": "Info.csv"
+  },
+  {
+   "title": "National grid cost and loss",
+   "csv": "National_grid_cost_and_loss.csv"
+  },
+  {
+   "title": "Electricity Losses",
+   "csv": "Electricity_Losses.csv"
+  },
+  {
+   "title": "Sheet7",
+   "csv": "Sheet7.csv"
+  },
+  {
+   "title": "National Gas grid",
+   "csv": "National_Gas_grid.csv"
+  },
+  {
+   "title": "Sources",
+   "csv": "Sources.csv"
+  },
+  {
+   "title": "EC Clean energy package data",
+   "csv": "EC_Clean_energy_package_data.csv"
+  },
+  {
+   "title": "Price index",
+   "csv": "Price_index.csv"
+  },
+  {
+   "title": "Countries",
+   "csv": "Countries.csv"
+  }
+ ]
+}

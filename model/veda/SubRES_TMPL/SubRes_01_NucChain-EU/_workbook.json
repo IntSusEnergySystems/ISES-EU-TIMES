@@ -1,0 +1,21 @@
+{
+ "file": "SubRes_01_NucChain-EU.xlsx",
+ "sheets": [
+  {
+   "title": "SUP_NUC",
+   "csv": "SUP_NUC.csv"
+  },
+  {
+   "title": "NUC_Chain_EU",
+   "csv": "NUC_Chain_EU.csv"
+  },
+  {
+   "title": "NUC to EU",
+   "csv": "NUC_to_EU.csv"
+  },
+  {
+   "title": "Country Flow Chart",
+   "csv": "Country_Flow_Chart.csv"
+  }
+ ]
+}

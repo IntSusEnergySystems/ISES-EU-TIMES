@@ -1,0 +1,25 @@
+{
+ "file": "Scen_ForecastDelHEAT.xlsx",
+ "sheets": [
+  {
+   "title": "ForecastHeat",
+   "csv": "ForecastHeat.csv"
+  },
+  {
+   "title": "Countries",
+   "csv": "Countries.csv"
+  },
+  {
+   "title": "Residential heating baseline",
+   "csv": "Residential_heating_baseline.csv"
+  },
+  {
+   "title": "Residential heating Reduced",
+   "csv": "Residential_heating_Reduced.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  }
+ ]
+}

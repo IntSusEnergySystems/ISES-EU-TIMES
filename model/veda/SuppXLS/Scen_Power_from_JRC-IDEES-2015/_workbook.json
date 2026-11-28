@@ -1,0 +1,57 @@
+{
+ "file": "Scen_Power_from_JRC-IDEES-2015.xlsx",
+ "sheets": [
+  {
+   "title": "Description JRC-IDEES",
+   "csv": "Description_JRC-IDEES.csv"
+  },
+  {
+   "title": "MatchingDictionary",
+   "csv": "MatchingDictionary.csv"
+  },
+  {
+   "title": "CHP_PASTI",
+   "csv": "CHP_PASTI.csv"
+  },
+  {
+   "title": "CHP_CapBnd",
+   "csv": "CHP_CapBnd.csv"
+  },
+  {
+   "title": "ElcO_PASTI",
+   "csv": "ElcO_PASTI.csv"
+  },
+  {
+   "title": "ElcO_CapBnd",
+   "csv": "ElcO_CapBnd.csv"
+  },
+  {
+   "title": "CHP_VEDA",
+   "csv": "CHP_VEDA.csv"
+  },
+  {
+   "title": "ELE_VEDA",
+   "csv": "ELE_VEDA.csv"
+  },
+  {
+   "title": "Other charact",
+   "csv": "Other_charact.csv"
+  },
+  {
+   "title": "Retirements",
+   "csv": "Retirements.csv"
+  },
+  {
+   "title": "CH_IS_NO_VEDA",
+   "csv": "CH_IS_NO_VEDA.csv"
+  },
+  {
+   "title": "CH_IS_NO_ENTSOE",
+   "csv": "CH_IS_NO_ENTSOE.csv"
+  },
+  {
+   "title": "ENTSO-E Stat Factsheet 2018",
+   "csv": "ENTSO-E_Stat_Factsheet_2018.csv"
+  }
+ ]
+}

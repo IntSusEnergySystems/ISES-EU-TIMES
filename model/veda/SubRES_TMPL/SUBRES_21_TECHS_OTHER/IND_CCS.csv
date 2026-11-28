@@ -1,0 +1,12 @@
+,,,,,,,,
+,DeACTFI_Process,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage
+,PRE,INDUPSCO2Cap,CO2 capture from large industrial and upstream installations,ktpa,kt,,,
+,,,,,,,,
+,,,,,,,,
+,,,,DeACTFI_T,,,,
+,,TechName,Comm-OUT,Attribute,2020,,this process will be linked to the deserving emissions from IND and UPS via a UC in Base_Extra,
+,,INDUPSCO2Cap,SNKCO2N,INVCOST,0.25,,,
+,,,,FIXOM,0.0175,,,
+,,,,LIFE,25,,,
+,,,,START,2020,,,

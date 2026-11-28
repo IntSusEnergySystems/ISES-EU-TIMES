@@ -1,0 +1,8 @@
+,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,,~FI_T,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,,,TechName,Comm-IN,Comm-OUT,EFF
+,PRE,TRAELC00,Transport sector fuel tech - ELC,PJ,PJ-a,DAYNITE,,,,TRAELC00,"ELCHIGG,ELCMED,ELCLOW",TRAELC,1
+,,TRALPG00,Transport sector fuel tech - LPG,PJ,PJ-a,,,,,TRALPG00,OILLPG,TRALPG,1
+,,TRAGAS00,Transport sector fuel tech - GAS,PJ,PJ-a,,,,,TRAGAS00,GASNAT,TRAGAS,1
+,,TRAHFO00,Transport sector fuel tech - HFO,PJ,PJ-a,,,,,,GASP2G,,
+,,,,,,,,,,TRAHFO00,OILHFO,TRAHFO,1

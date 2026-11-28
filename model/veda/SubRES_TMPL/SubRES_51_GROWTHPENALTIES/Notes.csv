@@ -1,0 +1,20 @@
+,,,,
+Date,Sheet,Cell,Row,Comment
+2014-07-14T00:00:00,ELC,,"36, 78",Alessandro: added rows 36 and  78 for UCV1_ELEGAS-S
+2014-11-12T00:00:00,,,,"Alessandra: changed names of the sets to include *CHP*, which were left out. "
+2014-11-12T00:00:00,ELC,,37 79,AlessandrA: added rows 37 and  79 for UCV1_ELECHPCOA-S
+,,,,Deactivated/removed ELEGOL - set inexistent
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+NOTE!!,"When changing, need to reimport:",,,
+,,,Scen_BAU-General.xls,
+,,,Scen_UC-BuildRates.xls,

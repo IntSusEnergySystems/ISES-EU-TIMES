@@ -1,0 +1,13 @@
+{
+ "file": "Scen_ZUseTrnEff_From_Eurostat.xlsx",
+ "sheets": [
+  {
+   "title": "Sheet3",
+   "csv": "Sheet3.csv"
+  },
+  {
+   "title": "Sheet2",
+   "csv": "Sheet2.csv"
+  }
+ ]
+}

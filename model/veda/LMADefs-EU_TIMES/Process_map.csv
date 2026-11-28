@@ -1,0 +1,107 @@
+~process_map,,,,,,
+dimension,name,description,pset_set,pset_ci,pset_co,pset_pd
+tech,,N/A,*,,,
+tech,,Coal,E_COA,,,
+tech,,Coal CCS,E_COA-CCS,,,
+tech,,Gas,E_GAS,,,
+tech,,Gas CCS,E_GAS-CCS,,,
+tech,,Manufactured Gas,E_GAS-Syn,,,
+tech,,Oil,E_OIL,,,
+tech,,Oil CCS,E_OIL-CCS,,,
+tech,,Nuclear,E_NUC,,,
+tech,,Biogas and Waste,E_BGS,,,
+tech,,Biomass,E_BIO,,,
+tech,,Biomass CCS,E_BIO-CCS,,,
+tech,,Geothermal,E_GEO,,,
+tech,,H2 FC,E_H2FC,,,
+tech,,Hydro,E_HYD,,,
+tech,,Ocean,E_OCE,,,
+tech,,Solar,E_SOL,,,
+tech,,Wind Offshore,E_WIN-OF,,,
+tech,,Wind Onshore,E_WIN-ON,,,
+proctype,,Elec,ELE,,,
+proctype,,Chp,CHP,,,
+proctype,,Heat pl,HPL,,,
+proctype,,Storage,STG,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+DemSegment,*[_]car[_]*,Car,,,,car
+DemSegment,*[_]bus[_]*,Bus,,,,bus
+DemSegment,*[_]hdt[_]*,Hdt,,,,hdt
+DemSegment,*[_]lcv[_]*,LCV,,,,lcv
+DemSegment,*[_]mot[_]*,Moto,,,,mot
+DemSegment,*[_]mop[_]*,Moped,,,,mop
+Size,*[_]Exe*,Executive,,,,Exe
+Size,*[_]Lom*,Lo Medium,,,,Lom
+Size,*[_]Upm*,Up Medium,,,,Upm
+Size,*[_]Sma*,Small,,,,Sma
+Size,*Bus*[_]Coa*,Coach,,,,Coa
+Size,*Bus*[_]Urb*,Urban,,,,Urb
+TraTech,"*[_]Dis[_]*,*[_]Dis",Diesel,,,,Dis
+TraTech,"*[_]Gas[_]*,*[_]Gas",Gasoline,,,,Gas
+TraTech,"*[_]Eth[_]*,*[_]Eth",Ethanol,,,,Eth
+TraTech,"*[_]Cng[_]*,*[_]Cng",CNG,,,,Cng
+TraTech,"*[_]GH2[_]*,*[_]GH2",H2 gas,,,,GH2
+TraTech,"*[_]LH2[_]*,*[_]LH2",H2 liq,,,,LH2
+TraTech,"*[_]Elc[_]*,*[_]Elc",Electric,,,,Elc
+TraTech,"*[_]Lpg[_]*,*[_]Lpg",LPG,,,,Lpg
+TraTech,"*[_]PIH[_]*,*[_]PIH",Plug-in Hyb,,,,PIH
+TraTech,"*[_]Fle[_]*,*[_]Fle",Flex,,,,Fle
+TraTech,"*[_]Oth[_]*,*[_]Oth",Other,,,,Oth
+BldgType,R*,Mixed,,,,
+BldgType,NR*,Mixed,,,,
+BldgType,"*-DH[_]*,DET*",Detached,,,,DH
+BldgType,*-DH-70[_]*,Detached post 1970,,,,DH-70
+BldgType,"*-SD[_]*,SDE*",Semi-detached,,,,SD
+BldgType,"*-FL[_]*,FLT*",Flats,,,,FL
+BldgType,*-HO[_]*,Hospital,,,,HO
+BldgType,*-HR[_]*,Hotel-Restaurant,,,,HR
+BldgType,*-OF[_]*,Office,,,,OF
+BldgType,*-SL[_]*,Shopping Large,,,,SL
+BldgType,*-SR[_]*,Sports-Recreation,,,,SR
+BldgType,*-SS[_]*,Shopping Small,,,,SS
+Retrofit,*MG?,Windows,,,,MG?
+Retrofit,*MR?,Roof,,,,MR?
+Retrofit,*MW?,Wall,,,,MW?
+DemSegment,R*,Other uses Resid,,,,
+DemSegment,NR*,Other uses Comm,,,,
+DemSegment,*ES-CHP-*,Chp,,,,
+DemSegment,*-CK-*,Cooking,,,,CK
+DemSegment,*-SC-*,Space Cooling,,,,SC
+DemSegment,"*-SH-*,*-M??",Space Heating,,,,SH
+DemSegment,*-WH-*,Water Heating,,,,WH
+DemSegment,"IAM*,ICL*,ICH*,???IAM*,???ICL*,???ICH*",Chemicals,,,,
+DemSegment,"IIS*,???IIS*",Iron&Steel,,,,
+DemSegment,"IAL*,ICU*,INF*,???IAL*,???ICU*,???INF*",Non-Ferrous,,,,
+DemSegment,"ICM*,ILM*,IGF*,IGH*,INM*,???ICM*,???ILM*,???IGF*,???IGH*,???INM*",Non-Metal,,,,
+DemSegment,"IOI*,???IOI*",Other,,,,
+DemSegment,"NEU*,NEO*,???NEU*,???NEO*",Non-Energy,,,,
+DemSegment,"IPL*,IPH*,IPP*,???IPL*,???IPH*,???IPP*",Pulp&Paper,,,,
+DemSegment,"CHP*,EAUTO*",Autoproduction,,,,
+source/sink,SINKCB3,Coalbed meth,,,,
+source/sink,SINKAFE,Afforestation,,,,
+source/sink,SINKDGF,DOG offshore,,,,
+source/sink,SINKDGO,DOG onshore,,,,
+source/sink,SINKDOF,DOG offshore,,,,
+source/sink,SINKDOGF,DOG offshore,,,,
+source/sink,SINKDOGO,DOG onshore,,,,
+source/sink,SINKDSAOF,DSaline aq offshore,,,,
+source/sink,SINKDSAON,DSaline aq onshore,,,,
+source/sink,SINKEOR,EOR,,,,
+source/sink,SINKCCU,CCU,,,,
+source/sink,SINKCB1,Coalbed meth,,,,
+source/sink,SINKCB2,Coalbed meth,,,,
+source/sink,SINKDOO,DOG onshore,,,,
+source/sink,SNK_DAC*,DAC,,,,
+source/sink,STORAGE_ELCS,Power,,,,
+source/sink,STORAGE_INDS,Industry,,,,
+source/sink,STORAGE_SUPS,Energy,,,,
+source/sink,TB_SNKCO2N*,CO2 trade,,,,
+ELE/CHP,E*,ELE,,,,
+ELE/CHP,*CHP*,CHP,,,,
+ELE/CHP,PU*,CHP,,,,

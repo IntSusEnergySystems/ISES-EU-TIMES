@@ -1,0 +1,9 @@
+,,,,,,
+,,,,,,
+,~TFM_INS,,,,,
+,TimeSlice,Pset_PN,LimType,Attribute,Year,AllRegions
+,,EU*WOOCCS*,,NCAP_BND,,0.0002
+,,EU*WOOCCS*,,NCAP_BND,0,5
+,,,,,,
+,,,,,,
+,As power production from wood with CCS is very low in scenario Net-Zer0_Carbon we better remove it fully.,,,,,

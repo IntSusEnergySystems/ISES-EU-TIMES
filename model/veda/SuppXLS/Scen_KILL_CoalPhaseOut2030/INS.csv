@@ -1,0 +1,6 @@
+Trans - Insert,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,LimType,Attribute,Year,Attrib_Cond,Val_Cond,Pset_Set,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD,AllRegions,AL,AT,BA,BE,BG,CH,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,KS,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK
+,,CAP_BND,2030,,,,-HHTH*,,"ELCCOH,ELCCOL",,,,,,,0,,0,,0,,,,,0,,,0,0,,,0,,0,,0,,0,,,,0,0,,0,,,0,,0,0
+,,CAP_BND,2040,,,,-HHTH*,,"ELCCOH,ELCCOL",,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,CAP_BND,0,,,,-HHTH*,,"ELCCOH,ELCCOL",,,,,,,5,,5,,5,,,5,,5,,,5,5,,,5,,5,,5,,5,,,,5,5,,5,,,5,,5,5

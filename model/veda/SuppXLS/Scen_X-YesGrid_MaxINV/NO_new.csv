@@ -1,0 +1,44 @@
+ENTSO-E System Adequacy Forecast 2014 - 2025 ( Database: 20.05.2014 ),,,,,,,,,,
+,,,,,,,,,,
+Country:,NORWAY,,,,,,,,,
+National Representativeness Index (%):,,,,,,,,,,
+Generation Scenario:,Conservative Scenario A,,,,,,,,,
+insert datetime:, 07.01.2014 14:30:00,,,,,,,,,
+update datetime:, 03.03.2014 12:24:00,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+This data may not be used without mentioning the source: 'Data provided by ENTSO-E',,,,,,,,,,
+,,,,,,,,,,
+,2014,,2015,,2016,,2020,,2025,
+National Power Data,January 19:00 pm,July 11:00 am,January 19:00 pm ,July 11:00 am ,January 19:00 pm  ,July 11:00 am  ,January 19:00 pm   ,July 11:00 am   ,January 19:00 pm    ,July 11:00 am    
+Nuclear Power,0,0,,,,,,,,
+Fossil Fuels,1.15,1.15,1.2,1.2,1.2,1.2,1.3,1.3,1.3,1.3
+Lignite,0,0,0,0,0,0,0,0,0,0
+Hard Coal,0,0,0,0,0,0,0,0,0,0
+Gas,1.15,1.15,1.2,1.2,1.2,1.2,1.3,1.3,1.3,1.3
+Oil,0,0,0,0,0,0,0,0,0,0
+Mixed Fuels,0,0,0,0,0,0,0,0,0,0
+Renewable Energy Sources (other than hydro),0.74,0.74,1,1,1.2,1.2,1.5,1.5,1.7,1.7
+Wind,0.74,0.74,1,1,1.2,1.2,1.5,1.5,1.7,1.7
+of which onshore,0.74,0.74,1,1,1.2,1.2,1.5,1.5,1.7,1.7
+of which offshore,0,0,0,0,0,0,0,0,0,0
+Solar,0,0,0,0,0,0,0,0,0,0
+Biomass,0,0,0,0,0,0,0,0,0,0
+Hydro power (total),30.8,30.8,31.5,31.5,31.7,31.7,32.5,32.5,34,34
+of which renewable hydro generation,30,30,30.7,30.7,31,31,31.7,31.7,32.2,32.2
+Not Clearly Identifiable Energy Sources,0,0,,,,,,,,
+Net generating Capacity,32.69,32.69,33.7,33.7,34.1,34.1,35.3,35.3,37,37
+Non-Usable Capacity,4,1,4.5,1,4,2,5,1,5,1
+Maintenance and Overhauls,1,4,1,4,1,3,1,4.5,1,4
+Outages,,,0,0,,,,,,
+System Service Reserve,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2
+Unavailable Capacity,6.2,6.2,6.7,6.2,6.2,6.2,7.2,6.7,7.2,6.2
+Reliable Available Capacity,26.49,26.49,27,27.5,27.9,27.9,28.1,28.6,29.8,30.8
+Load,21.7,10.8,21.4,10.7,21.4,10.7,22,11.5,24,13
+Load Management,0,0,,,,,,,,
+Remaining Capacity,4.79,15.69,5.6,16.8,6.5,17.2,6.1,17.1,5.8,17.8
+Spare Capacity,0,0,,,,,,,,
+Margin Against Seasonal Peak Load,2.3,1.2,2.6,1.3,2.3,1.2,2,1,2,1
+Adequacy Reference Margin,2.3,1.2,2.6,1.3,2.3,1.2,2,1,2,1
+Import Capacity,4.8,4.8,5.5,5.5,5.5,5.5,8.3,8.3,8.3,8.3
+Export Capacity,4.3,4.3,5.5,5.5,5.5,5.5,8.3,8.3,8.3,8.3

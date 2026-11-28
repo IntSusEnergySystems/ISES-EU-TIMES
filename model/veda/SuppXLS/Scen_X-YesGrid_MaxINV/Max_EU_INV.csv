@@ -1,0 +1,6 @@
+,"~UC_SETS: R_S: AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,EL,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,UK,CH,IS,NO,HR",,,,,,,,,,,,,,,,,,,,
+,,,,,,,~UC_T,,,,,,,,,,,,,,
+,UC_N,UC_ATTR~LHS,UC_ATTR~RHS,PSet_CO,PSet_CI,Pset_PN,LimType,UC_NCAP~RHS~2005,UC_NCAP~LHS~2005,UC_RHSTS~2025,UC_RHSTS~2050,UC_RHSTS~0,UC_Desc,,,,,,,,
+,UC_Interconn_INV_EU,"NCAP,INVCOST",,,,"TB_ELCHIG*,GI*",UP,,1,2914.9120831256623,3886.54944416755,5,Max annualised EU investment in transmission interconnectors after 2025,,,,,,,,
+,,,,,,,,,,,,,,,,,,,UC_RHSTS~2025,UC_RHSTS~2050,UC_RHS~0
+,,,,,,,,,,,,,,,,,,,1800,2400,5

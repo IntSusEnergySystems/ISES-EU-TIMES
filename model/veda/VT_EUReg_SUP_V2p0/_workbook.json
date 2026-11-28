@@ -1,0 +1,49 @@
+{
+ "file": "VT_EUReg_SUP_V2p0.xlsx",
+ "sheets": [
+  {
+   "title": "ProcComm",
+   "csv": "ProcComm.csv"
+  },
+  {
+   "title": "Reserves",
+   "csv": "Reserves.csv"
+  },
+  {
+   "title": "Topology",
+   "csv": "Topology.csv"
+  },
+  {
+   "title": "VEDA Tables",
+   "csv": "VEDA_Tables.csv"
+  },
+  {
+   "title": "Ambient_Heat",
+   "csv": "Ambient_Heat.csv"
+  },
+  {
+   "title": "Copied Pivots",
+   "csv": "Copied_Pivots.csv"
+  },
+  {
+   "title": "Pivot",
+   "csv": "Pivot.csv"
+  },
+  {
+   "title": "Eurostat Dump",
+   "csv": "Eurostat_Dump.csv"
+  },
+  {
+   "title": "Flexible Refinery",
+   "csv": "Flexible_Refinery.csv"
+  },
+  {
+   "title": "Emi",
+   "csv": "Emi.csv"
+  },
+  {
+   "title": "Eurostat B_101008",
+   "csv": "Eurostat_B_101008.csv"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "SubRes_15_TECHS_HYDROGEN_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "AVA",
+   "csv": "AVA.csv"
+  },
+  {
+   "title": "UG Country List",
+   "csv": "UG_Country_List.csv"
+  }
+ ]
+}

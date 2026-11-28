@@ -1,0 +1,112 @@
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,DATA FROM THE OLD JET MODEL,,,,,
+,2010,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Assumptions based on the other tables (no electricity and heat production in sheet EUROSTAT_AutoP_ElcProd,,,,
+Eurostat code,Sector description,Unit,Year,Comm,Description,AT,BE,BG,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK,CH,IS,NO,AL,BA,KS
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDCOA,Hard Coal (IND),0.982,1.434,0,0,5.333,80.086,0.186,0,0,6.329,1.205,16.354,0,0,0,0,0.638,0,0,0,0,0,0,0,0,27.683,0,1.647,0.068,0,0.326,2.348,33.352,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDCOL,Lignite (IND),0,0,0,0,35.995,32.06,0,0,0,0,3.403,0,0.166,0,0.375,0,0,0,0,0,0,0.303,0,0,0,0,0,16.265,1.317,0.032,0.078,0.011,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDCOB,Brown Coal (IND),0,0,0,0,0.06,6.74,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.02,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDCOK,Coke (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDRFG,Refinary Gas (IND),0,0,0,0,0,0,1.612,0,0,0,0,0,0,0.048,0,0,28.562,0,0,0,0,0,0,9.898,0,0,0,0.867,0,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDLPG,Liquified Petroleum Gas (IND),0,0,0,0,0,0.184,0.046,0,0.138,0,0,0,0,0,0,0,0.92,0,0,0,0,0,0,0,0,0,0,0,0,0.138,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDLFO,Light Fuel Oil (IND),0.043,0.086,0,0,0,0.858,0.086,0,0,1.673,0.128,0.686,0,0.084,0,0,0.086,0,0,0,0,0,0,0.3,0.129,0,0.085,0.214,0,0.043,0,0.086,0.936,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDNAP,Naphtha (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.816,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDHFO,Heavy Fuel Oil (IND),0.28,0.96,0,0.4,1.6,3.601,0.76,0.15,0.28,17.28,1.32,14.12,0.08,0,0,0,85.49600000000001,0,0,0,0,0,0,0.16,0,0.4,10.4,1.8,4.52,2.2,0,0.04,5.24,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDNEU,Non Energy (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDGAS,Natural Gas (IND),20.09,11.253,0.96,0,20.725,149.094,6.632,0.606,6.833,184.633,13.321,34.231,2.312,1.408,10.724,0,172.022,1.004,1.157,0.437,0,0,0,75.488,32.576,2.765,43.795,5.32,4.788,0.439,0.631,1.52,153.731,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDCOG,Coke Oven Gas (IND),2.047,0.688,0,0,0.176,12.08,0,0,0,0.973,0.557,1.465,0,0,0,0,0,0,0,0,0,0,0,0.147,0,10.622,0,0,0,0.158,0,0.998,8.313,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDBFG,Blast Furnace Gas (IND),14.468,1.197,0,0,0.576,48.563,0,0,0,0,5.818,6.945,0,0,0,0,0,0,0,0,0,0,0,0.287,0,1.477,0,0.472,3.753,2.648,0,1.818,18.955,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDSOL,Solar (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDGEO,Geothermal (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDBIO,Biomass (IND),14.712,7.612,0.142,0.148,8.742,27.924,2.9529999999999994,0.14,0.286,31.372000000000003,36.148999999999994,30.114000000000004,0.126,0.706,0.413,0,7.143,0.186,0.275,0.218,0,0,0,12.747999999999998,1.271,13.075,10.266,0.407,0,47.013,0.845,7.323,83.927,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDMUN,Municipal Waste (IND),4.332,0,0,0,0.963,2.574,23.316,0,0,11.398,0.953,54.188,0,0,0,0,3.29,0,0,0,0,0,0.022,54.121,0,0.367,8.03,0,0,0,0,0.792,30.83,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDSLU,Industrial Waste-Sludge (IND),3.641,0,0,0,0.322,2.399,0,0,1.341,0,0.44,0,0,0.087,0,0,0.561,0,0,0,0,0,0,0,0.115,1.019,0.343,0,0,0.018,0.021,0.077,2.439,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDHYD,Hydro (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,INDWIN,Wind (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+,,,,,Total,60.595,23.230000000000004,1.1019999999999999,0.548,74.492,366.16299999999995,35.590999999999994,0.896,8.878,253.65800000000004,63.294,158.103,2.6839999999999997,2.333,11.512,0,301.534,1.19,1.432,0.655,0,0.303,0.022,153.14900000000003,34.091,57.40799999999999,72.91900000000001,26.992,15.466000000000001,52.689,1.901,15.013,337.723,,0,0,0,0,0
+B_101022,Transformation input in Autoproducer Conventional Power Stations,PJ,'2010,,Check,60.595,23.23,1.102,0.548,74.53,366.163,35.591,0.896,8.878,253.658,63.445,158.103,2.684,2.333,11.512,0,301.534,1.19,1.432,0.655,0,0.303,0.022,153.149,34.091,57.408,72.919,26.992,15.466,52.689,1.901,15.013,337.723,,0,0,0,0,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Eurostat code,Sector description,Unit,Year,Comm,Description,AT,BE,BG,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK,CH,IS,NO,AL,BA,KS
+B_101122,Transformation output - Autoproducer Conventional Thermal Power Stations,PJ,'2010,INDHTH,High Temperature Heat for IND,5.757,2.731,0.01,0,10.616,41.437215783141426,17.625,0.175,25.697635342185908,31.709800524723093,13.199,57.163,0,0.142,1.7484948910336513,0,109.898,0.5957,0.676,0.252,0,0.108,0,16.783,0,16.735,21.068,3.416,7.984,17.5,0.135,2.06,32.12736311722675,9.76,,,0,,0
+B_101122,Transformation output - Autoproducer Conventional Thermal Power Stations,PJ,'2010,INDELC,Electricity (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11.771999999999998,,,0,,0
+,,,,,,AT,BE,BG,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK,CH,,,AL,BA,KS
+nrg_105a,Total CHP,PJ,'2010,INDELC,Electricity (IND),17.42,15.952,0.821,0.238,28.141,112.255,8.197,0.32,8.971,104.598,32.76,19.001,1.609,1.498,7.009,0,78.228,1.087,0.673,0.234,0,0.007,0,78.275,0,28.372,25.085,7.045,0.562,23.731,1.03,6.703,91.534,10.975999999999999,,,0,,0
+nrg_105a,Total Elec Only (no Ren),PJ,'2010,INDELC,Electricity (IND),12.83,1.141,0,0.029,2.92,70.884,0.004,0.061,0,31.201,3.33,20.815,0,0.032,0,0,2.495,0,0,0.011,0,0,0,5.162,18.544,0,2.707,1.534,0.468,0,0.025,0.025,47.736,0.796,,,0,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,2010,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Sector description,Unit,Year,Comm,Description,AT,BE,BG,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK,CH,IS,NO,AL,BA,KS
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDCOA,Hard Coal (IND),0.982,1.434,0,0,5.333,15.478,0.186,0,0,1.77,1.18,13.91,0,0,0,0,0.638,0,0,0,0,0,0,0,0,27.683,0,1.647,0,0,0.326,2.348,5.445,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDCOL,Lignite (IND),0,0,0,0,28.355,6.012,0,0,0,0,3.393,0,0.166,0,0.375,0,0,0,0,0,0,0.303,0,0,0,0,0,15.255,0.278,0.032,0.078,0.011,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDCOB,Brown Coal (IND),0,0,0,0,0.06,4.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.78,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDCOK,Coke (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDRFG,Refinary Gas (IND),0,0,0,0,0,0,1.612,0,0,0,0,0,0,0.048,0,0,28.562,0,0,0,0,0,0,9.898,0,0,0,0.337,0,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDLPG,Liquified Petroleum Gas (IND),0,0,0,0,0,0.138,0.046,0,0.138,0,0,0,0,0,0,0,0.92,0,0,0,0,0,0,0,0,0,0,0,0,0.138,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDLFO,Light Fuel Oil (IND),0,0.086,0,0,0,0.386,0.086,0,0,1.673,0.043,0.043,0,0,0,0,0.043,0,0,0,0,0,0,0.3,0,0,0.043,0,0,0.043,0,0.043,0.936,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDNAP,Naphtha (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.816,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDHFO,Heavy Fuel Oil (IND),0.2,0.96,0,0.32,1.6,2.48,0.76,0.04,0.28,17.28,0.68,10.96,0.08,0,0,0,74.336,0,0,0,0,0,0,0.16,0,0.4,10.4,0.88,3.84,2.2,0,0.04,4.92,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDNEU,Non Energy (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDGAS,Natural Gas (IND),11.938,11.253,0.96,0,20.628,137.893,6.632,0.606,6.833,135.968,13.198,23.565,2.312,1.408,10.724,0,171.431,1.004,1.157,0.437,0,0,0,74.288,0,2.765,43.583,3.69,1.508,0.439,0.631,1.52,140.126,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDCOG,Coke Oven Gas (IND),0.244,0.688,0,0,0.176,0.652,0,0,0,0.973,0.036,0.304,0,0,0,0,0,0,0,0,0,0,0,0.147,0,10.622,0,0,0,0.158,0,0.998,1.929,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDBFG,Blast Furnace Gas (IND),0.966,1.197,0,0,0.576,3.598,0,0,0,0,0.304,1.62,0,0,0,0,0,0,0,0,0,0,0,0.287,0,1.477,0,0,3.753,2.648,0,1.818,1.977,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDSOL,Solar (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDGEO,Geothermal (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDBIO,Biomass (IND),10.931999999999999,6.906,0.142,0.148,8.423,20.486,2.937000000000001,0.14,0.286,13.746,33.028000000000006,9.555000000000003,0.126,0.673,0.413,0,2.6180000000000003,0.186,0.275,0.193,0,0,0,5.436,0,13.075,8.253,0.33,0,47.013,0.738,7.309000000000001,7.309,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDMUN,Municipal Waste (IND),0.114,0,0,0,0.49,1.932,23.316,0,0,0,0.852,24.612,0,0,0,0,2.316,0,0,0,0,0,0.022,42.576,0,0.367,0,0,0,0,0,0.792,6.717,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDSLU,Industrial Waste-Sludge (IND),1.809,0,0,0,0.322,1.963,0,0,1.341,0,0.345,0,0,0.087,0,0,0,0,0,0,0,0,0,0,0,1.019,0.042,0,0,0.018,0.021,0.077,1.398,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDHYD,Hydro (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,INDWIN,Wind (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101035,,,,,Total,27.185000000000002,22.524,1.1019999999999999,0.46799999999999997,65.96300000000001,195.51799999999997,35.575,0.786,8.878,171.41000000000003,53.059000000000005,84.569,2.6839999999999997,2.216,11.512,0,283.67999999999995,1.19,1.432,0.63,0,0.303,0.022,133.092,0,57.40799999999999,62.321,22.139,10.158999999999999,52.689,1.794,14.956000000000001,170.757,,0,0,0,0,0
+B_101035,Transformation input in Autoproducer CHP Plants,PJ,'2010,,Check,27.185,22.524,1.102,0.468,66.001,195.518,35.575,0.786,8.878,171.41,53.059,84.569,2.684,2.216,11.512,0,283.68,1.19,1.432,0.63,0,0.303,0.022,133.092,0,57.408,62.321,22.139,10.159,52.689,1.794,14.956,170.757,,0,0,0,0,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,2010,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Sector description,Unit,Year,Comm,Description,AT,BE,BG,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK,CH,IS,NO,AL,BA,KS
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDCOA,Hard Coal (IND),0,0,0,0,0,64.608,0,0,0,4.559,0.025,2.444,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.068,0,0,0,27.907,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDCOL,Lignite (IND),0,0,0,0,7.64,26.048,0,0,0,0,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.011,1.039,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDCOB,Brown Coal (IND),0,0,0,0,0,2.24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.24,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDCOK,Coke (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDRFG,Refinary Gas (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.53,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDLPG,Liquified Petroleum Gas (IND),0,0,0,0,0,0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDLFO,Light Fuel Oil (IND),0.043,0,0,0,0,0.472,0,0,0,0,0.086,0.644,0,0.084,0,0,0.043,0,0,0,0,0,0,0,0.129,0,0.043,0.214,0,0,0,0.043,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDNAP,Naphtha (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDHFO,Heavy Fuel Oil (IND),0.08,0,0,0.08,0,1.121,0,0.11,0,0,0.64,3.16,0,0,0,0,11.16,0,0,0,0,0,0,0,0,0,0,0.92,0.68,0,0,0,0.32,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDNEU,Non Energy (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDGAS,Natural Gas (IND),8.152,0,0,0,0.096,11.201,0,0,0,48.665,0.123,10.666,0,0,0,0,0.59,0,0,0,0,0,0,1.201,32.576,0,0.212,1.63,3.28,0,0,0,13.604,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDCOG,Coke Oven Gas (IND),1.803,0,0,0,0,11.428,0,0,0,0,0.521,1.161,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6.385,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDBFG,Blast Furnace Gas (IND),13.502,0,0,0,0,44.965,0,0,0,0,5.514,5.325,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.472,0,0,0,0,16.978,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDSOL,Solar (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDGEO,Geothermal (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDBIO,Biomass (IND),3.7800000000000002,0.706,0,0,0.31900000000000006,7.437,0.016,0,0,17.626,3.121,20.558999999999997,0,0.033,0,0,4.526,0,0,0.025,0,0,0,7.311999999999999,1.271,0,2.013,0.077,0,0,0.107,0.014,76.618,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDMUN,Municipal Waste (IND),4.218,0,0,0,0.473,0.642,0,0,0,11.398,0.101,29.576,0,0,0,0,0.974,0,0,0,0,0,0,11.545,0,0,8.03,0,0,0,0,0,24.113,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDSLU,Industrial Waste-Sludge (IND),1.832,0,0,0,0,0.436,0,0,0,0,0.095,0,0,0,0,0,0.561,0,0,0,0,0,0,0,0.115,0,0.301,0,0,0,0,0,1.041,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDHYD,Hydro (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,INDWIN,Wind (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+,,,,,Total,33.41,0.706,0,0.08,8.528,170.644,0.016,0.11,0,82.24799999999999,10.236000000000002,73.535,0,0.117,0,0,17.854,0,0,0.025,0,0,0,20.058,34.091,0,10.598999999999998,4.853999999999999,5.307,0,0.107,0.056999999999999995,166.966,,0,0,0,0,0
+B_101034,Transformation input in Autoproducer Electricity Plants,PJ,'2010,,Check,33.41,0.7059999999999995,0,0.08000000000000002,8.528999999999996,170.645,0.015999999999998238,0.10999999999999999,0,82.24799999999999,10.386000000000003,73.534,0,0.11699999999999999,0,0,17.853999999999985,0,0,0.025000000000000022,0,0,0,20.056999999999988,34.091,0,10.597999999999999,4.8530000000000015,5.306999999999999,0,0.10699999999999998,0.057000000000000384,166.966,,0,0,0,0,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,2010,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Sector description,Unit,Year,Comm,Description,AT,BE,BG,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK,CH,IS,NO,AL,BA,KS
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDCOA,Hard Coal (IND),0,0,0,0,0,0,0,0.027,0,0,0.075,0,0,0.069,0,0,0,0.07,0,0.131,0,0,0,0,0,8.264,0,0,0,0,0,0,12.547,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDCOL,Lignite (IND),0,0,0,0,0.279,0,0,0.139,0,0,0.183,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.011,0,0,3.858,0,0,0.011,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDCOB,Brown Coal (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.6,0,0,0,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDCOK,Coke (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.028,0,0,0,0,0,0.028,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDRFG,Refinary Gas (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.048,0,0,0,0,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDLPG,Liquified Petroleum Gas (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.093,0,0,0,0,0,0,0,0,0,0.096,0.237,0,0,0,0.23,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDLFO,Light Fuel Oil (IND),0,0,0,0,0,0,0,0,0,0,0.043,0,0,0,0,0,0,0,0,0,0,0.043,0,0,0,0.129,0,0.257,0.787,0,0,0,0.213,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDNAP,Naphtha (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDHFO,Heavy Fuel Oil (IND),0.08,0,0.04,0,0.08,0,0.08,0.226,0,0,0.198,0,0,0.04,0,0,0,0,0,0,0,0.92,0,0,0,0.16,0,0,1.695,0,0,0,2.08,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDNEU,Non Energy (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDGAS,Natural Gas (IND),0.526,0,0.09,0,2.907,0,0.292,1.437,0,0,0.343,0,0,1.741,0,0,0,0.57,0,1.042,0,0.016,0,5.689,0,1.896,0,5.374,2.01,0,0.001,1.488,76.811,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDCOG,Coke Oven Gas (IND),0,0,0,0,0,0,0,0,0,0,0.241,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.98,0,0,0,0,0,0,1.355,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDBFG,Blast Furnace Gas (IND),0,0,0,0,0,0,0,0,0,0,0.955,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.27,0,0,0,0.016,0.645,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDSOL,Solar (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDGEO,Geothermal (IND),0.121,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0,0,0.114,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDBIO,Biomass (IND),0.077,0,0.025,0,0.06299999999999994,0,0.8220000000000001,0.551,0,0,0.8920000000000001,0,0,0.004,0,0,0,0.785,0,1.834,0,0,0,0,0,0.44,0,0.924,0,0,0,0.186,0.06500000000000017,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDMUN,Municipal Waste (IND),0,0,0,0,1.046,0,2.876,0,0,0,0.722,17.452,0,0,0,0.036,0,0,0,0,0,0,0,10.422,0,0,0,0,0,0,0,0.13,1.549,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDSLU,Industrial Waste-Sludge (IND),0,0,0,0,0.63,0,0,0,0,0,0.637,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.095,0,0.012,0,0,0,0.064,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDHYD,Hydro (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,INDWIN,Wind (IND),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,
+B_101039,,,,,Total,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+B_101039,Transformation input in Autoproducer Heat Plants,PJ,'2010,,Check,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

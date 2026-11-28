@@ -1,0 +1,49 @@
+{
+ "file": "Scen_FuelPrices-DELIV.xlsx",
+ "sheets": [
+  {
+   "title": "notes",
+   "csv": "notes.csv"
+  },
+  {
+   "title": "common data",
+   "csv": "common_data.csv"
+  },
+  {
+   "title": "Import price 2000",
+   "csv": "Import_price_2000.csv"
+  },
+  {
+   "title": "IEA nat prices",
+   "csv": "IEA_nat_prices.csv"
+  },
+  {
+   "title": "IEAtax",
+   "csv": "IEAtax.csv"
+  },
+  {
+   "title": "IEAtaxesBE",
+   "csv": "IEAtaxesBE.csv"
+  },
+  {
+   "title": "IEAdelivcost",
+   "csv": "IEAdelivcost.csv"
+  },
+  {
+   "title": "Computation assumptions",
+   "csv": "Computation_assumptions.csv"
+  },
+  {
+   "title": "VEDASUBSIDY",
+   "csv": "VEDASUBSIDY.csv"
+  },
+  {
+   "title": "VEDADELIVCHPOTH",
+   "csv": "VEDADELIVCHPOTH.csv"
+  },
+  {
+   "title": "VEDAdelivcost",
+   "csv": "VEDAdelivcost.csv"
+  }
+ ]
+}

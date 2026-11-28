@@ -1,0 +1,11 @@
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,TimeSlice,Curr,LimType,Attribute,Year,Pset_PN,AllRegions,AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,EL,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,UK
+,ANNUAL,,UP,ACT_BND,2015,IMPBIOWOO,0,0,9,0,0,0,0,30,0,0,0,0,0,0,1,30,0,0,0,0,3,0,0,0,0,1,0,4,73
+,ANNUAL,,UP,ACT_BND,2020,IMPBIOWOO,0,0,10,0,0,0,0,32,0,0,0,0,0,0,1,32,0,0,0,0,3,0,0,0,0,1,0,4,76
+,ANNUAL,,UP,ACT_BND,2025,IMPBIOWOO,0,0,11,0,0,0,0,34,0,0,0,0,0,0,1,34,0,0,0,0,4,0,0,0,0,1,0,4,79
+,ANNUAL,,UP,ACT_BND,2030,IMPBIOWOO,0,0,12,0,0,0,0,36,0,0,0,0,1,0,1,36,0,0,0,0,4,0,0,0,0,1,0,4,83
+,ANNUAL,,UP,ACT_BND,0,IMPBIOWOO,15,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Data taken from ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Pellets_BAU..xlsx,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,4 @@
+Trans - Insert,,,,,,,
+,~TFM_INS,,,,,,
+,TimeSlice,LimType,Attribute,Year,Pset_Set,Pset_PN,AllRegions
+,,,START,,,"SGASDST*,SCOADST*,SCOAH2*,SGASH2*,SGASSH2",2100

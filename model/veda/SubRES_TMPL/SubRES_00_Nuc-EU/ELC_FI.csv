@@ -1,0 +1,33 @@
+,NUCLEAR POWER PLANTS IN FINLAND,,,FI,last update: 15 july 2013,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,Net capacity (latest),Gross capacity (latest),,Load factor      in 2005,Load factor in 2010,,,,,,,,Provisional phase out year,,,,,,Reactor type,Model,Name,Tech lifetime,Start,Tech phase out,Burnup,Gross elec output 2010,Thermo-el eff,Gross thermal output 2010,Uranium input,Input nat.,output / input,output / input
+,,,,~FI_T: Stock~EUR09,,,,,,,,,,,,,,,,,,,,,,,,,MW_thd/MTHM,GWh_el,%,GWh_th,MTU/year,tU/year,GWh_el/tU,PJ/tU
+,TechName,Comm-IN,Comm-OUT,Year,*,*,AFA,AFA~2005,AFA~2010,NCAP_PASTI,CAP_BND~UP,NCAP_BND~FX,START,END,VAROM,INVCOST,*,Life,EFF,Peak,Cap2Act,,,,,,,,,,,,,,,
+,,*Comment row,,,GW,GW,,,,GW,GW,GW,,Euro/kW,Euro/GJ,Euro/kW,,Years,%,,PJ/GW,,,,,,,,,,,,,,,
+,ENFI_LOVIISA-1_00,ELCNUC,ELCHIG,1977,0.496,0.52,0.877,0.9503,0.9253,0.496,,,,,,,2027,50,1.17504,1,31.536,,PWR  ,VVER V-213,LOVIISA-1,30,1977-02-08T00:00:00,2007-02-08T00:00:00,40000,4214.92656,0.34,12396.84282352941,12.913377941176469,103.30702352941175,326.40000000000003,1.17504
+,ENFI_LOVIISA-2_00,ELCNUC,ELCHIG,1980,0.496,0.52,0.898,0.9534999999999999,0.8864,0.496,,,,,,,2030,50,1.17504,1,31.536,,PWR  ,VVER V-213,LOVIISA-2,30,1980-11-04T00:00:00,2010-11-04T00:00:00,40000,4037.72928,0.34,11875.674352941176,12.370494117647057,98.96395294117646,326.40000000000003,1.17504
+,ENFI_OLKILUOTO-1_00,ELCNUC,ELCHIG,1978,0.88,0.91,0.93,0.9813,0.9154000000000001,0.88,,,,,,,2038,60,1.1636351999999996,1,31.536,,BWR  ,BWR 2500,OLKILUOTO-1,30,1978-09-02T00:00:00,2008-09-02T00:00:00,37000,7297.202640000001,0.364,20047.260000000006,22.575743243243252,180.60594594594602,323.2319999999999,1.1636351999999996
+,ENFI_OLKILUOTO-2_00,ELCNUC,ELCHIG,1980,0.88,0.91,0.9420000000000001,0.9396,0.9514,0.88,,,,,,,2040,60,1.1380608,1,31.536,,BWR  ,BWR 2500,OLKILUOTO-2,30,1980-02-18T00:00:00,2010-02-18T00:00:00,37000,7584.180240000001,0.356,21303.877078651687,23.990852566049195,191.92682052839356,316.12800000000004,1.1380608
+,ENFI_OLKILUOTO-3,ELCNUC,ELCHIG,2013,1.6,1.72,0.92,0.92,,,,1.6,2013,2013,,,2073,60,1.8532799999999996,1,31.536,,PWR  ,EPR,OLKILUOTO-3,60,2013-08-01T00:00:00,2073-08-01T00:00:00,,0,0.4,0,#DIV/0!,#DIV/0!,#DIV/0!,#DIV/0!
+,ENFI_OLKILUOTO-4,ELCNUC,ELCHIG,2020,1.6,,0.92,0.92,,,1.5,,2020,,,,2080,60,1.8532799999999996,1,31.536,,?,?,OLKILUOTO-4,60,2020-01-01T00:00:00,2080-01-01T00:00:00,,,,,,,,
+,ENFI_PYHA-YOKI,ELCNUC,ELCHIG,2020,,,0.92,0.92,,,1.5,,2020,,,,2080,60,1.8532799999999996,1,31.536,,?,?,PYHA-YOKI,60,2020-01-01T00:00:00,2080-01-01T00:00:00,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total existing GW,2.752,Deployed GW/yr,0.9173333333333332,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total new GW,3.2,Years deployment,3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,ELE,ENFI_LOVIISA-1_00,Nuclear Power Plant: LOVIISA-1,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENFI_LOVIISA-2_00,Nuclear Power Plant: LOVIISA-2,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENFI_OLKILUOTO-1_00,Nuclear Power Plant: OLKILUOTO-1,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENFI_OLKILUOTO-2_00,Nuclear Power Plant: OLKILUOTO-2,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENFI_OLKILUOTO-3,Nuclear Power Plant: OLKILUOTO-3,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENFI_OLKILUOTO-4,Nuclear Power Plant: OLKILUOTO-4,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENFI_PYHA-YOKI,Nuclear Power Plant: PYHA-YOKI,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

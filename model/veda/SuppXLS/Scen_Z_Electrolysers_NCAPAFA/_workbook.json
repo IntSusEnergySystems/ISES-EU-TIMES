@@ -1,0 +1,13 @@
+{
+ "file": "Scen_Z_Electrolysers_NCAPAFA.xlsx",
+ "sheets": [
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "UC",
+   "csv": "UC.csv"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+,~UC_Sets: R_E: AllRegions,,,,,"*These Ucs need to be populated with expert assumptions. This example only sets an upper limit of 80% on the share of CHP in heat production in each industry, in each region",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,~UC_T: UC_COMPRD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UC_N,Pset_SET,Pset_CO,Cset_CN,Year,UC_FLO,UC_COMPRD,AT,BE,BG,CH,CY,CZ,DE,DK,EE,ES,FI,FR,EL,HU,IE,IS,IT,LT,LU,LV,MT,NL,NO,PL,PT,RO,SE,SI,SK,UK,AL,BA,HR,KS,ME,MK,RS,UC_RHSRT~UP,UC_RHSRT~UP~0
+UCI_UP_CHPShare-IAL,CHP,IALHTH,IALHTH,2015,1,-1,,,,,,,,,,,,,,,,,,,,,,,,-0.8,,,,,,,,,,,,,,0,5
+UCI_UP_CHPShare-ICL,CHP,ICLHTH,ICLHTH,2015,1,-1,,,,,,,,,,,,,,,,,,,,,,,,-0.8,,,,,,,,,,,,,,0,5
+UCI_UP_CHPShare-ICU,CHP,ICUHTH,ICUHTH,2015,1,-1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,5
+UCI_UP_CHPShare-IIS,CHP,IISHTH,IISHTH,2015,1,-1,,-0.8,,,,,,,,,,-0.8,-0.8,,-0.8,,,,,,,,,-0.8,-0.8,,,,-0.8,-0.8,,,,,,,,0,5
+UCI_UP_CHPShare-INF,CHP,INFHTH,INFHTH,2015,1,-1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,5
+UCI_UP_CHPShare-INM,CHP,INMHTH,INMHTH,2015,1,-1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,5
+UCI_UP_CHPShare-IOI,CHP,IOIHTH,IOIHTH,2015,1,-1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,5
+UCI_UP_CHPShare-IPP,CHP,IPPHTH,IPPHTH,2015,1,-1,,-0.8,,,,,,,,,,-0.8,-0.8,,-0.8,,,,,,,,,-0.8,-0.8,,,,-0.8,-0.8,,,,,,,,0,5
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,~UC_T: UC_COMPRD~2015~LO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UC_N,Pset_PN,Cset_CN,UC_FLO,AL,AT,BE,BG,BA,CH,CY,CZ,DE,DK,EE,ES,FI,FR,EL,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,Mt,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK,UC_RHSRT,UC_RHSRT~0,,,,
+TUC_MinShareofCenELCinINDELC,INDELC0*,INDELC,1.02,-0.53,-0.73,-0.97,-1,-1,-1,-1,-0.57,-0.81,-0.9,-0.9,-0.9,-0.75,-0.8,-0.9,-0.85,-0.9,-0.75,-1,-0.87,-1,-0.69,-0.9,-1,0,-1,-0.9,-0.68,-0.81,-0.8,-0.55,-0.8,-0.93,-0.84,-0.78,-0.71,0,15,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UCI_UP_CHPShare-IND,CHP,INDHTH,INDHTH,2015,1,-1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,5

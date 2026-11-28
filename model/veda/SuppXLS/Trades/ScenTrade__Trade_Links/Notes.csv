@@ -1,0 +1,5 @@
+,,,
+Date,Sheet,Cell,Comment
+2014-02-03T00:00:00,BI_CO2,,"Sofia: There was no possibility for captured CO2 trade with and from HR. Because there is data in the model for CO2 storage in the country and also costs, decided to activate this possibility using the same possibilities and for natural gas."
+2014-03-26T00:00:00,BI_CO2,,Alessandra: removed the possibility of bilateral CO2 trade between Montenegro and HR
+2015-12-02T00:00:00,Uni_NUC,Y15,Alessandra: allowed trade in ELCNUC between FR and PL otherwise PL could not invest in planned NUC

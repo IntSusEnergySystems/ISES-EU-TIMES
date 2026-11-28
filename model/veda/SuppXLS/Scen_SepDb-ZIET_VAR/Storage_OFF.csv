@@ -1,0 +1,17 @@
+,,,,,,,,
+,The negative residual load was parametrised for two levels of short term storage.,,,,,,,
+,"First, without any short term storage",,,,,,,
+,"Second, with a storage capacity equal to 5 hours of average power demand.",,,,,,,
+,The modeller had the choice to choose SepDb-ZIET_VAR_Nostor or SepDb-ZIET_VAR_Stor,,,,,,,
+,"When this method is chosen, we turn of the DAYNITE storage technologies in TIMES.",,,,,,,
+,,,,,,,,
+,~TFM_INS,,,,,,,
+,LimType,Attribute,Pset_SET,Pset_PN,Year,Timeslice,Cset_CN,AllRegions
+,UP,STGIN_BND,STG,"COMBATS*,RSDBATS*",2010,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",ELCLOW,0
+,UP,STGIN_BND,STG,"COMBATS*,RSDBATS*",0,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",ELCLOW,5
+,UP,STGIN_BND,,EST*,2010,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",ELCHIG,0
+,UP,STGIN_BND,,EST*,0,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",ELCHIG,5
+,UP,STGIN_BND,,"ESTCAESS101,ESTCAESS201",2010,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",DUMDCAES,0
+,UP,STGIN_BND,,"ESTCAESS101,ESTCAESS201",0,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",DUMDCAES,5
+,UP,STGIN_BND,,TRABAT_Battery,2010,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",TRAELC_EV,0
+,UP,STGIN_BND,,TRABAT_Battery,0,"WD,WN,WP,SD,SN,SP,RD,RN,RP,FD,FN,FP",TRAELC_EV,5

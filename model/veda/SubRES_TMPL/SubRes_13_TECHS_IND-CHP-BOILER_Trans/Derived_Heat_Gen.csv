@@ -1,0 +1,50 @@
+,,"Supply, transformation, consumption - heat - annual data [nrg_106a]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Last update,2013-03-20T14:14:48,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Extracted on,2013-04-25T11:34:14.973000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,PRODUCT,Derived heat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Sector,Type,INDIC_NRG/GEO,European Union (27 countries),Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey
+M,C,Net heat production Main activity CHP plants - Nuclear,4985,0,406,1096,0,0,0,0,0,0,0,0,0,0,1156,0,669,0,0,0,0,0,0,0,1658,0,0,0,0,0,1100,0,0,0
+M,H,Net heat production Main activity heat only plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Net heat production Autoproducer CHP plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,H,Net heat production Autoproducer heat only plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Net heat production Main activity CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8071,0,0,0,0,0
+M,H,Net heat production Main activity heat only plants - Geothermal,1452,51,0,0,172,450,0,0,0,0,0,0,0,0,61,0,234,0,0,387,0,0,17,0,80,0,0,0,599,0,0,0,0,0
+A,C,Net heat production Autoproducer CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,H,Net heat production Autoproducer heat only plants - Geothermal,135,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,60,0,0,15,0,60,0,0,0,0,0,0,0,0,0
+M,C,Net heat production Main activity CHP plants - Solar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,H,Net heat production Main activity heat only plants - Solar,54,0,0,0,53,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Net heat production Autoproducer CHP plants - Solar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,H,Net heat production Autoproducer heat only plants - Solar,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+M,C,Net heat production Main activity CHP plants - Combustible Fuels,1480739,19172,33907,89699,89928,360677,9282,0,2049,0,59635,72641,0,13677,22741,853,40709,0,132026,37566,178197,3835,89004,6922,20063,117450,80706,0,0,3273,1091,9150,0,14669
+M,H,Net heat production Main activity heat only plants - Combustible Fuels,514229,241,12335,24585,16272,128963,13889,0,0,0,1104,0,0,13075,15862,73,19895,0,3481,19034,109595,0,21073,2811,17943,43676,50322,0,56,4611,4374,3304,3160,0
+A,C,Net heat production Autoproducer CHP plants - Combustible Fuels,668457,0,568,15970,14885,287905,240,0,0,0,109135,120423,0,439,332,0,301,0,23163,4029,35752,9877,5635,157,2138,10930,26578,0,0,0,9757,0,553,20928
+A,H,Net heat production Autoproducer heat only plants - Combustible Fuels,158133,0,312,7574,2930,36760,3366,0,0,0,4430,0,0,3100,1495,0,1788,0,12193,494,10699,0,6037,41,6843,2887,0,57184,0,33,298,0,2269,0
+M,C,Net heat production Main activity CHP plants - Heat Pumps,4860,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4860,0,0,0,0,0,0,0
+M,H,Net heat production Main activity heat only plants - Heat Pumps,17448,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,17438,0,0,524,0,0,0,0
+A,C,Net heat production Autoproducer CHP plants - Heat Pumps,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,H,Net heat production Autoproducer heat only plants - Heat Pumps,78,0,0,0,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,5,47,0,0,0
+M,C,Net heat production Main activity CHP plants - Electric Boilers,442,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,442,0,0,0,0,0,0,0
+M,H,Net heat production Main activity heat only plants - Electric Boilers,823,0,0,0,0,0,0,0,0,0,0,0,0,0,39,0,0,0,0,0,0,0,0,0,0,64,720,0,567,2260,0,0,0,0
+A,C,Net heat production Autoproducer CHP plants - Electric Boilers,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,H,Net heat production Autoproducer heat only plants - Electric Boilers,4,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3,0,0,0,0
+A,C,Net heat production Autoproducer CHP plants - Heat from Chemical Sources,8048,2902,0,0,0,0,0,0,0,0,0,0,0,0,4638,0,0,0,0,0,0,0,0,0,0,508,0,0,0,0,0,0,0,0
+A,H,Net heat production Autoproducer heat only plants - Heat from Chemical Sources,5585,0,0,20,0,0,0,0,0,0,0,0,0,0,2359,0,0,0,0,33,0,0,0,0,0,3173,0,0,0,1048,0,0,0,0
+M,C,Net heat production Main activity CHP plants - Other Sources,292,0,0,292,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,H,Net heat production Main activity heat only plants - Other Sources,211,0,0,0,211,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Net heat production Autoproducer CHP plants - Other Sources,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,H,Net heat production Autoproducer heat only plants - Other Sources,3139,0,0,0,2899,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,192,0,0,0,545,0,0,0,0
+G,G,Total net production,2869115,22366,47528,139236,127422,814755,26777,0,2049,0,174304,193064,0,30291,48685,926,63597,0,170863,61603,334243,13712,121781,9931,48842,178890,181066,57184,9293,12302,16667,12454,5982,35597
+G,G,Transformation output - Conventional Thermal Power Stations,2181678,22074,38422,105961,105847,648582,9522,0,2049,0,168770,193064,0,14677,27782,853,41010,0,155189,41595,219975,13712,100098,7104,23918,128888,112586,0,8071,3484,10848,9847,553,35597
+G,G,Transformation output - District Heating Plants,704834,292,13087,32179,22609,166173,17255,0,0,0,5534,0,0,16467,20188,73,21918,0,15674,20008,120741,0,27576,3000,26394,50002,68480,57184,1222,9243,4719,3478,5530,0
+G,G,Transformation output - Main Activity Conventional Thermal Power Stations,1505173,19172,37854,89991,90962,360677,9282,0,2049,0,59635,72641,0,14238,22812,853,40709,0,132026,37566,184223,3835,94463,6947,21780,117450,86008,0,8071,3484,1091,9847,0,14669
+G,G,Transformation output - Autoproducer Conventional Thermal Power Stations,676505,2902,568,15970,14885,287905,240,0,0,0,109135,120423,0,439,4970,0,301,0,23163,4029,35752,9877,5635,157,2138,11438,26578,0,0,0,9757,0,553,20928
+G,G,Transformation output - Nuclear Power Stations,6530,0,602,1096,0,0,0,0,0,0,0,0,0,0,1930,0,669,0,0,0,0,0,0,0,2233,0,0,0,0,0,1100,0,0,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

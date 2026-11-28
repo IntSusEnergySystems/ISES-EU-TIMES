@@ -1,0 +1,9 @@
+*This is to control whether retirement and planned plants are used or not,,,,,,,,
+* moved here so that it sees all scenarios for CAP_BND,,,,,,,,
+,,,,,,,,
+,~TFM_INS,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,AllRegions,Pset_PD,Pset_CI
+,,LO,RCAP_BND,2010,CAP_BND,0,"Existing Elec*,Existing CHP*",
+,,UP,RCAP_BND,2030,-CAP_BND,0,"Existing Elec*,Existing CHP*","ELCSOL,ELCWIN"
+,,UP,RCAP_BND,2020,-CAP_BND,0,"Existing Elec*,Existing CHP*","-ELCSOL,-ELCWIN"
+,,UP,RCAP_BND,0,-CAP_BND,4,"Existing Elec*,Existing CHP*",

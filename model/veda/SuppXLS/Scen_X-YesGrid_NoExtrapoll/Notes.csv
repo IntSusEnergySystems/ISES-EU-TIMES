@@ -1,0 +1,4 @@
+,,,
+Date,Sheet,Cell,Comment
+,Interpol,,"Alessandra: Added this worksheet updating the interpolation rule for the grid (beyond 2025, no capacity bound). Scen file not to be used in normal runs!"
+,,,"Wouter: the scenario file comes after the sysettings file in the case manager so it overwrites the rule defined in sysettings, being 3"

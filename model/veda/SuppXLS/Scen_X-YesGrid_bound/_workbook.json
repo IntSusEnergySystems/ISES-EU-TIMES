@@ -1,0 +1,29 @@
+{
+ "file": "Scen_X-YesGrid_bound.xlsm",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "ActivateGrid",
+   "csv": "ActivateGrid.csv"
+  },
+  {
+   "title": "TechParams",
+   "csv": "TechParams.csv"
+  },
+  {
+   "title": "TechParams orig",
+   "csv": "TechParams_orig.csv"
+  },
+  {
+   "title": "GridParams",
+   "csv": "GridParams.csv"
+  },
+  {
+   "title": "GenMAP",
+   "csv": "GenMAP.csv"
+  }
+ ]
+}

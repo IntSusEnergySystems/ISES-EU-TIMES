@@ -1,0 +1,25 @@
+{
+ "file": "Scen_SepDb-ZIET_VAR.xlsx",
+ "sheets": [
+  {
+   "title": "Variables",
+   "csv": "Variables.csv"
+  },
+  {
+   "title": "Storage OFF",
+   "csv": "Storage_OFF.csv"
+  },
+  {
+   "title": "CapIntermitt",
+   "csv": "CapIntermitt.csv"
+  },
+  {
+   "title": "Utilisation",
+   "csv": "Utilisation.csv"
+  },
+  {
+   "title": "SELC_SCCU_PseudoLowAF",
+   "csv": "SELC_SCCU_PseudoLowAF.csv"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+Hydrogen Production (HP),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,~FI_T: EUR10,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,TechName,*TechDesc,Comm-IN,Comm-OUT,Input,Input~2020,Input~2025,Input~2030,Input~2050,Output,AF,INVCOST,INVCOST~2020,INVCOST~2025,INVCOST~2030,INVCOST~2050,FIXOM,FIXOM~2020,FIXOM~2025,FIXOM~2030,FIXOM~2050,VAROM,VAROM~2020,VAROM~2025,VAROM~2030,LIFE,LIFE~2020,LIFE~2030,LIFE~2050,Start,Cap2Act
+,*Technology Name,Technology Description,Input Commodity,Output Commodity,,,,,,,,€/kW,€/kW,€/kW,€/kW,€/kW,€/kW,€/kW,€/kW,€/kW,,€/GJ,€/GJ,€/GJ,€/GJ,Years,,,,,
+,SCOAH2GC01,"H2 Production-Coal Gasification, large size, centralized",COAHAR,,1.77,1.77,1.77,1.62,,,0.9,462.4599566209387,462.4599566209387,462.4599566209387,350.9447897761733,,27.49614162888087,27.49614162888087,27.49614162888087,22.412361963898917,,0.1629389891696751,,0.1629389891696751,0.12364873646209389,20,,,,2023,31.536
+,,,ELCHIG,,0.07,0.07,0.07,0.023,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SCOAH2GC02,"H2 Production-Coal Gasification, medium size, centralized",COAHAR,,1.75,1.75,,,,,0.8,573.3677423826715,573.3677423826715,,,,14.334193559566787,14.334193559566787,,,,0.22148916967509027,,,,20,,,,2023,31.536
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,,,,,0.08,,,,,,,,,,,,,,,,,,,,,
+,SCOAH2GCC01,"H2 Production-Coal Gasification + Carbon Capture, big size, centralized",COAHAR,,1.77,1.77,1.77,1.62,,,0.9,570.9685871046931,520.4041119422383,520.4041119422383,363.5175781949459,,40.998223104693146,40.998223104693146,40.998223104693146,22.68568345126354,,0.20116994584837547,,0.20116994584837547,0.12807851985559568,20,,,,2023,31.536
+,,,ELCHIG,,0.111,0.111,0.111,0.023,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SCOAH2GCC02,"H2 Production-Coal Gasification + Carbon Capture, medium size, centralized",COAHAR,,1.72,1.72,,,,,0.8,660.8306183393503,660.8306183393503,,,,27.453624953068594,27.453624953068594,,,,0.26193501805054153,,,,20,,,,2023,31.536
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,,,,,0.08,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2GD01,"H2 Production-Biomass Gasification, small size, decentralized",BIOWOO,,3,3,,,,,0.71,4101.097810743682,3099.1103487812275,,,,81.93570810108304,81.93570810108304,,,,1.8316191335740073,,,,20,,,,2023,31.536
+,,,ELCMED,,0.2,0.2,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2DT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2GC01,"H2 Production-Biomass Gasification, medium size, centralized",BIOWOO,,2.78,1.804,,,,,0.9,2637.5523530685923,1290.6240633357402,,,,131.7409569097473,64.50387101805055,,,,0.9292915162454873,0.4547268953068592,,,20,,,,2023,31.536
+,,,ELCHIG,,0.195,0.097,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2GCC01,"H2 Production-Biomass Gasification + Carbon Capture, medium size, centralized",BIOWOO,,2.78,1.804,,,,,0.9,2651.2184274368237,1309.2099244765343,,,,111.51516684476535,65.32383548014441,,,,0.9341064981949458,0.46127527075812275,,,20,,,,2023,31.536
+,,,ELCHIG,,0.27,0.143,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASH2KC01,"H2 Production-Kvaerner Process, centralized",GASNAT,,1.75,1.75,,,,,0.9,1993.333607350181,1993.333607350181,,,,79.80987431046931,79.80987431046931,,,,0.7023132671480146,,,,20,,,,2023,31.536
+,,,ELCHIG,,0.35,0.35,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2RC01,"H2 Production-Biomass Steam Reforming, centralized",BIOWOO,,1.36,1.36,,,,,0.9,519.3108259927799,519.3108259927799,,,,20.772433039711192,20.772433039711192,,,,0.18296931407942238,,,,20,,,,2023,31.536
+,,,ELCHIG,,0.044,0.044,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RC01,"H2 Production-Methane Steam Reforming, large size, centralized",GASNAT,,1.32,1.32,1.32,1.25,,,0.9,201.16461470036103,201.16461470036103,201.16461470036103,158.25314118411552,,9.839573545126356,9.839573545126356,9.839573545126356,7.653001646209387,,0.07703971119133575,,0.07703971119133575,0.04814981949458484,20,,,,2023,31.536
+,,,ELCHIG,,0.02,0.02,0.02,0.021,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RC02,"H2 Production-Methane Steam Reforming, small size, centralized",GASNAT,,1.575,1.575,1.575,1.48,,,0.9,431.84795003610117,431.84795003610117,431.84795003610117,344.3850740794224,,16.39928924187726,16.39928924187726,16.39928924187726,12.755002743682311,,0.1444494584837545,,0.1444494584837545,0.04814981949458484,20,,,,2023,31.536
+,,,ELCHIG,,0.03,0.03,0.03,0.02,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RCC01,"H2 Production-Methane Steam Reforming + Carbon Capture, large size, centralized",GASNAT,,1.52,1.52,1.52,1.4,,,0.9,284.7098826714802,272.77484438989177,272.77484438989177,191.32504115523466,,14.21271734296029,14.21271734296029,14.21271734296029,11.479502469314081,,0.5296480144404333,,0.5296480144404333,0.06740974729241878,20,,,,2023,31.536
+,,,ELCHIG,,0.05,0.05,0.05,0.039,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RCC02,"H2 Production-Methane Steam Reforming + Carbon Capture, small size, centralized",GASNAT,,1.65,1.65,1.65,1.4,,,0.9,590.3744127075813,565.2288358700362,565.2288358700362,450.7521096178769,,29.518720635379065,29.518720635379065,29.518720635379065,23.84204359011386,,0.20222924187725633,,0.20222924187725633,0.06740974729241878,20,,,,2023,31.536
+,,,ELCHIG,,0.067,0.067,0.067,0.039,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASSH2RC01,"H2 Production-Solar Steam Reforming of Methane, centralized",GASNAT,,0.83,0.83,,,,,0.87,309.9192345227437,309.9192345227437,,,,21.66528323176895,21.66528323176895,,,,0.10592960288808664,,,,20,,,,2023,31.536
+,,,ELCSOL,,0.32,0.32,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RD01,"H2 Production-Methane Steam Reforming, medium size, decentralized",GASNAT,,1.36,1.36,1.27,,,,0.86,485.78339020938637,485.78339020938637,376.87388821083033,,,28.20677749602888,28.20677749602888,41.78781851263538,,,0.04429783393501805,0.04429783393501805,0.043334837545126355,,20,,,,2023,31.536
+,,,ELCMED,,0.25,0.25,0.067,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2DT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RD02,"H2 Production-Methane Steam Reforming, small size, decentralized",GASNAT,,1.81,1.81,1.81,1.55,,,0.9,1847.6532545848377,1642.9354605487365,1642.9354605487365,1157.7898204765343,,44.551402440433215,44.551402440433215,44.551402440433215,22.959004938628162,,0.6452075812274369,,0.6452075812274369,0.40445848375451265,20,,,,2023,31.536
+,,,ELCMED,,0.065,0.065,0.065,0.05,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2DT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SETHH2RD01,"H2 Production-Ethanol Steam Reforming, decentralized",BIOETHA,,88.43283582089552,88.43283582089552,,,,,0.9,7379.680158844766,7379.680158844766,,,,,,,,,19.645126353790612,,,,10,,,,2023,31.536
+,,,ELCMED,,0.177,0.177,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2DT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SGASSH2RD01,"H2 Production-Solar Steam Reforming of Methane, decentralized",GASNAT,,1.72,1.72,,,,,0.33,851.8519689530686,851.8519689530686,,,,17.137257257761732,17.137257257761732,,,,,,,,20,,,,2023,31.536
+,,,ELCSOL,,0.234,0.234,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2DT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SHFOH2POC01,H2 Production-Central PO of Heavy Oil (CPO3),OILHFO,,1.3,1.3,,,,,0.9,431.84795003610117,431.84795003610117,,,,21.592397501805056,21.592397501805056,,,,0.1444494584837545,,,,25,,,,2023,31.536
+,,,ELCHIG,,0.063,0.063,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SELCH2PEM01,PEM Electrolyzer - Proton Exchange Membrane,ELCHIG,,1.5384615384615383,1.4285714285714286,,1.3333333333333333,1.25,,0.95,1500,1200,,950,750,45,36,,28.5,22.5,,,,,2.853881278538813,5.707762557077626,6.8493150684931505,9.132420091324201,2015,31.536
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SELCH2EC01,"H2 Production-Alkaline Electrolyser, large size, centralized",ELCHIG,,1.5,1.5,1.38,,,,0.9,625.906206064982,625.906206064982,377.1836525631769,377.2,,41.544866079422384,40.007556053017765,26.23886278700361,10.386216519855596,,0.1540794223826715,0.1540794223826715,0.06355776173285199,,40,,,,2023,31.536
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SELCH2EC02,"H2 Production-Alkaline Electrolyser, medium size, centralized",ELCHIG,,1.633,1.633,1.633,1.416,,,0.9,1779.049561256318,497.71842849097476,497.71842849097476,444.9,,89.9227693429603,89.9227693429603,89.9227693429603,10.386216519855596,,0.0577797833935018,,0.0577797833935018,,20,,,,2023,31.536
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,SELCH2ED01,"H2 Production-Alkaline Electrolyser, small size, decentralized",ELCMED,,1.62,1.62,1.62,1.41,,,0.9,1940.582560288809,865.8824719711191,865.8824719711191,512.4777888086643,,136.66074368231048,136.66074368231048,136.66074368231048,25.41889832490975,,0.9629963898916968,,0.9629963898916968,0.17333935018050542,20,,,,2023,31.536
+,,,,SYNH2DT,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,~FI_T,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,TechName,TechDesc,Comm-IN,Comm-OUT,EFF,AF,INVCOST~2030,FIXOM~2030,VAROM~2030,INVCOST~2050,FIXOM~2050,VAROM~2050,CHPR~LO,CHPR~UP,CEH,LIFE,START,CAP2ACT,NCAP_ILED,,,,,,,,,,,,
+,ENUCH2EC01,"H2 Production-Very High Temperature Reactor CHP, centralized",NUCH2,,0.5,0.94,4687.307089446082,304.6749608139953,2.604059494136712,3937.337955134709,255.9269670837561,2.604059494136712,0,0.12,0.9,60,2030,31.536,5,,,35.572607999999995,35.572607999999995,,,,,,,,
+,,,,ELCHIG,,,,,,,,,,,,,,,,,,16.052620938628156,17.786303999999998,,,,,,,,
+,,,,SYNH2CT,,,,,,,,,,,,,,,,,,1.9263145126353787,0,,,,,,,,
+,ELCNUCTONUCH2,NUC to VHT CHP H2,ELCNUC,NUCH2,3,1,,,,,,,,,,,2030,1,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,0.45126353790613716,0.5,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,RDM: around 10% elc eff reduction when plant is running to max hydrogen prod.,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~FI_Process,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,,,,,,,,,,,,,,,,,,,
+*Process Set Membership,Technology Name,Technology Description,Activity Unit,Capacity Unit,TimeSlice Level of oprn,Primary CommGrp,Vintage Tracking,,,,,,,,,,,,,,,,,,,,,,,,
+PRE,SCOAH2GC01,"H2 Production-Coal Gasification, large size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SCOAH2GC02,"H2 Production-Coal Gasification, medium size, centralized",PJ,GW,DAYNITE,SYNH2CU,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SCOAH2GCC01,"H2 Production-Coal Gasification + Carbon Capture, big size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SCOAH2GCC02,"H2 Production-Coal Gasification + Carbon Capture, medium size, centralized",PJ,GW,DAYNITE,SYNH2CU,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2GD01,"H2 Production-Biomass Gasification, small size, decentralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2GC01,"H2 Production-Biomass Gasification, medium size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2GCC01,"H2 Production-Biomass Gasification + Carbon Capture, medium size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASH2KC01,"H2 Production-Kvaerner Process, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SBIOH2RC01,"H2 Production-Biomass Steam Reforming, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RC01,"H2 Production-Methane Steam Reforming, large size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RC02,"H2 Production-Methane Steam Reforming, small size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RCC01,"H2 Production-Methane Steam Reforming + Carbon Capture, large size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RCC02,"H2 Production-Methane Steam Reforming + Carbon Capture, small size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASSH2RC01,"H2 Production-Solar Steam Reforming of Methane, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RD01,"H2 Production-Methane Steam Reforming, medium size, decentralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASH2RD02,"H2 Production-Methane Steam Reforming, small size, decentralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SETHH2RD01,"H2 Production-Ethanol Steam Reforming, decentralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SGASSH2RD01,"H2 Production-Solar Steam Reforming of Methane, decentralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SHFOH2POC01,H2 Production-Central PO of Heavy Oil (CPO3),PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SELCH2EC01,"H2 Production-Alkaline Electrolyser, large size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SELCH2EC02,"H2 Production-Alkaline Electrolyser, medium size, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SELCH2ED01,"H2 Production-Alkaline Electrolyser, small size, decentralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+,SELCH2PEM01,PEM Electrolyzer - Proton Exchange Membrane - Start 2015,PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+CHP,ENUCH2EC01,"H2 Production-Very High Temperature Reactor CHP, centralized",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,,,,,,,,,,,
+PRE,ELCNUCTONUCH2,NUC to VHT CHP H2,PJ,PJ-a,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~FI_Comm,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Csets,CommName,CommDesc,Unit,LimType,CTSLvl,PeakTS,Ctype,,,,,,,,,,,,,,,,,,,,,,,,
+*Commodity Set Membership,Commodity Name,Commodity Description,Unit,Balance Equ Type Override,Timeslice Tracking Level,Peak Monitoring,Electricity Indicator,,,,,,,,,,,,,,,,,,,,,,,,
+NRG,SYNH2CU,Centralized hydrogen (Underground storage),PJ,FX,DayNite,,,,,,,,,,,,,,,,,,,,,,,,,,
+,SYNH2CT,Centralized hydrogen (Tank storage),PJ,FX,DayNite,,,,,,,,,,,,,,,,,,,,,,,,,,
+,SYNH2DT,Decentralized hydrogen (Tank storage),PJ,FX,DayNite,,,,,,,,,,,,,,,,,,,,,,,,,,
+,NUCH2,NUCH2,PJ,,,,,,,,,,,,,,,,,,,,,,,,,,,,

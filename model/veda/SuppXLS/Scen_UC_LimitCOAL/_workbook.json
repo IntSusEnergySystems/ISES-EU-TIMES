@@ -1,0 +1,21 @@
+{
+ "file": "Scen_UC_LimitCOAL.xlsx",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "UC_AUTOGEN",
+   "csv": "UC_AUTOGEN.csv"
+  },
+  {
+   "title": "UC_ICHNRG",
+   "csv": "UC_ICHNRG.csv"
+  },
+  {
+   "title": "UC_IPPCOA",
+   "csv": "UC_IPPCOA.csv"
+  }
+ ]
+}

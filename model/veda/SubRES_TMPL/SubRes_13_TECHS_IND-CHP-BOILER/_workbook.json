@@ -1,0 +1,13 @@
+{
+ "file": "SubRes_13_TECHS_IND-CHP-BOILER.xlsx",
+ "sheets": [
+  {
+   "title": "IND_Boiler-IPP",
+   "csv": "IND_Boiler-IPP.csv"
+  },
+  {
+   "title": "IND_CHP-NEW",
+   "csv": "IND_CHP-NEW.csv"
+  }
+ ]
+}

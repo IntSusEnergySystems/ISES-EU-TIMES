@@ -1,0 +1,53 @@
+{
+ "file": "SUBRES_10_TECHS_CHP_SUP_IND_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "TechSelection",
+   "csv": "TechSelection.csv"
+  },
+  {
+   "title": "INTERPOLSET",
+   "csv": "INTERPOLSET.csv"
+  },
+  {
+   "title": "CO2_Storage_Potential",
+   "csv": "CO2_Storage_Potential.csv"
+  },
+  {
+   "title": "SUP_CCS",
+   "csv": "SUP_CCS.csv"
+  },
+  {
+   "title": "CHPEmissions",
+   "csv": "CHPEmissions.csv"
+  },
+  {
+   "title": "CO2 Transport Data",
+   "csv": "CO2_Transport_Data.csv"
+  },
+  {
+   "title": "FillData",
+   "csv": "FillData.csv"
+  },
+  {
+   "title": "Input",
+   "csv": "Input.csv"
+  },
+  {
+   "title": "Output",
+   "csv": "Output.csv"
+  },
+  {
+   "title": "IND_Mult",
+   "csv": "IND_Mult.csv"
+  },
+  {
+   "title": "IND_Trans",
+   "csv": "IND_Trans.csv"
+  },
+  {
+   "title": "START",
+   "csv": "START.csv"
+  }
+ ]
+}

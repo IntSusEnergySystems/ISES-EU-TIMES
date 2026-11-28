@@ -1,0 +1,21 @@
+"Additional Cost for Local PP or CHP, because do not use directly the grid (Source IER)",,,,,,,,,,
+,,,,,,,,,,
+~TFM_INS,,,,,,,,,,
+TimeSlice,LimType,Attribute,Year,AllRegions,Pset_PN,Pset_CO,Pset_CI,Attrib_cond,Cset_CN,TOP_CHECK
+,,DELIV,,2.64,"*,-*TRANS*,-ELCSOLCUR",,,,ELCLOW,O
+,,DELIV,,2.64,"*,-*TRANS*,-ELCSOLCUR",,,,ELCMED,O
+,,DELIV,,2.64,CHPIND*,,,,INDELC,A
+,,DELIV,,11,TRABAT_Chg*,,,,TRAELC_EV,O
+,,DELIV,,4,TRAELC*,,,,ELC*,I
+,,DELIV,,4,,,"COMBIO,RSDBIO",,"COMBIO,RSDBIO",I
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+\I: ,,DELIV,,2.64,CHL*FC*,,,,ELCLOW,A
+\I: ,,DELIV,,2.64,CHPCOM*,,,,ELCLOW,A
+\I: ,,DELIV,,2.64,PU*,,,,ELCLOW,A
+\I: ,,DELIV,,2.64,BWOO*,,,,ELCLOW,A
+\I: ,,DELIV,,2.64,RW*FC*,,,,ELCLOW,A
+\I: ,,DELIV,,2.64,PU*,,,,ELCMED,A

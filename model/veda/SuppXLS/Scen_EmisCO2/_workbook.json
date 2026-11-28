@@ -1,0 +1,37 @@
+{
+ "file": "Scen_EmisCO2.xlsx",
+ "sheets": [
+  {
+   "title": "Final Coeffs_ELC",
+   "csv": "Final_Coeffs_ELC.csv"
+  },
+  {
+   "title": "Final Coeffs_SUP",
+   "csv": "Final_Coeffs_SUP.csv"
+  },
+  {
+   "title": "Final Coeffs_IND",
+   "csv": "Final_Coeffs_IND.csv"
+  },
+  {
+   "title": "EmiFactors_IND",
+   "csv": "EmiFactors_IND.csv"
+  },
+  {
+   "title": "EmiFactors_TRA",
+   "csv": "EmiFactors_TRA.csv"
+  },
+  {
+   "title": "ETS Emissions",
+   "csv": "ETS_Emissions.csv"
+  },
+  {
+   "title": "Biofuel 2nd with CCS",
+   "csv": "Biofuel_2nd_with_CCS.csv"
+  },
+  {
+   "title": "Negative Emissions",
+   "csv": "Negative_Emissions.csv"
+  }
+ ]
+}

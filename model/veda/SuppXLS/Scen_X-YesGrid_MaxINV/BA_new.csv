@@ -1,0 +1,44 @@
+ENTSO-E System Adequacy Forecast 2014 - 2025 ( Database: 20.05.2014 ),,,,,,,,,,
+,,,,,,,,,,
+Country:,BOSNIA-HERZEGOVINA,,,,,,,,,
+National Representativeness Index (%):,,,,,,,,,,
+Generation Scenario:,Conservative Scenario A,,,,,,,,,
+insert datetime:, 09.01.2014 09:30:00,,,,,,,,,
+update datetime:, 22.01.2014 14:24:00,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+This data may not be used without mentioning the source: 'Data provided by ENTSO-E',,,,,,,,,,
+,,,,,,,,,,
+,2014,,2015,,2016,,2020,,2025,
+National Power Data,January 19:00 pm,July 11:00 am,January 19:00 pm ,July 11:00 am ,January 19:00 pm  ,July 11:00 am  ,January 19:00 pm   ,July 11:00 am   ,January 19:00 pm    ,July 11:00 am    
+Nuclear Power,,,,,,,,,,
+Fossil Fuels,1.56,1.56,1.56,1.56,1.74,1.74,2.16,2.16,2.15,2.15
+Lignite,1.56,1.56,1.56,1.56,1.74,1.74,2.16,2.16,2.15,2.15
+Hard Coal,0,0,0,0,0,0,0,0,0,0
+Gas,0,0,0,0,0,0,0,0,0,0
+Oil,0,0,0,0,0,0,0,0,0,0
+Mixed Fuels,0,0,0,0,0,0,0,0,0,0
+Renewable Energy Sources (other than hydro),0,0,0.16,0.16,0.16,0.16,0.35,0.35,0.35,0.35
+Wind,0,0,0.16,0.16,0.16,0.16,0.35,0.35,0.35,0.35
+of which onshore,0,0,0.16,0.16,0.16,0.16,0.35,0.35,0.35,0.35
+of which offshore,0,0,0,0,0,0,0,0,0,0
+Solar,0,0,0,0,0,0,0,0,0,0
+Biomass,0,0,0,0,0,0,0,0,0,0
+Hydro power (total),2.03,2.03,2.1,2.1,2.12,2.12,2.12,2.12,2.12,2.12
+of which renewable hydro generation,1.6,1.6,1.66,1.66,1.68,1.68,1.68,1.68,1.68,1.68
+Not Clearly Identifiable Energy Sources,,,,,,,,,,
+Net generating Capacity,3.59,3.59,3.82,3.82,4.02,4.02,4.63,4.63,4.62,4.62
+Non-Usable Capacity,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+Maintenance and Overhauls,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+Outages,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+System Service Reserve,0.33,0.33,0.36,0.36,0.36,0.36,0.54,0.54,0.54,0.54
+Unavailable Capacity,0.63,0.63,0.66,0.66,0.66,0.66,0.84,0.84,0.84,0.84
+Reliable Available Capacity,2.96,2.96,3.16,3.16,3.36,3.36,3.79,3.79,3.78,3.78
+Load,2.2,1.6,2.4,1.7,2.45,1.8,2.65,1.95,2.77,2.03
+Load Management,,,,,,,,,,
+Remaining Capacity,0.76,1.36,0.76,1.46,0.91,1.56,1.14,1.84,1.01,1.75
+Spare Capacity,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.3,0.3,0.3
+Margin Against Seasonal Peak Load,0.1,0.1,0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2
+Adequacy Reference Margin,0.3,0.3,0.3,0.3,0.3,0.3,0.5,0.5,0.5,0.5
+Import Capacity,1.5,1.5,1.5,1.5,1.5,1.5,2,2,2,2
+Export Capacity,1.5,1.5,1.5,1.5,1.5,1.5,2,2,2,2

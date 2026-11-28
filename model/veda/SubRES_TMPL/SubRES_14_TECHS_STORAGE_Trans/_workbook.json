@@ -1,0 +1,21 @@
+{
+ "file": "SubRES_14_TECHS_STORAGE_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "CAES_CAP",
+   "csv": "CAES_CAP.csv"
+  },
+  {
+   "title": "AUXVARSOUT",
+   "csv": "AUXVARSOUT.csv"
+  },
+  {
+   "title": "ESS_Existing-Planned",
+   "csv": "ESS_Existing-Planned.csv"
+  },
+  {
+   "title": "List_of_References",
+   "csv": "List_of_References.csv"
+  }
+ ]
+}

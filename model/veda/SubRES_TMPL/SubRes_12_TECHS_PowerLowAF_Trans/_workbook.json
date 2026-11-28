@@ -1,0 +1,13 @@
+{
+ "file": "SubRes_12_TECHS_PowerLowAF_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "AFdefinition",
+   "csv": "AFdefinition.csv"
+  },
+  {
+   "title": "AVA",
+   "csv": "AVA.csv"
+  }
+ ]
+}

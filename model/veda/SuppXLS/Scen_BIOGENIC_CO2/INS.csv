@@ -1,0 +1,6 @@
+Trans - Insert,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,AllRegions,Pset_Set,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD,Other_Indexes
+,,,FLO_EMIS,,,,100.8,,MINBIOFRSR1,,,,,SUPCO2P,,ACT
+,,,FLO_EMIS,,,,100.8,,MINBIOWOO,,,,,SUPCO2P,,ACT
+,,,FLO_EMIS,,,,100.8,,MINBIOWOOa,,,,,SUPCO2P,,ACT

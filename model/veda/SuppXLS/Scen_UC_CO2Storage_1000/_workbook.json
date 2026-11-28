@@ -1,0 +1,9 @@
+{
+ "file": "Scen_UC_CO2Storage_1000.xlsx",
+ "sheets": [
+  {
+   "title": "UCStorage",
+   "csv": "UCStorage.csv"
+  }
+ ]
+}

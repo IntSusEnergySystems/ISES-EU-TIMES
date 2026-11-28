@@ -1,0 +1,20 @@
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,*Attrib_Cond,Year,Pset_Set,Pset_PN,AllRegions,IS,,,
+,,,NCAP_AF,,,IRE,TB_ELCHIG*,0.7,,,,
+,,,CAP2ACT,,,IRE,TB_ELCHIG*,31.536,,,,
+,,,LIFE,,,IRE,TB_ELCHIG*,100,,,,
+,,FX,CAP_BND,-CAP_BND,2010,IRE,TB_ELCHIG*,0,,,,
+,,FX,CAP_BND,-CAP_BND,2015,IRE,TB_ELCHIG*,0,,,,
+,,FX,CAP_BND,-CAP_BND,2020,IRE,TB_ELCHIG*,0,,,,
+,,FX,CAP_BND,-CAP_BND,0,IRE,TB_ELCHIG*,1,,,,
+,,UP,CAP_BND,-CAP_BND,2025,IRE,TB_ELCHIG*,0,,,,
+,,UP,NCAP_BND,,0,,TB_ELCHIG*,,2,,,
+,,,*,,,,,,,,,
+,,,INVCOST,-INVCOST,,,TU_GASNAT*,50,,,=> var cost of ~ 2.7,
+,,,LIFE,,,,TU_GASNAT*,50,,,,
+,,,INVCOST,-INVCOST,,,TB_SYNH2C*,50,,,,RDM: new Hydrogen chain
+,,,LIFE,,,,TB_SYNH2C*,50,,,,RDM: new Hydrogen chain
+,,,START,,,,TB_SYNH2C*,2025,,,,RDM: new Hydrogen chain

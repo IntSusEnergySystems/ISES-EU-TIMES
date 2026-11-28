@@ -1,0 +1,25 @@
+{
+ "file": "Scen_BIOPOT_ECN_Low_Jul.xlsx",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "VFE_Low",
+   "csv": "VFE_Low.csv"
+  },
+  {
+   "title": "BIoliquid",
+   "csv": "BIoliquid.csv"
+  },
+  {
+   "title": "BioImport",
+   "csv": "BioImport.csv"
+  },
+  {
+   "title": "Sheet2",
+   "csv": "Sheet2.csv"
+  }
+ ]
+}

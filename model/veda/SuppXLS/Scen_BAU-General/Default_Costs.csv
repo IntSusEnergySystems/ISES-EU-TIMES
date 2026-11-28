@@ -1,0 +1,9 @@
+,,,,,,,,,
+,~TFM_INS,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,Attrib_COND,Pset_PN,Pset_SET,AllRegions
+,,,VAROM,,,-VAROM,SINKAFE,,0.1
+,,,,,,,,,
+,,UP,NCAP_BND,0,,,"ROEL*,COEL*",,0
+,,,INVCOST,,,-INVCOST,"*,-VT_*,-TU_*,-TB_*,-IMP*,-EXP*,-MIN*",,0.01
+,,,VAROM,,,-VAROM,"*,-VT_*,-TU_*,-TB_*,-IMP*,-EXP*,-MIN*",,0.0001
+,,,VAROM,,,-VAROM,TB_ELCHIG*,,0.0001

@@ -1,0 +1,4 @@
+,,,,,,,,,,,,,,,,,,,
+IgnoreForRegAgg,ProcOrd,Attribute,WAttribute,PSET_SET,PSET_PN,PSET_PD,PSET_CI,PSET_CO,CSET_SET,CSET_CN,CSET_CD,Unit,TS,UC_N,Name,Desc,Ldesc,show_me,t_neg_andor
+,1,VAR_FIN,,-IRE,,,,,"MAT,DEM","MIS*,IIS",,mt,,,Cons_MAT,Cons_MAT,material consumption for sankey,pc,
+,2,VAR_FOUT,,-IRE,,,,,"MAT,DEM","MIS*,IIS",,mt,,,Prod_MAT,Prod_MAT,material consumption for sankey,pc,

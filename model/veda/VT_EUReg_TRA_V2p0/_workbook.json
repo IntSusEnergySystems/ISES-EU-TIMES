@@ -1,0 +1,65 @@
+{
+ "file": "VT_EUReg_TRA_V2p0.xlsm",
+ "sheets": [
+  {
+   "title": "000Veh",
+   "csv": "000Veh.csv"
+  },
+  {
+   "title": "EnCons",
+   "csv": "EnCons.csv"
+  },
+  {
+   "title": "Occupancy",
+   "csv": "Occupancy.csv"
+  },
+  {
+   "title": "mvkmPerTJ",
+   "csv": "mvkmPerTJ.csv"
+  },
+  {
+   "title": "kmPerVeh",
+   "csv": "kmPerVeh.csv"
+  },
+  {
+   "title": "Aviation",
+   "csv": "Aviation.csv"
+  },
+  {
+   "title": "Navigation",
+   "csv": "Navigation.csv"
+  },
+  {
+   "title": "Rail",
+   "csv": "Rail.csv"
+  },
+  {
+   "title": "FuelTech",
+   "csv": "FuelTech.csv"
+  },
+  {
+   "title": "Emi",
+   "csv": "Emi.csv"
+  },
+  {
+   "title": "Bunkers",
+   "csv": "Bunkers.csv"
+  },
+  {
+   "title": "Eurostat-IEA",
+   "csv": "Eurostat-IEA.csv"
+  },
+  {
+   "title": "Codes",
+   "csv": "Codes.csv"
+  },
+  {
+   "title": "Population",
+   "csv": "Population.csv"
+  },
+  {
+   "title": "Checks",
+   "csv": "Checks.csv"
+  }
+ ]
+}

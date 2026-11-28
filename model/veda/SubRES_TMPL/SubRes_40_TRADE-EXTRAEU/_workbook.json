@@ -1,0 +1,17 @@
+{
+ "file": "SubRes_40_TRADE-EXTRAEU.xlsx",
+ "sheets": [
+  {
+   "title": "SUP_Oil+",
+   "csv": "SUP_Oil+.csv"
+  },
+  {
+   "title": "SUP_Gas",
+   "csv": "SUP_Gas.csv"
+  },
+  {
+   "title": "SUP_LNG",
+   "csv": "SUP_LNG.csv"
+  }
+ ]
+}

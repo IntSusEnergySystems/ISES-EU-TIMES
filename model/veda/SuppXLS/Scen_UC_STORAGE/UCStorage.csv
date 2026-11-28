@@ -1,0 +1,89 @@
+,,,,,,,,,,,,,,,,
+,Constraint limits the discharging capacity (GW) to (1/discharge time) times the storage capacity (GWh),,,,,,,,,,,,,,,
+,This actually limits the discharging power so that it can not be charged faster than 4-8 hours,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,~UC_Sets: R_E: AllRegions,,,,,,,,,,,,,,,
+,~UC_Sets: TS_E: ,,,,,,,,,,,,,,,
+,,,,,,,,,,~UC_T,,,,,,
+,UC_N,Pset_Set,Pset_PN,Pset_CI,Pset_CO,Cset_CN,Attribute,Year,Timeslice,LimType,UC_CAP~2010,UC_CAP,UC_ACT,UC_RHSRTS,UC_RHSRTS~0,UC_Desc
+,UC_DCAES00-STG_DischLimit,,P_ESTCAESS00,,,,,2010,,FX,1,,,0,5,Coupling power capacity (GW) with storage (energy - GWh) capacity for BY-DCAES
+,,,ESTCAESS00,,,,,2010,,FX,,-0.3333333333333333,,,,
+,UC_DCAES-STG_DischLimit,,P_ESTCAESS101,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for DCAES-STG
+,,,ESTCAESS101,,,,,2010,,FX,,-0.25,,,,
+,UC_ACAES-STG_DischLimit,,P_ESTCAESS102,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for ACAES-STG
+,,,ESTCAESS102,,,,,2010,,FX,,-0.25,,,,
+,UC_PHS-STG_DischLimit,,P_ESTHYDPS101,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for PHS-STG
+,,,ESTHYDPS101,,,,,2010,,FX,,-0.16666666666666666,,,,
+,UC_Batt1-STG_DischLimit,,P_ESTBATS101,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for Batt1-STG
+,,,ESTBATS101,,,,,2010,,FX,,-0.25,,,,
+,UC_Batt2-STG_DischLimit,,P_ESTBATS102,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for Batt2-STG
+,,,ESTBATS102,,,,,2010,,FX,,-1,,,,
+,UC_Batt3-STG_DischLimit,,P_ESTBATS103,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for Batt3-STG
+,,,ESTBATS103,,,,,2010,,FX,,-0.25,,,,
+,UC_DCAES-STS_DischLimit,,P_ESTCAESS201,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for DCAES-STS
+,,,ESTCAESS201,,,,,2010,,FX,,-0.25,,,,
+,UC_PHS-STS_DischLimit,,P_ESTHYDPS201,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for PHS-STS
+,,,ESTHYDPS201,,,,,2010,,FX,,-0.16666666666666666,,,,
+,UC_Batt1-STS_DischLimit,,P_ESTBATS201,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for Batt1-STS
+,,,ESTBATS201,,,,,2010,,FX,,-0.25,,,,
+,UC_Batt2-STS_DischLimit,,P_ESTBATS202,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for Batt2-STS
+,,,ESTBATS202,,,,,2010,,FX,,-1,,,,
+,UC_RSDBatt1_DischLimit,,P_RSDBATS01,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for RSDBatt1
+,,,RSDBATS01,,,,,2010,,FX,,-0.25,,,,
+,UC_RSDBatt2_DischLimit,,P_RSDBATS02,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for RSDBatt2
+,,,RSDBATS02,,,,,2010,,FX,,-1,,,,
+,UC_RSDBatt3_DischLimit,,P_RSDBATS03,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for RSDBatt1
+,,,RSDBATS03,,,,,2010,,FX,,-0.25,,,,
+,UC_COMBatt1_DischLimit,,P_COMBATS01,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for COMBatt1
+,,,COMBATS01,,,,,2010,,FX,,-0.25,,,,
+,UC_COMBatt2_DischLimit,,P_COMBATS02,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for COMBatt2
+,,,COMBATS02,,,,,2010,,FX,,-1,,,,
+,UC_COMBatt3_DischLimit,,P_COMBATS03,,,,,2010,,FX,1,,,0,5,Coupling power capacity with storage (energy) capacity for COMBatt3
+,,,COMBATS03,,,,,2010,,FX,,-0.25,,,,
+,,,,,,,,,,,,,,,,
+,DEACTIVATED,,,,,,,,,,,,,,,
+,UC_StorageCap_ESTCAESS00,,P_ESTCAESS00,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTCAESS00 storage capacity GWh to VARSIN via P_ESTCAESS00
+,,,ESTCAESS00,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTCAESS101,,P_ESTCAESS101,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTCAESS101 storage capacity GWh to VARSIN via P_ESTCAESS101
+,,,ESTCAESS101,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTCAESS102,,P_ESTCAESS102,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTCAESS102 storage capacity GWh to VARSIN via P_ESTCAESS102
+,,,ESTCAESS102,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTHYDPS101,,P_ESTHYDPS101,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTHYDPS101 storage capacity GWh to VARSIN via P_ESTHYDPS101
+,,,ESTHYDPS101,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTBATS101,,P_ESTBATS101,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTBATS101 storage capacity GWh to VARSIN via P_ESTBATS101
+,,,ESTBATS101,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTBATS102,,P_ESTBATS102,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTBATS102 storage capacity GWh to VARSIN via P_ESTBATS102
+,,,ESTBATS102,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTBATS103,,P_ESTBATS103,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTBATS103 storage capacity GWh to VARSIN via P_ESTBATS103
+,,,ESTBATS103,,,,,2010,DAYNITE,,1,,,,,
+,UC_StorageCap_ESTCAESS201,,P_ESTCAESS201,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTCAESS201 storage capacity GWh to VARSIN via P_ESTCAESS201
+,,,ESTCAESS201,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTHYDPS201,,P_ESTHYDPS201,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTHYDPS201 storage capacity GWh to VARSIN via P_ESTHYDPS201
+,,,ESTHYDPS201,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTBATS201,,P_ESTBATS201,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTBATS201 storage capacity GWh to VARSIN via P_ESTBATS201
+,,,ESTBATS201,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_ESTBATS202,,P_ESTBATS202,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling ESTBATS202 storage capacity GWh to VARSIN via P_ESTBATS202
+,,,ESTBATS202,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_RSDBATS01,,P_RSDBATS01,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling RSDBATS01 storage capacity GWh to VARSIN via P_RSDBATS01
+,,,RSDBATS01,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_RSDBATS02,,P_RSDBATS02,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling RSDBATS02 storage capacity GWh to VARSIN via P_RSDBATS02
+,,,RSDBATS02,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_RSDBATS03,,P_RSDBATS03,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling RSDBATS03 storage capacity GWh to VARSIN via P_RSDBATS03
+,,,RSDBATS03,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_COMBATS01,,P_COMBATS01,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling COMBATS01 storage capacity GWh to VARSIN via P_COMBATS01
+,,,COMBATS01,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_COMBATS02,,P_COMBATS02,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling COMBATS02 storage capacity GWh to VARSIN via P_COMBATS02
+,,,COMBATS02,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,UC_StorageCap_COMBATS03,,P_COMBATS03,,,,,2010,DAYNITE,LO,,,-7.4074074074074066,0,5,Coupling COMBATS03 storage capacity GWh to VARSIN via P_COMBATS03
+,,,COMBATS03,,,,,2010,DAYNITE,,1,,-7.4074074074074066,,,
+,,,,,,,,,,,,,,,,
+,The transport battery is in the TRA_SCENARIOS file,,,,,,,,,,,,,,,
+,"If we change a value for storage processes (like nt of days), we need to do a similar change for transport",,,,,,,,,,,,,,,
+,,,,,,electricity stored / CF x SF,,,,Two average days,,,,,,
+,Seasons,N. of Days,,CF,SF,SF/CF,Corrected factor,,,,,,,,,
+,R,75,,0.25,0.6325,2.53,29.64426877470356,,,37.5,,,,,,
+,S,101,,0.4,0.8000562480225999,2.0001406200564995,50.49644959320259,,,50.5,,Needs to be calibrated,,,,
+,F,79,,0.25,0.6325,2.53,31.22529644268775,,,39.5,,,,,,
+,W ,110,,0.1,0.40002812401129995,4.000281240112999,27.498066610159825,,,55,,,,,,
+,,365,,,,,,,,,,,,,,

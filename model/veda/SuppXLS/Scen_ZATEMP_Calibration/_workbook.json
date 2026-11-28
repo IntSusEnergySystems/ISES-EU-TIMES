@@ -1,0 +1,49 @@
+{
+ "file": "Scen_ZATEMP_Calibration.xlsx",
+ "sheets": [
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "Gas Calibration",
+   "csv": "Gas_Calibration.csv"
+  },
+  {
+   "title": "Heat Calibration",
+   "csv": "Heat_Calibration.csv"
+  },
+  {
+   "title": "Pivot",
+   "csv": "Pivot.csv"
+  },
+  {
+   "title": "Gas and Heat Data",
+   "csv": "Gas_and_Heat_Data.csv"
+  },
+  {
+   "title": "COM heat",
+   "csv": "COM_heat.csv"
+  },
+  {
+   "title": "TRA Eurostat 2015-TRACCS 2010",
+   "csv": "TRA_Eurostat_2015-TRACCS_2010.csv"
+  },
+  {
+   "title": "ELC Trade calib",
+   "csv": "ELC_Trade_calib.csv"
+  },
+  {
+   "title": "Calibration 2015-2050",
+   "csv": "Calibration_2015-2050.csv"
+  },
+  {
+   "title": "Eurostat 2015 Final Energy",
+   "csv": "Eurostat_2015_Final_Energy.csv"
+  },
+  {
+   "title": "Countries",
+   "csv": "Countries.csv"
+  }
+ ]
+}

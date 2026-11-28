@@ -1,0 +1,5 @@
+,"*to remove CH, IS, NO from bio trade",,,,,,,,,,
+,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,Tech_Comm_Info,Pset_Set,Pset_PN,CH,IS,NO
+,ANNUAL,UP,ACT_BND,0,,,IRE,T*BIO*,2,2,2

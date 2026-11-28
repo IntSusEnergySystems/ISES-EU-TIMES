@@ -1,0 +1,4 @@
+,,,,
+,Date,Sheet,Cell,Comment
+,2014-02-25T00:00:00,ActivateGrid,B4,Changed to TFM_INS instead of UP
+,2014-10-02T00:00:00,ActivateGrid,Row 37,Deleted NCAP_AF interpollation rule 3 for year 0

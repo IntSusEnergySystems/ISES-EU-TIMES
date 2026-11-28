@@ -1,0 +1,25 @@
+{
+ "file": "Scen_ForecastDelHEAT_Tert.xlsx",
+ "sheets": [
+  {
+   "title": "Countries",
+   "csv": "Countries.csv"
+  },
+  {
+   "title": "Tertiary baseline",
+   "csv": "Tertiary_baseline.csv"
+  },
+  {
+   "title": "Tertiary baseline Reduced",
+   "csv": "Tertiary_baseline_Reduced.csv"
+  },
+  {
+   "title": "Pivot",
+   "csv": "Pivot.csv"
+  },
+  {
+   "title": "ForeCastTert",
+   "csv": "ForeCastTert.csv"
+  }
+ ]
+}

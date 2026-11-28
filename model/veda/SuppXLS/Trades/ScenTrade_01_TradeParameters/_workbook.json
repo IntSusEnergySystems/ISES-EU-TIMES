@@ -1,0 +1,65 @@
+{
+ "file": "ScenTrade_01_TradeParameters.xlsm",
+ "sheets": [
+  {
+   "title": "OldBY-2005",
+   "csv": "OldBY-2005.csv"
+  },
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "Legend",
+   "csv": "Legend.csv"
+  },
+  {
+   "title": "Biofuel and GreenCerts",
+   "csv": "Biofuel_and_GreenCerts.csv"
+  },
+  {
+   "title": "ELC_Parameters",
+   "csv": "ELC_Parameters.csv"
+  },
+  {
+   "title": "Bi_2010",
+   "csv": "Bi_2010.csv"
+  },
+  {
+   "title": "Bi_2015",
+   "csv": "Bi_2015.csv"
+  },
+  {
+   "title": "Bi_2020",
+   "csv": "Bi_2020.csv"
+  },
+  {
+   "title": "Bi_Max_capacity_2025",
+   "csv": "Bi_Max_capacity_2025.csv"
+  },
+  {
+   "title": "Bi_Costs",
+   "csv": "Bi_Costs.csv"
+  },
+  {
+   "title": "Bi_Costs_CO2",
+   "csv": "Bi_Costs_CO2.csv"
+  },
+  {
+   "title": "trade_param migrated",
+   "csv": "trade_param_migrated.csv"
+  },
+  {
+   "title": "type",
+   "csv": "type.csv"
+  },
+  {
+   "title": "Uni_GAS",
+   "csv": "Uni_GAS.csv"
+  },
+  {
+   "title": "CCS-costs",
+   "csv": "CCS-costs.csv"
+  }
+ ]
+}

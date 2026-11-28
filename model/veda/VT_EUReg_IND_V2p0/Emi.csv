@@ -1,0 +1,10 @@
+,declared in BAUGeneral,,,,,,,,,,,,,,,,,,,,,,,
+,Static coefficients for combustion emissions in industry,,,,,,,,,,,,,,,,,,,,,,,
+,,~PRCCOMEMI,,,,,,,,,,,,,,,,,,,,,,
+,TechName,CommName,COAHAR,COACOK,COALIG,COABRO,OILRFG,OILLPG,OILGSL,OILKER,OILNAP,OILDST,OILHFO,OILNEU,OILOTH,GASNAT,GASCOG,GASBFG,GASGWG,BIOWOO,BIOGAS,BIOMUN,BIOSLU,BIOLIQ
+,IND*,SE_INDCO2N,95,105,110.6,110.6,60,65,72,74,73.3,74,78,0,80,56,108.2,286,46.5,0,0,45,45,0
+,,,,,,,,,,,,,,,,,,,,,,,,
+,Dynamic coefficients for combustion emissions in industry,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,
+,CommName,INDCOA,INDCOL,INDCOB,INDCOK,INDRFG,INDLPG,INDLFO,INDNAP,INDHFO,INDNEU,INDGAS,INDCOG,INDBFG,INDBIO,INDMUN,INDSLU,,,,,,,
+,INDCO2N,95,105,110.6,110.6,60,65,74,73.3,78,0,56,108.2,286,0,45,45,,,,,,,

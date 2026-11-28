@@ -1,0 +1,17 @@
+{
+ "file": "SubRES_31_TECHS_BUILDINGS_COM_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "COM_Saving",
+   "csv": "COM_Saving.csv"
+  },
+  {
+   "title": "COM_MaxRetrofit",
+   "csv": "COM_MaxRetrofit.csv"
+  },
+  {
+   "title": "COM_Invcost",
+   "csv": "COM_Invcost.csv"
+  }
+ ]
+}

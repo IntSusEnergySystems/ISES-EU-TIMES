@@ -1,0 +1,16 @@
+,
+,
+Colour code,
+1,Table from VEDA-BE based on the Eurostat Energy Balance
+2,"IEA Energy Balance for AL, BA, CH, KS"
+3,Aggregated Energy Balances (based on 1 and 2) according to model structure
+4,Table from VEDA-BE based on Eurostat data for transformation input in autoproducers
+5,Eurostata data for Electricity Generation Autoproducers
+6,Aggregated energy balance for autoproducer (based on 4 and 5) according to model structure
+7,Demand sources
+8,Model input (VEDA-FE tables): Commodities and Processes definition
+9,Model input (VEDA-FE tables): Autoproducers CHP technology sheet
+10,Model input (VEDA-FE tables): Autoproducers Electricity Only technology sheet
+11,Model input (VEDA-FE tables): Industrial sub-sectoral sheets
+12,Model input (VEDA-FE tables): Infrastructure for industrial fuels
+13,Model input (VEDA-FE tables): Emission coefficients

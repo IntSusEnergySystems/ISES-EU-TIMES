@@ -1,0 +1,48 @@
+Category,Technology,Start year,Efficiency,Life,Discharge time,Power Cost~2015,Power Cost~2050,Energy Cost~2015,Energy Cost~2020,Energy Cost~2050,Power FIXOM,Energy FIXOM,Power VAROM,Energy VAROM,Input,,Output,Type of Storage,Operation Level,References,,,,Notes and Assumptions
+,,,,,,(€/kW),(€/kW),(€/kWh),(€/kWh),(€/kWh),(€/kW),(€/kWh),(€/GJ),(€/GJ),ELC,GAS,ELC,,,Capital Costs,O&M Costs,Efficiency,Life,
+Bulk Storage,D-CAES ,2023,1.5151515151515151,30,4,526.3157894736843,394.7368421052632,30.701754385964914,,23.026315789473685,6.842105263157896,0.04608,,0,0.66,1.13,1,TSS,DAYNITE/SEASON,(f) + ETRI2014,(f),(f),(h),"Estimates based on underground CAES plant with compression power of 150 MW, expander power of 250MW and ELC storage capacity of 1000 MWh. No cost reductions are expected from technology learning."
+,A-CAES,2023,0.6993006993006994,30,4,570.1754385964913,488.84433161966456,45.4716,,45.4716,7.4,0.04608,,0,1.43,0,1,TSS,DAYNITE,(f),(f),(f),(h),"Estimates based on adiabatic CAES plant (underground) with compression power of 150 MW, expander power of 250MW, ELC storage capacity of 1000 MWh and thermal storage capacity of 1000MWh. No cost reductions are expected from technology learning."
+,H2 Storage,2023,1,20,4,-,-,4344,2858,579,,108.6,,,,,,TSS,DAYNITE/SEASON,(o)(v),(t),,(t)(v),"Compressed H2 storage. This process consider only the storage vessel, while H2 production (Electrolizer) and compression are not considered (already included in other processes). Assumed the higher storage cost for the base year (Demonstration/Developing stage). Expected technology learning based on estimations to 2020 from IFE (left constant beyond 2020). Storage efficiency based on our own estimations (no losses)."
+,H2I Storage,2023,1,20,4,-,-,4344,2858,579,,108.6,,,,,,TSS,DAYNITE/SEASON,(o)(v),(t),,(t)(v),"Compressed H2 storage. This process consider only the storage vessel, while H2 production (Electrolizer) and compression are not considered (already included in other processes). Assumed the higher storage cost for the base year (Demonstration/Developing stage). Expected technology learning based on estimations to 2020 from IFE (left constant beyond 2020). Storage efficiency based on our own estimations (no losses)."
+,PHS,2015,0.8,60,8,1315.7894736842106,1315.7894736842106,98.2116,,98.2116,19.736842105263158,,,,,,,TSS,DAYNITE/SEASON,(j) + ETRI2014,(m),,,Costs very sensitive to the site. No cost reductions are expected from technology learning (mature technology). We assume here average cost values. Costs split between energy and power.
+,Lead-acid batteries,2023,0.8,8,4,300,175,175.5,,135,4.2,,,,,,,TSS,DAYNITE/SEASON,(m),(m),(g)(m),,"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. No information available on size scale effects. "
+,Li-ion batteries,2023,0.9,10,1,300,175,659.6491228070176,223.6842105263158,215.78947368421055,4.2,,,,,,,TSS,DAYNITE/SEASON,(m) + ETRI2014,(m),(h),(g)(h)(m),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050."
+,NaS batteries,2023,0.85,10,4,300,175,307.01754385964915,,258.7719298245614,4.5,,,,,,,TSS,DAYNITE,(m) + ETRI2014,(m),(g)(l)(m),(g)(l)(m),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. Not suitable for SEASONAL storage due to high temperature electrochemical reaction (300 °C) and for RSD and COM applications due to high temperatures."
+RSD Batteries,Lead-acid,2023,0.8,8,4,,,175.5,,135,4.2,,,,,,,TSS,DAYNITE,(m),(m),(g)(m),,"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. No information available on size scale effects. "
+,Li-ion,2023,0.9,10,1,,,659.6491228070176,223.6842105263158,215.78947368421055,4.2,,,,,,,TSS,DAYNITE,(m),(m),(h),(g)(h)(m),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050."
+,NaNiCl ZEBRA,2023,0.9,10,4,,,156.90240000000003,,68.3784,10.1,,,,,,,TSS,DAYNITE,(m)(l),(m),(g),(g),"Similar to NaS but able to operate at a broader temperature range: not suitable for SEASONAL storage. Excluded from bulk applications due to its low energy density. Only few cost surveys available. For coherence with other batteries costs we assumed the same cost of NaS batteries multiplied for a reduction factor based on IEA (k) average cost differential. Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. "
+COM Batteries,Lead-acid,2023,0.8,8,4,,,175.5,,135,4.2,,,,,,,TSS,DAYNITE,(m),(m),(g)(m),,"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. No information available on size scale effects. "
+,Li-ion,2023,0.9,10,1,,,659.6491228070176,223.6842105263158,215.78947368421055,4.2,,,,,,,TSS,DAYNITE,(g),(g),(g)(r),(g)(r),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050."
+,NaNiCl ZEBRA,2023,0.9,10,4,,,156.90240000000003,,68.3784,10.1,,,,,,,TSS,DAYNITE,(m)(l),(m),(g),(g),"Similar to NaS but able to operate at a broader temperature range: not suitable for SEASONAL storage. Excluded from bulk applications due to its low energy density. Only few cost surveys available. For coherence with other batteries costs we assumed the same cost of NaS batteries multiplied for a reduction factor based on IEA (k) average cost differential. Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. "
+TRA Batteries,TRABAT,2006,0.9,10,-,-,-,-,-,-,-,-,-,-,-,-,-,TSS,DAYNITE,,,,,Battery costs are already embedded whithin the Electric/Hybrid vehicle costs
+Thermal Storage,LWT,2023,0.7,30,,,,769,,128,15.4,,,,,,,TSS,DAYNITE/SEASON,(x),,(x),(x),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. Life and Efficiency are our own estimation based on literature range values. O&M costs assumed 2% of base year capital cost."
+,UTES,2023,0.7,20,,,,2562,,,51.2,,,,,,,TSS,DAYNITE/SEASON,(x),,(x),(x),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. Life and Efficiency are our own estimation based on literature range values. O&M costs assumed 2% of base year capital cost."
+Cooling Storage,LWT,2023,0.7,30,,,,769,,128,15.4,,,,,,,TSS,DAYNITE/SEASON,(x),,(x),(x),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. Life and Efficiency are our own estimation based on literature range values. O&M costs assumed 2% of base year capital cost."
+,UTES,2023,0.7,20,,,,2562,,,51.2,,,,,,,TSS,DAYNITE/SEASON,(x),,(x),(x),"Assumed the higher storage costs for the base year, with reductions, due to technology learning, to lower cost values by 2050. Life and Efficiency are our own estimation based on literature range values. O&M costs assumed 2% of base year capital cost."
+,,,,,,,,,,,,,,,,,,,,,,,,
+BY- Storage Technology Stock,,,,,,,,,,,,,,,,,,,,,,,,
+Category,Technology,Start year,Location,Roundtrip Efficiency,Efficiency,Life,Discharge time,Power Stock~2005,Energy Stock~2005,Power Cost,Power FIXOM,Energy FIXOM,Power VAROM,Energy VAROM,Input,,Output,Type of Storage,Operation Level,References,,,,Notes and Assumptions
+,,,,,,,,GW,PJ,€/kW,(€/kW),(€/GJ),(€/GJ),(€/GJ),ELC,GAS,ELC,,,Capital Costs,O&M Costs,Efficiency,Life,
+Bulk Storage,D-CAES_00 ,1978,DE,0.42,1.1390909090909092,20,3,0.32,0.003456,401.8830009807842,8.116660600477452,12.810386048733351,,0,0.8778930566640064,1.5030593242883745,1,TSS,DAYNITE,(e)(g)(aa)(ab),(f),(e)(g)(aa)(ab)(f),,Huntorf Power Plant (e-on) in operation since 1978 in Germany. No inforamtion about tatio between electricity and gas consumed. We assumed the same ratio as other D-CAES technologies.
+,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,3843,,3843,8.1,12.8,,0,,,,,,,,,,
+,,,,,,,,12631,,12631,7.4,12.8,,0,,,,,,,,,,
+,,,,,,,,4344,2858,579,,108.6,,,,,,,,,,,,
+,,,,,,,,4344,2858,579,,108.6,,,,,,,,,,,,
+,,,,,,,,27281,,27281,3.4,,,,,,,,,,,,,
+,,,,,,,,93705,,28112,20.2,,,,,,,,,,,,,
+,,,,,,,,281116,,93705,16.9,,,,,,,,,,,,,
+,,,,,,,,46853,,23426,10.1,,,,,,,,,,,,,
+,,,,,,,,93705,,28112,20.2,,,,,,,,,,,,,
+,,,,,,,,281116,,93705,16.9,,,,,,,,,,,,,
+,,,,,,,,43584,,18994,10.1,,,,,,,,,,,,,
+,,,,,,,,93705,,28112,20.2,,,,,,,,,,,,,
+,,,,,,,,281116,,93705,16.9,,,,,,,,,,,,,
+,,,,,,,,43584,,18994,10.1,,,,,,,,,,,,,
+,,,,,,,,-,-,-,-,-,-,-,,,,,,,,,,
+,,,,,,,,769,,128,15.4,,,,,,,,,,,,,
+,,,,,,,,2562,,,51.2,,,,,,,,,,,,,
+,,,,,,,,769,,128,15.4,,,,,,,,,,,,,
+,,,,,,,,2562,,,51.2,,,,,,,,,,,,,

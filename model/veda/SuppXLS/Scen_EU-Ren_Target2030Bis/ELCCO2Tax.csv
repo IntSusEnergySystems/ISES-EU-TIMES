@@ -1,0 +1,6 @@
+,,,,,,,,,,,,
+,not needed after the constraints,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,Tech_Comm_Info,AllRegions,CH,IS,NO,Cset_Set,Cset_CN
+,,,COM_TAXNET,2008,,,0.005,0,0,0,ENV,ETSCO2
+,,,COM_TAXNET,2013-0,,,0.04,0,0,0,ENV,ETSCO2
+,,,COM_TAXNET,0,,,5,0,0,0,ENV,ETSCO2

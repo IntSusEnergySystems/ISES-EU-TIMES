@@ -1,0 +1,29 @@
+{
+ "file": "Scen_ENUC50_TLIFE.xlsx",
+ "sheets": [
+  {
+   "title": "Note",
+   "csv": "Note.csv"
+  },
+  {
+   "title": "Update",
+   "csv": "Update.csv"
+  },
+  {
+   "title": "ShutdownCurve",
+   "csv": "ShutdownCurve.csv"
+  },
+  {
+   "title": "Existing plants_SCEN40yrs",
+   "csv": "Existing_plants_SCEN40yrs.csv"
+  },
+  {
+   "title": "Existing plants_SCEN50yrs",
+   "csv": "Existing_plants_SCEN50yrs.csv"
+  },
+  {
+   "title": "Existing plants_SCEN60yrs",
+   "csv": "Existing_plants_SCEN60yrs.csv"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+,ENTSO-E Stat Factsheet 2018,,,
+,"Matteo De Felice, & Ignacio Hidalgo Gonzaléz. (2019). ENTSO-E Statistical Factsheet 2018 in Comma Separated Value (CSV) format.",,,
+,http://doi.org/10.5281/zenodo.3461692 ,,,
+,,,,
+,"This ENTSO-E dataset could also be used to provide the Balkan countries, in the same way as the link with JRC-IDEES",,,
+,,,,
+,country,CH,IS,NO
+,Gas,,,542
+,Wind onshore,75,2,1749
+,Solar PV,1664,,45
+,Biomass,196,,7
+,Geothermal,,748,
+,,,,
+,Following data is not used,,,
+,Nuclear,3333,,
+,Oil,,11,
+,Hydro Pure storage,8152,1948,25385
+,Hydro Run-of-river and pondage,4053,25,5801
+,Hydro mixed pumped storage ( renewable part ),,,1388
+,Other renewable,,,53
+,Waste ( non renewable part ),211,,
+,Renewable Waste,211,,51
+,,,,
+,,,,
+,,,,
+,NO,2010,ECHP_naturalgas_CCGT,0.26
+,NO,2010,ECHP_naturalgas_OCGT,0.229
+,NO,2010,EEPP_naturalgas_CCGT,0.42
+,NO,2010,EEPP_naturalgas_OCGT,0.3550000000000001
+,NO,2010,EEPP_windON,0.37510000000000004
+,NO,2011,EEPP_windON,0.10300000000000001
+,NO,2012,EEPP_windON,0.11299999999999999
+,NO,2013,EEPP_windON,0.212
+,NO,2015,EEPP_windON,0.2
+,NO,2005,EEPP_windON,0.26189000000000007

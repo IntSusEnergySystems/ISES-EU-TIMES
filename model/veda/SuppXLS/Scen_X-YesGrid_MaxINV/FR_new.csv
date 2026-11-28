@@ -1,0 +1,44 @@
+ENTSO-E System Adequacy Forecast 2014 - 2025 ( Database: 20.05.2014 ),,,,,,,,,,
+,,,,,,,,,,
+Country:,FRANCE,,,,,,,,,
+National Representativeness Index (%):,100,,,,,,,,,
+Generation Scenario:,Conservative Scenario A,,,,,,,,,
+insert datetime:, 09.01.2014 16:29:00,,,,,,,,,
+update datetime:, 16.01.2014 12:25:00,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+This data may not be used without mentioning the source: 'Data provided by ENTSO-E',,,,,,,,,,
+,,,,,,,,,,
+,2014,,2015,,2016,,2020,,2025,
+National Power Data,January 19:00 pm,July 11:00 am,January 19:00 pm ,July 11:00 am ,January 19:00 pm  ,July 11:00 am  ,January 19:00 pm   ,July 11:00 am   ,January 19:00 pm    ,July 11:00 am    
+Nuclear Power,63.1,63.1,63.1,63.1,64.7,64.7,63,63,60,60
+Fossil Fuels,23,23,22.3,22.3,17.4,17.4,17.4,17.4,14.6,14.6
+Lignite,0,0,0,0,0,0,0,0,0,0
+Hard Coal,5.2,5.2,4.5,4.5,2.9,2.9,2.9,2.9,1.7,1.7
+Gas,5.8,5.8,5.8,5.8,6.3,6.3,6.3,6.3,6.3,6.3
+Oil,6.7,6.7,6.7,6.7,2.9,2.9,2.9,2.9,1.3,1.3
+Mixed Fuels,5.3,5.3,5.3,5.3,5.3,5.3,5.3,5.3,5.3,5.3
+Renewable Energy Sources (other than hydro),13.1,13.1,13.1,13.1,13.1,13.1,13.1,13.1,13.1,13.1
+Wind,7.7,7.7,7.7,7.7,7.7,7.7,7.7,7.7,7.7,7.7
+of which onshore,7.7,7.7,7.7,7.7,7.7,7.7,7.7,7.7,7.7,7.7
+of which offshore,0,0,0,0,0,0,0,0,0,0
+Solar,4,4,4,4,4,4,4,4,4,4
+Biomass,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4
+Hydro power (total),25.2,25.2,25.2,25.2,25.2,25.2,25.2,25.2,25.2,25.2
+of which renewable hydro generation,21.1,21.1,21.1,21.1,21.1,21.1,21.1,21.1,21.1,21.1
+Not Clearly Identifiable Energy Sources,0,0,0,0,0,0,0,0,0,0
+Net generating Capacity,124.4,124.4,123.7,123.7,120.4,120.4,118.7,118.7,112.9,112.9
+Non-Usable Capacity,22.4,29.1,22.4,29.1,22.4,29.1,22.4,29.1,22.4,29.1
+Maintenance and Overhauls,2,12.9,2,12.8,2,12,2,11.7,2,10.7
+Outages,4.9,4.9,4.9,4.9,4.4,4.4,4.4,4.4,3.9,3.9
+System Service Reserve,2.3,2.3,2.3,2.3,2.3,2.3,2.3,2.3,2.3,2.3
+Unavailable Capacity,31.6,49.2,31.6,49.1,31.1,47.8,31.1,47.5,30.6,46
+Reliable Available Capacity,92.8,75.2,92.1,74.6,89.3,72.6,87.6,71.2,82.3,66.9
+Load,83.3,55.8,83.7,56.1,84.2,56.7,86.2,59,88.5,61.4
+Load Management,3,3,3,3,3,3,3,3,3,3
+Remaining Capacity,12.5,22.4,11.4,21.5,8.1,18.9,4.4,15.2,-3.2,8.5
+Spare Capacity,9.3,9.3,9.3,9.3,9,9,8.9,8.9,8.5,8.5
+Margin Against Seasonal Peak Load,0.2,10.4,0.3,10.4,0.3,10.4,0.3,10.4,0.3,10.4
+Adequacy Reference Margin,9.5,19.7,9.6,19.7,9.3,19.4,9.2,19.3,8.8,18.9
+Import Capacity,8,8,8,8,8,8,8,8,8,8
+Export Capacity,14,14,14,14,14,14,14,14,14,14

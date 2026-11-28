@@ -1,0 +1,53 @@
+{
+ "file": "ScenTrade__Trade_Links.xlsx",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "Bi links for Veda2",
+   "csv": "Bi_links_for_Veda2.csv"
+  },
+  {
+   "title": "BI_ELC",
+   "csv": "BI_ELC.csv"
+  },
+  {
+   "title": "UNI_Grid",
+   "csv": "UNI_Grid.csv"
+  },
+  {
+   "title": "EF1-UPD",
+   "csv": "EF1-UPD.csv"
+  },
+  {
+   "title": "BI_CO2",
+   "csv": "BI_CO2.csv"
+  },
+  {
+   "title": "BI",
+   "csv": "BI.csv"
+  },
+  {
+   "title": "BI_H2G",
+   "csv": "BI_H2G.csv"
+  },
+  {
+   "title": "Uni",
+   "csv": "Uni.csv"
+  },
+  {
+   "title": "Uni_GAS",
+   "csv": "Uni_GAS.csv"
+  },
+  {
+   "title": "Uni_NUC",
+   "csv": "Uni_NUC.csv"
+  },
+  {
+   "title": "Map",
+   "csv": "Map.csv"
+  }
+ ]
+}

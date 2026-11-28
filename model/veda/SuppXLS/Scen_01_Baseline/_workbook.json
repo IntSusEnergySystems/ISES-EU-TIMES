@@ -1,0 +1,77 @@
+{
+ "file": "Scen_01_Baseline.xlsx",
+ "sheets": [
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "LCEO techs",
+   "csv": "LCEO_techs.csv"
+  },
+  {
+   "title": "Scenario names",
+   "csv": "Scenario_names.csv"
+  },
+  {
+   "title": "Hydro_Summary",
+   "csv": "Hydro_Summary.csv"
+  },
+  {
+   "title": "Biomass",
+   "csv": "Biomass.csv"
+  },
+  {
+   "title": "CCUS_Summary",
+   "csv": "CCUS_Summary.csv"
+  },
+  {
+   "title": "Biofuels_SET Plan",
+   "csv": "Biofuels_SET_Plan.csv"
+  },
+  {
+   "title": "Ocean All",
+   "csv": "Ocean_All.csv"
+  },
+  {
+   "title": "WindOnshore Summary",
+   "csv": "WindOnshore_Summary.csv"
+  },
+  {
+   "title": "WindOffshore Summary",
+   "csv": "WindOffshore_Summary.csv"
+  },
+  {
+   "title": "Geothermal Summary",
+   "csv": "Geothermal_Summary.csv"
+  },
+  {
+   "title": "GeothermalSET_PLAN",
+   "csv": "GeothermalSET_PLAN.csv"
+  },
+  {
+   "title": "STE_Summary",
+   "csv": "STE_Summary.csv"
+  },
+  {
+   "title": "STE SET",
+   "csv": "STE_SET.csv"
+  },
+  {
+   "title": "PV_Summary_Fin",
+   "csv": "PV_Summary_Fin.csv"
+  },
+  {
+   "title": "PV SET",
+   "csv": "PV_SET.csv"
+  },
+  {
+   "title": "Sheet8",
+   "csv": "Sheet8.csv"
+  },
+  {
+   "title": "Sheet9",
+   "csv": "Sheet9.csv"
+  }
+ ]
+}

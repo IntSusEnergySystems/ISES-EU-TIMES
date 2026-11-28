@@ -1,0 +1,5 @@
+,,,,,
+,,,,,
+~TFM_Fill-R: w=Stock; Hcol=Region,,,,,
+TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CO
+,,Stock,,1,"TB??,TC??,TM??,TH??,TL??"

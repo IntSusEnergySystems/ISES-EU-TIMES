@@ -1,0 +1,13 @@
+{
+ "file": "Scen_CO2targetETS_2030.xlsx",
+ "sheets": [
+  {
+   "title": "Emission_CO2TOT1",
+   "csv": "Emission_CO2TOT1.csv"
+  },
+  {
+   "title": "bound",
+   "csv": "bound.csv"
+  }
+ ]
+}

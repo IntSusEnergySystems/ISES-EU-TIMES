@@ -1,0 +1,6 @@
+,,,,,,,,,
+,~TFM_Fill-R: w=Rdw_Stock; Hcol=Region,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CI,Pset_PN,Pset_CO,Cset_CN
+,,,COM_PROJ,,1,,,,R_DetH
+,,,COM_PROJ,,1,,,,R_Flat
+,,,COM_PROJ,,1,,,,R_SDetH

@@ -1,0 +1,284 @@
+,,"Supply, transformation, consumption - all products - annual data [nrg_100a]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Last update,2013-03-20T14:11:00,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Extracted on,2013-04-25T09:42:05.682000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,PRODUCT,All products,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,INDIC_NRG/GEO,European Union (27 countries),Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey,
+,,Transformation output - Main Activity Conventional Thermal Power Stations,7478559,148484,107420,252826,187194,1650053,45214,83711,189454,548888,224713,934513,15653,19472,34519,11102,117385,8064,416358,105815,705859,126804,207269,26416,45666,200898,112274,952535,14069,4449,1606,29665,19609,396589,
+,,Transformation output - Autoproducer Conventional Thermal Power Stations,1540289,8943,6519,50422,25239,446777,773,2268,3910,143377,184235,188780,101,723,6313,1210,1781,0,77350,29513,64998,29760,13973,1467,10584,47906,44402,148968,4,2844,20737,1822,575,79417,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,"Supply, transformation, consumption - electricity - annual data [nrg_105a]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Last update,2013-03-20T14:14:31,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Extracted on,2013-04-25T09:51:10.692000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,PRODUCT,Electrical energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,INDIC_NRG/GEO,European Union (27 countries),Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,"European Economic Area (EU-15 plus IS, LI, NO)",Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey
+M,E,Gross electricity generation Main activity electricity only - Solar Photovoltaic,4964,0,0,1,0,4616,0,0,3,112,8,112,0,0,0,0,0,:,8,76,0,11,0,0,0,9,8,0,4962,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Solar Thermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Solar Photovoltaic,288,5,0,0,8,0,0,0,0,37,30,0,2,0,0,64,0,:,114,0,0,0,0,0,0,0,0,29,286,0,0,68,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Solar Thermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Nuclear,3490686,171342,67151,89021,0,586998,0,0,0,207140,1625504,0,0,0,0,0,49802,0,14389,0,0,0,19998,21182,0,83776,260557,293825,3243532,0,0,84028,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Nuclear,101030,0,0,0,0,0,0,0,0,0,0,0,0,0,37213,0,0,0,0,0,0,0,0,0,63817,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Hydro,1204765,5774,17028,8917,83,94882,79,3510,20196,81630,200326,151661,0,11938,2952,3143,727,0,317,136033,13594,18396,72472,11650,16772,46058,262307,24322,1544933,25254,471042,110689,23119,5371,139414
+A,E,Gross electricity generation Autoproducer electricity only - Hydro,23778,0,0,1980,0,1300,0,0,0,1260,2905,2876,0,36,0,18,0,0,0,4439,7,29,274,810,295,3564,40,3946,40561,14,20185,8420,58,0,3006
+M,E,Gross electricity generation Main activity electricity only - Pumped Hydro,126688,4738,1415,2329,0,25690,0,1238,2135,16675,16942,24696,0,0,1328,2822,0,0,0,8435,5677,1393,0,0,371,0,256,10548,118231,0,2664,6613,378,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Pumped Hydro,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,86,0,86,83,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Geothermal,19429,0,0,0,0,0,0,0,0,0,0,19166,0,0,0,0,0,0,0,7,0,256,0,0,0,0,0,0,21204,1832,0,0,0,0,338
+M,C,Gross electricity generation Main activity CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4194,4136,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Solar,288,4,0,0,7,0,0,0,0,36,29,0,4,0,0,65,0,0,115,0,0,0,0,0,0,0,0,29,284,0,0,68,0,0,0
+M,E,"Gross electricity generation Main activity electricity only - Tide, Wave and Ocean",1922,0,0,0,0,0,0,0,0,0,1922,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1922,0,0,0,0,0,0
+A,E,"Gross electricity generation Autoproducer electricity only - Tide, Wave and Ocean",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Wind,241643,810,18,76,23810,98024,191,4003,4558,76180,3082,8428,0,169,7,187,36,0,6422,4792,486,6383,0,0,0,612,3370,0,242456,0,1796,29,36,0,191
+A,E,Gross electricity generation Autoproducer electricity only - Wind,11952,7,0,0,0,0,4,0,0,54,382,11,0,0,0,0,0,0,1019,0,0,0,0,0,22,0,0,10454,11927,0,0,0,0,0,22
+M,E,Gross electricity generation Main activity electricity only - Combustible Fuels,4272624,107212,53896,122213,50,1066090,32605,83711,161924,548888,124020,563519,15653,0,0,9853,46724,8064,121918,54392,0,119282,57280,2398,2596,17176,626,952535,3931585,29,360,0,13061,19609,373896
+M,C,Gross electricity generation Main activity CHP plants - Combustible Fuels,1679123,22100,15671,40622,96181,223286,3326,0,25481,0,41058,277153,0,5234,11707,396,29952,0,162238,13849,521636,3431,55526,17071,21290,66272,25639,0,957510,0,425,515,6757,0,7686
+A,E,Gross electricity generation Autoproducer electricity only - Combustible Fuels,189320,18,619,2452,7,73584,119,0,86,4054,26899,3589,0,4,0,0,7,0,7708,11682,0,2347,472,32,4,3708,889,51041,188111,4,2498,796,0,0,40298
+A,C,Gross electricity generation Autoproducer CHP plants - Combustible Fuels,651197,5065,5332,31997,10346,85288,414,2268,3823,121345,48200,62784,101,281,623,1210,1472,0,45713,13792,29246,17536,7866,1278,8370,31986,16934,97927,564217,0,0,10184,1822,22,18191
+A,E,Gross electricity generation Autoproducer electricity only - Heat from Chemical Sources,742,547,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,184,0,0,1087,0,346,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Heat from Chemical Sources,1724,410,0,4,0,0,0,0,0,0,0,0,0,0,720,0,0,0,0,0,0,0,0,0,0,590,0,0,1001,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Other Sources,2210,0,0,0,0,0,0,0,0,0,0,2034,0,0,0,0,0,0,176,0,0,0,0,0,0,0,0,0,2390,0,180,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Other Sources,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Other Sources,2750,0,0,0,0,0,0,0,0,0,0,1984,0,0,0,0,0,0,767,0,0,0,0,0,0,0,0,0,2750,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Other Sources,18050,0,0,0,0,0,0,0,0,17978,0,0,0,0,0,0,0,0,0,0,0,0,0,0,72,0,0,0,17978,0,0,0,0,0,0
+G,G,Total gross production,11918318,313290,159714,297281,130486,2234066,36738,93492,216072,1058677,2074334,1093316,15757,17662,53222,14872,128722,8064,360788,239072,564970,167670,213887,54421,113238,254059,570370,1434078,10782727,31270,496832,214729,44852,25002,583042
+M,E,Gross electricity generation Main activity electricity only - Anthracite,58896,0,8989,0,0,19897,0,0,0,30010,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,49907,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Anthracite,706,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,706,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Anthracite,1692,0,0,0,0,1692,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1692,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Anthracite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Coking Coal,102964,0,0,0,0,102964,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102964,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Coking Coal,14191,0,0,0,0,14191,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14191,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Coking Coal,9720,0,0,0,0,9720,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9720,0,0,0,0,0,5627
+A,C,Gross electricity generation Autoproducer CHP plants - Coking Coal,4648,0,0,0,0,4648,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4648,0,0,0,0,0,421
+M,E,Gross electricity generation Main activity electricity only - Other Bituminous Coal,1387458,29117,846,9072,0,253764,0,22867,0,217066,95213,154775,0,0,0,0,295,0,50256,20624,0,54814,0,0,0,8266,0,470484,1377245,0,0,0,8316,0,38063
+M,C,Gross electricity generation Main activity CHP plants - Other Bituminous Coal,464375,0,4316,10721,55620,30074,0,0,0,0,497,1321,0,0,0,0,252,0,34344,497,300578,0,0,0,9094,14796,2264,0,139565,0,151,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Other Bituminous Coal,34920,0,0,0,0,21737,0,0,0,0,958,274,0,0,0,0,0,0,0,79,0,0,0,0,0,4,0,11869,34920,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Other Bituminous Coal,28735,400,1364,0,47,2052,0,133,0,1429,2387,612,0,0,0,0,0,0,0,652,14069,0,0,0,2873,310,68,2340,10429,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Sub-Bituminous Coal,17010,0,0,0,0,0,0,0,0,16585,0,0,0,0,0,0,385,0,0,0,0,0,40,0,0,0,0,0,16585,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Sub-Bituminous Coal,3618,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,302,0,0,0,0,0,1595,1721,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Sub-Bituminous Coal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Sub-Bituminous Coal,148,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,148,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Lignite/Brown Coal,975910,0,42023,111758,0,589673,32000,0,102521,19501,0,0,0,0,0,0,23083,0,0,3758,0,0,46778,2250,2563,0,0,0,715453,0,0,0,0,19559,106531
+M,C,Gross electricity generation Main activity CHP plants - Lignite/Brown Coal,310385,0,4374,25106,0,11894,1433,0,25402,0,0,0,0,0,0,0,965,0,0,32,197129,0,24768,14857,4424,0,0,0,37328,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Lignite/Brown Coal,5677,0,0,1674,0,4003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4003,0,0,0,0,0,126
+A,C,Gross electricity generation Autoproducer CHP plants - Lignite/Brown Coal,25855,0,0,19717,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,151,0,0,5717,0,266,0,0,0,151,0,0,0,65,11,1148
+M,E,Gross electricity generation Main activity electricity only - Peat,13352,0,0,0,0,0,0,8723,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4630,0,0,13352,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Peat,11711,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9864,1847,0,11711,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Peat,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,4,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Peat,1883,0,0,0,0,0,50,97,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1706,29,0,1832,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Coke Oven Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Coke Oven Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Coke Oven Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Coke Oven Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Coal Tar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Coal Tar,209,0,0,209,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Coal Tar,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,0,0,14,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Coal Tar,137,0,115,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - BKB / Peat Briquettes,3172,0,1602,0,0,1541,0,0,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1570,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - BKB / Peat Briquettes,4788,0,2819,0,0,1966,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1969,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - BKB / Peat Briquettes,331,0,0,0,0,331,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,331,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - BKB / Peat Briquettes,914,0,0,0,0,914,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,914,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Gas Works Gas,515,0,0,0,0,0,515,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Gas Works Gas,130,0,0,0,0,0,130,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Gas Works Gas,86,0,0,0,0,0,86,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Gas Works Gas,6883,0,0,6836,0,0,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Coke Oven Gas,4586,518,0,0,0,169,0,0,0,936,1710,554,0,0,0,0,32,0,666,0,0,0,0,0,0,0,0,0,4554,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Coke Oven Gas,6599,0,0,583,0,0,0,0,0,0,0,4028,0,0,0,0,72,0,0,0,1681,0,50,0,0,0,184,0,4212,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Coke Oven Gas,8071,0,0,0,0,3906,0,0,0,900,1030,245,0,0,0,0,0,0,0,799,0,0,0,0,0,122,54,1015,8071,0,0,0,0,0,612
+A,C,Gross electricity generation Autoproducer CHP plants - Coke Oven Gas,4144,194,166,608,0,360,0,0,0,497,25,4,0,0,0,0,0,0,112,58,1271,0,0,0,601,11,4,234,1498,0,0,0,0,0,202
+M,E,Gross electricity generation Main activity electricity only - Blast Furnace Gas,38200,6926,0,0,0,9778,0,0,0,3838,5674,4756,0,0,0,0,65,0,7164,0,0,0,0,0,0,0,0,0,38459,0,324,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Blast Furnace Gas,15750,0,0,1008,0,97,0,0,0,0,0,8611,0,0,0,0,274,0,4108,0,0,0,281,0,0,0,1372,0,14188,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Blast Furnace Gas,29077,0,0,0,0,14432,0,0,0,0,2725,882,0,0,0,0,0,0,0,3701,0,0,0,0,0,2221,817,4298,29077,0,0,0,0,0,2480
+A,C,Gross electricity generation Autoproducer CHP plants - Blast Furnace Gas,6934,619,436,846,0,792,0,0,0,0,320,47,0,0,0,0,0,0,284,198,1282,0,468,0,943,130,0,569,2959,0,0,0,0,0,281
+M,E,Gross electricity generation Main activity electricity only - Oxygen Steel Furnace Gas,893,0,0,0,0,0,0,0,0,0,0,893,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,893,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Oxygen Steel Furnace Gas,1202,0,0,0,0,0,0,0,0,0,0,907,0,0,0,0,0,0,0,0,0,0,0,0,0,0,295,0,1202,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Oxygen Steel Furnace Gas,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Oxygen Steel Furnace Gas,58,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,58,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Crude Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Crude Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Crude Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Crude Oil,54,0,0,0,0,0,0,0,0,0,0,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,54,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Refinery Gas,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,4,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Refinery Gas,3190,0,0,0,0,0,0,0,0,0,270,1516,0,0,0,0,0,0,1318,0,0,0,65,0,0,22,0,0,3125,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Refinery Gas,2290,0,29,0,0,1660,0,0,0,0,580,11,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,0,2261,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Refinery Gas,22061,0,122,0,540,1184,0,151,2520,0,1750,6412,0,0,0,0,0,0,3758,421,230,612,212,0,61,25,0,4061,21434,0,0,0,47,4,0
+M,E,Gross electricity generation Main activity electricity only - LPG (Liquefied Petroleum Gases),7,0,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - LPG (Liquefied Petroleum Gases),126,0,0,0,0,4,0,0,0,0,0,79,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43,0,126,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - LPG (Liquefied Petroleum Gases),317,0,0,0,0,317,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,317,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - LPG (Liquefied Petroleum Gases),1260,0,0,0,0,1102,0,4,0,0,0,148,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,1260,0,0,40,7,0,122
+M,E,Gross electricity generation Main activity electricity only - Naphtha,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18
+M,C,Gross electricity generation Main activity CHP plants - Naphtha,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4
+A,E,Gross electricity generation Autoproducer electricity only - Naphtha,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,720
+A,C,Gross electricity generation Autoproducer CHP plants - Naphtha,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,428
+M,E,Gross electricity generation Main activity electricity only - Kerosene Type Jet Fuel,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,4,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Kerosene Type Jet Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Kerosene Type Jet Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Kerosene Type Jet Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Other Kerosene,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,0,7,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Other Kerosene,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Other Kerosene,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Other Kerosene,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Gas / Diesel Oil,12845,0,0,0,32,1858,0,817,5720,0,1260,1670,151,0,0,0,22,0,0,7,0,292,0,18,0,14,144,839,12654,14,0,0,47,0,4
+M,C,Gross electricity generation Main activity CHP plants - Gas / Diesel Oil,3028,0,0,43,90,986,0,0,76,0,29,1220,0,0,0,4,7,0,234,4,25,0,7,7,0,25,270,0,2938,0,0,18,22,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Gas / Diesel Oil,1195,0,0,25,0,490,0,0,0,0,619,25,0,0,0,0,0,0,0,0,0,4,25,0,0,7,0,0,1228,4,83,144,0,0,7
+A,C,Gross electricity generation Autoproducer CHP plants - Gas / Diesel Oil,1282,0,0,0,4,508,0,0,4,0,22,90,0,0,0,0,0,0,50,0,11,4,0,0,0,36,7,547,1271,0,0,324,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Residual Fuel Oil,272880,5666,414,18,18,5252,90,11052,24566,60062,17194,97027,15502,0,0,0,943,0,0,1566,0,22104,1037,7,32,180,472,9677,254837,0,0,0,4219,50,8924
+M,C,Gross electricity generation Main activity CHP plants - Residual Fuel Oil,21074,47,4,47,4036,119,7,0,0,0,76,3107,0,22,666,0,108,0,72,1778,2167,2290,4597,7,43,446,1436,0,13406,0,0,0,1717,0,7
+A,E,Gross electricity generation Autoproducer electricity only - Residual Fuel Oil,8759,7,0,299,0,5764,14,0,0,0,961,803,0,0,0,0,0,0,0,32,0,7,356,0,0,238,18,259,8089,0,0,0,0,0,6163
+A,C,Gross electricity generation Autoproducer CHP plants - Residual Fuel Oil,71104,544,18,86,230,5746,4,0,259,25081,1768,12679,101,0,0,0,126,0,133,162,7492,6329,518,112,2531,785,2563,3838,60116,0,0,245,612,4,3341
+M,E,Gross electricity generation Main activity electricity only - Bitumen,25,0,0,0,0,0,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Bitumen,778,0,0,0,0,0,0,0,0,0,0,0,0,0,778,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Bitumen,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Bitumen,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Petroleum Coke,11448,0,0,0,0,6293,0,0,0,2768,2387,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11448,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Petroleum Coke,713,0,122,0,0,590,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,590,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Petroleum Coke,259,0,0,0,0,259,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,259,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Petroleum Coke,4079,0,0,0,0,0,0,0,0,0,0,4079,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4079,0,0,0,7,0,0
+M,E,Gross electricity generation Main activity electricity only - Other Oil Products,9677,0,0,144,0,410,0,0,0,0,0,623,0,0,0,0,432,8064,0,0,0,0,0,0,0,4,0,0,1037,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Other Oil Products,39470,0,0,266,0,14,0,0,0,0,594,38596,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39204,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Other Oil Products,5479,0,281,119,0,3208,0,0,0,0,565,144,0,0,0,0,0,0,0,1163,0,0,0,0,0,0,0,0,5080,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Other Oil Products,8798,0,1192,126,0,2336,0,0,0,0,457,1332,0,0,0,0,0,0,2578,774,0,0,0,0,0,4,0,0,7481,0,0,0,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Natural Gas,1309565,59353,22,414,0,74491,0,39870,28750,192827,432,293087,0,0,0,9680,15851,0,55436,25441,0,41875,9425,122,0,832,0,461657,1283731,0,0,0,439,0,220356
+M,C,Gross electricity generation Main activity CHP plants - Natural Gas,668948,20786,4036,2520,26564,113825,1714,0,0,0,38736,206395,0,5162,10256,0,27479,0,117032,10897,17262,1141,24163,443,7013,31777,1746,0,568901,0,0,432,5018,0,7675
+A,E,Gross electricity generation Autoproducer electricity only - Natural Gas,29603,0,310,209,0,6001,4,0,86,0,8878,968,0,0,0,0,7,0,886,4320,0,40,68,0,0,72,0,7754,30355,0,1350,0,0,0,24138
+A,C,Gross electricity generation Autoproducer CHP plants - Natural Gas,375620,2117,1858,2149,5044,55516,241,1796,580,91613,35003,36893,0,187,605,1501,1228,0,35086,6235,1390,5926,947,655,850,7751,360,80093,365512,0,0,2700,1073,4,12233
+M,E,Gross electricity generation Main activity electricity only - Industrial Waste,803,410,0,0,0,0,0,0,0,0,0,310,0,0,0,0,47,0,0,36,0,0,0,0,0,0,0,0,756,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Industrial Waste,385,79,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,7,292,0,385,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Industrial Waste,3100,0,0,0,0,65,0,0,0,0,0,90,0,0,0,0,0,0,0,104,0,32,0,0,0,4,0,2804,3121,0,22,0,0,0,317
+A,C,Gross electricity generation Autoproducer CHP plants - Industrial Waste,6628,0,61,0,0,0,0,0,360,0,0,212,0,0,0,0,0,0,0,608,857,0,4,22,0,191,0,4313,5684,0,0,1001,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Municipal Waste (Renewable),5108,806,0,0,0,0,0,0,0,1624,76,1472,0,0,0,68,0,0,0,860,0,0,0,0,0,202,0,0,5126,0,18,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Municipal Waste (Renewable),19084,367,0,36,1426,10937,0,0,0,0,428,3168,0,0,0,0,212,0,0,47,0,0,0,0,0,576,1886,0,18972,0,137,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Municipal Waste (Renewable),11221,0,0,0,0,0,0,0,0,0,3690,22,0,0,0,0,0,0,3114,126,0,1066,0,0,0,0,0,3204,11221,0,0,299,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Municipal Waste (Renewable),5911,0,0,4,2167,0,0,0,0,0,1714,50,0,0,0,0,0,0,1444,4,0,0,0,0,83,180,0,266,5825,0,0,2603,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Municipal Waste (Non-Renewable),4774,1361,0,0,0,0,0,0,0,1624,76,1476,0,0,0,104,0,0,0,29,0,0,0,0,0,104,0,0,4792,0,18,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Municipal Waste (Non-Renewable),19652,526,0,22,1166,10937,0,0,0,0,428,3168,0,0,0,0,212,0,0,97,0,0,0,0,0,270,2826,0,19555,0,137,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Municipal Waste (Non-Renewable),10400,0,0,0,0,0,0,0,0,0,3690,22,0,0,0,0,0,0,3514,187,0,1066,0,0,0,0,0,1922,10400,0,0,299,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Municipal Waste (Non-Renewable),5472,0,0,4,1771,0,0,0,0,0,1714,50,0,0,0,0,0,0,1627,4,0,0,0,0,86,58,0,158,5382,0,0,2603,0,0,0
+M,E,"Gross electricity generation Main activity electricity only - Wood, Wood Wastes and Other Solid Wastes",31241,2401,0,742,0,0,0,0,0,2048,0,3420,0,0,0,0,5569,0,3031,1015,0,198,0,0,0,2938,0,9878,24930,0,0,0,0,0,0
+M,C,"Gross electricity generation Main activity CHP plants - Wood, Wood Wastes and Other Solid Wastes",49972,0,0,50,6775,11318,0,0,0,0,0,4277,0,14,0,0,68,0,5054,410,2790,0,0,36,11,8413,10753,0,47002,0,0,65,0,0,0
+A,E,"Gross electricity generation Autoproducer electricity only - Wood, Wood Wastes and Other Solid Wastes",7186,4,0,0,0,0,7,0,0,1098,1595,47,0,0,0,0,0,0,0,1069,0,36,22,0,0,1012,0,2297,8201,0,1044,0,0,0,7
+A,C,"Gross electricity generation Autoproducer CHP plants - Wood, Wood Wastes and Other Solid Wastes",59681,1051,0,1224,43,5411,68,29,0,2538,2930,54,0,4,11,0,29,0,0,4446,2250,4630,0,259,4,20801,13900,0,55832,0,0,198,11,0,11
+M,E,Gross electricity generation Main activity electricity only - Landfill Gas,4712,371,0,65,0,0,0,382,338,0,0,3395,0,0,0,0,0,0,148,14,0,0,0,0,0,0,0,0,4648,14,0,0,40,0,0
+M,C,Gross electricity generation Main activity CHP plants - Landfill Gas,4565,166,0,4,14,3780,43,0,0,0,0,338,0,0,0,0,0,0,76,0,4,0,0,0,0,76,65,0,4514,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Landfill Gas,19084,0,0,122,7,0,0,0,0,1627,1472,32,0,4,0,0,0,0,194,47,0,97,0,32,0,0,0,15448,18925,0,0,54,0,0,14
+A,C,Gross electricity generation Autoproducer CHP plants - Landfill Gas,796,0,0,94,97,0,0,0,0,101,0,22,0,90,0,0,0,0,50,0,266,0,0,76,0,0,0,0,270,0,0,0,0,0,4
+M,E,Gross electricity generation Main activity electricity only - Sludge Gas,176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,173,0,0,0,0,0,4,0,0,176,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Sludge Gas,3391,0,0,7,0,3197,0,0,0,0,0,11,0,36,7,0,0,0,0,11,0,0,0,0,0,0,122,0,3341,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Sludge Gas,670,0,0,0,0,0,7,0,0,385,101,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,169,662,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Sludge Gas,2941,11,0,256,155,0,0,58,101,61,97,0,0,0,0,18,58,0,443,14,126,14,0,7,14,0,0,1508,2480,0,0,385,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Other Biogas,760,0,0,0,0,0,0,0,0,0,0,29,0,0,0,0,0,0,0,731,0,0,0,0,0,0,0,0,760,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Other Biogas,10141,130,0,0,490,9079,0,0,0,0,0,410,0,0,0,0,0,0,0,25,0,0,0,0,0,0,7,0,10141,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Other Biogas,140,0,0,4,0,0,0,0,0,43,36,25,0,0,0,0,0,0,0,29,0,0,0,0,4,0,0,0,133,0,0,0,0,0,86
+A,C,Gross electricity generation Autoproducer CHP plants - Other Biogas,1721,126,0,25,248,893,0,0,0,25,14,47,0,0,7,83,32,0,148,54,4,14,0,0,0,0,0,0,1652,0,0,86,0,0,0
+M,E,Gross electricity generation Main activity electricity only - Other Liquid Biofuels,5634,281,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5216,137,0,0,0,0,0,0,0,0,5634,0,0,0,0,0,0
+M,C,Gross electricity generation Main activity CHP plants - Other Liquid Biofuels,551,0,0,0,0,277,0,0,0,0,0,0,0,0,0,0,0,0,0,43,0,0,0,0,0,0,230,0,551,0,0,0,0,0,0
+A,E,Gross electricity generation Autoproducer electricity only - Other Liquid Biofuels,25,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,25,0,0,0,0,0,0
+A,C,Gross electricity generation Autoproducer CHP plants - Other Liquid Biofuels,3845,4,0,0,0,3827,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,0,4,0,3845,0,0,0,0,0,0
+G,G,Transformation output - Conventional Thermal Power Stations,6837170,135353,75517,197287,106585,1448248,36464,85979,191315,692266,240178,930229,15754,5519,13050,11459,78156,8064,338519,93733,550883,142852,121144,20779,32332,119916,44089,1101503,5692028,6001,3809,11495,21640,19631,440410
+G,G,Transformation output - Main Activity Conventional Thermal Power Stations,5973386,129312,69566,162835,96232,1289376,35932,83711,187405,548888,165078,861872,15653,5234,11707,10249,76676,8064,284332,68249,521636,122969,112806,19469,23886,83448,26266,952535,4916884,5998,965,515,19818,19609,381920
+G,G,Transformation output - Autoproducer Conventional Thermal Power Stations,863784,6041,5951,34452,10354,158872,533,2268,3910,143377,75100,68357,101,284,1343,1210,1480,0,54187,25484,29246,19883,8338,1310,8446,36468,17824,148968,775145,4,2844,10980,1822,22,58489
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,6.041,5.951,34.452,10.354,158.872,0.533,2.268,3.91,143.377,75.1,68.357,0.101,0.284,1.343,1.21,1.48,0,54.187,25.484,29.246,19.883,8.338,1.31,8.446,36.468,17.824,148.968,775.145,0.004,2.844,10.98,1.822,0.022,58.489
+,,,,5.065,5.332,31.997,10.346,85.288,0.414,2.268,3.823,121.345,48.2,62.784,0.101,0.281,0.623,1.21,1.472,0,45.713,13.792,29.246,17.536,7.866,1.278,8.37,31.986,16.934,97.927,564.217,0,0,10.184,1.822,0.022,18.191
+,,,,0.018,0.619,2.452,0.007,73.584,0.119,0,0.086,4.054,26.899,3.589,0,0.004,0,0,0.007,0,7.708,11.682,0,2.347,0.472,0.032,0.004,3.708,0.889,51.041,188.111,0.004,2.498,0.796,0,0,40.298
+,,,,0.004,0,0,0.007,0,0,0,0,0.036,0.029,0,0.004,0,0,0.065,0,0,0.115,0,0,0,0,0,0,0,0,0.029,0.284,0,0,0.068,0,0,0
+,,,,0.007,0,0,0,0,0.004,0,0,0.054,0.382,0.011,0,0,0,0,0,0,1.019,0,0,0,0,0,0.022,0,0,10.454,11.927,0,0,0,0,0,0.022
+,,,,0,0,1.98,0,1.3,0,0,0,1.26,2.905,2.876,0,0.036,0,0.018,0,0,0,4.439,0.007,0.029,0.274,0.81,0.295,3.564,0.04,3.946,40.561,0.014,20.185,8.42,0.058,0,3.006
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,UK,CH,IS,NO,,,,
+,,,Total Auto Thermal Plants,25.484,6.041,5.951,0.101,34.452,158.872,10.354,0.533,143.377,36.468,75.1,3.91,1.48,2.268,68.357,1.343,1.21,0.284,0,54.187,29.246,19.883,8.338,17.824,1.31,8.446,148.968,10.98,0.004,2.844,,,,
+,,,Total CHP,13.792,5.065,5.332,0.101,31.997,85.288,10.346,0.414,121.345,31.986,48.2,3.823,1.472,2.268,62.784,0.623,1.21,0.281,0,45.713,29.246,17.536,7.866,16.934,1.278,8.37,97.927,10.184,0,0,,,,
+,,,Total Elec Only (no Ren),11.682,0.018,0.619,0,2.452,73.584,0.007,0.119,4.054,3.708,26.899,0.086,0.007,0,3.589,0,0,0.004,0,7.708,0,2.347,0.472,0.889,0.032,0.004,51.041,0.796,0.004,2.498,,,,
+,,,Solar,0,0.004,0,0.004,0,0,0.007,0,0.036,0,0.029,0,0,0,0,0,0.065,0,0,0.115,0,0,0,0,0,0,0.029,0.068,0,0,,,,
+,,,Wind,0,0.007,0,0,0,0,0,0.004,0.054,0,0.382,0,0,0,0.011,0,0,0,0,1.019,0,0,0,0,0,0.022,10.454,0,0,0,,,,
+,,,Hydro,4.439,0,0,0,1.98,1.3,0,0,1.26,3.564,2.905,0,0,0,2.876,0,0.018,0.036,0,0,0.007,0.029,0.274,0.04,0.81,0.295,3.946,8.42,0.014,20.185,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,"Supply, transformation, consumption - electricity - annual data [nrg_105a]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Last update,2013-03-20T14:14:31,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Extracted on,2013-04-25T11:42:43.211000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,PRODUCT,Electrical energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,INDIC_NRG/GEO,European Union (27 countries),Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey,
+M,E,Net electricity generation Main activity electricity only - Nuclear,3312832,163206,62435,83718,0,556603,0,0,0,199271,1547917,0,0,0,0,0,46177,0,13568,0,0,0,18421,20210,0,80482,250200,270623,0,0,79272,0,0,0,
+M,C,Net electricity generation Main activity CHP plants - Nuclear,93312,0,0,0,0,0,0,0,0,0,0,0,0,0,34358,0,0,0,0,0,0,0,0,0,58954,0,0,0,0,0,0,0,0,0,
+A,E,Net electricity generation Autoproducer electricity only - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+A,C,Net electricity generation Autoproducer CHP plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+M,E,Net electricity generation Main activity electricity only - Hydro,1185962,5724,16884,8878,83,93445,79,3481,20095,80622,198342,149645,0,11790,2884,3107,709,0,317,129892,13471,18090,70985,11459,16582,45432,260219,23749,25002,468932,109595,22997,5353,138370,
+A,E,Net electricity generation Autoproducer electricity only - Hydro,22997,0,0,1973,0,1285,0,0,0,1246,2869,2840,0,36,0,18,0,0,0,4439,7,29,270,803,281,3517,36,3348,14,20146,8338,58,0,2981,
+M,E,Net electricity generation Main activity electricity only - Pumped Hydro,124592,4705,1415,2329,0,25254,0,1224,2135,16387,16772,24354,0,0,1274,2797,0,0,0,8348,5638,1354,0,0,371,0,241,9994,0,2642,6552,378,0,0,
+A,E,Net electricity generation Autoproducer electricity only - Pumped Hydro,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,86,79,0,0,0,
+M,E,Net electricity generation Main activity electricity only - Geothermal,18342,0,0,0,0,0,0,0,0,0,0,18079,0,0,0,0,0,0,0,7,0,256,0,0,0,0,0,0,1721,0,0,0,0,310,
+M,C,Net electricity generation Main activity CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3888,0,0,0,0,0,
+A,E,Net electricity generation Autoproducer electricity only - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+A,C,Net electricity generation Autoproducer CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+M,E,Net electricity generation Main activity electricity only - Solar,4961,0,0,0,0,4615,0,0,4,112,7,112,0,0,0,0,0,0,7,76,0,11,0,0,0,11,7,0,0,0,0,0,0,0,
+A,E,Net electricity generation Autoproducer electricity only - Solar,284,4,0,0,7,0,0,0,0,36,25,0,4,0,0,65,0,0,115,0,0,0,0,0,0,0,0,29,0,0,68,0,0,0,
+M,E,"Net electricity generation Main activity electricity only - Tide, Wave and Ocean",1901,0,0,0,0,0,0,0,0,0,1901,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+A,E,"Net electricity generation Autoproducer electricity only - Tide, Wave and Ocean",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+M,E,Net electricity generation Main activity electricity only - Wind,241384,799,18,76,23810,98024,191,4003,4554,76007,3082,8406,0,169,7,187,36,0,6422,4792,486,6332,0,0,0,612,3370,0,0,1768,29,36,0,191,
+A,E,Net electricity generation Autoproducer electricity only - Wind,11948,7,0,0,0,0,4,0,0,50,382,11,0,0,0,0,0,0,1019,0,0,0,0,0,22,0,0,10454,0,0,0,0,0,22,
+M,E,Net electricity generation Main activity electricity only - Combustible Fuels,4012848,103748,48031,110556,47,972644,29063,79610,149198,521604,117007,530784,14767,0,0,9799,43391,7970,117112,51113,0,114016,52711,2254,2311,15682,562,918868,18,338,0,11992,17903,354488,
+M,C,Net electricity generation Main activity CHP plants - Combustible Fuels,1581973,21298,12575,36983,89586,223286,2995,0,22975,0,38732,269863,0,3636,10339,396,27922,0,155844,13165,476302,3326,49842,14998,19328,63655,24926,0,0,410,490,6390,0,7495,
+A,E,Net electricity generation Autoproducer electricity only - Combustible Fuels,167947,11,540,2311,7,58421,108,0,86,3798,25380,3352,0,4,0,0,7,0,7340,11581,0,2347,367,32,4,3298,828,48125,4,2426,756,0,0,38470,
+A,C,Net electricity generation Autoproducer CHP plants - Combustible Fuels,625259,4550,4529,29794,10346,85288,371,2153,3751,116734,45472,59314,101,266,608,1210,1346,0,43528,13694,26698,17536,7218,1181,7895,30679,16456,94543,0,0,9677,1710,11,17363,
+A,E,Net electricity generation Autoproducer electricity only - Heat from Chemical Sources,644,475,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,158,0,0,0,346,0,0,0,0,
+A,C,Net electricity generation Autoproducer CHP plants - Heat from Chemical Sources,1674,403,0,4,0,0,0,0,0,0,0,0,0,0,706,0,0,0,0,0,0,0,0,0,0,562,0,0,0,0,0,0,0,0,
+M,E,Net electricity generation Main activity electricity only - Other Sources,2142,0,0,0,0,0,0,0,0,0,0,1966,0,0,0,0,0,0,176,0,0,0,0,0,0,0,0,0,0,180,0,0,0,0,
+M,C,Net electricity generation Main activity CHP plants - Other Sources,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+A,E,Net electricity generation Autoproducer electricity only - Other Sources,2682,0,0,0,0,0,0,0,0,0,0,1915,0,0,0,0,0,0,767,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+A,C,Net electricity generation Autoproducer CHP plants - Other Sources,16268,0,0,0,0,0,0,0,0,16196,0,0,0,0,0,0,0,0,0,0,0,0,0,0,72,0,0,0,0,0,0,0,0,0,
+G,G,Total net production,11305469,300226,145012,274291,123887,2093612,32810,89248,200664,1015675,1981116,1046286,14872,15901,48902,14782,119588,7970,346216,228769,516964,161942,199814,50936,105448,244195,556603,1369739,30647,494546,208224,43182,23267,559688,
+G,G,Transformation output,10428887,306695,142668,286308,106585,2035246,36464,85979,191315,899406,1865682,930229,15754,5519,50263,11459,127958,8064,352908,93733,550883,142852,141142,41962,96149,203692,304646,1395328,6001,3809,95522,21640,19631,440410,
+G,G,Transformation output - Conventional Thermal Power Stations,6837170,135353,75517,197287,106585,1448248,36464,85979,191315,692266,240178,930229,15754,5519,13050,11459,78156,8064,338519,93733,550883,142852,121144,20779,32332,119916,44089,1101503,6001,3809,11495,21640,19631,440410,
+G,G,Transformation output - Main Activity Conventional Thermal Power Stations,5973386,129312,69566,162835,96232,1289376,35932,83711,187405,548888,165078,861872,15653,5234,11707,10249,76676,8064,284332,68249,521636,122969,112806,19469,23886,83448,26266,952535,5998,965,515,19818,19609,381920,
+G,G,Transformation output - Autoproducer Conventional Thermal Power Stations,863784,6041,5951,34452,10354,158872,533,2268,3910,143377,75100,68357,101,284,1343,1210,1480,0,54187,25484,29246,19883,8338,1310,8446,36468,17824,148968,4,2844,10980,1822,22,58489,
+G,G,Transformation output - Nuclear Power Stations,3591716,171342,67151,89021,0,586998,0,0,0,207140,1625504,0,0,0,37213,0,49802,0,14389,0,0,0,19998,21182,63817,83776,260557,293825,0,0,84028,0,0,0,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

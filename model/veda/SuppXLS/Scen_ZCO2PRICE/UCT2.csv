@@ -1,0 +1,5 @@
+UC - Each Region/All Periods,,,,,,,,,,,,,,
+,~UC_Sets: R_E: AllRegions,,,,,,,,,,,,,
+,~UC_Sets: T_S:,,,,,,,,,,,,,
+,,,,,,,,,~UC_T,,,,,
+,UC_N,Pset_Set,Pset_PN,Pset_CI,Pset_CO,Cset_CN,Attribute,Year,LimType,UC_CAP,UC_FLO,AllRegions,UC_RHSR,UC_Desc

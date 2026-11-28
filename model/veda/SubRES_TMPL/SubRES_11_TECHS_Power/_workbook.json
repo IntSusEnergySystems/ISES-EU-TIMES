@@ -1,0 +1,13 @@
+{
+ "file": "SubRES_11_TECHS_Power.xlsx",
+ "sheets": [
+  {
+   "title": "ELC",
+   "csv": "ELC.csv"
+  },
+  {
+   "title": "Naming",
+   "csv": "Naming.csv"
+  }
+ ]
+}

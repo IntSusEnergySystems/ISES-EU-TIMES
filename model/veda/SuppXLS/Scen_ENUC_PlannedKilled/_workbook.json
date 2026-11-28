@@ -1,0 +1,13 @@
+{
+ "file": "Scen_ENUC_PlannedKilled.xlsx",
+ "sheets": [
+  {
+   "title": "Background info",
+   "csv": "Background_info.csv"
+  },
+  {
+   "title": "Nuclear plans killing",
+   "csv": "Nuclear_plans_killing.csv"
+  }
+ ]
+}

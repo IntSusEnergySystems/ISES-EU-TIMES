@@ -1,0 +1,62 @@
+,,,,,,,,,,,,,,,
+,https://limo.libis.be/primo-explore/fulldisplay?docid=LIRIAS2820684&context=L&vid=Lirias&search_scope=Lirias&tab=default_tab&lang=en_US&fromSitemap=1 ,,,,,,,,,,,,,,
+,JRC-EU-TIMES estimates negative residual loads (power surpluses) endogenously based on ,,,,,,,,,,,,,,
+,the amount of VRE and demand within each of the 12 timeslices of the model. The equations that are used ,,,,,,,,,,,,,,
+,for this estimation divides each timeslice in two sub-periods: one with and one without surplus. ,,,,,,,,,,,,,,
+,"As shown in [20][21], these surpluses can be transformed into hydrogen for direct uses or into e-fuels. ",,,,,,,,,,,,,,
+,"Different from [20], these equations are based on a country-specific analysis with an hourly model ",,,,,,,,,,,,,,
+,"outside JRC-EU-TIMES that includes hundreds of possible combinations of wind and solar capacities, ",,,,,,,,,,,,,,
+,"using EMHIRES data, based on 30 years of meteodata. For this parametrization, it is assumed that ",,,,,,,,,,,,,,
+,each country has a storage capacity equal to 5 hours of average power demand which is equivalent ,,,,,,,,,,,,,,
+,to 40% of the full storage capacity if all cars would have a 30kWh battery. ,,,,,,,,,,,,,,
+,"One result of the statistical analysis was that in each country, the error of parametrising ",,,,,,,,,,,,,,
+,the average surplus is smaller than the annual variations of the surpluses.,,,,,,,,,,,,,,
+,THIS FILE NEEDS TO BE FOLLOWED BY SepDb-ZIET_VAR_Nostor or SepDb-ZIET_VAR_Stor,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,"~UC_Sets: R_E: AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,EL,HU,HR,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,UK,CH,NO,IS",,,,,,,,,,,,,,
+,,,,,,,,,,,~UC_T,,,,
+,UC_N,Pset_SET,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Attribute,Year,Timeslice,Allregions,UC_RHSRTS~FX,UC_RHSRTS~FX~0,UC_Desc
+,UC_VAR1_USE,,ELE_VAR_3RES,,,,,,UC_ACT,2015,DAYNITE,-1,0,15,Var RES Directly Useful electricity
+,,,ELE_VAR_4IMP,,,,,,UC_ACT,2015,DAYNITE,-1,,,
+,,,ELE_VAR_2EXC,,,,,,UC_ACT,2015,DAYNITE,1,,,
+,,,ELE_VAR_1USE,,,,,,UC_ACT,2015,DAYNITE,1,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,~UC_T,,,,
+,UC_N,Pset_SET,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Attribute,Year,Timeslice,Allregions,UC_RHSRTS~FX,UC_RHSRTS~FX~0,UC_Desc
+,UC_VAR3_RES,,"-EUCSP*101,-EUCSP*401,-EUCSP*501",,ELCSOL,"ELCHIG,ELCMED,ELCLOW",,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,DAYNITE,-1,0,15,Var RES total production
+,,,*ON*,,ELCWIN,"ELCHIG,ELCMED,ELCLOW",,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,DAYNITE,-1,,,
+,,,*OF*,,ELCWIN,"ELCHIG,ELCMED,ELCLOW",,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,DAYNITE,-1,,,
+,,,,,ELCWAV,"ELCHIG,ELCMED,ELCLOW",,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,DAYNITE,-1,,,
+,,,ELE_VAR_3RES,,,,,,UC_ACT,2015,DAYNITE,1,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,~UC_T,,,,
+,UC_N,Pset_SET,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Attribute,Year,Timeslice,Allregions,UC_RHSRTS~FX,UC_RHSRTS~FX~0,UC_Desc
+,UC_VAR3_WIWA,,*ON*,,ELCWIN,"ELCHIG,ELCMED,ELCLOW",,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,DAYNITE,-1,0,15,Var RES total wind and wave
+,,,*OF*,,ELCWIN,"ELCHIG,ELCMED,ELCLOW",,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,DAYNITE,-1,,,
+,,,,,ELCWAV,"ELCHIG,ELCMED,ELCLOW",,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,DAYNITE,-1,,,
+,,,ELE_VAR_3WIWA,,,,,,UC_ACT,2015,DAYNITE,1,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,~UC_T,,,,
+,UC_N,Pset_SET,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Attribute,Year,Timeslice,Allregions,UC_RHSRTS~FX,UC_RHSRTS~FX~0,UC_Desc
+,UC_VAR4_IMP,IRE,,,,,,"ELCHIG,GN1",UC_IRE-I,2015,DAYNITE,-1,0,15,Variable IMPort of electricity
+,,,ELE_VAR_4IMP,,,,,,UC_ACT,2015,DAYNITE,1,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,~UC_T,,,,
+,UC_N,Pset_SET,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Attribute,Year,Timeslice,Allregions,UC_RHSRTS~FX,UC_RHSRTS~FX~0,UC_Desc
+,UC_VAR5_DSM,,*CW*,,"RSDELC,COMELC",,,"RSDELC,COMELC",UC_FLO,2015,DAYNITE,0.25,0,15,Var excess for Demand Side Management
+,,,*SH*,,"RSDELC,COMELC",,,"RSDELC,COMELC",UC_FLO,2015,DAYNITE,0.15,,,
+,,,*SC*,,"RSDELC,COMELC",,,"RSDELC,COMELC",UC_FLO,2015,DAYNITE,0.1,,,
+,,,ELE_VAR_5DSM,,,,,,UC_ACT,2015,DAYNITE,-1,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,"Originally, Storage was included (see 2013 report and paper on storage)",,,,,,,,,,,,,,
+,,,,,,,,,,,~UC_T,,,,
+,UC_N,Pset_SET,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Attribute,Year,Timeslice,Allregions,UC_RHSRTS~LO,UC_RHSRTS~LO~0,UC_Desc
+,UC_VARI_CurStorTr,,ELE_VAR_2EXC,,,,,,UC_ACT,2015,"FD,FP,FN,RD,RP,RN,SD,SP,SN,WD,WN",-1,0,15,Var RES Curtailment Storage Transformation
+,,,ELCSOLCUR,,,,,,UC_ACT,2015,"FD,FP,FN,RD,RP,RN,SD,SP,SN,WD,WN",1,,,
+,,,"*H2*Low*,S_CCUS*LowAF,SNK_DAC*LowAF,HHTHELC001",,,,,"ELCHIG,ELCMED,ELCLOW",UC_FLO,2015,"FD,FP,FN,RD,RP,RN,SD,SP,SN,WD,WN",1,,,
+,,,,,,,,,,,,,,,
+,,,Comment: S_CCUS might have much lower operating hours than currently modeled…,,,,,,,,,,,,

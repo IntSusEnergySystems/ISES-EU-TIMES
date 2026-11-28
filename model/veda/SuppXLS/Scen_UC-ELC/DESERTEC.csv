@@ -1,0 +1,10 @@
+,,,,,,,,,,,,,
+UC - Each Region/Interperiod,,,,,,,,,,,,,
+,~UC_Sets: R_E: AllRegions,,,,,,,,,,,,
+,~UC_Sets: T_SUC:,,,,,,,,,,,,
+,,,,,,~UC_T: 2017,,,,,,,
+,UC_N,UC_ATTR,PSET_Set,Pset_PN,PSET_CI,LimType,UC_ACT,UC_ACT~RHS,UC_CAP,UC_CAP~RHS,UC_RHSRTS,UC_RHSRTS~0,UC_Desc
+,UC_NonDecrDESTECImp,"ACT, GROWTH",,IMPELC-DESTEC,,UP,1,1,,,0,5,Non Decreasing Imports from N Africa
+,UC_NonDecrWinONCAP,"CAP, GROWTH",ELE,"EUWINON*,EEPP_WindON",ELCWIN,UP,,,1,1,0,5,Non Decreasing Wind Onshore Capacity
+,UC_NonDecrWinOFFCAP,"CAP, GROWTH",ELE,"EUWINOF*,EEPP_WindOFF",ELCWIN,UP,,,1,1,0,5,Non Decreasing Wind Offshore Capacity
+,UC_NonDecrSolCAP,"CAP, GROWTH",ELE,,ELCSOL,UP,,,1,1,0,5,Non Decreasing Solar Capacity

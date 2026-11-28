@@ -1,0 +1,7 @@
+,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,Other_Indexes,AllRegions,Pset_Set,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD
+,,,START,,,=2006,,2011,,"I*,PU*,STORAGE*,EU*,B*,AGRBDL*,HHT*",,,,,,
+,,,START,,,=2010,,2011,,"I*,PU*,STORAGE*,EU*,B*,AGRBDL*,HHT*",,,,,,
+,,,START,,,=2005,,2010,,"MIN*,SINK*,I*",,,,,,
+,,,START,,,=2006,,2011,,,Fuel Tech New*,,,,,

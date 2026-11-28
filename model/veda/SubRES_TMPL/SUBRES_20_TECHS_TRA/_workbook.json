@@ -1,0 +1,25 @@
+{
+ "file": "SUBRES_20_TECHS_TRA.xlsx",
+ "sheets": [
+  {
+   "title": "TRA_DATA_Suggested changes fina",
+   "csv": "TRA_DATA_Suggested_changes_fina.csv"
+  },
+  {
+   "title": "TRA_Others",
+   "csv": "TRA_Others.csv"
+  },
+  {
+   "title": "TRA_Cars",
+   "csv": "TRA_Cars.csv"
+  },
+  {
+   "title": "TRA_BAT",
+   "csv": "TRA_BAT.csv"
+  },
+  {
+   "title": "TRA_COM-PRO",
+   "csv": "TRA_COM-PRO.csv"
+  }
+ ]
+}

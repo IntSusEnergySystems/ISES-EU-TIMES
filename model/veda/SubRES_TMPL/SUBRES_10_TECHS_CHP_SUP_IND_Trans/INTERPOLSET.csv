@@ -1,0 +1,14 @@
+,,Some Interpolation Options copied here to reduce the load on SysSettings,,,,,,,,
+~TFM_UPD,,,,,,,,,,
+TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CO,Pset_CI,Pset_PN,Pset_PD,Cset_Set,Cset_CN
+,,Share,0,3,,,,,,
+,,NCAP_BND,0,1,,,,,,
+,UP,ACT_BND,0,15,,,"EXP*,IMP*,MIN*",,,
+,"UP,LO",STGOUT_BND,0,,,,,,,
+,,NCAP_DRATE,0,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,"UP,LO",CAP_BND,0,3,,,,,,
+,,COM_PROJ,0,1,,,,,DEM,"*MN,*UN,*RN"
+,FX,CHPR,0,-1,,,PUPO*,,,
+,,ACT_BND,0,1,,,,,,

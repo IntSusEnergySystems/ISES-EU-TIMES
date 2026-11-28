@@ -1,0 +1,13 @@
+{
+ "file": "Scen_SepDb-ZIETASSUMPTIONS_DRATE.xlsx",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  }
+ ]
+}

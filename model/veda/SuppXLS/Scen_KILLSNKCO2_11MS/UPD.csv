@@ -1,0 +1,42 @@
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,~TFM_UPD,,,,,,,,,,,,,,,,,
+,TimeSlice,Pset_PN,LimType,Attribute,Year,AllRegions,AT,CY,HR,EE,IE,LV,SI,DE,NL,UK,SE,PL
+,,MINSNKCB11,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,MINSNKCB21,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,MINSNKDGF1,,CUM,,,0,0,0,0,0,0,0,0,,,,0
+,,MINSNKDGO1,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,MINSNKDOF1,,CUM,,,0,0,0,0,0,0,0,0,,,,0
+,,MINSNKDOO1,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,MINSNKDSAOF1,,CUM,,,0,0,0,0,0,0,0,0,,,,0
+,,MINSNKDSAON1,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,MINSNKEOR1,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,MINSNKDOGO1,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,MINSNKDOGF1,,CUM,,,0,0,0,0,0,0,0,0,,,,0
+,,MINSNKCB31,,CUM,,,0,0,0,0,0,0,0,0,0,0,0,0
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,~TFM_INS,,,,,,,,,,,,,,,
+,,,Attribute,Year,Other_Indexes,CSET_CN,AT,CY,HR,EE,IE,LV,SI,DE,NL,UK,SE,PL
+,,,IRE_XBND,2010,Exp,SNKCO2N,0,0,0,0,0,0,0,0,0,0,0,0
+,,,IRE_XBND,0,Exp,SNKCO2N,5,5,5,5,5,5,5,5,5,5,5,5
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,"Then I found also this great annex from earlier this year, stating that Austria actually does not allow the storage at all…",,,,,,,,,,,,,,,,
+,,Annex on Implementation of Directive 2009/31/EC :,,,,,,,,,,,,,,,,
+,,https://ec.europa.eu/transparency/regdoc/rep/1/2017/EN/COM-2017-37-F1-EN-ANNEX-1-PART-1.PDF ,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,"·         Austria, Croatia, Estonia, Ireland, Latvia, Slovenia do not allow geological storage of CO2 ",,,,,,,,,,,,,,,,
+,,·         Germany has imposed restrictions on the annual quantity of CO2 that can be stored: 4 Mt CO2 is the national total and 1.3 Mt of CO2 is permitted per storage site.,,,,,,,,,,,,,,,,
+,,"·         Netherlands, UK, Sweden restrict storage to offshore ",,,,,,,,,,,,,,,,
+,,·         Poland: restricted for demonstration purposes only,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,TFM_INS: LimType=FX,,,,,,,,,,,,,,,,,
+,Attribute,Year,Other_Indexes,CSET_CN,,,,,,,,,,,,,,
+,IRE_XBND,2010,Exp,SNKCO2N,,,,,,,,,,,,,,
+,IRE_XBND,0,Exp,SNKCO2N,,,,,,,,,,,,,,

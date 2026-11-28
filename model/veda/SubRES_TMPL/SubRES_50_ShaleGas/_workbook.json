@@ -1,0 +1,13 @@
+{
+ "file": "SubRES_50_ShaleGas.xlsx",
+ "sheets": [
+  {
+   "title": "SUP_Shale",
+   "csv": "SUP_Shale.csv"
+  },
+  {
+   "title": "Shale Gas Resources",
+   "csv": "Shale_Gas_Resources.csv"
+  }
+ ]
+}

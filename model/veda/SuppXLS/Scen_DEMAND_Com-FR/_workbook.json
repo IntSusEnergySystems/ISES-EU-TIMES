@@ -1,0 +1,161 @@
+{
+ "file": "Scen_DEMAND_Com-FR.xlsm",
+ "sheets": [
+  {
+   "title": "N_VEDA_INPUT",
+   "csv": "N_VEDA_INPUT.csv"
+  },
+  {
+   "title": "Peak",
+   "csv": "Peak.csv"
+  },
+  {
+   "title": "QFR_IER",
+   "csv": "QFR_IER.csv"
+  },
+  {
+   "title": "ELC_cons",
+   "csv": "ELC_cons.csv"
+  },
+  {
+   "title": "Demands",
+   "csv": "Demands.csv"
+  },
+  {
+   "title": "HDD",
+   "csv": "HDD.csv"
+  },
+  {
+   "title": "CDD",
+   "csv": "CDD.csv"
+  },
+  {
+   "title": "DDuration",
+   "csv": "DDuration.csv"
+  },
+  {
+   "title": "AT",
+   "csv": "AT.csv"
+  },
+  {
+   "title": "BE",
+   "csv": "BE.csv"
+  },
+  {
+   "title": "BG",
+   "csv": "BG.csv"
+  },
+  {
+   "title": "CH",
+   "csv": "CH.csv"
+  },
+  {
+   "title": "CY",
+   "csv": "CY.csv"
+  },
+  {
+   "title": "CZ",
+   "csv": "CZ.csv"
+  },
+  {
+   "title": "DE",
+   "csv": "DE.csv"
+  },
+  {
+   "title": "DK",
+   "csv": "DK.csv"
+  },
+  {
+   "title": "FR",
+   "csv": "FR.csv"
+  },
+  {
+   "title": "EL",
+   "csv": "EL.csv"
+  },
+  {
+   "title": "ES",
+   "csv": "ES.csv"
+  },
+  {
+   "title": "IT",
+   "csv": "IT.csv"
+  },
+  {
+   "title": "EE",
+   "csv": "EE.csv"
+  },
+  {
+   "title": "FI",
+   "csv": "FI.csv"
+  },
+  {
+   "title": "HU",
+   "csv": "HU.csv"
+  },
+  {
+   "title": "IE",
+   "csv": "IE.csv"
+  },
+  {
+   "title": "IS",
+   "csv": "IS.csv"
+  },
+  {
+   "title": "LT",
+   "csv": "LT.csv"
+  },
+  {
+   "title": "LU",
+   "csv": "LU.csv"
+  },
+  {
+   "title": "LV",
+   "csv": "LV.csv"
+  },
+  {
+   "title": "MT",
+   "csv": "MT.csv"
+  },
+  {
+   "title": "NL",
+   "csv": "NL.csv"
+  },
+  {
+   "title": "NO",
+   "csv": "NO.csv"
+  },
+  {
+   "title": "PL",
+   "csv": "PL.csv"
+  },
+  {
+   "title": "PT",
+   "csv": "PT.csv"
+  },
+  {
+   "title": "RO",
+   "csv": "RO.csv"
+  },
+  {
+   "title": "SE",
+   "csv": "SE.csv"
+  },
+  {
+   "title": "SI",
+   "csv": "SI.csv"
+  },
+  {
+   "title": "SK",
+   "csv": "SK.csv"
+  },
+  {
+   "title": "UK",
+   "csv": "UK.csv"
+  },
+  {
+   "title": "Cumulative",
+   "csv": "Cumulative.csv"
+  }
+ ]
+}

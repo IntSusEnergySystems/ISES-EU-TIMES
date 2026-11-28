@@ -1,0 +1,45 @@
+{
+ "file": "SubRES_14_TECHS_STORAGE.xlsx",
+ "sheets": [
+  {
+   "title": "ELC_BY-CAES",
+   "csv": "ELC_BY-CAES.csv"
+  },
+  {
+   "title": "ELC_BulkEES",
+   "csv": "ELC_BulkEES.csv"
+  },
+  {
+   "title": "RSD_Batteries",
+   "csv": "RSD_Batteries.csv"
+  },
+  {
+   "title": "COM_Batteries",
+   "csv": "COM_Batteries.csv"
+  },
+  {
+   "title": "ELC_HEAT",
+   "csv": "ELC_HEAT.csv"
+  },
+  {
+   "title": "ELC_COOL",
+   "csv": "ELC_COOL.csv"
+  },
+  {
+   "title": "ELC_EVCONS",
+   "csv": "ELC_EVCONS.csv"
+  },
+  {
+   "title": "Input_DATA",
+   "csv": "Input_DATA.csv"
+  },
+  {
+   "title": "RES",
+   "csv": "RES.csv"
+  },
+  {
+   "title": "List_of_References",
+   "csv": "List_of_References.csv"
+  }
+ ]
+}

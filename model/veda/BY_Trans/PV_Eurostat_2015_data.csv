@@ -1,0 +1,91 @@
+Infrastructure - electricity - annual data [nrg_113a],,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+Last update,42886.47334490741,,,,,,,,,,,,,,
+Extracted on,42947.76818987269,,,,,,,,,,,,,,
+Source of data,Eurostat,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+UNIT,Megawatt,,,,,,,,,,,,,,
+PRODUCT,Electrical capacity,,,,,,,,,,,,,,
+,,,,,,,,,,,,,Eurostat,JRC-EU-TIMES,
+INDIC_NRG,"Electrical capacity, main activity producers - Wind","Electrical capacity, autoproducers -  Wind",Net maximum capacity - Solar Photovoltaic,Net maximum capacity - Solar Thermal Electric,,,,,,,Austria,AT,0.937,0.9339999999999999,0.0030000000000001137
+GEO/TIME,2015,2015,2015,2015,,,,,,,Belgium,BE,3.122,3.119493,0.002507000000000037
+European Union (28 countries),136955,4527,94864,2302,,,,,,,Bulgaria,BG,1.029,1.032,-0.0030000000000001137
+Euro area (19 countries),105289,1243,80037,2302,,,,,,,Czech Republic,CZ,2.075,2.166,-0.09099999999999975
+Belgium,2161,15,3122,0,,,,,,,Denmark,DK,0.782,0.784,-0.0020000000000000018
+Bulgaria,700,0,1029,0,,,,,,,Germany (until 1990 former territory of the FRG),DE,39.786,39.791000000000004,-0.005000000000002558
+Czech Republic,281,0,2075,0,,,,,,,Estonia,EE,0,#N/A,#N/A
+Denmark,5075,0,782,0,,,,,,,Ireland,IE,0.002,#N/A,#N/A
+Germany (until 1990 former territory of the FRG),44670,0,39786,2,,,,,,,Greece,EL,2.604,2.6089999999999995,-0.004999999999999449
+Estonia,294,6,0,0,,,,,,,Spain,ES,4.856,5.9350369999999995,-1.0790369999999996
+Ireland,2440,0,2,0,,,,,,,France,FR,6.755,6.75552,-0.0005199999999998539
+Greece,2091,0,2604,0,,,,,,,Croatia,HR,0.048,#N/A,#N/A
+Spain,22943,0,4856,2300,,,,,,,Italy,IT,18.892,18.892374,-0.0003740000000007626
+France,9536,681,6755,0,,,,,,,Cyprus,CY,0.076,#N/A,#N/A
+Croatia,418,0,48,0,,,,,,,Latvia,LV,0,#N/A,#N/A
+Italy,9137,0,18892,0,,,,,,,Lithuania,LT,0.069,#N/A,#N/A
+Cyprus,158,0,76,0,,,,,,,Luxembourg,LU,0.116,#N/A,#N/A
+Latvia,69,0,0,0,,,,,,,Hungary,HU,0.168,#N/A,#N/A
+Lithuania,436,0,69,0,,,,,,,Malta,MT,0.074,#N/A,#N/A
+Luxembourg,64,0,116,0,,,,,,,Netherlands,NL,1.515,1.52,-0.0050000000000001155
+Hungary,329,:,168,:,,,,,,,Poland,PL,0.108,#N/A,#N/A
+Malta,0,0,74,0,,,,,,,Portugal,PT,0.447,0.45,-0.0030000000000000027
+Netherlands,2854,537,1515,0,,,,,,,Romania,RO,1.326,1.33,-0.0040000000000000036
+Austria,2489,0,937,0,,,,,,,Slovenia,SI,0.238,0.24,-0.0020000000000000018
+Poland,4886,0,108,0,,,,,,,Slovakia,SK,0.533,0.535,-0.0020000000000000018
+Portugal,4936,1,447,0,,,,,,,Finland,FI,0.015,#N/A,#N/A
+Romania,2684,446,1326,0,,,,,,,Sweden,SE,0.104,#N/A,#N/A
+Slovenia,5,0,238,0,,,,,,,United Kingdom,UK,9.187,9.190999999999999,-0.0039999999999995595
+Slovakia,1,3,533,0,,,,,,,Iceland,IS,0,#N/A,#N/A
+Finland,1005,0,15,0,,,,,,,Liechtenstein,,#N/A,#N/A,#N/A
+Sweden,5840,0,104,0,,,,,,,Norway,NO,0,#N/A,#N/A
+United Kingdom,11453,2838,9187,0,,,,,,,Switzerland,CH,#N/A,0.737,#N/A
+Iceland,3,0,0,0,,,,,,,Montenegro,ME,0,#N/A,#N/A
+Norway,867,0,0,0,,,,,,,"Former Yugoslav Republic of Macedonia, the",MK,0.017,#N/A,#N/A
+Montenegro,0,0,0,0,,,,,,,Albania,AL,0,#N/A,#N/A
+"Former Yugoslav Republic of Macedonia, the",37,0,17,0,,,,,,,Turkey,,0.249,#N/A,#N/A
+Albania,0,0,0,0,,,,,,,,,,,
+Serbia,0,0,12,0,,,,,,,,,,,
+Turkey,4503,0,249,0,,,,,,,,,,,
+Bosnia and Herzegovina,0,0,:,:,,,,,,,,,,,
+Kosovo (under United Nations Security Council Resolution 1244/99),1,0,0,0,,,,,,,,,,,
+Moldova,1,0,1,0,,,,,,,,,,,
+Ukraine,427,1,423,0,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+Special value:,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+Attribute,Process,Region,,1990,2000,2005,2010,2011,2012,2013,2014,2015,,,
+NCAP_PASTI,EEPP_PV,AT,0.9339999999999999,,,,0.103,,0.261,0.25,,0.32,,,
+NCAP_PASTI,EEPP_PV,BE,3.119493,,,,0.803583,0.55,0.683,0.215,0.56791,0.3,,,
+NCAP_PASTI,EEPP_PV,BG,1.032,,,,,0.149,0.843,,,0.04,,,
+NCAP_PASTI,EEPP_PV,CH,0.737,,,,,0.211,0.226,0.3,,,,,
+NCAP_PASTI,EEPP_PV,CZ,2.166,,,,1.955,,0.211,,,,,,
+NCAP_PASTI,EEPP_PV,DE,39.791000000000004,,,1.758,15.335,7.5,7.604,3.304,,4.29,,,
+NCAP_PASTI,EEPP_PV,DK,0.784,,,,,,0.388,0.216,,0.18,,,
+NCAP_PASTI,EEPP_PV,EL,2.6089999999999995,,,,0.206,0.35,0.98,1.043,,0.03,,,
+NCAP_PASTI,EEPP_PV,ES,5.9350369999999995,,,,4.268037,0.667,0.882,0.118,,,,,
+NCAP_PASTI,EEPP_PV,FR,6.75552,,,,1.06752,1.5,1.115,0.613,,2.46,,,
+NCAP_PASTI,EEPP_PV,IT,18.892374,,,,3.466374,9.459,3.759,1.448,,0.76,,,
+NCAP_PASTI,EEPP_PV,NL,1.52,,,,,,0.125,0.305,,1.09,,,
+NCAP_PASTI,EEPP_PV,PT,0.45,,,,0.13,,,,,0.32,,,
+NCAP_PASTI,EEPP_PV,RO,1.33,,,,,,,1.1,,0.23,,,
+NCAP_PASTI,EEPP_PV,SI,0.24,,,,,,0.12,,,0.12,,,
+NCAP_PASTI,EEPP_PV,SK,0.535,,,,0.145,0.35,,,,0.04,,,
+NCAP_PASTI,EEPP_PV,UK,9.190999999999999,,,,,0.7,0.925,1.546,,6.02,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,AT,0.32,,,,,,,,,,,,
+,,BE,0.3,,,,,,,,,,,,
+,,BG,0.04,,,,,,,,,,,,
+,,DE,4.29,,,,,,,,,,,,
+,,DK,0.18,,,,,,,,,,,,
+,,EL,0.03,,,,,,,,,,,,
+,,FR,2.46,,,,,,,,,,,,
+,,IT,0.76,,,,,,,,,,,,
+,,NL,1.09,,,,,,,,,,,,
+,,PT,0.32,,,,,,,,,,,,
+,,RO,0.23,,,,,,,,,,,,
+,,SI,0.12,,,,,,,,,,,,
+,,SK,0.04,,,,,,,,,,,,
+,,UK,6.02,,,,,,,,,,,,

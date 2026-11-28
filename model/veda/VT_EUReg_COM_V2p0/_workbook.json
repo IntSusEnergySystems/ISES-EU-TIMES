@@ -1,0 +1,61 @@
+{
+ "file": "VT_EUReg_COM_V2p0.xlsx",
+ "sheets": [
+  {
+   "title": "TechComm",
+   "csv": "TechComm.csv"
+  },
+  {
+   "title": "TechHeat-COM",
+   "csv": "TechHeat-COM.csv"
+  },
+  {
+   "title": "TechWaterHeat-COM",
+   "csv": "TechWaterHeat-COM.csv"
+  },
+  {
+   "title": "TechCool-COM",
+   "csv": "TechCool-COM.csv"
+  },
+  {
+   "title": "TechCook-COM",
+   "csv": "TechCook-COM.csv"
+  },
+  {
+   "title": "TechELC-COM",
+   "csv": "TechELC-COM.csv"
+  },
+  {
+   "title": "Building stock",
+   "csv": "Building_stock.csv"
+  },
+  {
+   "title": "EMI",
+   "csv": "EMI.csv"
+  },
+  {
+   "title": "IDEES",
+   "csv": "IDEES.csv"
+  },
+  {
+   "title": "IDEES(ELC)",
+   "csv": "IDEES_ELC.csv"
+  },
+  {
+   "title": "Eurostat",
+   "csv": "Eurostat.csv"
+  },
+  {
+   "title": "COM_Fuel",
+   "csv": "COM_Fuel.csv"
+  },
+  {
+   "title": "Areas_Entranze_BPIE",
+   "csv": "Areas_Entranze_BPIE.csv"
+  },
+  {
+   "title": "Breakdown of cons by bldg type",
+   "csv": "Breakdown_of_cons_by_bldg_type.csv"
+  }
+ ]
+}

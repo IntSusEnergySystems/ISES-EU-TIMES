@@ -1,0 +1,4 @@
+,,,,,,,,,
+,,~TS_Ratios,,,,,,,
+,,var_num,var_den,Name,Unit,show_me,ignore,include_null,include_dim
+,,Heat-Power_Gen,Heat-Power_Cap,Capacity_factor,PJ/GW,p,,y,p

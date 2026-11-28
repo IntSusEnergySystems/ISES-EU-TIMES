@@ -1,0 +1,31 @@
+ ,NUCLEAR POWER PLANTS IN ROMANIA,,,RO,last update: 15 july 2013,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,Net capacity (latest),Gross capacity (latest),,Load factor      in 2005,Load factor in 2010,,,,,,,,Provisional phase out year,,,,,,Reactor type,Model,Name,Tech lifetime,Start,Tech phase out,Burnup,Gross elec output 2010,Thermo-el eff,Gross thermal output 2010,Uranium input,Input nat.,output / input,output / input
+,,,,~FI_T: Stock~EUR09,,,,,,,,,,,,,,,,,,,,,,,,,MW_thd/MTHM,GWh_el,%,GWh_th,MTU/year,tU/year,GWh_el/tU,PJ/tU
+,TechName,Comm-IN,Comm-OUT,Year,*,*,AFA,AFA~2005,AFA~2010,NCAP_PASTI,CAP_BND~UP,NCAP_BND~FX,START,END,VAROM,INVCOST,*,Life,EFF,Peak,Cap2Act,,,,,,,,,,,,,,,
+,,*Comment row,,,GW,GW,,,,GW,GW,GW,,Euro/kW,Euro/GJ,Euro/kW,,Years,%,,PJ/GW,,,,,,,,,,,,,,,
+,ENRO_CERNAVODA-1_00,ELCNUC,ELCHIG,1996,0.65,0.706,0.899,0.8911,0.9075,0.65,,,,,,,2026,30,0.19866451376146788,1,31.536,,PHWR ,CANDU 6,CERNAVODA-1,30,1996-07-11T00:00:00,2026-07-11T00:00:00,7100,5612.488199999999,0.3238532110091743,17330.345999999998,101.7039084507042,101.7039084507042,55.1845871559633,0.19866451376146788
+,ENRO_CERNAVODA-2,ELCNUC,ELCHIG,2007,0.65,0.706,0.946,,0.9725,0.65,,,,,,,2037,30,0.19866451376146788,1,31.536,,PHWR ,CANDU 6,CERNAVODA-2,30,2007-08-07T00:00:00,2037-08-07T00:00:00,7100,6014.4846,0.3238532110091743,18571.638,108.98848591549296,108.98848591549296,55.1845871559633,0.19866451376146788
+,ENRO_CERNAVODA-3,ELCNUC,ELCHIG,2016,0.72,0.7820307692307691,0.92,0.92,,,0.72,,2020,,,,2046,30,0.20243519999999998,1,31.536,,PHWR (?),CANDU 6 (?),CERNAVODA-3,30,2016-01-01T00:00:00,2046-01-01T00:00:00,7100,0,0.3238532110091743,0,0,0,#DIV/0!,#DIV/0!
+,ENRO_CERNAVODA-4,ELCNUC,ELCHIG,2017,0.72,0.7820307692307691,0.92,0.92,,,0.72,,2020,,,,2047,30,0.20243519999999998,1,31.536,,PHWR (?),CANDU 6 (?),CERNAVODA-4,30,2017-01-01T00:00:00,2047-01-01T00:00:00,7100,0,0.3238532110091743,0,0,0,#DIV/0!,#DIV/0!
+,ENRO_CERNAVODA-5,ELCNUC,ELCHIG,2030,0.72,0.85,0.92,0.92,,,1,,2030,,,,2080,50,0.20243519999999998,1,31.536,,?,?,CERNAVODA-5,50,2030-01-01T00:00:00,2080-01-01T00:00:00,?,0,0.3238532110091743,0,#VALUE!,,#VALUE!,#VALUE!
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,Moved from FX to UP because looking for finance,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total existing GW,1.3,Deployed GW/yr,0.11818181818181818,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total new GW,2.16,Years deployment,11,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,ELE,ENRO_CERNAVODA-1_00,Nuclear Power Plant: CERNAVODA-1,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENRO_CERNAVODA-2,Nuclear Power Plant: CERNAVODA-2,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENRO_CERNAVODA-3,Nuclear Power Plant: CERNAVODA-3,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENRO_CERNAVODA-4,Nuclear Power Plant: CERNAVODA-4,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENRO_CERNAVODA-5,Nuclear Power Plant: CERNAVODA-5,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

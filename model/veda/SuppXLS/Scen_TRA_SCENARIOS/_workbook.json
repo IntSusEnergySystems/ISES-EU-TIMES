@@ -1,0 +1,17 @@
+{
+ "file": "Scen_TRA_SCENARIOS.xlsx",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "Transport UC",
+   "csv": "Transport_UC.csv"
+  },
+  {
+   "title": "Transport Battery",
+   "csv": "Transport_Battery.csv"
+  }
+ ]
+}

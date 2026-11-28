@@ -1,0 +1,25 @@
+{
+ "file": "Scen_BIOPOT_BIOM16_ForestBAU.xlsx",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "VFE_Ref",
+   "csv": "VFE_Ref.csv"
+  },
+  {
+   "title": "BIoliquid",
+   "csv": "BIoliquid.csv"
+  },
+  {
+   "title": "BioImport",
+   "csv": "BioImport.csv"
+  },
+  {
+   "title": "BAU Import limit pellets",
+   "csv": "BAU_Import_limit_pellets.csv"
+  }
+ ]
+}

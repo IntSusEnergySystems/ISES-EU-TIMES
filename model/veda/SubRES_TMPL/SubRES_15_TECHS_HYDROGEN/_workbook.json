@@ -1,0 +1,41 @@
+{
+ "file": "SubRES_15_TECHS_HYDROGEN.xlsx",
+ "sheets": [
+  {
+   "title": "INPUT-Data(HP)",
+   "csv": "INPUT-Data_HP.csv"
+  },
+  {
+   "title": "INPUT-Data(HS)",
+   "csv": "INPUT-Data_HS.csv"
+  },
+  {
+   "title": "INPUT-Data(HD)",
+   "csv": "INPUT-Data_HD.csv"
+  },
+  {
+   "title": "SUP_HP",
+   "csv": "SUP_HP.csv"
+  },
+  {
+   "title": "SUP_HP_PseudoSELC",
+   "csv": "SUP_HP_PseudoSELC.csv"
+  },
+  {
+   "title": "SUP_HS",
+   "csv": "SUP_HS.csv"
+  },
+  {
+   "title": "SUP_HD",
+   "csv": "SUP_HD.csv"
+  },
+  {
+   "title": "SUP_HFC",
+   "csv": "SUP_HFC.csv"
+  },
+  {
+   "title": "List_of_References",
+   "csv": "List_of_References.csv"
+  }
+ ]
+}

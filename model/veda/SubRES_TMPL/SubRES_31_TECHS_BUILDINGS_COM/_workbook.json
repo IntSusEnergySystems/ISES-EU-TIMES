@@ -1,0 +1,13 @@
+{
+ "file": "SubRES_31_TECHS_BUILDINGS_COM.xlsx",
+ "sheets": [
+  {
+   "title": "COM_RetFitTechs",
+   "csv": "COM_RetFitTechs.csv"
+  },
+  {
+   "title": "COM_DwellingStock",
+   "csv": "COM_DwellingStock.csv"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+Trans - Migrate,,,,,,,,,,,,,,,,,,,,,
+,~TFM_MIG,,,,,,,,,,,,,,,,,,,,
+,TimeSlice,TimeSlice2,LimType,LimType2,Attribute,Attribute2,Year,Year2,Attrib_Cond,Val_Cond,AllRegions,Pset_Set,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD,Pset_PN2,Cset_CN2
+,,,FX,UP,ACT_BND,,2030,2030,,,*1,,"IMPELC*,EXPELC*",,,,,,,,
+,,,FX,UP,ACT_BND,,2030,2050,,,*1,,"IMPELC*,EXPELC*",,,,,,,,

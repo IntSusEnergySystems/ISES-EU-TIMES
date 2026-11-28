@@ -1,0 +1,423 @@
+,https://www.eea.europa.eu/data-and-maps/data/national-emissions-reported-to-the-unfccc-and-to-the-eu-greenhouse-gas-monitoring-mechanism-13 ,,,,,,,,,,,,,
+,,,,,,,,,,,,,,
+,PublicationDate,DataSource,Country_code,Country,Format_name,Pollutant_name,Year,Sector_name,Parent_sector_code,Sector_code,Notation,Unit,emissions,CO2Eq
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,182.77974,4.5694935
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,184.36328,4.609082
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,76.23949,1.9059872500000001
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.83863,0.24991174000000002
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.85648,0.25523104
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,7.86091,2.34255118
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,8.02622,2.39181356
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,8.35312,2.48922976
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,236.10694,5.9026735
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,46.46237,1.16155925
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,233.50616,5.837654
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,13.46597,4.01285906
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.50139,0.14941422
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,160.9398,4.023495
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,66.96532,1.674133
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.5564,0.1658072
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.49301,0.14691698
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,163.97832,4.099457999999999
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,31.38425,0.7846062500000001
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,28.3599,0.7089975
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,6.49702,1.9361119599999999
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.50671,0.15099958000000002
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.46163,0.13756574
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.56089,0.16714521999999998
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,6.617,1.971866
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.64802,0.19310996
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.61678,0.18380044
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,15.73647,0.39341175000000006
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,16.39927,0.40998175000000003
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,14.48053,0.36201324999999995
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,19.82085,0.49552125
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,177.90916,4.447729000000001
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.6607,0.1968886
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.77109,0.22978482000000003
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.06515,0.0194147
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.05692,0.01696216
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,153.73311,3.8433277500000003
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,149.52734,3.7381835
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,13.71046,4.08571708
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.49672,0.14802256
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,25.73623,0.64340575
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,14.98515,4.4655747
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,13.6179,4.0581342
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.81808,0.24378784
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.82877,0.24697345999999998
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.81954,0.24422292
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1282.11384,32.052845999999995
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1291.14687,32.27867175
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,556.87105,13.921776249999999
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,106.05873,31.60550154
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,96.36061,28.71546178
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.64494,0.78819212
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.86155,0.8527418999999999
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,45.35254,1.1338135
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,18.86057,0.47151425
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,225.30121,5.632530249999999
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.76095,0.2267631
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,23.47001,0.5867502499999999
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,15.22589,4.537315219999999
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.59056,0.17598687999999998
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,15.42574,4.5968705199999995
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,17.13102,0.4282755
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,19.06975,0.47674374999999997
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1.81118,0.53973164
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,476.5723,11.9143075
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,40.59873,12.09842154
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,9542.85757,238.57143925
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,7565.9432,189.14857999999998
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,6215.34411,155.38360275
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5011.74124,125.293531
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,97.54449,29.06825802
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,9667.30108,241.68252699999996
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.78779,0.8307614200000001
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,6234.84292,155.871073
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5028.13052,125.70326299999999
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,35.56718,10.59901964
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,40.82927,1.02073175
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,9881.10696,247.02767399999996
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,9689.21186,242.2302965
+,20170601,EEA,FR,France,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1634.8447,40.8711175
+,20170601,EEA,FR,France,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,600.61901,15.01547525
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.41462,0.12355676
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.5068,0.1510264
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,102.747,2.5686750000000003
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,185.78526,4.644631499999999
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,12.46831,3.7155563799999998
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.4297,0.12805060000000001
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.42014,0.12520172000000002
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,12.17669,3.62865362
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,11.32638,0.28315949999999995
+,20170601,EEA,FR,France,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,769.74654,19.2436635
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,198.61326,4.9653315000000005
+,20170601,EEA,FR,France,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,718.19745,17.95493625
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,176.45999,4.41149975
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,11.84241,3.5290381799999997
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,56.89526,1.4223815
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.77472,0.8268665599999999
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,58.66332,1.4665830000000002
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,13.21868,3.9391666400000003
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,4.76217,1.41912666
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,2.37544,0.70788112
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.15129,0.04508442
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,3.74888,1.11716624
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.28101,0.08374097999999999
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,512.72572,12.818143
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,484.27038,12.1067595
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,166.98693,4.17467325
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,141.24153,3.5310382500000004
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,101.63157,2.54078925
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,32.24971,0.80624275
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,21.91323,6.53014254
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5.22262,1.55634076
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.46844,0.13959512000000002
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.38006,0.11325788
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,13.70413,0.34260325
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,617.42068,183.99136263999998
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.40653,0.12114594
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.43358,0.12920684
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.86796,0.25865208
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,36.23588,10.79829224
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,22.09816,6.585251680000001
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,7.60885,0.19022125
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.43039,0.12825621999999998
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,758.43999,18.96099975
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,14.11718,0.35292949999999995
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,9.31778,0.23294450000000003
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,598.22708,178.27166984
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.02739,0.00816222
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,37.62485,11.2122053
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,33.75931,10.06027438
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,6.34569,1.8910156200000001
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,737.65947,18.44148675
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,101.5063,2.5376575
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,103.3427,2.5835674999999996
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,98.20778,2.4551945
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,80.34077,2.00851925
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,813.38703,20.33467575
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,107.92248,2.6980619999999997
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.074,0.0018499999999999999
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.05981,0.00149525
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,43.67087,13.01391926
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5.8597,1.7461906
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.02698,0.00804004
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.64398,0.0160995
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.63691,0.01592275
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,56.96809,1.4242022499999998
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,8.00831,2.38647638
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.0025,0.000745
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.0268,0.007986400000000001
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.00229,0.00068242
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,51.15665,1.27891625
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,76.82692,1.920673
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.78212,0.8290717599999999
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,3.09653,0.07741325
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,177.49285,4.43732125
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,8.02045,2.3900941
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.60814,0.18122572
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,17.90844,0.44771099999999997
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,19.19334,0.47983349999999997
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,3.33957,0.08348925
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,1.11606,0.33258588000000006
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,61.00316,1.5250789999999999
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.61818,0.18421764
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,4.68181,1.3951793799999999
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,5.8863,1.7541174000000002
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.61799,0.18416102
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.11957,0.035631859999999994
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.05991,0.01785318
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.0522,0.015555600000000001
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,33.90584,0.847646
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1.66481,0.04162025
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,104.95591,2.6238977500000003
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,97.40513,2.43512825
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,26.90897,0.67272425
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,25.91804,0.647951
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.01932,0.00575736
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,493.61947,12.34048675
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,488.84161,12.22104025
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,6.65386,0.16634649999999998
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.10752,0.03204096
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.03596,0.01071608
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.10374,0.03091452
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,102.193,2.5548249999999997
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,103.15755,2.57893875
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,173.86219,4.34655475
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,23.16235,6.9023803
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,20.45338,6.095107239999999
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.49853,0.14856194
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,5.90962,1.76106676
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.8054,0.2400092
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,20.61603,6.14357694
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,47.32001,1.18300025
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,547.47849,13.686962249999999
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,550.69521,13.76738025
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,767.05943,19.17648575
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,104.11056,2.602764
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,504.33417,12.608354249999998
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,903.93379,22.59834475
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,37.1594,11.073501199999999
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,50.87359,15.160329820000001
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,6.29837,1.87691426
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.62576,0.78247648
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,562.49721,14.06243025
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,170.53264,4.263316
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,477.25005,11.931251249999999
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,169.67773,4.24194325
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,264.73557,6.61838925
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.0657,0.0016424999999999999
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,404.97153,10.12428825
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,7.79512,2.32294576
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,48.76876,14.53309048
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.89138,0.26563124
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,39.07262,0.9768155000000001
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,295.95465,7.39886625
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,19.25318,5.73744764
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,132.90202,3.3225504999999997
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,94.73099,2.36827475
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,44.20593,1.10514825
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,8.83522,2.63289556
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.90103,0.26850693999999997
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.23135,0.0689423
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,564.98551,14.12463775
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,511.24955,12.78123875
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,19.75188,0.49379700000000004
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,199.04097,4.976024249999999
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,199.95661,4.99891525
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1.82309,0.5432808200000001
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,20.94842,6.24262916
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,1.813,0.540274
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.18182,0.054182360000000006
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.08825,0.6222985
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,38.37488,0.959372
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,65.04436,1.626109
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,51.18487,1.27962175
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,11.25379,3.3536294200000003
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,6.02885,1.7965973000000002
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,5.0657,1.5095785999999998
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.36082,0.10752435999999999
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,47.23619,1.1809047499999998
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5.53172,0.138293
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1089.16851,27.22921275
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,519.91841,12.99796025
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,129.17976,3.229494
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.16744,0.04989712
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,45.67803,1.14195075
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,53.71136,1.342784
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,46.00116,1.150029
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,55.27439,1.3818597499999998
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,4.62557,1.37841986
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,5.53645,1.6498621
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.45583,0.13583734
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1220.36047,30.509011750000003
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.34881,0.10394538
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.37198,0.11085004
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5.75942,1.7163071600000002
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,1206.16973,30.154243250000004
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,69.41446,20.68550908
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,71.61674,21.341788519999998
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,1910.83556,47.770889000000004
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.81629,0.83925442
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,3.17489,0.94611722
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,54.73184,16.31008832
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,52.48618,15.64088164
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,7.46616,2.22491568
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,7.29609,2.17423482
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,17.5504,5.2300192
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,1.95264,0.58188672
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,11.84053,3.5284779399999997
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,46.1101,1.1527525
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,29.39547,0.73488675
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1.82243,0.54308414
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,5.42624,1.6170195200000002
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.37374,0.11137452
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,881.46931,22.03673275
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,87.59234,26.10251732
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,55.93196,1.398299
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,232.98583,5.824645749999999
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,94.26242,2.3565605
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.798,0.23780400000000002
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,14.55365,4.3369877
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,82.92313,2.07307825
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,207.26604,5.181651
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,9.62584,2.86850032
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,167.88603,4.19715075
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,166.11566,4.1528915
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,6.29967,1.8773016599999999
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,19.32095,0.48302375000000003
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,14.03559,4.18260582
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,146.697,3.667425
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,195.19016,4.879754
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,14.34904,4.2760139200000005
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1272.51365,31.81284125
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,414.31027,10.35775675
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,227.29526,5.6823815
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,38.21093,0.95527325
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,73.2116,1.8302900000000002
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,71.39249,1.7848122499999999
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,22.98057,0.5745142499999999
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.14069,0.041925620000000004
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,918.13809,22.95345225
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,934.74794,23.368698499999997
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,11.3986,3.3967828
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5.47236,1.63076328
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,9859.67248,246.49181199999998
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,597.06574,177.92559052
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,620.10208,184.79041984
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,33.66228,10.031359440000001
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,9565.13974,239.12849350000002
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,7584.38375,189.60959375
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,35.67497,10.63114106
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,36.34898,10.83199604
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.42078,0.12539244
+,20170601,EEA,FR,France,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1637.18718,40.9296795
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,118.91834,35.43766532
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,2.79999,0.8343970200000002
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,198.83062,4.970765500000001
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,12.80142,3.81482316
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,1.07904,0.32155392
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,1.12971,0.33665357999999995
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,54.75274,1.3688185000000002
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,52.34402,1.3086005
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.27046,0.08059707999999999
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,11.09283,3.3056633399999997
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,10.40768,3.1014886399999995
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.44484,0.13256232
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,42.66541,1.06663525
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,12.88308,0.322077
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.84535,0.25191430000000004
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.04788,0.01426824
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,141.24478,3.5311195
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,6.27249,1.8692020200000001
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,170.05582,4.2513955
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.62103,0.015525749999999998
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.02725,0.0081205
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,79.67562,1.9918905
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.19807,0.05902486
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.20034,0.059701319999999995
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.06439,0.019188220000000002
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,28.2006,0.705015
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.13191,0.03930918
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1.47479,0.03686975000000001
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,5.58789,0.13969725
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.04214,0.01255772
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,473.82558,11.845639499999999
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,816.79706,20.419926500000003
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.6493,0.1934914
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,59.06828,1.4767070000000002
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,6.30908,1.88010584
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,49.72112,14.81689376
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,220.97205,5.52430125
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,174.33089,4.35827225
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,486.74237,12.16855925
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,211.88531,5.297132749999999
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,130.4323,3.2608075
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,16.38863,4.8838117400000005
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,11.77643,3.5093761399999996
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.85757,0.25555586
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.81006,0.24139787999999998
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,19.57236,0.489309
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,24.73993,0.61849825
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1.91734,0.57136732
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,48.85976,1.221494
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,607.80075,15.19501875
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,6.15124,1.8330695199999998
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,2.00083,0.59624734
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.11976,0.03568848
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1023.53674,25.5884185
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,485.03165,12.12579125
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,38.08659,11.349803820000002
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,37.75533,11.25108834
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,4.80811,1.43281678
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,618.57704,184.33595792000003
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,621.27319,185.13941062
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,12.51196,3.72856408
+,20170601,EEA,FR,France,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1634.9044,40.87261
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,120.56232,35.92757136
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,117.77711,35.09757878
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,190.18238,4.7545595
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,165.63244,4.140810999999999
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,38.57165,0.96429125
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,4.05059,1.20707582
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.29078,0.08665244
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,108.90753,2.7226882499999996
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,159.04724,3.9761809999999995
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,12.64717,3.76885666
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,453.83952,11.345988
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,13.64852,0.341213
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,22.97775,6.8473695
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,9.31497,0.23287425
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.02251,0.00670798
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.02542,0.00757516
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,671.37655,16.78441375
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.00256,0.0007628800000000001
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,76.15823,1.9039557500000002
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,3.78317,0.09457925
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,34.418,0.8604499999999999
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.12123,0.03612654
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1.39937,0.03498425
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,0.11036,0.03288728
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,CH4,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,243.35895,6.08397375
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.54243,0.16164414
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,56.20421,1.40510525
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.32191,0.09592917999999999
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,243.59941,6.08998525
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.96272,0.28689056
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,138.06376,3.451594
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.84037,0.25043025999999996
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,47.1031,1.1775775
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,17.5745,0.4393625
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,0.17645,0.0525821
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,CH4,2010,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,951.55694,23.7889235
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,CH4,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,654.37264,16.359316
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,593.46139,14.83653475
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,6.84348,2.03935704
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,CH4,2005,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1149.03799,28.725949749999998
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,CH4,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,1103.59099,27.589774749999997
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,CH4,2015,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,662.48699,16.562174749999997
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2015,3 - Agriculture,Sectors/Totals_incl_incl,3,,Gg,53.13884,15.835374320000001
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2005,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,3.48832,1.0395193600000001
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2010,5 - Waste management,Sectors/Totals_incl_incl,5,,Gg,4.23208,1.26115984

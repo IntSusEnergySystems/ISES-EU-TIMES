@@ -1,0 +1,13 @@
+,,,,,,,,,,,,
+,UC - All Regions/Each Period,,,,,,,,,,,
+,,"~UC_Sets: R_S: BG,DE,FR,NO,RO",,,,,,,,,,
+,,~UC_Sets: T_E:,,,,,,,,,,
+,,,,,,,,~UC_T,,,,
+,UC_N,PSET_PN,Pset_CI,Pset_CO,Pset_Set,Cset_CN,Year,LimType,UC_FLO,UC_RHSTS,UC_RHSTS~0,UC_Desc
+,TUC_UP_I-NRG_COA,ICHOTH-NRG,,,,"INDCO*,INDGAS,INDHFO,INDHTH,-INDCOA,-IND*CO2*,-INDCOXN",2006,UP,-0.05,0,11,Maximum share of INDCOA in ICHOTH-NRG process
+,,ICHOTH-NRG,,,,INDCOA,2006,UP,0.95,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,Limits use of INDCOA in ICHOTH-NRG in 2010 and beyond to 5% of total input - share chose arbitrarily (about half of what would have been otherwise),,,,,,,,,,,

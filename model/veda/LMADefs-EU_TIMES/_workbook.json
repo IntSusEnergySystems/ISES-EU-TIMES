@@ -1,0 +1,73 @@
+{
+ "file": "LMADefs-EU_TIMES.xlsm",
+ "sheets": [
+  {
+   "title": "ScenMap",
+   "csv": "ScenMap.csv"
+  },
+  {
+   "title": "TS_Defs",
+   "csv": "TS_Defs.csv"
+  },
+  {
+   "title": "TS ratios",
+   "csv": "TS_ratios.csv"
+  },
+  {
+   "title": "TS_Defs_OLD",
+   "csv": "TS_Defs_OLD.csv"
+  },
+  {
+   "title": "TS_Defs_high level",
+   "csv": "TS_Defs_high_level.csv"
+  },
+  {
+   "title": "TS_Defs_SanKey",
+   "csv": "TS_Defs_SanKey.csv"
+  },
+  {
+   "title": "PSet_MAP",
+   "csv": "PSet_MAP.csv"
+  },
+  {
+   "title": "CSet_MAP",
+   "csv": "CSet_MAP.csv"
+  },
+  {
+   "title": "varbl map",
+   "csv": "varbl_map.csv"
+  },
+  {
+   "title": "Process map",
+   "csv": "Process_map.csv"
+  },
+  {
+   "title": "commodity map",
+   "csv": "commodity_map.csv"
+  },
+  {
+   "title": "Region map",
+   "csv": "Region_map.csv"
+  },
+  {
+   "title": "CName_MAP",
+   "csv": "CName_MAP.csv"
+  },
+  {
+   "title": "ATS",
+   "csv": "ATS.csv"
+  },
+  {
+   "title": "UnitConv",
+   "csv": "UnitConv.csv"
+  },
+  {
+   "title": "Eurostat sectors",
+   "csv": "Eurostat_sectors.csv"
+  },
+  {
+   "title": "Eurostat fuels",
+   "csv": "Eurostat_fuels.csv"
+  }
+ ]
+}

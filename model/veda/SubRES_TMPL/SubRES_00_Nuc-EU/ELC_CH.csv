@@ -1,0 +1,31 @@
+,NUCLEAR POWER PLANTS IN SWITZERLAND,,,CH,last update: 15 july 2013,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,Net capacity (latest),Gross capacity (latest),,Load factor      in 2005,Load factor in 2010,,,,Interpolation rule,,,,Provisional phase out year,,,,,,Reactor type,Model,Name,Tech lifetime,Start,Tech phase out,Burnup,Gross elec output 2010,Thermo-el eff,Gross thermal output 2010,Uranium input,Input nat.,output / input,output / input
+,,,,~FI_T: Stock~EUR09,,,,,,,,,,,,,,,,,,,,,,,,,MW_thd/MTHM,GWh_el,%,GWh_th,MTU/year,tU/year,GWh_el/tU,PJ/tU
+,TechName,Comm-IN,Comm-OUT,Year,*,*,AFA,AFA~2005,AFA~2010,NCAP_PASTI,NCAP_BND~UP,NCAP_BND~FX,NCAP_BND~FX~0,FIXOM,VAROM,INVCOST,*,Life,EFF,Peak,Cap2Act,,,,,,,,,,,,,,,
+,,*Comment row,,,GW,GW,,,,GW,GW,GW,,Euro/kW,Euro/GJ,Euro/kW,,Years,%,,PJ/GW,,,,,,,,,,,,,,,
+,ENCH_BEZNAU-1_00,ELCNUC,ELCHIG,1969,0.365,0.38,0.85,0.9682,0.8362999999999999,0.365,,,,,,,2019,50,1.2203044247787613,1,31.536,,PWR  ,WH - 2 loops,BEZNAU-1,,1969-07-17T00:00:00,1969-07-17T00:00:00,42000,2783.87544,0.336283185840708,8278.366439999998,8.212665119047616,65.70132095238093,338.97345132743374,1.2203044247787613
+,ENCH_BEZNAU-2_00,ELCNUC,ELCHIG,1971,0.365,0.38,0.873,0.8759999999999999,0.8934000000000001,0.365,,,,,,,2021,50,1.220304424778761,1,31.536,,PWR  ,WH - 2 loops,BEZNAU-2,,1971-10-23T00:00:00,1971-10-23T00:00:00,42000,2973.94992,0.336283185840708,8843.58792,8.773400714285714,70.18720571428571,338.9734513274336,1.220304424778761
+,ENCH_GOESGEN_00,ELCNUC,ELCHIG,1979,0.985,1.035,0.897,0.893,0.9449,0.985,,,,,,,2029,50,1.548983344437042,1,31.536,,PWR  ,PWR 3 Loop,GOESGEN,,1979-02-02T00:00:00,1979-02-02T00:00:00,52000,8567.03034,0.3447701532311792,24848.526648,19.910678403846152,159.28542723076922,430.2731512325117,1.548983344437042
+,ENCH_LEIBSTADT_00,ELCNUC,ELCHIG,1984,1.22,1.245,0.875,0.5650999999999999,0.8598,1.22,,,,,,,2034,50,1.28484,1,31.536,,BWR  ,BWR 6,LEIBSTADT,,1984-05-24T00:00:00,1984-05-24T00:00:00,43000,9377.15076,0.3458333333333333,27114.652800000003,26.273888372093026,210.1911069767442,356.9,1.28484
+,ENCH_MUEHLEBERG_00,ELCNUC,ELCHIG,1971,0.373,0.39,0.875,0.9181,0.9208,0.373,,,,,,,2022,51,1.4743919781221513,1,31.536,,BWR  ,BWR 4,MUEHLEBERG,,1971-07-01T00:00:00,1971-07-01T00:00:00,48000,3145.82112,0.35551504102096626,8848.630176,7.681102583333334,61.44882066666667,409.5533272561531,1.4743919781221513
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total existing GW,3.308,Deployed GW/yr,0.22053333333333333,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total new GW,,Years deployment,15,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,ELE,ENCH_BEZNAU-1_00,Nuclear Power Plant: BEZNAU-1,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENCH_BEZNAU-2_00,Nuclear Power Plant: BEZNAU-2,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENCH_GOESGEN_00,Nuclear Power Plant: GOESGEN,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENCH_LEIBSTADT_00,Nuclear Power Plant: LEIBSTADT,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENCH_MUEHLEBERG_00,Nuclear Power Plant: MUEHLEBERG,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

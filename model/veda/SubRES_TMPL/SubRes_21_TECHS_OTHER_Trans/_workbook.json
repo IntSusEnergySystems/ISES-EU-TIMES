@@ -1,0 +1,13 @@
+{
+ "file": "SubRes_21_TECHS_OTHER_Trans.xlsm",
+ "sheets": [
+  {
+   "title": "AVA",
+   "csv": "AVA.csv"
+  },
+  {
+   "title": "START",
+   "csv": "START.csv"
+  }
+ ]
+}

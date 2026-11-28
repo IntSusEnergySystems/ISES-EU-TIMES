@@ -1,0 +1,116 @@
+Hydrogen Delivery (HD),,,All costs for underground storage have been excluded from the delivery processes,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,~FI_T: EUR12,,,,,,,,,,,,,,,,,
+,TechName,*TechDesc,Comm-IN,Comm-IN-A,Comm-OUT,Input,Output,AF,INVCOST,INVCOST~2020,INVCOST~2025,FIXOM,FIXOM~2020,FIXOM~2025,VAROM,VAROM~2020,VAROM~2025,LIFE,Start,Cap2Act,,
+,*Technology Name,Technology Description,Input Commodity,,Output Commodity,,,,€/GJ/a,€/GJ/a,€/GJ/a,€/GJ/a,€/GJ/a,€/GJ/a,€/GJ,€/GJ,€/GJ,Years,,,,
+,TRALH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+LIQ+LSTORB+RTS+REFLL(large)),SYNH2CU,,,1,,0.75,38.71300494430448,30.2230402977164,27.393052082187037,2.0239811939759296,1.5748013912037933,1.4250747902797478,0.9474409908316137,0.725979638589048,0.652159187841526,20,2023,1,,CT: includes LSTORB but no USTOR costs
+,,,ELCHIG,,,0.236,,,,,,,,,,,,,,,,
+,,,TRAGSLSP95,,,0.003,,,,,,,,,,,,,,,,
+,,,,,TRALH2,,1,,,,,,,,,,,,,,,
+,TRAGH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+LIQ+LSTORB+RTS+REFLG(large)),SYNH2CU,,,1,,0.75,65.68953539476472,50.767753099683304,45.7938256679895,2.7239784265807616,2.1079033826718083,1.902545034702157,0.34333450625300077,0.26590586259826976,0.24009631471335946,20,2023,1,,CT: includes LSTORB but no USTOR costs
+,,,ELCHIG,,,0.2602,,,,,,,,,,,,,,,,
+,,,TRAGSLSP95,,,0.003,,,,,,,,,,,,,,,,
+,,,,,TRAGH2,,1,,,,,,,,,,,,,,,
+,TRALH2C02,Fuel Tech - H2 Delivery from centralized production (COMP+TR+LIQ+LSTORB+RTS+REFLL(large)),SYNH2CT,,,1,,0.75,38.71300494430448,30.2230402977164,27.393052082187037,2.0239811939759296,1.5748013912037933,1.4250747902797478,0.9474409908316137,0.725979638589048,0.652159187841526,20,2023,1,,CT: includes LSTORB costs
+,,,ELCHIG,,,0.236,,,,,,,,,,,,,,,,
+,,,TRAGSLSP95,,,0.003,,,,,,,,,,,,,,,,
+,,,,,TRALH2,,1,,,,,,,,,,,,,,,
+,TRAGH2C02,Fuel Tech - H2 Delivery from centralized production (COMP+TR+LIQ+LSTORB+RTS+REFLG(large)),SYNH2CT,,,1,,0.75,65.68953539476472,50.767753099683304,45.7938256679895,2.7239784265807616,2.1079033826718083,1.902545034702157,0.34333450625300077,0.26590586259826976,0.24009631471335946,20,2023,1,,CT: includes LSTORB costs
+,,,ELCHIG,,,0.2602,,,,,,,,,,,,,,,,
+,,,TRAGSLSP95,,,0.003,,,,,,,,,,,,,,,,
+,,,,,TRAGH2,,1,,,,,,,,,,,,,,,
+,INDGH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+TR+DP - Industrial),SYNH2CT,,,1,,0.7,34.038440861525835,31.227567968112915,30.290610336975277,1.7813517001413752,1.620323410904405,1.5666473144920814,0.3600000202293958,0.3264376042085396,0.31525013220158754,20,2023,1,,CT: no storage costs
+,,,ELCHIG,,,0.066,,,,,,,,,,,,,,,,
+,,,,,INDHH2,,1,,,,,,,,,,,,,,,
+,RSDGH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+TR+DP - Residential),SYNH2CT,,,1,,0.7,34.038440861525835,31.227567968112915,30.290610336975277,1.7813517001413752,1.620323410904405,1.5666473144920814,0.3600000202293958,0.3264376042085396,0.31525013220158754,20,2023,1,,CT: no storage costs
+,,,ELCHIG,,,0.066,,,,,,,,,,,,,,,,
+,,,,,RSDHH2,,1,,,,,,,,,,,,,,,
+,TRAGH2C03,Fuel Tech - H2 Delivery from centralized production (COMP+TR+DP+REFGG(large)),SYNH2CT,,,1,,0.7,80.54831379349682,66.64843069165919,62.01513632437998,5.782849630734642,4.667773338265282,4.296081240775496,0.5493171208150018,0.4706172075557892,0.4443839031360516,20,2023,1,,CT: no storage costs
+,,,ELCHIG,,,0.0902,,,,,,,,,,,,,,,,
+,,,,,TRAGH2,,1,,,,,,,,,,,,,,,
+,TRAGH2C04,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+GSTORB+RTS+REFGG (small)),SYNH2CU,,,1,,0.8,65.99786571885602,51.86982069645634,47.160472355656445,5.020410316186016,3.9017632228385164,3.52888085838935,0.27005228535586917,0.21211952703965922,0.19280860760092258,20,2023,1,,CT: includes GSTORB but no USTOR costs
+,,,ELCHIG,,,0.07332,,,,,,,,,,,,,,,,
+,,,TRAGSLSP95,,,0.003,,,,,,,,,,,,,,,,
+,,,,,TRAGH2,,1,,,,,,,,,,,,,,,
+,RSDGH2C02,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+DP - Residential),SYNH2CU,,,1,,0.7,34.038440861525835,31.227567968112915,30.290610336975277,1.7813517001413752,1.620323410904405,1.5666473144920814,0.3600000202293958,0.3264376042085396,0.31525013220158754,20,2023,1,,CT: no storage costs
+,,,ELCHIG,,,0.066,,,,,,,,,,,,,,,,
+,,,,,RSDHH2,,1,,,,,,,,,,,,,,,
+,TRAGH2C05,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+DP+REFGG(large)),SYNH2CU,,,1,,0.7,80.54831379349682,66.64843069165919,62.01513632437998,5.782849630734642,4.667773338265282,4.296081240775496,0.5493171208150018,0.4706172075557892,0.4443839031360516,20,2023,1,,CT: no storage costs
+,,,ELCHIG,,,0.0902,,,,,,,,,,,,,,,,
+,,,,,TRAGH2,,1,,,,,,,,,,,,,,,
+,RSDGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-RSD,GASNAT,,,0.95,,0.7,5.874529181525832,5.158027807169411,4.91919401571727,0.373156116141375,0.3168464028572294,0.2980764984291809,0.07836090342939582,0.06574220259910457,0.06153596898900748,20,2023,1,,CT: no storage costs
+,,,SYNH2CU,,,0.05,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,0.0902,,,,,,,,,,,,,,,,Blending
+,,,,,RSDGAS,,1,,,,,,,,,,,,,,,RDM: BUT such a  modeling approach (no new commodity out) will not allowed users to track the hydrogen consumption via standard demand sector-specific tables
+,COMGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-COM,GASNAT,,,0.95,,0.7,5.874529181525832,5.158027807169411,4.91919401571727,0.373156116141375,0.3168464028572294,0.2980764984291809,0.07836090342939582,0.06574220259910457,0.06153596898900748,20,2023,1,,CT: no storage costs
+,,,SYNH2CU,,,0.05,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,0.0902,,,,,,,,,,,,,,,,Blending
+,,,,,COMGAS,,1,,,,,,,,,,,,,,,RDM: BUT such a  modeling approach (no new commodity out) will not allowed users to track the hydrogen consumption via standard demand sector-specific tables
+,AGRGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-AGR,GASNAT,,,0.95,,0.7,5.874529181525832,5.158027807169411,4.91919401571727,0.373156116141375,0.3168464028572294,0.2980764984291809,0.07836090342939582,0.06574220259910457,0.06153596898900748,20,2023,1,,CT: no storage costs
+,,,SYNH2CU,,,0.05,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,0.0902,,,,,,,,,,,,,,,,Blending
+,,,,,AGRGAS,,1,,,,,,,,,,,,,,,RDM: BUT such a  modeling approach (no new commodity out) will not allowed users to track the hydrogen consumption via standard demand sector-specific tables
+,TRAGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-TRA,GASNAT,,,0.95,,0.7,5.874529181525832,5.158027807169411,4.91919401571727,0.373156116141375,0.3168464028572294,0.2980764984291809,0.07836090342939582,0.06574220259910457,0.06153596898900748,20,2023,1,,CT: no storage costs
+,,,SYNH2CU,,,0.05,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,0.0902,,,,,,,,,,,,,,,,Blending
+,,,,,TRAGAS,,1,,,,,,,,,,,,,,,RDM: BUT such a  modeling approach (no new commodity out) will not allowed users to track the hydrogen consumption via standard demand sector-specific tables
+,INDGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-IND,GASNAT,,,0.95,,0.7,5.874529181525832,5.158027807169411,4.91919401571727,0.373156116141375,0.3168464028572294,0.2980764984291809,0.07836090342939582,0.06574220259910457,0.06153596898900748,20,2023,1,,CT: no storage costs
+,,,SYNH2CU,,,0.05,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,0.0902,,,,,,,,,,,,,,,,Blending
+,,,,,INDGAS,,1,,,,,,,,,,,,,,,RDM: BUT such a  modeling approach (no new commodity out) will not allowed users to track the hydrogen consumption via standard demand sector-specific tables
+,ELCGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-ELC,GASNAT,,,0.95,,0.7,5.874529181525832,5.158027807169411,4.91919401571727,0.373156116141375,0.3168464028572294,0.2980764984291809,0.07836090342939582,0.06574220259910457,0.06153596898900748,20,2023,1,,CT: no storage costs
+,,,SYNH2CU,,,0.05,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,0.0902,,,,,,,,,,,,,,,,Blending
+,,,,,ELCGAS,,1,,,,,,,,,,,,,,,RDM: BUT such a  modeling approach (no new commodity out) will not allowed users to track the hydrogen consumption via standard demand sector-specific tables
+,SUPGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-SUP,GASNAT,,,0.95,,0.7,5.874529181525832,5.158027807169411,4.91919401571727,0.373156116141375,0.3168464028572294,0.2980764984291809,0.07836090342939582,0.06574220259910457,0.06153596898900748,20,2023,1,,CT: no storage costs
+,,,SYNH2CU,,,0.05,,,,,,,,,,,,,,,,
+,,,,ELCHIG,,0.0902,,,,,,,,,,,,,,,,Blending
+,,,,,SUPGAS,,1,,,,,,,,,,,,,,,RDM: BUT such a  modeling approach (no new commodity out) will not allowed users to track the hydrogen consumption via standard demand sector-specific tables
+,RSDGH2D01,Fuel Tech - H2 Delivery from local production (LOCGSTORB+DP - Residential),SYNH2DT,,,1,,0.7,51.83858600049071,45.64297469924012,43.57777093215659,2.4972306027425724,2.2038549968088197,2.1060631281642355,0.2816391168,0.26069540160943505,0.25371416321258006,20,2023,1,,CT: includes LOCGSTORB costs
+,,,ELCHIG,,,0.0001,,,,,,,,,,,,,,,,
+,,,,,RSDHH2,,1,,,,,,,,,,,,,,,
+,TRALH2D01,Fuel Tech - H2 Delivery from local production (LOCGSTORB+ONSITELIQ+REFLL (large)),SYNH2DT,,,1,,0.7,144.83602977998328,110.4035699521205,98.92608334283291,8.98792126091444,6.814938277294851,6.090610616088321,1.7840779327981413,1.3442772206841522,1.1976769833128227,20,2023,1,,CT: includes LOCGSTORB costs
+,,,ELCHIG,,,0.452,,,,,,,,,,,,,,,,
+,,,,,TRALH2,,1,,,,,,,,,,,,,,,
+,TRAGH2D01,Fuel Tech - H2 Delivery from local production (LOCGSTORB + REFGG (small)),SYNH2DT,,,1,,0.7,70.18454725246168,54.99429726184289,49.93088059830329,5.09053294933584,3.9478279161225216,3.566926238384749,0.18931710058560608,0.14417960334724955,0.12913377093446404,20,2023,1,,CT: includes LOCGSTORB costs
+,,,ELCHIG,,,0.125,,,,,,,,,,,,,,,,
+,,,,,TRAGH2,,1,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+~FI_Process,,,,,,,,Calculation for converting a volume fraction to an energy fraction at different conditions,,,,,,,,,,,,,,
+Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,,LHV,CH4,802.34,kJ/mol,,,,,,,,,,,
+*Process Set Membership,Technology Name,Technology Description,Activity Unit,Capacity Unit,TimeSlice Level of oprn,Primary CommGrp,,,H2,244,kJ/mol,,,,,,,,,,,
+PRE,TRALH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+LIQ+LSTORB+RTS+REFLL(large)),PJ,PJ-a,Daynite,,,Mass,CH4,1226.779988091537,MJ/kg,,,,,,,,,,,
+PRE,TRAGH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+LIQ+LSTORB+RTS+REFLG(large)),PJ,PJ-a,Daynite,,,,H2,2984.613177399457,MJ/kg,,,,,,,,,,,
+PRE,TRALH2C02,Fuel Tech - H2 Delivery from centralized production (COMP+TR+LIQ+LSTORB+RTS+REFLL(large)),PJ,PJ-a,Daynite,,,PM,CH4,16,g/mol,,,,,,,,,,,
+PRE,TRAGH2C02,Fuel Tech - H2 Delivery from centralized production (COMP+TR+LIQ+LSTORB+RTS+REFLG(large)),PJ,PJ-a,Daynite,,,,H2,2,g/mol,,,,,,,,,,,
+PRE,INDGH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+TR+DP - Industrial),PJ,PJ-a,Daynite,,,Z,CH4,0.94,10 MPa and 365 K,,,,,,,,,,,
+PRE,RSDGH2C01,Fuel Tech - H2 Delivery from centralized production (COMP+TR+DP - Residential),PJ,PJ-a,Daynite,,,,H2,1.05,,,,,,,,,,,,
+PRE,TRAGH2C03,Fuel Tech - H2 Delivery from centralized production (COMP+TR+DP+REFGG(large)),PJ,PJ-a,Daynite,,,Density,CH4,56.09049135060084,kg/m3,10 MPa and 365 K,,,,,,,,,,
+PRE,TRAGH2C04,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+GSTORB+RTS+REFGG (small)),PJ,PJ-a,Daynite,,,,H2,6.276793079710093,kg/m3,,,,,,,,,,,
+PRE,RSDGH2C02,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+DP - Residential),PJ,PJ-a,Daynite,,,,CH4,0.6540211022256526,kg/m3,1 atm and 25 C,,,,,,,,,,
+PRE,TRAGH2C05,Fuel Tech - H2 Delivery from centralized production (COMP+USTOR+TR+DP+REFGG(large)),PJ,PJ-a,Daynite,,,,H2,0.08175263777820657,kg/m3,,,,,,,,,,,
+PRE,RSDGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-RSD,PJ,PJ-a,Daynite,,,,CH4,3505.655709412553,mol/m3,,,,,,,,,,,
+PRE,COMGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-COM,PJ,PJ-a,Daynite,,,,H2,3138.3965398550467,mol/m3,,,,,,,,,,,
+PRE,AGRGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-AGR,PJ,PJ-a,Daynite,,,,H2 limit,,,,,,,,,,,,,
+PRE,TRAGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-TRA,PJ,PJ-a,Daynite,,,,0.15,,,,,,,,,,,,,
+PRE,INDGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-IND,PJ,PJ-a,Daynite,,,,,100,m3,,,,,,,,,,,
+PRE,ELCGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-ELC,PJ,PJ-a,Daynite,,,Volume,CH4,85,m3,,,,,,,,,,,
+PRE,SUPGASH2C01,Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-SUP,PJ,PJ-a,Daynite,,,,H2,15,m3,,,,,,,,,,,
+PRE,RSDGH2D01,Fuel Tech - H2 Delivery from local production (LOCGSTORB+DP - Residential),PJ,PJ-a,Daynite,,,Energy,CH4,239081.86316065578,MJ,,,,,,,,,,,
+PRE,TRALH2D01,Fuel Tech - H2 Delivery from local production (LOCGSTORB+ONSITELIQ+REFLL (large)),PJ,PJ-a,Daynite,,,,H2,11486.531335869471,MJ,,,,,,,,,,,
+PRE,TRAGH2D01,Fuel Tech - H2 Delivery from local production (LOCGSTORB + REFGG (small)),PJ,PJ-a,Daynite,,,,H2 fraction,0.045841900208323204,,,,,,,,,,,,
+,,,,,,,,Mass,CH4,4767.691764801071,kg,,,,,,,,,,,
+,,,,,,,,,H2,94.1518961956514,kg,,,,,,,,,,,
+declared in SysSettings,,,,,,,,,H2 fraction,0.019365471775854962,,,,,,,,,,,,
+Csets,CommName,CommDesc,Unit,LimType,CTSLvl,PeakTS,Ctype,,,5848908.846446778,MJ,,,,,,,,,,,
+*Commodity Set Membership,Commodity Name,Commodity Description,Unit,Balance Equ Type Override,Timeslice Tracking Level,Peak Monitoring,Electricity Indicator,,,281006.99006268696,MJ,,,,,,,,,,,
+NRG,RSDHH2,RSDHH2,PJ,,Daynite,,,,H2 fraction,0.04584190020832321,,,,,,,,,,,,
+NRG,TRAGH2,TRAGH2 (TRA),PJ,,Daynite,,,,,,,,,,,,,,,,,
+NRG,TRALH2,TRALH2 (TRA),PJ,,Daynite,,,,,,,,,,,,,,,,,
+NRG,INDHH2,INDHH2,PJ,,Daynite,,,,,,,,,,,,,,,,,

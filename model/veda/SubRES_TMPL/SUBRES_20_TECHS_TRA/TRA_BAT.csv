@@ -1,0 +1,28 @@
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,~FI_T: EUR10,,,,,,,,,,,,,,,,
+,TechName,Comm-IN,Comm-IN-A,Comm-OUT,Comm-OUT-A,START,CEFF,STG_EFF,INPUT,EFF,Share-I~UP,Share-I~UP~2030,Life,INVCOST,INVCOST~2020,INVCOST~2030,INVCOST~2050,FIXOM,FIXOM~2030,FIXOM~2050,CAP2ACT
+,*Technology Name,Input Commodity,Auxiliary Input Commodity,Output Commodity,Auxiliary Output Commodity,,,,,,,,,,,,,,,,PJ/GWh and PJ/GW
+,TRABAT_ChgStn,TRAELC,,TRAELC_EV,,2011,,,,1,,,,,,,,,,,31.54
+,TRABAT_Battery,TRAELC_EV,,OUT_TRABAT,,2011,,0.95,,,,,,,,,,,,,0.0036
+,,,AUX_TRABAT,,AUX_VARSOUT,,,,,,,,,,,,,,,,
+,TRABAT_Output,OUT_TRABAT,,TRAELC_EV,,2011,,,,1,,,,,,,,,,,31.54
+,,,,TRAELC_V2G,,,,,,,,,,,,,,,,,
+,P_TRABAT,,,AUX_TRABAT,,2011,,,,,,,,,,,,,,,31.54
+,TRA_V2G,TRAELC_V2G,,ELCLOW,,2011,,,,1,,,,,,,,,,,31.54
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,,,,,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,,,,,,,,
+,STG,TRABAT_Battery,Flexible part of batteries in EV and PHEV,PJ,GWh,DAYNITE,NRG,,,,,,,,,,,,,,
+,PRE,TRABAT_ChgStn,Battery Charging Station,PJ,GW,DAYNITE,,,,,,,,,,,,,,,
+,,P_TRABAT,Power GW TRA - Battery (Li-ion) ELC Storage: DayNite,PJ,GW,DAYNITE,,,,,,,,,,,,,,,
+,,TRA_V2G,Transport Vehicle to Grid (Transport battery storage) - TRABAT_Battery alone is not sufficient as it cannot go negative,PJ,GW,ANNUAL,,,,,,,,,,,,,,,
+,PRE,TRABAT_Output,Flexible part of batteries in EV and PHEV output,PJ,GW,DAYNITE,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,MovedToSysSettings,,,,,,,,,,,,,,,,,,,,
+,Csets,CommName,CommDesc,Unit,LimType,CTSLvl,PeakTS,Ctype,,,,,,,,,,,,,
+,NRG,TRAELC_EV,Electricity that goes to the batteries of EV and PHEV,PJ,,DAYNITE,,,,,,,,,,,,,,,
+,MAT,AUX_TRABAT,Auxiliary input for TRA - Battery (Li-ion) ELC Storage: DayNite,PJ,FX,DAYNITE,,,,,,,,,,,,,,,
+,NRG,OUT_TRABAT,Output for TRA - Battery (Li-ion) ELC Storage: DayNite,PJ,FX,DAYNITE,,,,,,,,,,,,,,,
+,NRG,TRAELC_V2G,Electricity that goes from the flexible part of the batteries to TRA_V2G,PJ,,DAYNITE,,,,,,,,,,,,,,,
+,NRG,AUX_VARSOUT,Auxiliary output for all storage,PJ,FX,DAYNITE,,,,,,,,,,,,,,,

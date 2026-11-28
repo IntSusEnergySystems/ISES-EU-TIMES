@@ -1,0 +1,49 @@
+,IDEES,JRC-EU-TIMES Power plants equivalent,,JRC-EU-TIMES CHP equivalent,
+,,Description,TechName,Description,TechName
+,Coal fired power plants,,,,
+,Integrated gasification combined cycle,Existing Electricity plant - coal_CCGT,EEPP_coal_CCGT,,
+,Supercritical steam turbine,Existing Electricity plant - coal_thermal,EEPP_coal_thermal,Existing CHP plant - coal_thermal,ECHP_coal_thermal
+,Fluidized bed combustion,Existing Electricity plant - coal_thermal,EEPP_coal_thermal,Existing CHP plant - coal_thermal,ECHP_coal_thermal
+,Steam turbine,Existing Electricity plant - coal_thermal,EEPP_coal_thermal,Existing CHP plant - coal_thermal,ECHP_coal_thermal
+,Lignite fired power plants,,,,
+,Integrated gasification combined cycle,-,,-,
+,Supercritical steam turbine,Existing Electricity plant - lignite_thermal,EEPP_lignite_thermal,Existing CHP plant - lignite_thermal,ECHP_lignite_thermal
+,Fluidized bed combustion,Existing Electricity plant - lignite_thermal,EEPP_lignite_thermal,Existing CHP plant - lignite_thermal,ECHP_lignite_thermal
+,Steam turbine,Existing Electricity plant - lignite_thermal,EEPP_lignite_thermal,Existing CHP plant - lignite_thermal,ECHP_lignite_thermal
+,"Gas fired power plants (Natural gas, biogas)",,,,
+,Gas turbine combined cycle,Existing Electricity plant - naturalgas_CCGT,EEPP_naturalgas_CCGT,Existing CHP plant - naturalgas_CCGT,ECHP_naturalgas_CCGT
+,Gas turbine ,Existing Electricity plant - naturalgas_OCGT,EEPP_naturalgas_OCGT,Existing CHP plant - naturalgas_OCGT,ECHP_naturalgas_OCGT
+,Steam turbine,Existing Electricity plant - naturalgas_thermal,EEPP_naturalgas_thermal,Existing CHP plant - naturalgas_thermal,ECHP_naturalgas_thermal
+,Internal combustion engine,Autoproducers,,Autoproducers,
+,Derived gas fired power plants,Existing Electricity plant - naturalgas_thermal,EEPP_naturalgas_thermal,Existing CHP plant - naturalgas_thermal,ECHP_naturalgas_thermal
+,Refinery gas fired power plants,Existing Electricity plant - naturalgas_thermal,EEPP_naturalgas_thermal,Existing CHP plant - naturalgas_thermal,ECHP_naturalgas_thermal
+,Diesel oil fired power plants,Existing Electricity plant - LFO_thermal,EEPP_LFO_thermal,Existing CHP plant - LFO_thermal,ECHP_LFO_thermal
+,Gas turbine combined cycle,,,,
+,Gas turbine ,,,,
+,Steam turbine,,,,
+,Internal combustion engine,,,,
+,Fuel oil fired power plants,Existing Electricity plant - HFO_thermal,EEPP_HFO_thermal,Existing CHP plant - HFO_thermal,ECHP_HFO_thermal
+,Supercritical steam turbine,,,,
+,Integrated gasification combined cycle,,,,
+,Steam turbine,,,,
+,Biomass and waste fired power plants,,,Existing CHP plant - biomass_thermal,ECHP_biomass_thermal
+,Integrated gasification combined cycle,Existing Electricity plant - biomass_CCGT,EEPP_biomass_CCGT,,
+,Fluidized bed combustion,Existing Electricity plant - biomass_thermal,EEPP_biomass_thermal,,
+,Steam turbine,Existing Electricity plant - biomass_thermal,EEPP_biomass_thermal,,
+,Wind power plants,,,,
+,Onshore,Existing Electricity plant - windON - onshore,EEPP_windON,,
+,Offshore,Existing Electricity plant - windOFF - offshore,EEPP_windOFF,,
+,Solar PV power plants,Existing Electricity plant - PV,EEPP_PV,,
+,Solar thermal power plants,Existing Electricity plant - CSP,EEPP_CSP,,
+,Geothermal power plants,Existing Electricity plant - geothermal,EEPP_geothermal,,
+,"Tide, wave and ocean power plants",,,,
+,Tidal,Existing Ocean,EEPP_OCE,,
+,Wave,Existing Ocean,EEPP_OCE,,
+,,,,,
+,No link made for,,,,
+,Hydro power plants (excluding pump storage),,,,
+,Run-of-river,,,,
+,Reservoirs (dams),,,,
+,Pump storage,,,,
+,Nuclear,,,,
+,Existing CHP plant - PV,Not in IDEES,ECHP_PV,,

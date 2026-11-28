@@ -1,0 +1,8 @@
+,~TFM_DINS-TS,,,,,,,,,,~TFM_DINS-TS,,,,
+,Region,Attribute,PSET_PN,0,1990,2000,2010,2015,2018,,Region,Attribute,PSET_PN,LimType,2018
+,NO,PASTI,ECHP_naturalgas_CCGT,1,0.25,0.25,,,,,NO,CAP_BND,ECHP_naturalgas_CCGT,FX,0.271
+,NO,PASTI,ECHP_naturalgas_OCGT,1,0.25,0.25,,,,,NO,CAP_BND,ECHP_naturalgas_OCGT,FX,0.271
+,NO,PASTI,EEPP_windON,1,,,0.4,0.6,,,,,,,
+,CH,PASTI,ECHP_biomass_thermal,1,,0.1,0.1,,,,,,,,
+,CH,PASTI,EEPP_PV,1,,0.5546666666666666,0.5546666666666666,0.5546666666666666,0.5546666666666666,,,,,,
+,IS,PASTI,EEPP_geothermal,1,,,0.748,,,,,,,,

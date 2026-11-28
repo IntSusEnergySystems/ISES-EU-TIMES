@@ -1,0 +1,33 @@
+{
+ "file": "SUBRES_21_TECHS_OTHER.xlsx",
+ "sheets": [
+  {
+   "title": "SUP_Fdstk",
+   "csv": "SUP_Fdstk.csv"
+  },
+  {
+   "title": "SUP_GasStorage",
+   "csv": "SUP_GasStorage.csv"
+  },
+  {
+   "title": "TRA_Biofuel",
+   "csv": "TRA_Biofuel.csv"
+  },
+  {
+   "title": "Storage Data",
+   "csv": "Storage_Data.csv"
+  },
+  {
+   "title": "SUP",
+   "csv": "SUP.csv"
+  },
+  {
+   "title": "SUP_Feedin-Subs",
+   "csv": "SUP_Feedin-Subs.csv"
+  },
+  {
+   "title": "IND_CCS",
+   "csv": "IND_CCS.csv"
+  }
+ ]
+}

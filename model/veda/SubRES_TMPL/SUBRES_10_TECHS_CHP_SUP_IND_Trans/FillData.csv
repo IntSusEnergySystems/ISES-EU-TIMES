@@ -1,0 +1,9 @@
+,,,,,,,,,
+,~TFM_Fill-R: w=Input; Hcol=Region,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CI,Pset_PN,Pset_CO,Cset_CN
+,,,INPUT,,1,IND___,,,"IND___, M*, I*HTH"
+,,,,,,,,,
+,,,,,,,,,
+,~TFM_Fill-R: w=Output; Hcol=Region,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CI,Pset_PN,Pset_CO,Cset_CN
+,,,OUTPUT,,1,IND___,,,"I*,M*,G*"

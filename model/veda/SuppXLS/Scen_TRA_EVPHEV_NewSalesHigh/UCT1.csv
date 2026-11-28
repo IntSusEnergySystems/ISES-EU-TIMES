@@ -1,0 +1,14 @@
+UC - Each Region/Period,,,,,,,,,,,,,,,,,
+,~UC_Sets: R_E: AllRegions,,,,,,,,,,,,,,,,
+,~UC_Sets: T_E:,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,
+,,,,,,,,,,~UC_T: UC_NCAP~UP,,,,,,,
+,UC_N,Pset_Set,Pset_PN,Pset_CI,Pset_PD,Pset_CO,Cset_SET,Cset_CN,Attrib_Cond,Year,UC_RHSRT,UC_RHSRT~0,AllRegions,SE,IS,NO,UC_Desc
+,UC_EVPHEV_InSales,DMD,"TRA_Car*Elc*,TRA_CAR*PIH*",,,TCar,,,-PRC_RESID,2015,0,5,0.98,0.98,0.98,0.9,Maximum share EV and PHEV cars in new fossil fleet
+,,DMD,"-TRA_Car*Elc*,-TRA_Car*PIH*",,,TCar,,,-PRC_RESID,2015,,,-0.020000000000000018,-0.020000000000000018,-0.020000000000000018,-0.09999999999999998,
+,,DMD,"TRA_Car*Elc*,TRA_CAR*PIH*",,,TCar,,,-PRC_RESID,2020,,,0.95,0.9,0.8,0.5,
+,,DMD,"-TRA_Car*Elc*,-TRA_Car*PIH*",,,TCar,,,-PRC_RESID,2020,,,-0.050000000000000044,-0.09999999999999998,-0.19999999999999996,-0.5,
+,,DMD,"TRA_Car*Elc*,TRA_CAR*PIH*",,,TCar,,,-PRC_RESID,2030,,,0.25,0.25,0.25,0.25,
+,,DMD,"-TRA_Car*Elc*,-TRA_Car*PIH*",,,TCar,,,-PRC_RESID,2030,,,-0.75,-0.75,-0.75,-0.75,
+,,DMD,"TRA_Car*Elc*,TRA_CAR*PIH*",,,TCar,,,-PRC_RESID,2040,,,0,0,0,0,
+,,DMD,"-TRA_Car*Elc*,-TRA_Car*PIH*",,,TCar,,,-PRC_RESID,2040,,,-1,-1,-1,-1,

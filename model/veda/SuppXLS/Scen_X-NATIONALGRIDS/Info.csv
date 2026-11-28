@@ -1,0 +1,4 @@
+,,,,
+,,,,
+,Date,Sheet,Cell,Comment
+,2014-06-04T00:00:00,National grid cost and loss,B108,Moved limitation on STG_OUT in Winter Peak to the UC_Storage scenario file

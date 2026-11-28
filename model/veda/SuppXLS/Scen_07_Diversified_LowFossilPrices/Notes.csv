@@ -1,0 +1,8 @@
+,,,,,
+"The mining cost in the BY template have been either adapted to 0.80% of the importprice in this file (Norway), either taken the evolution but only for oil and gas, maybe the evolution should also be taken for coal",,,,,
+,,,,,
+Date,Sheet,Cell,Rows,Name,Comment
+2014-07-10T00:00:00,INPUTtoVEDA_importpriceNT,,,Rocco,"Removed rows with IMPBIOWOOB, IMPNUCRSV and MINBIOMUN because these technologies are not in the model"
+2014-07-10T00:00:00,INPUTtoVEDA_miningprice,"AG168, AG69, AG58",,Rocco,Formula updated for NO.
+2015-03-18T00:00:00,Created a new sheet PRIMESprices 2015,,,Ale and Wouter,Adjusted prices to Energy Trends Reference 2015
+,InputtoVEDAimportprices NL and NT,,,,"Updated currency to Euro 2010, and to new prices in energy trends ref 2015"

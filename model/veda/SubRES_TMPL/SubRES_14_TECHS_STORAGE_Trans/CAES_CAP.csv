@@ -1,0 +1,13 @@
+Trans - Insert,,,,,,
+,~TFM_INS,,,,,
+,TimeSlice,LimType,Attribute,Year,Pset_PN,AllRegions
+,,UP,NCAP_BND,0,ESTCAESS00,2
+,,UP,NCAP_BND,0,P_ESTCAESS00,2
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,FX,NCAP_BND,2005,ESTCAESS00,
+,,FX,NCAP_BND,2005,P_ESTCAESS00,
+,,LO,NCAP_BND,,ESTCAESS102,
+,,LO,NCAP_BND,,P_ESTCAESS102,

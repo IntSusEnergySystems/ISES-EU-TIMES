@@ -1,0 +1,7 @@
+Trans - Insert,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,AllRegions,Pset_Set,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD
+,,,COM_TAXNET,2020,,,0.1,,,,,,,TOTCO2,
+,,,COM_TAXNET,2030,,,0.2,,,,,,,TOTCO2,
+,,,COM_TAXNET,2050,,,0.3,,,,,,,TOTCO2,
+,,,COM_TAXNET,0,,,15,,,,,,,TOTCO2,

@@ -1,0 +1,25 @@
+Extracted on,2013-04-25T10:21:11.982000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PRODUCT,Biofuels,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/GEO,European Union (27 countries),Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey
+Transformation input - Conventional Thermal Power Stations,28394,697,0,0,0,11741,0,0,0,0,0,0,0,0,0,0,0,0,13731,1046,0,0,0,0,0,0,1180,0,0,0,0,0,0,0
+Transformation input in Main Activity Producer Conventional Power Stations,17267,675,0,0,0,799,0,0,0,0,0,0,0,0,0,0,0,0,13731,887,0,0,0,0,0,0,1176,0,0,0,0,0,0,0
+Transformation input in Main Activity Producer Electricity Plants,14843,675,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13731,438,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Transformation input in Main Activity Producer CHP Plants,2424,0,0,0,0,799,0,0,0,0,0,0,0,0,0,0,0,0,0,449,0,0,0,0,0,0,1176,0,0,0,0,0,0,0
+Transformation input in Autoproducer Conventional Power Stations,11127,22,0,0,0,10942,0,0,0,0,0,0,0,0,0,0,0,0,0,159,0,0,0,0,0,0,4,0,0,0,0,0,0,0
+Transformation input in Autoproducer Electricity Plants,71,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Transformation input in Autoproducer CHP Plants,11056,3,0,0,0,10942,0,0,0,0,0,0,0,0,0,0,0,0,0,107,0,0,0,0,0,0,4,0,0,0,0,0,0,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,,,,,,
+,,0.019,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.052,0,0,0,0,0,0,0,0,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,UK,,,,,,
+,,0.052,0.019,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,

@@ -1,0 +1,9 @@
+UC - Each Region/Period,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,~UC_Sets: R_E: AllRegions,,,,,,,,,,,
+,~UC_Sets: T_E:,,,,,,,,,,,
+,,,,,,,~UC_T,,,,,
+,UC_N,UC_ATTR,Pset_Set,Pset_PN,Pset_CO,Year,LimType,UC_ACT,UC_ACT~RHS,UC_RHSRT,UC_RHSRT~0,UC_Desc
+,UC_Oil_Imp_Growth,"ACT,GROWTH",,IMPOIL*,,2017,LO,1,1,0,5,Non increasing Oil Import
+,UC_Coal_Imp_Growth,"ACT,GROWTH",,IMPCOA*,,2017,LO,1,1,0,5,Non increasing Coal Import

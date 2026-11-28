@@ -1,0 +1,9 @@
+{
+ "file": "Scen_RsdRetfitsetup.xlsx",
+ "sheets": [
+  {
+   "title": "Data Rules",
+   "csv": "Data_Rules.csv"
+  }
+ ]
+}

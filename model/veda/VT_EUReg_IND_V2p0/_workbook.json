@@ -1,0 +1,109 @@
+{
+ "file": "VT_EUReg_IND_V2p0.xlsx",
+ "sheets": [
+  {
+   "title": "Cover",
+   "csv": "Cover.csv"
+  },
+  {
+   "title": "EUROSTAT_VBE_IND_2005",
+   "csv": "EUROSTAT_VBE_IND_2005.csv"
+  },
+  {
+   "title": "EUROSTAT_VBE_IND_2010",
+   "csv": "EUROSTAT_VBE_IND_2010.csv"
+  },
+  {
+   "title": "IEA Bal_AL-IND",
+   "csv": "IEA_Bal_AL-IND.csv"
+  },
+  {
+   "title": "IEA Bal_BA-IND",
+   "csv": "IEA_Bal_BA-IND.csv"
+  },
+  {
+   "title": "IEA Bal_KS-IND",
+   "csv": "IEA_Bal_KS-IND.csv"
+  },
+  {
+   "title": "IEA Bal_CH-IND",
+   "csv": "IEA_Bal_CH-IND.csv"
+  },
+  {
+   "title": "Aggregated Balance-IND_2005",
+   "csv": "Aggregated_Balance-IND_2005.csv"
+  },
+  {
+   "title": "Aggregated Balance-IND_2010",
+   "csv": "Aggregated_Balance-IND_2010.csv"
+  },
+  {
+   "title": "EUROSTAT_VBE_AutoP-Input",
+   "csv": "EUROSTAT_VBE_AutoP-Input.csv"
+  },
+  {
+   "title": "EUROSTAT_AutoP-ElcHeatProd",
+   "csv": "EUROSTAT_AutoP-ElcHeatProd.csv"
+  },
+  {
+   "title": "Aggregated Balance-AutoProd",
+   "csv": "Aggregated_Balance-AutoProd.csv"
+  },
+  {
+   "title": "Demands_Sources",
+   "csv": "Demands_Sources.csv"
+  },
+  {
+   "title": "Processes",
+   "csv": "Processes.csv"
+  },
+  {
+   "title": "Commodities",
+   "csv": "Commodities.csv"
+  },
+  {
+   "title": "AutoProd-CHP",
+   "csv": "AutoProd-CHP.csv"
+  },
+  {
+   "title": "AutoProd-ElcOnly",
+   "csv": "AutoProd-ElcOnly.csv"
+  },
+  {
+   "title": "IIS",
+   "csv": "IIS.csv"
+  },
+  {
+   "title": "IAM ICL ICH",
+   "csv": "IAM_ICL_ICH.csv"
+  },
+  {
+   "title": "IPP",
+   "csv": "IPP.csv"
+  },
+  {
+   "title": "IOI",
+   "csv": "IOI.csv"
+  },
+  {
+   "title": "ICM  ILM  IGF  IGH INM",
+   "csv": "ICM_ILM_IGF_IGH_INM.csv"
+  },
+  {
+   "title": "IAL ICU INF",
+   "csv": "IAL_ICU_INF.csv"
+  },
+  {
+   "title": "NEU",
+   "csv": "NEU.csv"
+  },
+  {
+   "title": "IND_Fuel",
+   "csv": "IND_Fuel.csv"
+  },
+  {
+   "title": "Emi",
+   "csv": "Emi.csv"
+  }
+ ]
+}

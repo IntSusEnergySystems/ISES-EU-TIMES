@@ -1,0 +1,8 @@
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,~TFM_INS,,,,,,,
+,,,TimeSlice,LimType,Attribute,Year,AllRegions,Pset_Set,Pset_PN,Cset_CN
+,,,,LO,COM_BNDNET,0,3,,,"ELCCO2N,ETSCO2,SUPCO2N,TOTCO2"
+,,,,LO,COM_BNDNET,,-9999999,,,"ELCCO2N,ETSCO2,SUPCO2N,TOTCO2"

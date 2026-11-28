@@ -1,0 +1,9 @@
+Trans - Insert,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,AllRegions,Pset_Set,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD
+,,,START,,,,2100,,IMPBIOWOO,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,Import and Export fuels,,,,,,,,,,,,,,
+,TechName,TechDesc,Comm-IN,Comm-OUT,COST,,,,,,,,,,
+,IMPBIOWOO,Import Wood Products,,BIOWOO,4,,,,,,,,,,

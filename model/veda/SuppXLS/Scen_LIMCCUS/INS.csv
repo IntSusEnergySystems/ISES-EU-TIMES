@@ -1,0 +1,16 @@
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,"~UC_SETS: R_S: AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,EL,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,UK,CH,IS,NO,HR",,,,,
+,,,,,,,
+,,,,~UC_T: UP,,,
+,UC_N,Pset_PN,Cset_CN,Year,UC_FLO,UC_RHST,UC_RHST~0
+,UC_Lim_P2X,*CCUS*,"OILKER,OILDST,OILGSL",,1,3000,5
+,,,,,,,
+,,,,,,,
+,,,,,,3000,PJ of diesel/kerosene
+,,,,,,,not more is used in zero carbon scenarios
+,,,,,,,otherwise there is overproduction of oil 
+,,,,,,,mind this does not include NAP.
+,,,,,,222,Mt of CCUCO2

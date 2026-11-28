@@ -1,0 +1,10 @@
+,,,,,,,,,
+,~TFM_Fill-R: w=OldHouses; Hcol=Region,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CI,Pset_PN,Pset_CO,Cset_CN
+,,,PASTI,,1,,Rdw[_]*,,
+,,,INPUT,,1,,Rdw[_]*,,
+,,,,,,,,,
+,,,,,,,,,
+,~TFM_Fill-R: w=ServBldg; Hcol=Region,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CI,Pset_PN,,
+,,,PASTI,,1,,NRBldg*,,

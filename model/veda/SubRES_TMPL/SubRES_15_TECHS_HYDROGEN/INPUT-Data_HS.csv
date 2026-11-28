@@ -1,0 +1,56 @@
+,,,,,,,,,,,,,,,,,,,,,
+,,Investment costs,,FIXOM,,,,,,,,,,,,,,,,,
+,,Power specific,,,,Energy specific,,,,,,,,,,,,,,,
+,,€/kW,€/(GJ/a),€/kW,€/(GJ/a),€/kWh,,,,,,,,,,,,,,,
+,Liquid storage local,504.64,16,0,0,None in source,,,,,,,,,,input to TIMES,,,Values from file TABLESOFARTICLELAST06062014.xlsx,,
+,Liquid storage bulk,315.4,10,0,0,None in source,,,,,,,,,,,,,,,
+,Gaseous storage small,3784.7999999999997,120,0,0,None in source,,,,,,,,,,,,Investment,,FOM,
+,Gaseous storage medium,9872.02,313,0,0,None in source,,,,,,,,,,,,2012,2025,2012,2025
+,Underground storage,523.399783379176,16.594793385516045,20.935991335167042,0.6637917354206418,None in source,,,,,,,,,,USTOR,UHSsc3,3.5260105546847997,2.7115810613200484,0.30252753279839995,0.23265044608958996
+,,,,,,,,,,,,,,,,GSTORB,GHST9,16.58101473312772,12.973253888792026,0.7627266777238753,0.5967696788844332
+,Technologie for storing liquid H2,Source,AF,CAPACITY (kg/h),CAPACITY (MWh),FIXOM  (MILLION€/PJ),INVCOST (M€/(PJ/a)),LIFE (year),,,,,,,,LOCGSTORB,GHST5,9.545274083020548,7.46837670131984,0.4390826078189452,0.34354532826071266
+,Liquid Hydrogen Storage Vessels-Local storage,Cascade Mints ,0.9,25,100,n.a,16,30,For local storage,,,,,,,LSTORB,LHST18,3.052537725023446,2.347469854604132,0.1373641976260551,0.10563614345718594
+,Bulk  Storage,Cascade Mints,0.9,1000,10000,n.a,10,30,For bulk storage,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,(1998)$ --> (2010)$,1.10992,http://www.eia.gov/totalenergy/data/annual/showtext.cfm?t=ptb1501,,,
+,,,,,,,,,,,,,,,,(2010) $ --> (2013) EUR,0.804639485812472,ETRI,,,
+,Technologie for storing gaseous H2 in tanks,Source,AF,CAPACITY (kg/h),CAPACITY (MWh),FIXOM  (MILLION€/PJ),INVCOST (M€/(PJ/a)),LIFE (year),,,,,,,, (2013) EUR -->  (2012) EUR,0.9920634920634921,ETRI,,,
+,"Gas High Pressure,Steel",Cascade Mints,0.98,0.5,0.7,na,120,22,For small sized,,,,,,,,,,,,
+,Cylindirical Vessels,Cascade Mints,0.98,3,20,na,313,22,For medium sized,,,,,,,,,,,,
+,Spherical Vessels,Cascade Mints,0.98,6.5,83,,602,22,Not to be used,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,Technologie for storing gaseous H2 underground,Source,Comm-IN,Comm-OUT,AF,EFF,FIXOM,INPUT,INVCOST (M€/(PJ/a)),LIFE,START,,,,,,,,,,
+,Underground storage of H2G,"A LIFE CYCLE COST ANALYSIS
+FRAMEWORK FOR GEOLOGIC
+STORAGE OF HYDROGEN:
+A USER’S TOOL
+Anna S. Lord, Peter H. Kobos, Geoffrey T. Klise and
+David J. Borns",,,,,0.6637917354206418,,16.594793385516045,,,To be used,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,CASCADE MINTS 2006,SYNH2G,STRH2G,0.36,,0.7,0,3.3,,2006,Not to be used,,,,,,,,,
+,,,SUPELC,,,,,0.0045,,>50,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,Specific calculation for underground storage:,,,,,,,,,,,,,,,,,,,,
+,"New source: A LIFE CYCLE COST ANALYSIS
+FRAMEWORK FOR GEOLOGIC
+STORAGE OF HYDROGEN:
+A USER’S TOOL
+Anna S. Lord, Peter H. Kobos, Geoffrey T. Klise and
+David J. Borns",,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,2960,kg/hr,,Conversion to €2010,,,,,,,,,,,,,,,,
+,,63254547,$2007,,0.8163138461538461,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,120,MJ/kg,Hydrogen energy content,,,,,,,,,,,,,,,,,
+,,355200,MJ/hr,,,,,,,,,,,,,,,,,,
+,,3111552,GJ/a,,,,,,,,,,,,,,,,,,
+,,20.328937777674934,$/(GJ/a),,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,Old data:,,,,,,,,,,,,,,,,,,,,
+,Cascade Mints ,96,€/kW,p 76 Cascade Mints report,,,,,,,,,,,,,,,,,
+,,3.0441400304414,€/(GJ/a),,,,,,,,,,,,,,,,,,
+,,,M€/(PJ/a),,,,,,,,,,,,,,,,,,
+,,"After inflation correction, this would give a value of ",,,,,,,,,,,,,,,,,,,
+,,3.3,€/(GJ/a),,,,,,,,,,,,,,,,,,

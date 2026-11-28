@@ -1,0 +1,14 @@
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,DeACTUC_Sets: R_E: AllRegions,,,,,,,,,,,
+,DeACTUC_Sets: T_E,,,,,,,,,,,
+,,,,,DeACTUC_T,,,,,,,
+,UC_N,Pset_PN,CSET_CN,Top_Check,LimType,UC_COMNET,UC_ACT,UC_FLO~2020,UC_FLO~2050,UC_RHSRT,UC_RHSRT~0,UC_Desc
+,UCE_INDUPSCO2Cap,INDUPSCO2Cap,,,UP,,1,,,0,3,
+,,I*,ETSCO2,O,,,,0,0,,,
+,,S*,ETSCO2,O,,,,0,0,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,I:/,,,,,,,,,,,
+,UCE_CO2Storage,"SINKC*,SINKD*,SINKE*,SINKD*",SNKCO2N,,FX,1,-1,,,0,3,This UC links the emission of SNKCO2N to the storage options (SNKCO2N is not consumed anywhere)

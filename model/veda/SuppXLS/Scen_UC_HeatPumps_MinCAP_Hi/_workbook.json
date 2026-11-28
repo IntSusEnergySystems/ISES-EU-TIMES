@@ -1,0 +1,29 @@
+{
+ "file": "Scen_UC_HeatPumps_MinCAP_Hi.xlsx",
+ "sheets": [
+  {
+   "title": "VDA_table",
+   "csv": "VDA_table.csv"
+  },
+  {
+   "title": "Data calculations",
+   "csv": "Data_calculations.csv"
+  },
+  {
+   "title": "FillTable",
+   "csv": "FillTable.csv"
+  },
+  {
+   "title": "Rdw_Stock",
+   "csv": "Rdw_Stock.csv"
+  },
+  {
+   "title": "STOCK 2010",
+   "csv": "STOCK_2010.csv"
+  },
+  {
+   "title": "STOCK 2014",
+   "csv": "STOCK_2014.csv"
+  }
+ ]
+}

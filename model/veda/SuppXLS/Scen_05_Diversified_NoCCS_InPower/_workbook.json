@@ -1,0 +1,17 @@
+{
+ "file": "Scen_05_Diversified_NoCCS_InPower.xlsx",
+ "sheets": [
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "LCEO techs",
+   "csv": "LCEO_techs.csv"
+  },
+  {
+   "title": "Scenario names",
+   "csv": "Scenario_names.csv"
+  }
+ ]
+}

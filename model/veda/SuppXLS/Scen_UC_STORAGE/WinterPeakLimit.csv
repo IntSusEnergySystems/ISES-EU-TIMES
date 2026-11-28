@@ -1,0 +1,5 @@
+,,,,,,,,
+,~TFM_INS,,,,,,,
+,Attribute,Pset_PN,Pset_PD,Cset_CN,Curr,Timeslice,Year,AllRegions
+,STGOUT_BND,"EST*,COMBAT*,RSDBAT*",,"RSDELC, COMELC,ELCHIG",,WP,2010,0
+,STGOUT_BND,"EST*,COMBAT*,RSDBAT*",,"RSDELC, COMELC,ELCHIG",,WP,0,5

@@ -1,0 +1,91 @@
+,,,,,,,,,,,,,,,,,,
+~TFM_INS,,,,,,,,,Key,,,,,,,,,
+TimeSlice,LimType,Attribute,Year,Other_Indexes,Pset_PN,Cset_CN,AllRegions,,SCOAH2GC01,,"H2 Production-Coal Gasification, big size, centralized",,OLD H2 Chain,,,,,
+,,FLO_EMIS,,COAHAR,SCOAH2GC01,SUPCO2N,96.10000000000001,,SCOAH2GC02,,"H2 Production-Coal Gasification, medium size, centralized",,FLO_EMIS,,COAHAR,SCOAH2G101,SUPCO2N,183.306
+,,FLO_EMIS,,COAHAR,SCOAH2GC01,ETSCO2,96.10000000000001,,SCOAH2GCC01,,"H2 Production-Coal Gasification + Carbon Capture, big size, centralized",,FLO_EMIS,,COAHAR,SCOAH2G101,ETSCO2,183.306
+,,FLO_EMIS,,COAHAR,SCOAH2GC02,SUPCO2N,96.10000000000001,,SCOAH2GCC02,,"H2 Production-Coal Gasification + Carbon Capture, medium size, centralized",,FLO_EMIS,,COAHAR,SCOAH2G110,SUPCO2N,5.63900000000001
+,,FLO_EMIS,,COAHAR,SCOAH2GC02,ETSCO2,96.10000000000001,,SBIOH2GD01,,"H2 Production-Biomass Gasification, small size, decentralized",,FLO_EMIS,,COAHAR,SCOAH2G110,SUPSCO2N,177.667
+,,FLO_EMIS,,COAHAR,SCOAH2GCC01,SUPCO2N,9.61,,SBIOH2GC01,,"H2 Production-Biomass Gasification, medium size, centralized",,FLO_EMIS,,COAHAR,SCOAH2G110,ETSCO2,183.306
+,,FLO_EMIS,,COAHAR,SCOAH2GCC01,SUPSCO2N,86.49000000000001,,SBIOH2GCC01,,"H2 Production-Biomass Gasification + Carbon Capture, medium size, centralized",,FLO_EMIS,,COAHAR,SCOAH2G210,SUPCO2N,1.833059999999989
+,,FLO_EMIS,,COAHAR,SCOAH2GCC01,ETSCO2,96.10000000000001,,SGASH2KC01,,"H2 Production-Kvaerner Process, centralized",,FLO_EMIS,,COAHAR,SCOAH2G210,SUPSCO2N,181.47294000000002
+,,FLO_EMIS,,COAHAR,SCOAH2GCC02,SUPCO2N,4.805000000000007,,SBIOH2RC01,,"H2 Production-Biomass Steam Reforming, centralized",,FLO_EMIS,,COAHAR,SCOAH2G210,ETSCO2,183.306
+,,FLO_EMIS,,COAHAR,SCOAH2GCC02,SUPSCO2N,91.295,,SGASH2RC01,,"H2 Production-Methane Steam Reforming, large size, centralized",,FLO_EMIS,,GASNAT,SGASH2101,SUPCO2N,84.15
+,,FLO_EMIS,,COAHAR,SCOAH2GCC02,ETSCO2,96.10000000000001,,SGASH2RC02,,"H2 Production-Methane Steam Reforming, small size, centralized",,FLO_EMIS,,GASNAT,SGASH2101,ETSCO2,84.15
+,,FLO_EMIS,,BIOWOO,SBIOH2GCC01,SUPCO2N,-98.56,,SGASH2RCC01,,"H2 Production-Methane Steam Reforming + Carbon Capture, large size, centralized",,FLO_EMIS,,GASNAT,SGASH2G2101,SUPCO2N,75.735
+,,FLO_EMIS,,BIOWOO,SBIOH2GCC01,SUPSCO2N,98.56,,SGASH2RCC02,,"H2 Production-Methane Steam Reforming + Carbon Capture, small size, centralized",,FLO_EMIS,,GASNAT,SGASH2G2101,ETSCO2,75.735
+,,FLO_EMIS,,BIOWOO,SBIOH2GCC01,ETSCO2,0,,SGASSH2RC01,,"H2 Production-Solar Steam Reforming of Methane, centralized",,FLO_EMIS,,GASNAT,SGASH2G301,SUPCO2N,0.021317
+,,FLO_EMIS,,GASNAT,SGASH2KC01,SUPCO2N,56.1,,SGASH2RD01,,"H2 Production-Methane Steam Reforming, medium size, decentralized",,FLO_EMIS,,GASNAT,SGASH2G301,ETSCO2,0.021317
+,,FLO_EMIS,,GASNAT,SGASH2KC01,ETSCO2,56.1,,SGASH2RD02,,"H2 Production-Methane Steam Reforming, small size, decentralized",,FLO_EMIS,,OILHFO,SHFOH2G101,SUPCO2N,100.62
+,,FLO_EMIS,,GASNAT,SGASH2RC01,SUPCO2N,56.1,,SETHRH2D01,,"H2 Production-Ethanol Steam Reforming, decentralized",,FLO_EMIS,,OILHFO,SHFOH2G101,ETSCO2,100.62
+,,FLO_EMIS,,GASNAT,SGASH2RC01,ETSCO2,56.1,,SGASSH2RD01,,"H2 Production-Solar Steam Reforming of Methane, decentralized",,FLO_EMIS,,GASNAT,SSOLH2G130,SUPCO2N,84.15
+,,FLO_EMIS,,GASNAT,SGASH2RC02,SUPCO2N,56.1,,SHFOH2POC01,,H2 Production-Central PO of Heavy Oil (CPO3),,FLO_EMIS,,GASNAT,SSOLH2G130,ETSCO2,84.15
+,,FLO_EMIS,,GASNAT,SGASH2RC02,ETSCO2,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RCC01,SUPCO2N,2.805,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RCC01,SUPSCO2N,53.295,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RCC01,ETSCO2,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RCC02,SUPCO2N,2.805,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RCC02,SUPSCO2N,53.295,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RCC02,ETSCO2,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASSH2RC01,SUPCO2N,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASSH2RC01,ETSCO2,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RD01,SUPCO2N,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RD01,ETSCO2,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RD02,SUPCO2N,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASH2RD02,ETSCO2,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASSH2RD01,SUPCO2N,56.1,,,,,,,,,,,
+,,FLO_EMIS,,GASNAT,SGASSH2RD01,ETSCO2,56.1,,,,,,,,,,,
+,,FLO_EMIS,,OILHFO,SHFOH2POC01,SUPCO2N,75.33767038413879,,,,,,,,,,,
+,,FLO_EMIS,,OILHFO,SHFOH2POC01,ETSCO2,75.33767038413879,,,,,,,,,,,
+,,FLO_EMIS,,COAHAR,SCOADME110,SUPCO2N,60.347532638888886,,,,,,,,,,,
+,,FLO_EMIS,,COAHAR,SCOADME110,ETSCO2,60.347532638888886,,,,,,,,,,,
+,,FLO_EMIS,,COAHAR,SCOADST110,SUPCO2N,64.91794999999999,,,,,,,,,,,
+,,FLO_EMIS,,COAHAR,SCOADST110,ETSCO2,64.91794999999999,,,,,,,,,,,
+,,FLO_EMIS,,COAHAR,SCOAGAS110,SUPCO2N,60.2700919193305,,,,,,,,,,,
+,,FLO_EMIS,,COAHAR,SCOAGAS110,ETSCO2,60.2700919193305,,,,,,,,,,,
+,,FLO_EMIS,,COAHAR,SCOAMtaH110,SUPCO2N,60.347532638888886,,,,FUEL1,FUEL2,ETSCO2N,SUPCO2N,SUPSCO2N,Reference,,
+,,FLO_EMIS,,COAHAR,SCOAMtaH110,ETSCO2,60.347532638888886,,,,COAHAR,,183.306,183.306,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,GASNAT,SGASDME110,SUPCO2N,6.899897119341567,,,,COAHAR,,5.63900000000001,5.63900000000001,177.667,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,GASNAT,SGASDME110,ETSCO2,6.899897119341567,,,,COAHAR,,1.833059999999989,1.833059999999989,181.47294000000002,"No data, assumed same EF as SMR small but 99% capture rate",,
+,,FLO_EMIS,,GASNAT,SGASDST110,SUPCO2N,13.757142857142867,,,,BIOWOO,ELCHIG,0,0,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,GASNAT,SGASDST110,ETSCO2,13.757142857142867,,,,BIOWOO,,0,0,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,GASNAT,SGASDST130,SUPCO2N,13.757142857142867,,,,ELCHIG,SUPHTH,0,0,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,GASNAT,SGASDST130,ETSCO2,13.757142857142867,,,,ELCHIG,,0,0,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,BIOETHA,BRF2_ETHLGC_CCS,SUPCO2N,-5.980533333333333,,,,ELCHIG,,0,0,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,BIOETHA,BRF2_ETHLGC_CCS,SUPSCO2N,5.980533333333333,,,,ELCHIG,,0,0,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,BIOETHA,BRF2_ETHLGC_CCS,ETSCO2,0,,,,GASNAT,,84.15,84.15,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,BIOBTLFTDSL,BRF2_BTLFTDSL_CCS,SUPCO2N,-6.332026666666666,,,,GASNAT,,75.735,75.735,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,BIOBTLFTDSL,BRF2_BTLFTDSL_CCS,SUPSCO2N,6.332026666666666,,,,GASNAT,ELCHIG,0.021317,0.021317,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,FLO_EMIS,,BIOBTLFTDSL,BRF2_BTLFTDSL_CCS,ETSCO2,0,,,,OILHFO,ELCHIG,100.62,100.62,0,Cascade-Mints D1.1 Fuel cell technologies and H2 production/distribution options. DLR. September 2005.,,
+,,,,,,,,,,,GASNAT,RENSOL,84.15,84.15,0,"No data, assumed same EF as SMR small",,
+,,,,,,,,,,,INDBLQ,,,,,,,
+,,,,,FLO_EMIS (SSimoes 28 Oct 2013),,,,,,,,,,,,,
+,,,,,H2 generation processes,,,,,,INDBLQ,,0,0,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,1,SCOAH2G101,H2 production coal gasification + PSA 2001,,,,,INDBLQ,,0,0,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,2,SCOAH2G110,H2 production coal gasification + PSA + CCS 2010,,,,,INDBLQ,,0,0,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,3,SCOAH2G210,H2 production coal gasification + HSMR + CCS 2010,,,,,INDBLQ,,0,0,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,4,BWOOH2G101,H2 production biomass gasification 2001,,,,,BIOSLU,,0,0,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,5,BWOOH2G130,H2 production biomass pyrolysis 2030,,,,,BIOWOO,,0,0,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,6,SELCH2G120,H2 production HT Steam electrolyser 2020,,,,,COAHAR,,60.347532638888886,60.347532638888886,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,7,SELCH2GL201,H2 production electrolyser large 2001,,,,,COAHAR,,64.91794999999999,64.91794999999999,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,8,SELCH2GS101,H2 production electrolyser small 2001,,,,,COAHAR,,60.2700919193305,60.2700919193305,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,9,SELCH2GTRA101,H2 production electrolyser small 2001 TRA direct,,,,,COAHAR,,60.347532638888886,60.347532638888886,,"There was no value, so assumed same as coal to CH4",,
+,,,,10,SGASH2101,H2 production SMR small 2001,,,,,GASNAT,,6.899897119341567,6.899897119341567,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,11,SGASH2G2101,H2 production SMR large 2001,,,,,GASNAT,,13.757142857142867,13.757142857142867,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,12,SGASH2G301,H2 production Kvaerner Black carbon 2001,,,,,GASNAT,,13.757142857142867,13.757142857142867,,This was here from previous file. Not sure the emissions are correct and probably need to update when possible,,
+,,,,13,SHFOH2G101,H2 production HFO partial oxidation 2001,,,,,,,,,,,,
+,,,,14,SSOLH2G130,H2 production Solar MR  2030,,,,,,,,,,,,
+,,,,15,BBLQH2G110,"Gasification, black liquor to hydrogen",,,,,,,,,,,,
+,,,,,Other syntethic fuel processes,,,,,,,,,,,,,
+,,,,,BBLQDME110,"Gasification,  black liquor to DME",,,,,,,,,,,,
+,,,,,BBLQFTST110,"Gasification, black liquor to FT-diesel",,,,,,,,,,,,
+,,,,,BBLQGAS110,"Gasification, black liquor to methane",,,,,,,,,,,,
+,,,,,BBLQMtaH110,"Gasification,  black liquor to methanol",,,,,,,,,,,,
+,,,,,BSLUGAS101,"Decomposition, bio waste to biogas (methane)",,,,,,,,,,,,
+,,,,,BWOOGAS110,"Gasification, biomass (tree salix etc) to methane",,,,,,,,,,,,
+,,,,,SCOADME110,"Gasification, coal to DME",,,,,,,,,,,,
+,,,,,SCOADST110,"Gasification, coal to FT-diesel",,,,,,,,,,,,
+,,,,,SCOAGAS110,"Gasification, coal to methane",,,,,,,,,,,,
+,,,,,SCOAMtaH110,"Gasification, coal to methanol",,,,,,,,,,,,
+,,,,,SGASDME110,"Synthesis, natural gas to DME",,,,,,,,,,,,
+,,,,,SGASDST110,"Synthesis, natural gas to F-T-diesel",,,,,,,,,,,,
+,,,,,SGASDST130,"Synthesis, natural gas to F-T-diesel",,,,,,,,,,,,

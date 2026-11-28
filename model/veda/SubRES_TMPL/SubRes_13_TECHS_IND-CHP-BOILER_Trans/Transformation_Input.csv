@@ -1,0 +1,29 @@
+"Supply, transformation, consumption - all products - annual data [nrg_100a]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Last update,2013-03-20T14:11:00,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Extracted on,2013-04-25T08:55:00.049000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PRODUCT,All products,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/GEO,European Union (27 countries),Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey
+Transformation input in Main Activity Producer Conventional Power Stations,15610298,306688,262896,578080,262833,3329524,107651,194756,513332,1292164,431875,2175574,44842,23147,49987,18869,233494,30497,687535,175177,1510396,285747,397100,60721,89617,258332,128694,2160769,59385,5055,2206,58106,55163,841373
+Transformation input in Main Activity Producer Electricity Plants,10528659,254675,177899,358299,168,2559389,89979,194756,442485,1292164,317837,1522797,44842,0,0,18869,140918,30497,296243,115991,0,274524,173147,6734,9921,44214,1543,2160769,18409,519,0,35159,55163,815390
+Transformation input in Main Activity Producer CHP Plants,5081639,52013,84998,219781,262665,770136,17672,0,70847,0,114038,652777,0,23147,49987,0,92577,0,391292,59186,1510396,11223,223953,53987,79696,214118,127151,0,40976,4536,2206,22947,0,25983
+Transformation input in Autoproducer Conventional Power Stations,2302641,14759,16260,79052,35550,524732,1096,4546,2398,189920,278222,290919,240,949,1373,5302,3143,0,127896,51778,94149,45557,25832,2424,15774,65938,58566,366267,0,3691,43914,3871,1124,147990
+Transformation input in Autoproducer Electricity Plants,628034,28,1538,8920,20,207050,203,0,213,18091,96431,30017,0,19,0,0,16,0,33038,28302,0,9633,944,101,6,11458,3101,178905,0,3691,3488,0,0,99245
+Transformation input in Autoproducer CHP Plants,1674607,14731,14723,70131,35530,317682,893,4546,2185,171829,181791,260902,240,930,1373,5302,3126,0,94858,23476,94149,35925,24889,2323,15768,54480,55465,187362,0,0,40425,3871,1124,48746
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey
+,,0.028,1.538,8.92,0.02,207.05,0.203,0,0.213,18.091,96.431,30.017,0,0.019,0,0,0.016,0,33.038,28.302,0,9.633,0.944,0.101,0.006,11.458,3.101,178.905,0,3.691,3.488,0,0,99.245
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,UK,CH,IS,NO,,,
+,,28.302,0.028,1.538,0,8.92,207.05,0.02,0.203,18.091,11.458,96.431,0.213,0.016,0,30.017,0,0,0.019,0,33.038,0,9.633,0.944,3.101,0.101,0.006,178.905,3.488,0,3.691,,,

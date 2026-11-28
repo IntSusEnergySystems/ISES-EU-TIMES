@@ -1,0 +1,15 @@
+""
+"The sheet 'Generalized Data' contains the basic data used to generate the sector data in sheet RSD..,COM.."
+at this stage the cost is the same in all residential sectors and commercial sectors
+"at a further stage, cost differential or other could be introduced"
+The insulation data have still to be adapted and a potential computed.
+""
+"Sheet 'Techselection' contains the table with unselected technologies for some sectors, the technologies have been put in he global list because then can be discussed and easier to do"
+""
+""
+For LIG some changes for improved incandescent (no standard anymore)
+""
+""
+Hydrogen burner might be added
+""
+Insulation technologies data are computed in the demproj.gms file with cost data in another file

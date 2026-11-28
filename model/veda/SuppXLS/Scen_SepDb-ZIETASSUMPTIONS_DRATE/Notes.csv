@@ -1,0 +1,13 @@
+,,,
+,,,
+Date,Sheet,Cell/Row,Comments
+2014-08-29T00:00:00,INS,Row 11 ,Wouter: included the insulation technologies technology discount rate
+2014-10-06T00:00:00,INS,"H10,H12","Alessandra: changed the discount rate for buildings RSD and insulation from 17% to 12%, aligned with latest impact assessment for the 30% energy efficiency communication of 2014"
+2014-10-07T00:00:00,INS,"H13,H14,H15","Changed the discount rates to align them to IA of 30% EE communication, fig 30 and table 26 SWD(2014) 255 final Part 2- (private cars from 18 to 17.5; freight, aviation and maratime from 11 to 12; public transport from 11 to 8)"
+2014-10-07T00:00:00,INS,N13,Added TMO to private vehicle transport
+2014-10-07T00:00:00,INS,N14,Changed TFR into TFH and TFL. Added aviation and maratime transportation
+2014-10-07T00:00:00,INS,H5,Changed rate from 8 to 9 to make it consistent with Fig 30 of IA of 30% EE communication SWD(2014) 255 final Part 2
+2014-10-07T00:00:00,INS,Line 19-28,Added a change in the drate over time to reflect table 26 of SWD(2014) 255 final Part 2
+2014-11-04T00:00:00,INS,,Added missing technologies and increased the rate for small an medium PV to 12%
+2015-10-01T00:00:00,,K35,Removed CCU (in any case the drate was correct)
+2015-10-01T00:00:00,,Row 39,Added drate for PEM fuel cells equal to RSD

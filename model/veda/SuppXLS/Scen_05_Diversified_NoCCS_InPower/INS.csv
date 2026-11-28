@@ -1,0 +1,25 @@
+,,,,
+,,~TFM_INS,,
+,,Pset_PN,Attribute,AllRegions
+Biomass Integrated Gasification CC + CCS Seq post combustion,,EUIGCCWOOCCS01,START,2100
+Fluidized Bed Biomass + CCS Seq post combustion,,EUSTWOOCCS01,START,2100
+CCGT Combined Cycle Gas Turbine + CCS Seq post combustion,,EUCCGASCCSpos20,START,2100
+Integrated gasification combined cycle + CCS Seq pre combustion,,EUIGCOHCCSpre20,START,2100
+Integrated Gasification Combined Cycle lignite + CCS Seq pre-combustion,,EUIGCOLCCSpre20,START,2100
+Super-critical Pulverised Coal + CCS Seq Oxyfuel,,EUPCCOHCCSoxy20,START,2100
+Supercritical pulverised coal + CCS Seq post combustion,,EUPCCOHCCSpos20,START,2100
+Fluidised bed lignite + CCS Seq post combustion,,EUPCCOLCCSpos20,START,2100
+EPLT: Steam Turbine.CO2Seq.IISGAS,,EUSTIISGASCS101,START,2100
+CHP: Comb CYC.GAS.CCSpoc.PUB,,PUCCSGAS1,START,2100
+CHP: Comb CYC.GAS.CCSprc.PUB,,PUCCSGAS2,START,2100
+CHP: Comb CYC.GAS.CCSoxy.PUB,,PUCCSGAS3,START,2100
+CHP: Int Gasification.COH.CCSpoc.PUB,,PUICSCOH1,START,2100
+CHP: Int Gasification.COH.CCSprc.PUB,,PUICSCOH2,START,2100
+CHP: Int Gasification.COH.CCSoxy.PUB,,PUICSCOH3,START,2100
+CHP: Int Gasification.COL.CCSpoc.PUB,,PUICSCOL1,START,2100
+CHP: Int Gasification.COL.CCSprc.PUB,,PUICSCOL2,START,2100
+CHP: Int Gasification.COL.CCSoxy.PUB,,PUICSCOL3,START,2100
+CHP: Steam.Turbine.SupCr.COH.CCSpoc.PUB,,PUSCSCOH1,START,2100
+CHP: Steam.Turbine.SupCr.COH.CCSoxy.PUB,,PUSCSCOH3,START,2100
+CHP: Steam.Turbine.SupCr.COL.CCSpoc.PUB,,PUSCSCOL1,START,2100
+CHP: Steam.Turbine.SupCr.COL.CCSoxy.PUB,,PUSCSCOL3,START,2100

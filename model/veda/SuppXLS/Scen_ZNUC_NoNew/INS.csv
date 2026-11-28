@@ -1,0 +1,5 @@
+Trans - Insert,,,,,,,,,
+,~TFM_INS,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,AllRegions,Pset_Set,Pset_PN
+,,,START,,-PASTI,,2100,,EN*
+,,,START,,,,2100,,"EUNUC3*,EUNUC4*,ENUCH2*"

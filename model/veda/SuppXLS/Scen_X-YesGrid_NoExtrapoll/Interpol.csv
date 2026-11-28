@@ -1,0 +1,6 @@
+~TFM_MIG,,,,,,,,,,
+TimeSlice,LimType,Attribute,Year2,AllRegions,Pset_CO,Pset_CI,Pset_PN,Pset_PD,Cset_Set,Cset_CN
+,"UP,LO",CAP_BND,0,1,,,"TB_ELCHIG*,GI*",,,
+,,,,,,,,,,
+,,,,,,,,,,
+Removed inter-extra for the two processes - effectively removing cap for period beyond 2025,,,,,,,,,,

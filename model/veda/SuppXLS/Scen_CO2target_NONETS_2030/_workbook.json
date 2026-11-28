@@ -1,0 +1,89 @@
+{
+ "file": "Scen_CO2target_NONETS_2030.xlsx",
+ "sheets": [
+  {
+   "title": "ESRnonETS",
+   "csv": "ESRnonETS.csv"
+  },
+  {
+   "title": "EC ESR",
+   "csv": "EC_ESR.csv"
+  },
+  {
+   "title": "PRIMES results",
+   "csv": "PRIMES_results.csv"
+  },
+  {
+   "title": "Eurostat",
+   "csv": "Eurostat.csv"
+  },
+  {
+   "title": "ESD 2020 Targets",
+   "csv": "ESD_2020_Targets.csv"
+  },
+  {
+   "title": "Countries",
+   "csv": "Countries.csv"
+  },
+  {
+   "title": "ESD ESR",
+   "csv": "ESD_ESR.csv"
+  },
+  {
+   "title": "NL",
+   "csv": "NL.csv"
+  },
+  {
+   "title": "EU28 COM2016 482",
+   "csv": "EU28_COM2016_482.csv"
+  },
+  {
+   "title": "EU28 Amendments",
+   "csv": "EU28_Amendments.csv"
+  },
+  {
+   "title": "VEDA outputs",
+   "csv": "VEDA_outputs.csv"
+  },
+  {
+   "title": "UNFCCC EU28 CO2 2005",
+   "csv": "UNFCCC_EU28_CO2_2005.csv"
+  },
+  {
+   "title": "Pivot EU28",
+   "csv": "Pivot_EU28.csv"
+  },
+  {
+   "title": "Pivot",
+   "csv": "Pivot.csv"
+  },
+  {
+   "title": "UNFCCC_V20 data non-ETS",
+   "csv": "UNFCCC_V20_data_non-ETS.csv"
+  },
+  {
+   "title": "ETS Verified",
+   "csv": "ETS_Verified.csv"
+  },
+  {
+   "title": "Non CO2 total Pivot",
+   "csv": "Non_CO2_total_Pivot.csv"
+  },
+  {
+   "title": "Non CO2 total",
+   "csv": "Non_CO2_total.csv"
+  },
+  {
+   "title": "N2O PFC pivot",
+   "csv": "N2O_PFC_pivot.csv"
+  },
+  {
+   "title": "N2O PFC ETS",
+   "csv": "N2O_PFC_ETS.csv"
+  },
+  {
+   "title": "UNFCCC Bunker Navig excluded",
+   "csv": "UNFCCC_Bunker_Navig_excluded.csv"
+  }
+ ]
+}

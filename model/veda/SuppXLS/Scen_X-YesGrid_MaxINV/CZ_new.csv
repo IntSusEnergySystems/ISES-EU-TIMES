@@ -1,0 +1,44 @@
+ENTSO-E System Adequacy Forecast 2014 - 2025 ( Database: 20.05.2014 ),,,,,,,,,,
+,,,,,,,,,,
+Country:,CZECH REPUBLIC,,,,,,,,,
+National Representativeness Index (%):,,,,,,,,,,
+Generation Scenario:,Conservative Scenario A,,,,,,,,,
+insert datetime:, 28.01.2014 09:22:00,,,,,,,,,
+update datetime:, 30.01.2014 11:39:00,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+This data may not be used without mentioning the source: 'Data provided by ENTSO-E',,,,,,,,,,
+,,,,,,,,,,
+,2014,,2015,,2016,,2020,,2025,
+National Power Data,January 19:00 pm,July 11:00 am,January 19:00 pm ,July 11:00 am ,January 19:00 pm  ,July 11:00 am  ,January 19:00 pm   ,July 11:00 am   ,January 19:00 pm    ,July 11:00 am    
+Nuclear Power,3.72,3.72,3.72,3.72,3.72,3.72,3.72,3.72,3.72,3.72
+Fossil Fuels,10.35,10.35,11.68,11.68,11.54,11.54,10.67,10.67,8.06,8.06
+Lignite,7.63,7.63,8.86,8.86,8.66,8.66,7.79,7.79,5.41,5.41
+Hard Coal,1.25,1.25,1.24,1.24,1.24,1.24,1.06,1.06,0.67,0.67
+Gas,1.39,1.39,1.49,1.49,1.53,1.53,1.72,1.72,1.83,1.83
+Oil,0.04,0.04,0.05,0.05,0.05,0.05,0.05,0.05,0.02,0.02
+Mixed Fuels,0,0,0,0,0,0,0,0,0,0
+Renewable Energy Sources (other than hydro),3.21,3.21,3.39,3.39,3.5,3.5,3.95,3.95,4.76,4.76
+Wind,0.31,0.31,0.36,0.36,0.4,0.4,0.57,0.57,0.72,0.72
+of which onshore,0.31,0.31,0.36,0.36,0.4,0.4,0.57,0.57,0.72,0.72
+of which offshore,0,0,0,0,0,0,0,0,0,0
+Solar,2.15,2.15,2.23,2.23,2.29,2.29,2.5,2.5,3.06,3.06
+Biomass,0.36,0.36,0.38,0.38,0.38,0.38,0.39,0.39,0.48,0.48
+Hydro power (total),2.15,2.15,2.15,2.15,2.16,2.16,2.2,2.2,2.2,2.2
+of which renewable hydro generation,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25
+Not Clearly Identifiable Energy Sources,0,0,0,0,0,0,0,0,0,0
+Net generating Capacity,19.43,19.43,20.94,20.94,20.92,20.92,20.54,20.54,18.74,18.74
+Non-Usable Capacity,3.62,2.31,3.74,2.38,3.83,2.44,4.18,2.69,4.44,2.62
+Maintenance and Overhauls,1.32,2.65,1.43,2.85,1.43,2.85,1.4,2.8,1.28,2.55
+Outages,0.31,0.31,0.33,0.33,0.33,0.33,0.32,0.32,0.29,0.29
+System Service Reserve,1.24,1.24,1.25,1.25,1.25,1.25,1.27,1.27,1.31,1.31
+Unavailable Capacity,6.49,6.51,6.75,6.81,6.84,6.87,7.17,7.08,7.32,6.77
+Reliable Available Capacity,12.94,12.92,14.19,14.13,14.08,14.05,13.37,13.46,11.42,11.97
+Load,10.06,8.22,10.17,8.31,10.34,8.45,11.06,9.04,11.76,9.61
+Load Management,0,0,0,0,0,0,0,0,0,0
+Remaining Capacity,2.88,4.7,4.02,5.82,3.74,5.6,2.31,4.42,-0.34,2.36
+Spare Capacity,0.97,0.97,1.05,1.05,1.05,1.05,1.03,1.03,0.94,0.94
+Margin Against Seasonal Peak Load,1.06,0.37,1.07,0.38,1.09,0.39,1.16,0.41,1.23,0.44
+Adequacy Reference Margin,2.03,1.34,2.12,1.43,2.14,1.44,2.19,1.44,2.17,1.38
+Import Capacity,3.4,3.4,3.4,3.4,4.1,4.1,4.1,4.1,4.1,4.1
+Export Capacity,5.2,5.2,5.2,5.2,5.5,5.5,5.5,5.5,5.5,5.5

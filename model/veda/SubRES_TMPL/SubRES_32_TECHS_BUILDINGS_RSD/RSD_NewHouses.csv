@@ -1,0 +1,16 @@
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+~FI_Process,,,,,,,,,,,,~FI_T,,,
+Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,TechName,Comm-IN,Comm-OUT,START,LIFE,INVCOST
+DMD,Rdw_Flat-New,Residential Dwelling - Flat - NEW,000units,000units,,,Yes,,,Rdw_DetH-New,R_ES-DH-WatHeat,R_DetH,2011,100,400
+,Rdw_DetH-New,Residential Dwelling - Detached house - NEW,000units,000units,,,Yes,,,,R_ES-DH-SpCool,,,,
+,Rdw_SDetH-New,Residential Dwelling - Semi-detached house - NEW,000units,000units,,,Yes,,,,R_ES-DH-Cook,,,,
+,,,,,,,,,,,R_ES-DH-SpHeat-I,,,,
+,,,,,,,,,,Rdw_Flat-New,R_ES-FL-WatHeat,R_Flat,2011,100,250
+,,,,,,,,,,,R_ES-FL-SpCool,,,,
+,,,,,,,,,,,R_ES-FL-Cook,,,,
+,,,,,,,,,,,R_ES-FL-SpHeat-I,,,,
+,,,,,,,,,,Rdw_SDetH-New,R_ES-SD-WatHeat,R_SDetH,2011,100,300
+,,,,,,,,,,,R_ES-SD-SpCool,,,,
+,,,,,,,,,,,R_ES-SD-Cook,,,,
+,,,,,,,,,,,R_ES-SD-SpHeat-I,,,,

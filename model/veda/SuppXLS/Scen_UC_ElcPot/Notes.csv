@@ -1,0 +1,27 @@
+,,,,
+Date,Sheet,Cell,Row ,Comment
+41673,Solar_Data,,,Sofia: During the training was found that the UC for solar CAP were duplicated also in this worksheet. Insert line to deactivate
+41673,Solar,F29,,Sofia: During the training was found that the UC for solar CAP  had interpolation rule written as LO when the UC was defined as UP. Corrected
+15/05/2014,Ocean,22-30,,"Alessandra: separated and updated potentials for wave and tidal, from source indicated. Original constraint in workseeh Ocean OLD"
+41834,Wind,,129-132,Alessandro: deleted rows 129-132
+41834,Hydro,"B41:B45
+AQ67",,"Mauri: changed from EUHYDPUMP* to (EUHYDPSOUT,P_ESTHYDPS101,P_ESTHYDPS201)"
+41834,Hydro,G28:G29;AJ28:AJ29,,Mauri: updated the UC values based on the HydroStock scenario (Eurostat data for Hydro pump storage)
+41834,Hydro,G41:G42;AJ41:42,,Mauri: updated the UC values based on the HydroStock scenario (Eurostat data for Hydro pump storage)
+41834,Hydro,,,Missing data for HR should be collected
+41834,Hydro,G2:AJ2,,Mauri: updated the UC values based on the HydroStock scenario (Eurostat data for Hydro pump storage)
+41834,Hydro,c70,,Mauri: deactivated because not coherent with the other tables
+,,,,
+41814,Ocean,line 7 to 20,"Alessandra: separated potentials for wave near and offshore - for 2010, 50% of potential  is nearshore (by desing of scenario). For 2030 and 2050, 20% of total available for nearshore, taking into account competing uses and other factors (communication from JRC expert, D. Magagna, in June 2014). Note: this leads to lower potentials in 2020 and 2050 for nearshore than in 2010 - but it's ok, bcs of competition with offshore?? but if offshore not deployed?!",
+,,,"Alessandra: for countries where potentials missing, kept the old data - these are: BE, CY, FI, GR, IT, LT, MT, NL, NO, PL, RO, SE, AL, HR",
+31/10/2014,Solar,,Wouter: taken out bound on solar production cfr CAPACT is now with FX relation which means that CAP and ACT have always the same ratio,
+,,,"Wouter: changed the constraint to km2 rather than capacity and included different contribution of the various PV technologies based on their efficiency. Included additional potential for thinfilm, which can be put on more surfaces",
+,Wind,Row 12-13 and 76-77,Wouter: increased some of the potentials in 2005 and 2020 to make it feasible with NREAP estimates,
+,,AB67,Wouter: changed the wind offshore cap to same level as UK in 2050 (multiplier of 12  was allowing a too large increase in potential in 2050),
+41974,Wind,,Alessandra: slightly increased WON and WOF potentials for a few countries in 2015 and 2020 to allow meeting NREAP plans,
+14/01/2015,Wind,,Alessandra: slightly increased WON and WOF potentials for a few countries in 2009 and 2015 to allow meeting NREAP plans - needed further relaxation to run the 9 periods bcs of interpolation rules,
+42037,Solar,C52,"Ale&Wouter: deactivated the interpolation for solar PV - \I: - as it was not allowing any investment in solar in these three countries, and this was causing a conflict with the constraint on non-decreasing capacity for CH",
+42053,Solar,,Roz 26,Changed potential for CSP from REMIX study 2012 Y. Scholz
+42166,Wind,,Wouter changed the offshore potential shares to 25-50-25 and leaving floating wind offshore without bound,
+,,,Allowed existing EEPP_WOFF only in the categories Low and Medium depth,
+,Pumped hydro,Row 46,Wouter included a potential for Pumped Hydro that is 50% higher than 2030 - potential was too limiting. Next step would be to align with report on pumped hydro: storage capacity however no cost information,

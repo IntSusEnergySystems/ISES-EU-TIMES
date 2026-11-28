@@ -1,0 +1,11 @@
+,Central EU,,,,,,,,,,South EU,,,,,,,,,,East EU,,,,,,,,,,North EU,,,,,,,,
+,~TFM_INS-TS: EUR17,,,,,,,,,,~TFM_INS-TS: EUR17,,,,,,,,,,~TFM_INS-TS: EUR17,,,,,,,,,,~TFM_INS-TS: EUR17,,,,,,,,
+,Attribute,PSet_PN,Region,*units,2011,2020,2030,2040,2050,,Attribute,PSet_PN,Region,*units,2011,2020,2030,2040,2050,,Attribute,PSet_PN,Region,*units,2011,2020,2030,2040,2050,,Attribute,PSet_PN,Region,*units,2011,2020,2030,2040,2050
+,INVCOST,R_ES-SH-DH_HET01,,k€/unit,3,,,,2.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,INVCOST,R_ES-SH-DH-70_HET01,,k€/unit,3,,,,2.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,INVCOST,R_ES-SH-SD_HET01,,k€/unit,3,,,,2.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,INVCOST,R_ES-SH-FL_HET01,,k€/unit,3,,,,2.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,FIXOM,R_ES-SH-DH_HET01,,k€/unit,0.15,,,,0.15,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,FIXOM,R_ES-SH-DH-70_HET01,,k€/unit,0.15,,,,0.15,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,FIXOM,R_ES-SH-SD_HET01,,k€/unit,0.15,,,,0.15,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,FIXOM,R_ES-SH-FL_HET01,,k€/unit,0.15,,,,0.15,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,28 @@
+Hydrogen Production (HP),,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,~FI_T: EUR10,,,,,,,,,,,,,,,,,
+,TechName,*TechDesc,Comm-IN,Comm-OUT,Input,Input~2020,Input~2025,Input~2030,Input~2050,Output,AF,VAROM,VAROM~2020,VAROM~2025,VAROM~2030,LIFE,LIFE~2020,LIFE~2030,LIFE~2050,Start,Cap2Act
+,*Technology Name,Technology Description,Input Commodity,Output Commodity,,,,,,,,€/GJ,€/GJ,€/GJ,€/GJ,Years,,,,,
+,SELCH2PEM01_LowAF,PEM Electrolyzer - Proton Exchange Membrane - Pseudo with LowAF,ELCHIG,,1.5384615384615383,1.4285714285714286,,1.3333333333333333,1.25,,0.25,,,,,2.853881278538813,5.707762557077626,6.8493150684931505,9.132420091324201,2023,31.536
+,,,,SYNH2CU,,,,,,1,,,,,,,,,,,
+,SELCH2EC01_LowAF,"H2 Production-Alkaline Electrolyser, large size, centralized - Pseudo with LowAF",ELCHIG,,1.5,1.5,1.38,,,,0.25,0.1540794223826715,0.1540794223826715,0.06355776173285199,,40,,,,2023,31.536
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,
+,SELCH2EC02_LowAF,"H2 Production-Alkaline Electrolyser, medium size, centralized - Pseudo with LowAF",ELCHIG,,1.633,1.633,1.633,1.416,,,0.25,0.0577797833935018,,0.0577797833935018,,20,,,,2023,31.536
+,,,,SYNH2CT,,,,,,1,,,,,,,,,,,
+,SELCH2ED01_LowAF,"H2 Production-Alkaline Electrolyser, small size, decentralized - Pseudo with LowAF",ELCMED,,1.62,1.62,1.62,1.41,,,0.25,0.9629963898916968,,0.9629963898916968,0.17333935018050542,20,,,,2023,31.536
+,,,,SYNH2DT,,,,,,1,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+~FI_Process,,,,,,,,,,,,,,,,,,,,,
+Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,,,,,,,,,
+*Process Set Membership,Technology Name,Technology Description,Activity Unit,Capacity Unit,TimeSlice Level of oprn,Primary CommGrp,Vintage Tracking,,,,,,,,,,,,,,
+PRE,SELCH2PEM01_LowAF,PEM Electrolyzer - Proton Exchange Membrane - Pseudo with LowAF,PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,
+,SELCH2EC01_LowAF,"H2 Production-Alkaline Electrolyser, large size, centralized - Pseudo with LowAF",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,
+,SELCH2EC02_LowAF,"H2 Production-Alkaline Electrolyser, medium size, centralized - Pseudo with LowAF",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,
+,SELCH2ED01_LowAF,"H2 Production-Alkaline Electrolyser, small size, decentralized - Pseudo with LowAF",PJ,GW,DAYNITE,,YES,,,,,,,,,,,,,,

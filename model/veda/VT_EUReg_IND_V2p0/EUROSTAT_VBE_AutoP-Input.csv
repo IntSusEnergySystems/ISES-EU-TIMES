@@ -1,0 +1,198 @@
+Table from VEDA-BE based on Eurostat data for transformation input in autoproducers,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Table Name: TMPL-Autoprod-I,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Active Unit:  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+unit,time,indic_nrgCodeDesc,productCodeDesc\geo,AT,BE,BG,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,UK
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2112 [Patent Fuels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2115 [Anthracite],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2116 [Coking Coal],0,0,0,0,0,10672,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2117 [Other Bituminous Coal],982,1434,0,0,5333,69414,186,0,0,6329,1205,16354,0,0,0,0,638,0,0,0,0,0,0,0,0,27683,0,0,68,0,0,2348,33352
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2118 [Sub-bituminous Coal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1647,0,0,326,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2121 [Coke Oven Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2122 [Gas Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2130 [Coal Tar],0,0,0,0,38,0,0,0,0,0,151,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2210 [Lignite/Brown Coal],0,0,0,0,35995,32060,0,0,0,0,0,0,166,0,0,0,0,0,0,0,0,303,0,0,0,0,0,16265,1317,0,78,11,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2230 [BKB (brown coal briquettes)],0,0,0,0,60,6740,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1020,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2310 [Peat],0,0,0,0,0,0,0,0,0,0,3403,0,0,0,375,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2330 [Peat products],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],2410 [Oil shale and oil sands],0,0,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3105 [Crude oil (without NGL)],,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3106 [Natural gas liquids (NGL)],,,0,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3214 [Refinery gas],,,0,,,0,1612,,,,0,0,,48,,,28562,,,,,0,,9898,,0,,867,,0,,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3215 [Ethane],,,0,,,,,,,,,0,,,,,,,,,,,,0,,,,,,,,,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3220 [Liquified petroleum gas (LPG)],0,,0,,,184,46,,138,0,0,,0,,,,920,,,,,,,,,,0,,,138,,,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3234 [Gasoline (without bio components)],,,0,,,,,,0,,,,,,,,0,,,,,,,,0,,0,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3235 [Aviation gasoline],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3244 [Other kerosene],0,,0,,,,,,,,,,,,,,43,,,,,,,,,,0,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3246 [Gasoline type jet fuel],0,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3247 [Kerosene type jet fuel (without bio components)],,,0,,,,,,0,,0,,,,,0,0,,,,,,0,,0,,0,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3250 [Naphtha],,,0,,,0,,,,,,,,,,,2816,,,,,,,,,,0,,,,,,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3260 [Gas/diesel oil (without bio components)],43,86,0,0,0,858,86,0,0,1673,128,686,,84,0,0,43,,,,,,0,300,129,0,85,214,0,43,0,86,936
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3270A [Total fuel oil],280,960,0,400,1600,3280,760,40,280,17280,1320,8280,80,0,0,0,37920,0,0,0,,0,,0,0,400,10400,1800,4520,2200,0,40,5240
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3281 [White Spirit and SBP],0,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3282 [Lubricants],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3283 [Bitumen],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3285 [Petroleum coke],,,0,,,,,,,,,0,0,0,,,10656,,,,,,,,,,,,,,,,
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3286 [Paraffin Waxes],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],3295 [Other Oil Products],,,0,,0,321,0,,,,0,5840,,0,,,36920,,,0,,,,160,,,0,0,,,,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],4100 [Natural gas],20090,11253,960,,4388,143409,6632,225,6833,184633,13321,34231,2312,1408,10724,0,172022,1004,1157,437,0,0,0,75488,32576,2765,43795,5320,4788,439,631,1444,153731
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],4210 [Coke Oven Gas],2047,688,0,0,176,12080,0,0,0,973,557,1465,0,0,0,0,0,0,0,0,0,0,0,147,0,10622,0,0,0,158,0,998,8313
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],4220 [Blast Furnace Gas],14468,1197,0,0,576,48563,0,0,0,0,5818,6945,0,0,0,0,0,0,0,0,0,0,0,287,0,1477,0,472,3753,2648,0,1818,18955
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],4230 [Gas Works Gas],0,0,0,0,16337,0,0,381,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],4240 [Other recovered gases],0,0,0,0,0,5685,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5532 [Solar thermal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5541 [Solid biofuels (excluding charcoal)],14120,5057,75,0,4233,26927,1791,140,0,23614,35669,19975,24,106,167,0,1349,0,0,0,0,0,0,6099,1271,9437,8979,399,0,47000,541,6986,13064
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5542 [Biogas],539,1950,67,148,4509,745,1162,0,286,7758,480,10139,102,600,246,0,1547,186,275,218,0,0,0,6168,0,3638,1287,8,0,0,304,337,70863
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],55431 [Municipal waste (renewable)],1927,0,0,0,578,1287,12824,0,0,5699,530,27094,0,0,0,0,1645,0,0,0,0,0,22,28684,0,0,4015,0,0,0,0,482,19577
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],55432 [Municipal waste (non-renewable)],2405,0,0,0,385,1287,10492,0,0,5699,423,27094,0,0,0,0,1645,0,0,0,0,0,0,25437,0,367,4015,0,0,0,0,310,11253
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5546 [Biogasoline],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5547 [Biodiesels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5548 [Other liquid biofuels],53,605,0,0,0,252,0,0,0,0,0,0,0,0,0,0,4247,0,0,0,0,0,0,481,0,0,0,0,0,13,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5549 [Bio jet kerosene],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],5550 [Geothermal Energy],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101022 [Transformation input in Autoproducer Conventional Power Stations],7100 [Industrial wastes],3641,0,0,0,322,2399,0,0,1341,0,440,0,0,87,0,0,561,0,0,0,0,0,0,0,115,1019,343,0,0,18,21,77,2439
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2112 [Patent Fuels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2115 [Anthracite],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2116 [Coking Coal],0,0,0,0,0,8613,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2117 [Other Bituminous Coal],0,0,0,0,0,55995,0,0,0,4559,25,2444,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,68,0,0,0,27907
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2118 [Sub-bituminous Coal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2121 [Coke Oven Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2122 [Gas Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2130 [Coal Tar],0,0,0,0,0,0,0,0,0,0,151,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2210 [Lignite/Brown Coal],0,0,0,0,7640,26048,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1011,1039,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2230 [BKB (brown coal briquettes)],0,0,0,0,0,2240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,240,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2310 [Peat],0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2330 [Peat products],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],2410 [Oil shale and oil sands],0,0,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3105 [Crude oil (without NGL)],,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3106 [Natural gas liquids (NGL)],,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3214 [Refinery gas],,,0,,,0,,,,,0,0,,,,,0,,,,,,,,,,,530,,,,,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3215 [Ethane],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3220 [Liquified petroleum gas (LPG)],0,,0,,,46,,,,,,,,,,,,,,,,,,,,,0,,,,,,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3234 [Gasoline (without bio components)],,,0,,,,,,0,,,,,,,,0,,,,,,,,0,,0,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3235 [Aviation gasoline],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3244 [Other kerosene],0,,0,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3246 [Gasoline type jet fuel],0,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3247 [Kerosene type jet fuel (without bio components)],,,0,,,,,,0,,0,,,,,0,0,,,,,,0,,0,,0,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3250 [Naphtha],,,0,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3260 [Gas/diesel oil (without bio components)],43,0,0,0,0,472,0,0,0,0,86,644,,84,0,0,43,,,,,,0,,129,0,43,214,,0,,43,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3270A [Total fuel oil],80,0,0,80,0,880,0,0,0,0,640,3120,,0,0,0,0,,0,,,,,0,0,0,0,920,680,0,0,0,320
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3281 [White Spirit and SBP],0,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3282 [Lubricants],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3283 [Bitumen],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3285 [Petroleum coke],,,0,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3286 [Paraffin Waxes],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],3295 [Other Oil Products],,,0,,0,241,,,,,,40,,,,,11160,,,,,,,0,,,0,0,,,,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],4100 [Natural gas],8152,0,0,,0,8675,0,0,0,48665,123,10666,0,0,0,0,590,0,0,0,0,0,0,1201,32576,0,212,1630,3280,0,0,0,13604
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],4210 [Coke Oven Gas],1803,0,0,0,0,11428,0,0,0,0,521,1161,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6385
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],4220 [Blast Furnace Gas],13502,0,0,0,0,44965,0,0,0,0,5514,5325,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,472,0,0,0,0,16978
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],4230 [Gas Works Gas],0,0,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],4240 [Other recovered gases],0,0,0,0,0,2526,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5532 [Solar thermal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5541 [Solid biofuels (excluding charcoal)],3423,0,0,0,14,7262,0,0,0,11061,2665,12570,0,0,0,0,180,0,0,0,0,0,0,6099,1271,0,867,77,0,0,0,0,13064
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5542 [Biogas],357,496,0,0,305,29,16,0,0,6565,456,7989,0,33,0,0,456,0,0,25,0,0,0,732,0,0,1146,0,0,0,107,14,63554
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],55431 [Municipal waste (renewable)],1871,0,0,0,284,321,0,0,0,5699,51,14788,0,0,0,0,487,0,0,0,0,0,0,6119,0,0,4015,0,0,0,0,0,15364
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],55432 [Municipal waste (non-renewable)],2347,0,0,0,189,321,0,0,0,5699,50,14788,0,0,0,0,487,0,0,0,0,0,0,5426,0,0,4015,0,0,0,0,0,8749
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5546 [Biogasoline],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5547 [Biodiesels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5548 [Other liquid biofuels],0,210,0,0,0,146,0,0,0,0,0,0,0,0,0,0,3890,0,0,0,0,0,0,481,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5549 [Bio jet kerosene],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],5550 [Geothermal Energy],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101034 [Transformation input in Autoproducer Electricity Plants],7100 [Industrial wastes],1832,0,0,0,0,436,0,0,0,0,95,0,0,0,0,0,561,0,0,0,0,0,0,0,115,0,301,0,0,0,0,0,1041
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2112 [Patent Fuels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2115 [Anthracite],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2116 [Coking Coal],0,0,0,0,0,2059,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2117 [Other Bituminous Coal],982,1434,0,0,5333,13419,186,0,0,1770,1180,13910,0,0,0,0,638,0,0,0,0,0,0,0,0,27683,0,0,0,0,0,2348,5445
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2118 [Sub-bituminous Coal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1647,0,0,326,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2121 [Coke Oven Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2122 [Gas Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2130 [Coal Tar],0,0,0,0,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2210 [Lignite/Brown Coal],0,0,0,0,28355,6012,0,0,0,0,0,0,166,0,0,0,0,0,0,0,0,303,0,0,0,0,0,15255,278,0,78,11,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2230 [BKB (brown coal briquettes)],0,0,0,0,60,4500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,780,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2310 [Peat],0,0,0,0,0,0,0,0,0,0,3393,0,0,0,375,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2330 [Peat products],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],2410 [Oil shale and oil sands],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3105 [Crude oil (without NGL)],,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3106 [Natural gas liquids (NGL)],,,0,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3214 [Refinery gas],,,0,,,0,1612,,,,0,,,48,,,28562,,,,,0,,9898,,0,,337,,0,,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3215 [Ethane],,,0,,,,,,,,,0,,,,,,,,,,,,0,,,,,,,,,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3220 [Liquified petroleum gas (LPG)],0,,0,,,138,46,,138,0,0,,0,,,,920,,,,,,,,,,0,,,138,,,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3234 [Gasoline (without bio components)],,,0,,,,,,0,,,,,,,,0,,,,,,,,0,,0,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3235 [Aviation gasoline],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3244 [Other kerosene],0,,0,,,,,,,,,,,,,,43,,,,,,,,,,0,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3246 [Gasoline type jet fuel],0,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3247 [Kerosene type jet fuel (without bio components)],,,0,,,,,,0,,0,,,,,0,0,,,,,,0,,0,,0,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3250 [Naphtha],,,0,,,,,,,,,,,,,,2816,,,,,,,,,,0,,,,,,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3260 [Gas/diesel oil (without bio components)],0,86,0,,0,386,86,,0,1673,43,43,,0,0,0,0,,,,,,0,300,0,0,43,0,0,43,0,43,936
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3270A [Total fuel oil],200,960,0,320,1600,2400,760,40,280,17280,680,5160,80,0,0,0,37920,0,0,0,,0,,0,0,400,10400,880,3840,2200,0,40,4920
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3281 [White Spirit and SBP],0,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3282 [Lubricants],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3283 [Bitumen],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3285 [Petroleum coke],,,0,,,,,,,,,,0,0,,,10656,,,,,,,,,,,,,,,,
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3286 [Paraffin Waxes],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],3295 [Other Oil Products],,,0,,0,80,0,,,,0,5800,,0,,,25760,,,0,,,,160,,,0,0,,,,,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],4100 [Natural gas],11938,11253,960,,4388,134734,6632,225,6833,135968,13198,23565,2312,1408,10724,0,171431,1004,1157,437,0,0,0,74288,0,2765,43583,3690,1508,439,631,1444,140126
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],4210 [Coke Oven Gas],244,688,0,0,176,652,0,0,0,973,36,304,0,0,0,0,0,0,0,0,0,0,0,147,0,10622,0,0,0,158,0,998,1929
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],4220 [Blast Furnace Gas],966,1197,0,0,576,3598,0,0,0,0,304,1620,0,0,0,0,0,0,0,0,0,0,0,287,0,1477,0,0,3753,2648,0,1818,1977
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],4230 [Gas Works Gas],0,0,0,0,16240,0,0,381,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],4240 [Other recovered gases],0,0,0,0,0,3159,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5532 [Solar thermal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5541 [Solid biofuels (excluding charcoal)],10697,5057,75,0,4219,19665,1791,140,0,12553,33004,7405,24,106,167,0,1169,0,0,0,0,0,0,0,0,9437,8112,322,0,47000,541,6986,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5542 [Biogas],182,1454,67,148,4204,716,1146,0,286,1193,24,2150,102,567,246,0,1091,186,275,193,0,0,0,5436,0,3638,141,8,0,0,197,323,7309
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],55431 [Municipal waste (renewable)],56,0,0,0,294,966,12824,0,0,0,479,12306,0,0,0,0,1158,0,0,0,0,0,22,22565,0,0,0,0,0,0,0,482,4213
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],55432 [Municipal waste (non-renewable)],58,0,0,0,196,966,10492,0,0,0,373,12306,0,0,0,0,1158,0,0,0,0,0,0,20011,0,367,0,0,0,0,0,310,2504
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5546 [Biogasoline],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5547 [Biodiesels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5548 [Other liquid biofuels],53,395,0,0,0,105,0,0,0,0,0,0,0,0,0,0,358,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5549 [Bio jet kerosene],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],5550 [Geothermal Energy],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101035 [Transformation input in Autoproducer CHP Plants],7100 [Industrial wastes],1809,0,0,0,322,1963,0,0,1341,0,345,0,0,87,0,0,0,0,0,0,0,0,0,0,0,1019,42,0,0,18,21,77,1398
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2112 [Patent Fuels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2115 [Anthracite],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2116 [Coking Coal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2444,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2117 [Other Bituminous Coal],0,0,0,0,0,0,0,27,0,0,75,0,0,0,0,0,0,25,0,131,0,0,0,0,0,5820,0,0,0,0,0,0,12547
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2118 [Sub-bituminous Coal],0,0,0,0,0,0,0,0,0,0,0,0,0,69,0,0,0,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2121 [Coke Oven Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,28,0,0,0,0,0,28,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2122 [Gas Coke],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2130 [Coal Tar],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2210 [Lignite/Brown Coal],0,0,0,0,279,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,0,3858,0,0,11,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2230 [BKB (brown coal briquettes)],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,600,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2310 [Peat],0,0,0,0,0,0,0,139,0,0,183,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2330 [Peat products],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],2410 [Oil shale and oil sands],0,0,0,0,0,0,0,66,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3105 [Crude oil (without NGL)],,,0,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3106 [Natural gas liquids (NGL)],,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3214 [Refinery gas],,,0,,,,,,,,0,,,0,,,,,,,,,,0,,,,48,,,,,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3215 [Ethane],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3220 [Liquified petroleum gas (LPG)],0,,0,,,,,,,,,,,,,,,93,,,,0,,,,0,0,96,237,,,,230
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3234 [Gasoline (without bio components)],,,0,,,,,,0,,,,,,,,0,,,,,,,,0,,0,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3235 [Aviation gasoline],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3244 [Other kerosene],0,,0,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3246 [Gasoline type jet fuel],0,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3247 [Kerosene type jet fuel (without bio components)],,,0,,,,,,0,,0,,,,,0,0,,,,,,0,,0,,0,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3250 [Naphtha],,,0,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3260 [Gas/diesel oil (without bio components)],0,,0,,0,,0,0,0,0,43,0,,0,0,0,0,0,,0,,43,0,,0,129,0,257,787,,0,0,213
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3270A [Total fuel oil],80,0,40,,80,,80,160,0,0,160,0,,40,0,0,0,0,0,0,,920,,0,0,80,0,0,320,0,0,0,2080
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3281 [White Spirit and SBP],0,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3282 [Lubricants],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3283 [Bitumen],,,0,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3285 [Petroleum coke],,,0,,,,,,,,,,,,,,,,,,,,,,,,,,1254,,,,
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3286 [Paraffin Waxes],,,0,,,,,,,,,,,,,,,,,,,,,0,,,0,,,,,,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],3295 [Other Oil Products],,,0,,0,,,,,,38,,,,,,,,,0,,,,0,,80,0,0,121,,,,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],4100 [Natural gas],526,0,90,,2907,0,292,1332,0,0,343,0,0,1741,0,0,0,570,0,1042,0,16,0,5689,0,1896,0,5374,2010,0,1,1478,76811
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],4210 [Coke Oven Gas],0,0,0,0,0,0,0,0,0,0,241,0,0,0,0,0,0,0,0,0,0,0,0,0,0,980,0,0,0,0,0,0,1355
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],4220 [Blast Furnace Gas],0,0,0,0,0,0,0,0,0,0,955,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,270,0,0,0,16,645
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],4230 [Gas Works Gas],0,0,0,0,0,0,0,105,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],4240 [Other recovered gases],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5532 [Solar thermal],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5541 [Solid biofuels (excluding charcoal)],77,0,25,0,63,0,738,547,0,0,890,0,0,0,0,0,0,785,0,1834,0,0,0,0,0,431,0,904,0,0,0,156,65
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5542 [Biogas],0,0,0,0,0,0,84,4,0,0,2,0,0,4,0,0,0,0,0,0,0,0,0,0,0,9,0,20,0,0,0,30,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],55431 [Municipal waste (renewable)],0,0,0,0,628,0,1582,0,0,0,364,8726,0,0,0,18,0,0,0,0,0,0,0,5524,0,0,0,0,0,0,0,67,984
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],55432 [Municipal waste (non-renewable)],0,0,0,0,418,0,1294,0,0,0,358,8726,0,0,0,18,0,0,0,0,0,0,0,4898,0,0,0,0,0,0,0,63,565
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5546 [Biogasoline],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5547 [Biodiesels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5548 [Other liquid biofuels],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5549 [Bio jet kerosene],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],5550 [Geothermal Energy],121,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,114,0
+TJ,'2010,B_101039 [Transformation input in Autoproducer Heat Plants],7100 [Industrial wastes],0,0,0,0,630,0,0,0,0,0,637,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95,0,12,0,0,0,64,0

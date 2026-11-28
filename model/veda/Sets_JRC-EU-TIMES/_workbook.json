@@ -1,0 +1,13 @@
+{
+ "file": "Sets_JRC-EU-TIMES.xlsx",
+ "sheets": [
+  {
+   "title": "Proc_Sets",
+   "csv": "Proc_Sets.csv"
+  },
+  {
+   "title": "Comm_Sets",
+   "csv": "Comm_Sets.csv"
+  }
+ ]
+}

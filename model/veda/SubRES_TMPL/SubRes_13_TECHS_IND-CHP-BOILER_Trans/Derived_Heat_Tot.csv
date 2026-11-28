@@ -1,0 +1,270 @@
+"Supply, transformation, consumption - heat - annual data [nrg_106a]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Last update,2013-03-20T14:14:48,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Extracted on,2013-05-07T14:03:59.496000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PRODUCT,Derived heat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/GEO,European Union (27 countries),European Union (25 countries),European Union (15 countries),New Member States (10 countries),"Euro area (EA11-2000, EA12-2006, EA13-2007, EA15-2008, EA16-2010, EA17)",Euro area (17 countries),Euro area (16 countries),Euro area (15 countries),Euro area (13 countries),Euro area (12 countries),Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,"European Economic Area (EU-15 plus IS, LI, NO)",Iceland,Norway,Switzerland,Croatia,"Former Yugoslav Republic of Macedonia, the",Turkey
+Gross heat production Main activity CHP plants - Nuclear,6530,5928,0,5928,0,2233,2233,0,0,0,0,602,1096,0,0,0,0,0,0,0,0,0,0,1930,0,669,0,0,0,0,0,0,0,2233,0,0,0,0,0,0,1100,0,0,0
+Gross heat production Main activity heat only plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8071,0,0,0,0,0
+Gross heat production Main activity heat only plants - Geothermal,1452,1435,1060,375,888,968,968,888,888,888,51,0,0,172,450,0,0,0,0,0,0,0,0,61,0,234,0,0,387,0,0,17,0,80,0,0,0,1060,599,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Geothermal,135,120,60,60,60,120,120,60,60,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,60,0,0,15,0,60,0,0,0,60,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Solar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Solar,54,54,53,1,0,0,0,0,0,0,0,0,0,53,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,53,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Solar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Solar,1,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Combustible Fuels,1499579,1367262,977572,389690,805904,843913,834631,812851,812851,805904,19172,37854,89699,90962,360677,9282,0,2049,0,59635,72641,0,14238,22812,853,40709,0,132026,37566,184223,3835,94463,6947,21780,117450,80706,0,981056,0,3484,1091,9847,0,14669
+Gross heat production Main activity heat only plants - Combustible Fuels,517771,483489,263166,220323,196572,232774,218885,199531,199531,196572,241,12775,24585,16272,128963,13889,0,0,0,1104,0,0,13367,16232,73,19895,0,3481,19034,110042,0,21507,2959,19354,43676,50322,0,267991,56,4825,4374,3478,3261,0
+Gross heat production Autoproducer CHP plants - Combustible Fuels,668457,662254,606925,55329,565462,567997,567757,565619,565619,565462,0,568,15970,14885,287905,240,0,0,0,109135,120423,0,439,332,0,301,0,23163,4029,35752,9877,5635,157,2138,10930,26578,0,606925,0,0,9757,0,553,20928
+Gross heat production Autoproducer heat only plants - Combustible Fuels,158133,151784,116878,34906,56764,67014,63648,56805,56805,56764,0,312,7574,2930,36760,3366,0,0,0,4430,0,0,3100,1495,0,1788,0,12193,494,10699,0,6037,41,6843,2887,0,57184,116911,0,33,298,0,2269,0
+Gross heat production Main activity CHP plants - Heat Pumps,4860,4860,4860,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4860,0,4860,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Heat Pumps,17448,17448,17448,0,10,10,10,10,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,17438,0,17972,0,524,0,0,0,0
+Gross heat production Autoproducer CHP plants - Heat Pumps,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Heat Pumps,78,78,72,6,0,6,6,0,0,0,0,0,0,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,77,0,5,47,0,0,0
+Gross heat production Main activity CHP plants - Electric Boilers,442,442,442,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,442,0,442,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Electric Boilers,823,823,784,39,64,64,64,64,64,64,0,0,0,0,0,0,0,0,0,0,0,0,0,39,0,0,0,0,0,0,0,0,0,0,64,720,0,3044,567,2260,0,0,0,0
+Gross heat production Autoproducer CHP plants - Electric Boilers,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Electric Boilers,4,4,0,4,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,3,0,3,0,0,0,0
+Gross heat production Autoproducer CHP plants - Heat from Chemical Sources,8048,8048,3410,4638,3410,3410,3410,3410,3410,3410,2902,0,0,0,0,0,0,0,0,0,0,0,0,4638,0,0,0,0,0,0,0,0,0,0,508,0,0,3410,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Heat from Chemical Sources,5585,5585,3206,2379,3206,3206,3206,3206,3206,3206,0,0,20,0,0,0,0,0,0,0,0,0,0,2359,0,0,0,0,33,0,0,0,0,0,3173,0,0,4254,0,1048,0,0,0,0
+Gross heat production Main activity CHP plants - Other Sources,292,292,0,292,0,0,0,0,0,0,0,0,292,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Other Sources,211,211,211,0,0,0,0,0,0,0,0,0,0,211,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,211,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Other Sources,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Other Sources,3139,3139,3091,48,192,240,240,192,192,192,0,0,0,2899,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,192,0,0,3636,0,545,0,0,0,0
+Net heat production Main activity CHP plants - Nuclear,4985,4579,0,4579,0,1658,1658,0,0,0,0,406,1096,0,0,0,0,0,0,0,0,0,0,1156,0,669,0,0,0,0,0,0,0,1658,0,0,0,0,0,0,1100,0,0,0
+Net heat production Main activity heat only plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Autoproducer CHP plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Autoproducer heat only plants - Nuclear,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Main activity CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8071,0,0,0,0,0
+Net heat production Main activity heat only plants - Geothermal,1452,1435,1060,375,888,968,968,888,888,888,51,0,0,172,450,0,0,0,0,0,0,0,0,61,0,234,0,0,387,0,0,17,0,80,0,0,0,1060,599,0,0,0,0,0
+Net heat production Autoproducer CHP plants - Geothermal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Autoproducer heat only plants - Geothermal,135,120,60,60,60,120,120,60,60,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,60,0,0,15,0,60,0,0,0,60,0,0,0,0,0,0
+Net heat production Main activity CHP plants - Solar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Main activity heat only plants - Solar,54,54,53,1,0,0,0,0,0,0,0,0,0,53,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,53,0,0,0,0,0,0
+Net heat production Autoproducer CHP plants - Solar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Autoproducer heat only plants - Solar,1,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Net heat production Main activity CHP plants - Combustible Fuels,1480739,1357828,976538,381290,805904,842171,832889,812826,812826,805904,19172,33907,89699,89928,360677,9282,0,2049,0,59635,72641,0,13677,22741,853,40709,0,132026,37566,178197,3835,89004,6922,20063,117450,80706,0,979811,0,3273,1091,9150,0,14669
+Net heat production Main activity heat only plants - Combustible Fuels,514229,480821,263166,217655,196572,231215,217326,199383,199383,196572,241,12335,24585,16272,128963,13889,0,0,0,1104,0,0,13075,15862,73,19895,0,3481,19034,109595,0,21073,2811,17943,43676,50322,0,267777,56,4611,4374,3304,3160,0
+Net heat production Autoproducer CHP plants - Combustible Fuels,668457,662254,606925,55329,565462,567997,567757,565619,565619,565462,0,568,15970,14885,287905,240,0,0,0,109135,120423,0,439,332,0,301,0,23163,4029,35752,9877,5635,157,2138,10930,26578,0,606925,0,0,9757,0,553,20928
+Net heat production Autoproducer heat only plants - Combustible Fuels,158133,151784,116878,34906,56764,67014,63648,56805,56805,56764,0,312,7574,2930,36760,3366,0,0,0,4430,0,0,3100,1495,0,1788,0,12193,494,10699,0,6037,41,6843,2887,0,57184,116911,0,33,298,0,2269,0
+Net heat production Main activity CHP plants - Heat Pumps,4860,4860,4860,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4860,0,4860,0,0,0,0,0,0
+Net heat production Main activity heat only plants - Heat Pumps,17448,17448,17448,0,10,10,10,10,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,17438,0,17972,0,524,0,0,0,0
+Net heat production Autoproducer CHP plants - Heat Pumps,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Autoproducer heat only plants - Heat Pumps,78,78,72,6,0,6,6,0,0,0,0,0,0,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,77,0,5,47,0,0,0
+Net heat production Main activity CHP plants - Electric Boilers,442,442,442,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,442,0,442,0,0,0,0,0,0
+Net heat production Main activity heat only plants - Electric Boilers,823,823,784,39,64,64,64,64,64,64,0,0,0,0,0,0,0,0,0,0,0,0,0,39,0,0,0,0,0,0,0,0,0,0,64,720,0,3044,567,2260,0,0,0,0
+Net heat production Autoproducer CHP plants - Electric Boilers,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Autoproducer heat only plants - Electric Boilers,4,4,0,4,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,3,0,3,0,0,0,0
+Net heat production Autoproducer CHP plants - Heat from Chemical Sources,8048,8048,3410,4638,3410,3410,3410,3410,3410,3410,2902,0,0,0,0,0,0,0,0,0,0,0,0,4638,0,0,0,0,0,0,0,0,0,0,508,0,0,3410,0,0,0,0,0,0
+Net heat production Autoproducer heat only plants - Heat from Chemical Sources,5585,5585,3206,2379,3206,3206,3206,3206,3206,3206,0,0,20,0,0,0,0,0,0,0,0,0,0,2359,0,0,0,0,33,0,0,0,0,0,3173,0,0,4254,0,1048,0,0,0,0
+Net heat production Main activity CHP plants - Other Sources,292,292,0,292,0,0,0,0,0,0,0,0,292,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Main activity heat only plants - Other Sources,211,211,211,0,0,0,0,0,0,0,0,0,0,211,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,211,0,0,0,0,0,0
+Net heat production Autoproducer CHP plants - Other Sources,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Net heat production Autoproducer heat only plants - Other Sources,3139,3139,3091,48,192,240,240,192,192,192,0,0,0,2899,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,192,0,0,3636,0,545,0,0,0,0
+Total gross production,2893042,2713257,1999238,714019,1632532,1721958,1695181,1642636,1642636,1632532,22366,52111,139236,128456,814755,26777,0,2049,0,174304,193064,0,31144,49900,926,63597,0,170863,61603,340716,13712,127674,10104,52545,178890,181066,57184,2011965,9293,12727,16667,13325,6083,35597
+Total net production,2869115,2699806,1998204,701602,1632532,1718082,1691305,1642463,1642463,1632532,22366,47528,139236,127422,814755,26777,0,2049,0,174304,193064,0,30291,48685,926,63597,0,170863,61603,334243,13712,121781,9931,48842,178890,181066,57184,2010506,9293,12302,16667,12454,5982,35597
+Gross heat production Main activity CHP plants - Anthracite,653,653,0,653,0,653,653,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,653,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Anthracite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Anthracite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Anthracite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Coking Coal,33815,33815,33815,0,33815,33815,33815,33815,33815,33815,0,0,0,0,33815,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33815,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Coking Coal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Coking Coal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51
+Gross heat production Autoproducer heat only plants - Coking Coal,2344,2344,0,2344,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2344,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Other Bituminous Coal,387233,372894,178922,193972,137627,140146,140146,137627,137627,137627,0,14339,24395,34143,87401,0,0,0,0,788,1402,0,0,0,0,1210,0,16916,2746,165848,0,0,0,2519,28374,7152,0,179267,0,345,0,0,0,0
+Gross heat production Main activity heat only plants - Other Bituminous Coal,103351,103351,2505,100846,2461,2508,2461,2461,2461,2461,0,0,335,44,0,47,0,0,0,0,0,0,135,35,0,1293,0,0,0,99001,0,0,0,0,2461,0,0,2505,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Other Bituminous Coal,39630,39630,14548,25082,14548,15223,15223,14548,14548,14548,0,0,0,0,0,0,0,0,0,12930,1537,0,0,0,0,0,0,0,0,24407,0,0,0,675,81,0,0,14548,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Other Bituminous Coal,12573,12573,7327,5246,0,20,0,0,0,0,0,0,500,0,0,20,0,0,0,0,0,0,60,0,0,0,0,0,0,4666,0,0,0,0,0,0,7327,7327,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Sub-Bituminous Coal,9945,6716,0,6716,0,4756,4756,4756,4756,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1960,0,0,0,0,0,3229,4756,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Sub-Bituminous Coal,1105,1044,0,1044,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,131,0,913,0,0,0,0,0,61,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Sub-Bituminous Coal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Sub-Bituminous Coal,66,66,0,66,0,18,18,18,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,2,0
+Gross heat production Main activity CHP plants - Lignite/Brown Coal,125483,96654,33934,62720,33934,46634,42127,35534,35534,33934,0,3509,43474,0,31600,4507,0,2020,0,0,0,0,0,0,0,693,0,0,314,5853,0,25320,1600,6593,0,0,0,33934,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Lignite/Brown Coal,4298,3912,0,3912,0,305,268,0,0,0,0,0,3055,0,0,37,0,0,0,0,0,0,0,0,0,261,0,0,0,291,0,386,0,268,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Lignite/Brown Coal,13742,10669,0,10669,0,71,22,0,0,0,0,0,10598,0,0,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3073,0,22,0,0,0,0,0,0,0,0,186,603
+Gross heat production Autoproducer heat only plants - Lignite/Brown Coal,600,600,0,600,0,27,27,0,0,0,0,0,562,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,0,0,27,0,0,0,0,0,0,0,0,178,0
+Gross heat production Main activity CHP plants - Peat,28723,28723,28723,0,22888,22888,22888,22888,22888,22888,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,22888,5835,0,28723,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Peat,7918,7918,7079,839,4356,5069,4356,4356,4356,4356,0,0,0,0,0,713,0,0,0,0,0,0,30,96,0,0,0,0,0,0,0,0,0,0,4356,2723,0,7079,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Peat,432,432,392,40,392,432,392,392,392,392,0,0,0,0,0,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,392,0,0,392,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Peat,123,123,30,93,30,108,30,30,30,30,0,0,0,0,0,78,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,30,0,0,30,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Patent Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Coke Oven Coke,9,9,9,0,9,9,9,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,9,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Coke Oven Coke,260,260,2,258,2,7,7,2,2,2,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,233,0,0,0,5,2,0,0,2,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Coke Oven Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Coke Oven Coke,87,87,0,87,0,52,52,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,0,0,0,52,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Gas Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Coal Tar,1788,1788,0,1788,0,0,0,0,0,0,0,0,1788,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Coal Tar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Coal Tar,191,182,2,180,2,2,2,2,2,2,0,9,180,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Coal Tar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - BKB / Peat Briquettes,7580,5077,5077,0,5077,5077,5077,5077,5077,5077,0,2503,0,0,5063,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5077,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - BKB / Peat Briquettes,673,673,673,0,673,673,673,673,673,673,0,0,0,0,673,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,673,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - BKB / Peat Briquettes,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - BKB / Peat Briquettes,6,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Gas Works Gas,1250,1250,0,1250,0,1250,0,0,0,0,0,0,0,0,0,1250,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Gas Works Gas,181,181,106,75,0,75,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,106,0,106,0,0,0,30,0,0
+Gross heat production Autoproducer CHP plants - Gas Works Gas,62,62,0,62,0,58,0,0,0,0,0,0,4,0,0,58,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Gas Works Gas,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Coke Oven Gas,7262,7203,2162,5041,1584,1584,1584,1584,1584,1584,0,0,2651,0,0,0,0,0,0,0,1584,0,0,0,0,390,0,0,0,2000,0,59,0,0,0,578,0,2162,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Coke Oven Gas,199,199,26,173,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,173,0,0,0,0,0,0,0,0,0,26,0,26,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Coke Oven Gas,2600,2589,286,2303,286,324,324,286,286,286,0,11,98,0,0,0,0,0,0,209,1,0,0,0,0,0,0,0,65,2167,0,0,0,38,11,0,0,286,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Coke Oven Gas,2171,2171,1054,1117,182,182,182,182,182,182,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1117,0,0,0,0,182,0,872,1054,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Blast Furnace Gas,10020,9673,6746,2927,2425,2425,2425,2425,2425,2425,0,0,1555,0,130,0,0,0,0,0,812,0,0,0,0,1372,0,1483,0,0,0,347,0,0,0,4321,0,6746,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Blast Furnace Gas,1122,1122,0,1122,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1122,0,0,0,0,0,0,0,0,0,0,0,25,0,25,0,0,0,0
+Gross heat production Autoproducer CHP plants - Blast Furnace Gas,9419,9119,7768,1351,7768,7827,7827,7768,7768,7768,0,27,203,0,4650,0,0,0,0,2669,8,0,0,0,0,0,0,0,280,1089,0,273,0,59,161,0,0,7768,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Blast Furnace Gas,1178,1178,1162,16,747,759,759,747,747,747,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,12,747,0,415,1162,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Oxygen Steel Furnace Gas,965,965,965,0,28,28,28,28,28,28,0,0,0,0,0,0,0,0,0,0,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,937,0,965,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Oxygen Steel Furnace Gas,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Oxygen Steel Furnace Gas,4,4,0,4,0,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Oxygen Steel Furnace Gas,10,10,0,10,0,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Crude Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Crude Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Crude Oil,110,110,110,0,110,110,110,110,110,110,0,0,0,0,0,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,110,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Crude Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - NGL (Natural Gas Liquids),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Refinery Gas,5647,5586,5586,0,5586,5586,5586,5586,5586,5586,0,0,0,0,0,0,0,0,0,3756,281,0,0,0,0,0,0,1503,0,0,0,61,0,0,46,0,0,5586,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Refinery Gas,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Refinery Gas,29110,29027,29025,2,28786,28788,28788,28786,28786,28786,0,23,0,239,4272,0,0,0,0,5525,14407,0,0,0,0,0,0,4258,276,0,0,60,0,2,48,0,0,29025,0,0,0,0,64,0
+Gross heat production Autoproducer heat only plants - Refinery Gas,62,22,0,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,22,0,0,0,0,0,40,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - LPG (Liquefied Petroleum Gases),431,431,431,0,296,296,296,296,296,296,0,0,0,0,11,0,0,0,0,0,285,0,0,0,0,0,0,0,0,0,0,0,0,0,0,135,0,431,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - LPG (Liquefied Petroleum Gases),281,281,268,13,17,23,23,23,23,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,7,0,0,6,0,8,251,0,303,0,35,0,0,0,0
+Gross heat production Autoproducer CHP plants - LPG (Liquefied Petroleum Gases),890,890,890,0,890,890,890,890,890,890,0,0,0,0,643,0,0,0,0,0,247,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,890,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - LPG (Liquefied Petroleum Gases),193,193,130,63,2,3,3,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,51,0,0,0,0,0,11,0,0,0,1,2,0,128,130,0,0,0,0,74,0
+Gross heat production Main activity CHP plants - Naphtha,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24
+Gross heat production Main activity heat only plants - Naphtha,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Naphtha,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,688
+Gross heat production Autoproducer heat only plants - Naphtha,1,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Kerosene Type Jet Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Kerosene Type Jet Fuel,4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,4,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Kerosene Type Jet Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Kerosene Type Jet Fuel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Other Kerosene,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Other Kerosene,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Other Kerosene,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Other Kerosene,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Gas / Diesel Oil,3418,3393,3256,137,2305,2305,2305,2305,2305,2305,0,0,69,94,1891,0,0,15,0,44,187,0,0,0,4,12,0,33,88,56,0,25,0,0,43,857,0,3256,0,0,65,17,0,0
+Gross heat production Main activity heat only plants - Gas / Diesel Oil,6039,5154,4125,1029,1408,1529,1529,1528,1528,1408,0,38,69,641,700,0,0,0,0,0,0,0,34,49,13,54,0,0,31,702,0,847,120,1,664,2076,0,4533,0,408,231,230,0,0
+Gross heat production Autoproducer CHP plants - Gas / Diesel Oil,1670,1670,1626,44,1612,1612,1612,1612,1612,1612,0,0,0,14,1450,0,0,0,0,63,69,0,0,0,0,0,0,14,0,44,0,0,0,0,16,0,0,1626,0,0,108,0,0,0
+Gross heat production Autoproducer heat only plants - Gas / Diesel Oil,1021,509,203,306,18,19,19,18,18,18,0,0,97,21,0,0,0,0,0,0,0,0,0,27,0,0,0,0,0,181,0,512,0,1,18,0,164,207,0,4,0,0,350,0
+Gross heat production Main activity CHP plants - Residual Fuel Oil,41689,25962,22077,3885,13095,13223,13179,13108,13108,13095,64,36,300,4450,362,44,0,0,0,307,4553,0,483,1836,0,604,0,9,4397,534,2037,15691,13,71,1366,4532,0,22077,0,0,0,3140,0,311
+Gross heat production Main activity heat only plants - Residual Fuel Oil,22606,21041,14755,6286,11861,13981,11958,11905,11905,11861,0,820,297,291,18,2023,0,0,0,0,0,0,1293,1507,0,325,0,0,2489,744,0,745,44,53,9354,2603,0,14755,0,0,0,1259,2777,0
+Gross heat production Autoproducer CHP plants - Residual Fuel Oil,62183,61865,58905,2960,58822,58947,58944,58822,58822,58822,0,0,244,83,14253,3,0,0,0,8370,32382,0,0,0,0,23,0,0,91,2568,2978,318,0,122,748,0,0,58905,0,0,0,0,226,453
+Gross heat production Autoproducer heat only plants - Residual Fuel Oil,3273,2976,1741,1235,354,708,381,376,376,354,0,105,727,14,0,327,0,0,0,0,0,0,36,7,0,0,0,0,0,111,0,192,22,5,354,0,1373,1741,0,0,0,0,1091,0
+Gross heat production Main activity CHP plants - Bitumen,116,116,0,116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Bitumen,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Bitumen,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Bitumen,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Petroleum Coke,1507,490,490,0,490,490,490,490,490,490,0,1017,0,0,490,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,490,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Petroleum Coke,65,65,65,0,65,65,65,65,65,65,0,0,0,0,65,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,65,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Petroleum Coke,241,241,241,0,241,241,241,241,241,241,0,0,0,0,0,0,0,0,0,0,241,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,241,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Petroleum Coke,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Other Oil Products,13134,13134,11008,2126,11008,11008,11008,11008,11008,11008,0,0,2126,0,56,0,0,0,0,9779,1169,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,11008,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Other Oil Products,1557,1557,247,1310,0,0,0,0,0,0,0,0,1286,247,0,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,247,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Other Oil Products,8527,8304,8112,192,8112,8112,8112,8112,8112,8112,0,223,192,0,2308,0,0,0,0,693,1861,0,0,0,0,0,0,1819,1428,0,0,0,0,0,3,0,0,8112,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Other Oil Products,374,277,16,261,5,5,5,5,5,5,0,0,261,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,97,0,0,5,0,0,16,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Natural Gas,658016,591835,487101,104734,446942,462875,459432,447500,447500,446942,15679,16450,12012,34643,164530,3443,0,0,0,41751,52596,0,13355,20854,0,33484,0,110848,24184,9096,1798,49731,558,11932,35556,5516,0,487112,0,11,905,6690,0,14334
+Gross heat production Main activity heat only plants - Natural Gas,166912,135566,43686,91880,38654,67599,60016,41184,41184,38654,114,11917,19224,3957,14892,7583,0,0,0,0,0,0,9663,10561,0,15530,0,3481,7671,7957,0,19429,2530,18832,12496,1075,0,43991,0,305,4124,1959,484,0
+Gross heat production Autoproducer CHP plants - Natural Gas,316753,314622,307776,6846,307101,308181,308124,307145,307145,307101,0,275,2530,675,147445,57,0,0,0,65786,68226,0,438,201,869,255,0,14586,892,2342,6899,1856,44,979,2398,0,0,307776,0,0,444,0,77,19133
+Gross heat production Autoproducer heat only plants - Natural Gas,76634,72029,55431,16598,8424,15835,13267,8425,8425,8424,0,101,3680,102,0,2568,0,0,0,0,0,0,1226,536,0,1766,0,7183,475,1979,0,4504,1,4842,766,0,46905,55431,0,0,0,0,474,0
+Gross heat production Main activity CHP plants - Industrial Waste,1746,1746,1746,0,826,826,826,826,826,826,277,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,531,0,0,0,0,0,12,920,0,1746,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Industrial Waste,272,249,242,7,18,18,18,18,18,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,7,0,23,0,0,15,224,0,671,0,429,0,0,0,0
+Gross heat production Autoproducer CHP plants - Industrial Waste,2377,2352,598,1754,598,598,598,598,598,598,0,0,29,0,0,0,0,0,0,0,98,0,0,0,0,0,0,0,33,1725,0,25,0,0,467,0,0,598,0,0,398,0,0,0
+Gross heat production Autoproducer heat only plants - Industrial Waste,801,714,24,690,24,337,337,24,24,24,0,75,364,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,12,0,313,24,0,0,24,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Municipal Waste (Renewable),33489,33489,32621,868,22768,22768,22768,22768,22768,22768,1232,0,480,3899,15015,0,0,0,0,1605,2736,0,0,0,0,388,0,0,643,0,0,0,0,0,1537,5954,0,34185,0,1564,0,0,0,0
+Gross heat production Main activity heat only plants - Municipal Waste (Renewable),6372,6372,6371,1,3318,3318,3318,3318,3318,3318,52,0,1,430,1875,0,0,0,0,552,0,0,0,0,0,0,0,0,490,0,0,0,0,0,349,2623,0,7535,28,1164,0,0,0,0
+Gross heat production Autoproducer CHP plants - Municipal Waste (Renewable),15816,15816,15455,361,8059,8076,8076,8059,8059,8059,0,0,344,7396,0,0,0,0,0,6445,266,0,0,0,0,0,0,1166,27,0,0,0,0,17,155,0,0,15455,0,0,4386,0,0,0
+Gross heat production Autoproducer heat only plants - Municipal Waste (Renewable),6757,6757,5938,819,4570,4660,4660,4570,4570,4570,0,0,729,1368,0,0,0,0,0,2215,0,0,0,0,0,0,0,2355,0,0,0,0,0,90,0,0,0,5938,0,0,149,0,0,0
+Gross heat production Main activity CHP plants - Municipal Waste (Non-Renewable),36219,36219,35511,708,23390,23390,23390,23390,23390,23390,1767,0,320,3190,15016,0,0,0,0,1605,2735,0,0,0,0,388,0,0,1572,0,0,0,0,0,695,8931,0,37075,0,1564,0,0,0,0
+Gross heat production Main activity heat only plants - Municipal Waste (Non-Renewable),7773,7773,7772,1,3485,3485,3485,3485,3485,3485,75,0,1,352,1875,0,0,0,0,552,0,0,0,0,0,0,0,0,800,0,0,0,0,0,183,3935,0,8936,28,1164,0,0,0,0
+Gross heat production Autoproducer CHP plants - Municipal Waste (Non-Renewable),14410,14410,14164,246,8113,8130,8130,8113,8113,8113,0,0,229,6051,0,0,0,0,0,6445,265,0,0,0,0,0,0,1315,46,0,0,0,0,17,42,0,0,14164,0,0,4386,0,0,0
+Gross heat production Autoproducer heat only plants - Municipal Waste (Non-Renewable),6566,6566,5989,577,4870,4961,4961,4870,4870,4870,0,0,486,1119,0,0,0,0,0,2215,0,0,0,0,0,0,0,2655,0,0,0,0,0,91,0,0,0,5989,0,0,149,0,0,0
+"Gross heat production Main activity CHP plants - Wood, Wood Wastes and Other Solid Wastes",84259,84259,82322,1937,38743,38775,38775,38763,38763,38743,0,0,513,9875,4631,0,0,0,0,0,3339,0,357,0,0,208,0,1171,2727,827,0,0,20,12,26875,33704,0,82322,0,0,121,0,0,0
+"Gross heat production Main activity heat only plants - Wood, Wood Wastes and Other Solid Wastes",78090,78074,66571,11503,23939,27804,24393,24198,24198,23939,0,0,285,10229,3395,3411,0,0,0,0,0,0,2188,3841,40,224,0,0,7541,1100,0,16,259,195,12963,32403,0,67858,0,1287,0,0,0,0
+"Gross heat production Autoproducer CHP plants - Wood, Wood Wastes and Other Solid Wastes",36689,36659,34353,2306,7714,8026,7993,7827,7827,7714,0,0,1244,61,0,33,0,0,0,0,549,0,1,131,0,19,0,0,759,599,0,30,113,166,6406,26578,0,34353,0,0,35,0,0,0
+"Gross heat production Autoproducer heat only plants - Wood, Wood Wastes and Other Solid Wastes",6386,5675,1030,4645,778,2446,2078,778,778,778,0,31,152,252,0,368,0,0,0,0,0,0,1763,820,0,0,0,0,19,242,0,680,0,1300,759,0,0,1059,0,29,0,0,100,0
+Gross heat production Main activity CHP plants - Landfill Gas,971,971,922,49,696,734,696,696,696,696,43,0,2,20,338,38,0,0,0,0,207,0,0,0,0,0,0,63,0,9,0,0,0,0,45,206,0,922,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Landfill Gas,1082,1082,1070,12,979,979,979,979,979,979,0,0,12,3,214,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,765,88,0,1078,0,8,19,0,0,0
+Gross heat production Autoproducer CHP plants - Landfill Gas,208,208,50,158,20,21,21,20,20,20,0,0,75,30,0,0,0,0,0,0,15,0,0,0,0,0,0,5,0,82,0,0,0,1,0,0,0,50,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Landfill Gas,34,34,34,0,0,0,0,0,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Sludge Gas,565,565,502,63,120,120,120,120,120,120,0,0,14,0,91,0,0,0,0,0,9,0,43,6,0,0,0,0,20,0,0,0,0,0,0,382,0,502,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Sludge Gas,261,261,249,12,78,78,78,78,78,78,0,0,0,8,18,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,60,163,0,249,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Sludge Gas,845,845,79,766,27,63,63,27,27,27,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0,4,0,0,27,726,0,0,0,36,0,0,0,79,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Sludge Gas,95,95,9,86,0,85,80,0,0,0,0,0,0,9,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,80,0,0,0,9,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Other Biogas,1847,1847,1847,0,1180,1180,1180,1180,1180,1180,110,0,0,648,234,0,0,0,0,0,712,0,0,0,0,0,0,0,124,0,0,0,0,0,0,19,0,1847,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Other Biogas,205,205,205,0,127,127,127,127,127,127,0,0,0,70,127,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,205,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Other Biogas,480,480,477,3,193,193,193,193,193,193,0,0,0,284,0,0,0,0,0,0,141,0,0,0,0,0,0,0,52,3,0,0,0,0,0,0,0,477,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Other Biogas,18,18,0,18,0,18,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0
+Gross heat production Main activity CHP plants - Other Liquid Biofuels,950,950,950,0,223,223,223,223,223,223,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,220,0,0,0,0,0,0,727,0,950,0,0,0,0,0,0
+Gross heat production Main activity heat only plants - Other Liquid Biofuels,2045,2045,2045,0,31,31,31,31,31,31,0,0,0,0,31,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2014,0,2045,0,0,0,0,0,0
+Gross heat production Autoproducer CHP plants - Other Liquid Biofuels,53,53,53,0,53,53,53,53,53,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,53,0,0,0,0,0,0,0,0,53,0,0,0,0,0,0
+Gross heat production Autoproducer heat only plants - Other Liquid Biofuels,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Imports,153,153,153,0,0,0,0,0,0,0,0,0,0,153,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,153,0,0,0,0,0,0
+Exports,282,282,153,129,153,153,153,153,153,153,0,0,129,0,153,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,153,0,0,0,0,0,0
+Gross inland Consumption,-129,-129,0,-129,-153,-153,-153,-153,-153,-153,0,0,-129,153,-153,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Transformation output,2893042,2713257,1999238,714019,1632532,1721958,1695181,1642636,1642636,1632532,22366,52111,139236,128456,814755,26777,0,2049,0,174304,193064,0,31144,49900,926,63597,0,170863,61603,340716,13712,127674,10104,52545,178890,181066,57184,2011965,9293,12727,16667,13325,6083,35597
+Transformation output - Conventional Thermal Power Stations,2181678,2043158,1593209,449949,1374776,1415320,1405798,1381880,1381880,1374776,22074,38422,105961,105847,648582,9522,0,2049,0,168770,193064,0,14677,27782,853,41010,0,155189,41595,219975,13712,100098,7104,23918,128888,112586,0,1596693,8071,3484,10848,9847,553,35597
+Transformation output - District Heating Plants,704834,664171,406029,258142,257756,304405,287150,260756,260756,257756,292,13087,32179,22609,166173,17255,0,0,0,5534,0,0,16467,20188,73,21918,0,15674,20008,120741,0,27576,3000,26394,50002,68480,57184,415272,1222,9243,4719,3478,5530,0
+Transformation output - Main Activity Conventional Thermal Power Stations,1505173,1372856,982874,389982,805904,843913,834631,812851,812851,805904,19172,37854,89991,90962,360677,9282,0,2049,0,59635,72641,0,14238,22812,853,40709,0,132026,37566,184223,3835,94463,6947,21780,117450,86008,0,986358,8071,3484,1091,9847,0,14669
+Transformation output - Autoproducer Conventional Thermal Power Stations,676505,670302,610335,59967,568872,571407,571167,569029,569029,568872,2902,568,15970,14885,287905,240,0,0,0,109135,120423,0,439,4970,0,301,0,23163,4029,35752,9877,5635,157,2138,11438,26578,0,610335,0,0,9757,0,553,20928
+Transformation output - Nuclear Power Stations,6530,5928,0,5928,0,2233,2233,0,0,0,0,602,1096,0,0,0,0,0,0,0,0,0,0,1930,0,669,0,0,0,0,0,0,0,2233,0,0,0,0,0,0,1100,0,0,0
+Consumption in Energy Sector,181511,160223,78129,82094,72644,80035,79685,72891,72891,72644,0,8188,14149,1389,0,350,0,0,0,0,64014,0,853,2627,0,3773,0,8630,0,53301,0,13100,247,6794,0,0,4096,78569,0,440,0,871,409,0
+"Own Use in Electricity, CHP and Heat Plants",23927,13451,1034,12417,0,3876,3876,173,173,0,0,4583,0,1034,0,0,0,0,0,0,0,0,853,1215,0,0,0,0,0,6473,0,5893,173,3703,0,0,0,1459,0,425,0,871,101,0
+Consumption in Oil and gas extraction,1738,1658,1652,6,1652,1652,1652,1652,1652,1652,0,0,0,0,0,0,0,0,0,0,1652,0,0,0,0,0,0,0,0,6,0,80,0,0,0,0,0,1652,0,0,0,0,0,0
+Consumption in Petroleum Refineries,57574,53043,32666,20377,29319,30810,30810,29319,29319,29319,0,0,3594,355,0,0,0,0,0,0,26143,0,0,1353,0,3773,0,3176,0,10166,0,4531,0,1491,0,0,2992,32666,0,0,0,0,285,0
+Consumption in Nuclear industry,591,591,0,591,0,0,0,0,0,0,0,0,591,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Coal Mines,10435,10322,0,10322,0,269,238,74,74,0,0,36,4096,0,0,31,0,0,0,0,0,0,0,0,0,0,0,0,0,5957,0,77,74,164,0,0,0,2,0,2,0,0,0,0
+Consumption in Patent Fuel Plants,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Coke Ovens,13290,13290,16,13274,16,931,931,16,16,16,0,0,2299,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,10060,0,0,0,915,0,0,0,16,0,0,0,0,0,0
+Consumption in BKB / PB Plants,4290,736,0,736,0,0,0,0,0,0,0,3554,734,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Gas Works,2873,2873,31,2842,31,31,31,31,31,31,0,0,2833,0,0,0,0,0,0,0,31,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,31,0,0,0,0,0,0
+Consumption in Blast Furnaces,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Coal Liquefaction Plants,319,319,0,319,0,319,0,0,0,0,0,0,0,0,0,319,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Liquefaction (LNG) / regasification plants,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Gasification plants for biogas,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Gas-to-liquids (GTL) plants (energy),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Consumption in Non-specified (Energy),66474,63940,42730,21210,41626,42147,42147,41626,41626,41626,0,15,2,0,0,0,0,0,0,0,36172,0,0,57,0,0,0,5454,0,20630,0,2519,0,521,0,0,1104,42743,0,13,0,0,23,0
+Consumption in Charcoal production plants (Energy),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Distribution Losses,217640,187875,138244,49631,106471,117567,114059,108134,108134,106471,1524,4599,20991,25462,63539,3508,0,0,0,0,0,0,5033,7458,0,5053,0,25629,4926,0,0,25166,1663,5925,10853,6311,0,139779,975,1535,657,1673,338,0
+Energy Available for Final Consumption,2475115,2346383,1766358,580025,1436757,1507696,1484777,1444951,1444951,1436757,17940,39324,103742,101758,751063,22919,0,2049,0,174304,129050,0,25258,37900,926,54771,0,124805,56644,287415,13712,89408,8194,39826,166264,174755,53088,1775088,8318,8730,16010,10781,5336,35597
+Final Energy Consumption,2482854,2354122,1766097,588025,1436760,1507699,1484780,1444954,1444954,1436760,17940,39324,103742,101494,751063,22919,0,2049,0,174304,129051,0,25258,37900,927,54771,0,124805,56645,295415,13712,89408,8194,39826,166264,174755,53088,1774827,8318,8730,16010,10781,5336,35597
+Final Energy Consumption - Industry,860007,831110,692856,138254,635559,644082,641584,638151,638151,635559,15580,14030,28952,6631,324655,2498,0,0,0,0,119418,0,684,7221,149,15760,0,84993,7840,77114,13176,14867,2592,3433,69748,15894,34772,693934,0,1078,6350,2244,2641,35597
+Iron and Steel,14635,14498,3234,11264,2980,3180,3178,3178,3178,2980,618,0,3070,254,0,2,0,0,0,0,2119,0,4,0,0,1236,0,1,242,6754,0,137,198,0,0,0,0,3273,0,39,0,28,388,0
+Non-Ferrous Metals,7446,7446,1875,5571,1819,1819,1819,1819,1819,1819,0,0,114,56,0,0,0,0,0,0,17,0,0,0,0,2461,0,1692,110,2996,0,0,0,0,0,0,0,1882,0,7,0,0,0,0
+Chemical and Petrochemical,220843,202483,133275,69208,115972,119227,118472,116747,116747,115972,4945,11840,8755,896,0,755,0,0,0,0,46297,0,7,5081,65,7597,0,58552,1445,44513,4668,6520,775,1725,0,0,16407,133626,0,351,405,637,222,0
+Non-Metallic Minerals,9379,8313,5184,3129,4557,4827,4687,4557,4557,4557,0,14,1081,627,0,140,0,0,0,0,4192,0,22,30,0,244,0,116,25,1482,224,1052,0,130,0,0,0,5198,0,14,10,1,214,0
+Mining and Quarrying,12153,12087,8768,3319,8714,8715,8715,8714,8714,8714,0,59,33,54,0,0,0,0,0,0,470,0,0,3,0,0,0,7215,13,3282,1016,7,0,1,0,0,0,8768,0,0,0,0,1,0
+Food and Tobacco,31362,28418,19629,8789,17945,18441,18180,18108,18108,17945,0,846,4155,1654,0,261,0,0,0,0,8299,0,50,568,0,938,0,7387,634,2582,1625,2098,163,72,0,0,30,20002,0,373,167,477,1085,0
+Textile and Leather,12333,10793,5889,4904,5771,6854,6295,6026,6026,5771,0,464,1388,118,0,559,0,0,0,0,3599,0,162,376,83,158,0,131,79,1737,1879,1076,255,269,0,0,0,5889,0,0,13,91,448,0
+"Paper, Pulp and Print",52722,51926,43913,8013,42141,43272,43196,42186,42186,42141,0,592,1715,495,0,76,0,0,0,0,30011,0,47,608,0,1936,0,7858,897,2576,3375,204,45,1010,0,0,1277,43927,0,14,2534,532,111,0
+Transport Equipment,13755,13274,5979,7295,5834,6013,5992,5870,5870,5834,0,13,2532,145,0,21,0,0,0,0,4783,0,22,14,0,532,0,102,949,4016,0,468,36,122,0,0,0,6071,0,92,0,21,34,0
+Machinery,15328,14214,3813,10401,2597,3227,2979,2979,2979,2597,0,97,4462,1103,0,248,0,0,0,0,973,0,194,298,1,226,0,746,868,4591,9,1017,382,0,0,0,113,3883,0,70,454,166,61,0
+Wood and Wood Products,5616,4846,3752,1094,3540,3804,3729,3729,3729,3540,0,3,422,212,0,75,0,0,0,0,634,0,101,81,0,40,0,682,1844,186,380,767,189,0,0,0,0,3856,0,104,0,0,27,0
+Construction,3352,2683,394,2289,394,673,593,489,489,394,0,37,1120,0,0,80,0,0,0,0,4,0,50,82,0,116,0,0,390,642,0,632,95,104,0,0,0,394,0,0,0,0,8,0
+Non-specified (Industry),461083,460129,457151,2978,423295,424030,423749,423749,423749,423295,10017,65,105,1017,324655,281,0,0,0,0,18020,0,25,80,0,276,0,511,344,1757,0,889,454,0,69748,15894,16945,457165,0,14,2767,291,42,35597
+Final Energy Consumption - Other Sectors,1622847,1523012,1073241,449771,801201,863617,843196,806803,806803,801201,2360,25294,74790,94863,426408,20421,0,2049,0,174304,9633,0,24574,30679,778,39011,0,39812,48805,218301,536,74541,5602,36393,96516,158861,18316,1080893,8318,7652,9660,8537,2695,0
+Residential,709638,629935,274448,355487,103549,150090,134289,108102,108102,103549,587,18328,48891,63516,0,15801,0,2049,0,0,6651,0,18360,22255,0,29440,0,7155,26952,190000,251,61375,4553,26187,59904,105209,2174,275985,7131,1537,5850,6876,1806,0
+Fishing,30,30,0,30,0,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Agriculture/Forestry,15303,14178,11922,2256,9637,9912,9816,9637,9637,9637,0,13,561,1985,0,96,0,0,0,0,51,0,154,433,0,10,0,9266,302,823,18,1112,0,179,0,300,0,11926,0,4,0,0,0,0
+Services,259280,240273,148323,91950,49467,65066,60543,50516,50516,49467,549,6953,25335,29362,0,4523,0,0,0,0,2931,0,6013,7991,778,9561,0,23391,21551,27451,267,12054,1049,10027,0,53352,16142,154434,537,6111,3810,1661,889,0
+Non-specified (Other),638596,638596,638548,48,638548,638548,638548,638548,638548,638548,1224,0,2,0,426408,0,0,0,0,174304,0,0,46,0,0,0,0,0,0,0,0,0,0,0,36612,0,0,638548,650,0,0,0,0,0
+Statistical Difference,-7739,-7739,261,-8000,-3,-3,-3,-3,-3,-3,0,0,0,264,0,0,0,0,0,0,-1,0,0,0,-1,0,0,0,-1,-8000,0,0,0,0,0,0,0,261,0,0,0,0,0,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

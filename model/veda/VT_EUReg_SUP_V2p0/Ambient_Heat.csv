@@ -1,0 +1,9 @@
+,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,~FI_T,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,Vintage,,TechName,Comm-IN,Comm-OUT,VAROM,EFF
+,IRE,MINRENAHT,Ambient heat supply for heat pumps,PJ,PJa,,,,MINRENAHT,,RENAHT,0.01,
+,IRE,MINRENGHT,Ground heat supply for heat pumps,PJ,PJa,,,,MINRENGHT,,RENGHT,0.01,
+,PRE,RSDAHT00,Fuel Tech Base-year - Ambient Heat (RSD),PJ,PJa,,,,RSDAHT00,RENAHT,RSDAHT,,1
+,PRE,RSDGHT00,Fuel Tech Base-year - Ground Heat (RSD),PJ,PJa,,,,RSDGHT00,RENGHT,RSDGHT,,1
+,PRE,COMAHT00,Fuel Tech Base-year - Ambient Heat (COM),PJ,PJa,,,,COMAHT00,RENAHT,COMAHT,,1
+,PRE,COMGHT00,Fuel Tech Base-year - Ground Heat (COM),PJ,PJa,,,,COMGHT00,RENGHT,COMGHT,,1

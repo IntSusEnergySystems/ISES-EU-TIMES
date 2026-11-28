@@ -1,0 +1,44 @@
+,,,,,,,,,,,,,,
+,,,,~FI_T,,,,,,,,,,
+,TechName,TechDesc,Comm-IN,Comm-OUT,EFF,INVCOST,VAROM,FIXOM,Cap2Act,INVCOST~2006,INVCOST~2050,LIFE,ACTCOST,NCAP_AF
+,,,,\I: UNITS,,Euro/kW,Euro/GJ,Euro/kW,GJ/kW,,,,,
+,ELCSOLCUR,Curtailed electricity,ELCLOW,EUCAPDUM,1,0.0001,,1e-05,31.536,,,10,,1
+,,,ELCMED,,,,,,,,,,,
+,,,ELCHIG,,,,,,,,,,,
+,ELE_CONS_CAP,Electricity capacity consumed by non storage,,EUCAPDUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_1USE,Electricity from VAR RES and VAR IMP Directly Useful,,EUVAR1DUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_T1,Var Use Regression Term1,,EUVART1DUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_T2,Var Use Regression Term2,,EUVART2DUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_2EXC,Electricity from VAR RES and VAR IMP Excess,,EUVAR2DUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_3RES,Electricity from VAR RES Total,,EUVAR3DUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_3WIWA,Electricity from VAR Wind and Wave,,EUVAR3WIWADUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_4IMP,Electricity from VAR IMP Total,,EUVAR4DUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,ELE_VAR_5DSM,Electricity from Demand Side Management,,EUVAR5DUM,,,,,31.536,0.0001,0.0001,10,0.0001,1
+,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,
+,PRE,ELCSOLCUR,Curtailed electricity,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_CONS_CAP,Electricity capacity consumed by non storage,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_1USE,Electricity from VAR RES and VAR IMP Directly Useful,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_T1,Var Use Regression Term1,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_T2,Var Use Regression Term2,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_2EXC,Electricity from VAR RES and VAR IMP Excess,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_3RES,Electricity from VAR RES Total,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_3WIWA,Electricity from VAR Wind and Wave,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_4IMP,Electricity from VAR IMP Total,PJ,GW,DAYNITE,,,,,,,,
+,PRE,ELE_VAR_5DSM,Electricity from Demand Side Management,PJ,GW,DAYNITE,,,,,,,,
+,,,,,,,,,,,,,,
+,~FI_Comm,,,,,,,,,,,,,
+,Csets,CommName,CommDesc,Unit,LimType,CTSLvl,PeakTS,Ctype,,,,,,
+,NRG,EUCAPDUM,Dummy for ele cons capacity ,PJ,,,,,,,,,,
+,NRG,EUVAR1DUM,Dummy for ele from VAR RES and VAR IMP useful,PJ,,,,,,,,,,
+,NRG,EUVART1DUM,Dummy for var use regression term1,PJ,,,,,,,,,,
+,NRG,EUVART2DUM,Dummy for var use regression term2,PJ,,,,,,,,,,
+,NRG,EUVAR2DUM,Dummy for ele from VAR RES and VAR IMP excess,PJ,,,,,,,,,,
+,NRG,EUVAR3DUM,Dummy for ele from VAR RES total,PJ,,,,,,,,,,
+,NRG,EUVAR3WIWADUM,Dummy for ele from VAR Wind and Wave,PJ,,,,,,,,,,
+,NRG,EUVAR4DUM,Dummy for ele from VAR IMP total,PJ,,,,,,,,,,
+,NRG,EUVAR5DUM,Dummy for ele Demand Management,PJ,,DAYNITE,,,,,,,,

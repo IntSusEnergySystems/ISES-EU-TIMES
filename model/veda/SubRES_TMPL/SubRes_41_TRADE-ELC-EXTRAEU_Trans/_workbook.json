@@ -1,0 +1,17 @@
+{
+ "file": "SubRes_41_TRADE-ELC-EXTRAEU_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "ERSE_Data_IMP-EXP_ExtraEU",
+   "csv": "ERSE_Data_IMP-EXP_ExtraEU.csv"
+  },
+  {
+   "title": "IMP-EXP_ELC_ExtraEU",
+   "csv": "IMP-EXP_ELC_ExtraEU.csv"
+  },
+  {
+   "title": "AVA",
+   "csv": "AVA.csv"
+  }
+ ]
+}

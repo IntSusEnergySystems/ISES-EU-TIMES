@@ -1,0 +1,41 @@
+{
+ "file": "Scen_HDD.xlsx",
+ "sheets": [
+  {
+   "title": "HDD",
+   "csv": "HDD.csv"
+  },
+  {
+   "title": "HDD 2010 vs 2014",
+   "csv": "HDD_2010_vs_2014.csv"
+  },
+  {
+   "title": "Extrapolation 2050",
+   "csv": "Extrapolation_2050.csv"
+  },
+  {
+   "title": "Proposed HDD 2050",
+   "csv": "Proposed_HDD_2050.csv"
+  },
+  {
+   "title": "Energy balance Eurostat",
+   "csv": "Energy_balance_Eurostat.csv"
+  },
+  {
+   "title": "HDD_2010",
+   "csv": "HDD_2010.csv"
+  },
+  {
+   "title": "HDD_2014",
+   "csv": "HDD_2014.csv"
+  },
+  {
+   "title": "HDD_2015",
+   "csv": "HDD_2015.csv"
+  },
+  {
+   "title": "EU_HDD_chart_1980_to_2014",
+   "csv": "EU_HDD_chart_1980_to_2014.csv"
+  }
+ ]
+}

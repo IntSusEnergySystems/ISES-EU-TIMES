@@ -1,0 +1,29 @@
+{
+ "file": "VT_EUReg_AGR_V2p0.xlsm",
+ "sheets": [
+  {
+   "title": "AGR",
+   "csv": "AGR.csv"
+  },
+  {
+   "title": "FuelTech",
+   "csv": "FuelTech.csv"
+  },
+  {
+   "title": "Emi",
+   "csv": "Emi.csv"
+  },
+  {
+   "title": "IDEES",
+   "csv": "IDEES.csv"
+  },
+  {
+   "title": "Eurostat",
+   "csv": "Eurostat.csv"
+  },
+  {
+   "title": "Names",
+   "csv": "Names.csv"
+  }
+ ]
+}

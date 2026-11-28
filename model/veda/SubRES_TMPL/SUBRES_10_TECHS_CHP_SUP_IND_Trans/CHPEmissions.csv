@@ -1,0 +1,16 @@
+*assigning ELC sector emissions to CHP in commercial sector,,,,,,,,
+,,,,,,,,
+,DeACTTFM_INS,,,,,,,
+,TimeSlice,PSET_SET,PSET_CI,Other_Indexes,CSET_CN,Attribute,Year,AllRegions
+,,CHP,"COMCOA,COMGAS","COMCOA,COMGAS",COMCO2N,FLO_EMIS,,0
+,,CHP,COMCOA,COMCOA,ELCCO2N,FLO_EMIS,,97
+,,CHP,COMGAS,COMGAS,ELCCO2N,FLO_EMIS,,56
+,,CHP,COMCOA,COMCOA,ETSCO2,FLO_EMIS,,97
+,,CHP,COMGAS,COMGAS,ETSCO2,FLO_EMIS,,56
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,***FI_Comm,,,,,,,
+,Csets,CommName,CommDesc,Unit,,,,
+,ENV,ETSCO2,CO2 Emissions from ETS,kt,,,,

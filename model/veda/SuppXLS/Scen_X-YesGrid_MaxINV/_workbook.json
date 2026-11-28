@@ -1,0 +1,169 @@
+{
+ "file": "Scen_X-YesGrid_MaxINV.xlsx",
+ "sheets": [
+  {
+   "title": "Max EU INV",
+   "csv": "Max_EU_INV.csv"
+  },
+  {
+   "title": "MS 15% by 2030 regulation",
+   "csv": "MS_15_by_2030_regulation.csv"
+  },
+  {
+   "title": "10% interconnectors calc",
+   "csv": "10_interconnectors_calc.csv"
+  },
+  {
+   "title": "MS max interconn Deact",
+   "csv": "MS_max_interconn_Deact.csv"
+  },
+  {
+   "title": "AL",
+   "csv": "AL.csv"
+  },
+  {
+   "title": "AT (new)",
+   "csv": "AT_new.csv"
+  },
+  {
+   "title": "BA (new)",
+   "csv": "BA_new.csv"
+  },
+  {
+   "title": "BE (new)",
+   "csv": "BE_new.csv"
+  },
+  {
+   "title": "BG (new)",
+   "csv": "BG_new.csv"
+  },
+  {
+   "title": "CH (new)",
+   "csv": "CH_new.csv"
+  },
+  {
+   "title": "CY (new)",
+   "csv": "CY_new.csv"
+  },
+  {
+   "title": "CZ (new)",
+   "csv": "CZ_new.csv"
+  },
+  {
+   "title": "DE (new)",
+   "csv": "DE_new.csv"
+  },
+  {
+   "title": "DK (new)",
+   "csv": "DK_new.csv"
+  },
+  {
+   "title": "EE (new)",
+   "csv": "EE_new.csv"
+  },
+  {
+   "title": "ES (new)",
+   "csv": "ES_new.csv"
+  },
+  {
+   "title": "FI (new)",
+   "csv": "FI_new.csv"
+  },
+  {
+   "title": "FR (new)",
+   "csv": "FR_new.csv"
+  },
+  {
+   "title": "GB (new)",
+   "csv": "GB_new.csv"
+  },
+  {
+   "title": "GR (new)",
+   "csv": "GR_new.csv"
+  },
+  {
+   "title": "HR (new)",
+   "csv": "HR_new.csv"
+  },
+  {
+   "title": "HU (new)",
+   "csv": "HU_new.csv"
+  },
+  {
+   "title": "IE (new)",
+   "csv": "IE_new.csv"
+  },
+  {
+   "title": "IS (new)",
+   "csv": "IS_new.csv"
+  },
+  {
+   "title": "IT (new)",
+   "csv": "IT_new.csv"
+  },
+  {
+   "title": "LT (new)",
+   "csv": "LT_new.csv"
+  },
+  {
+   "title": "LU (new)",
+   "csv": "LU_new.csv"
+  },
+  {
+   "title": "LV (new)",
+   "csv": "LV_new.csv"
+  },
+  {
+   "title": "ME (new)",
+   "csv": "ME_new.csv"
+  },
+  {
+   "title": "MK (new)",
+   "csv": "MK_new.csv"
+  },
+  {
+   "title": "NI (new)",
+   "csv": "NI_new.csv"
+  },
+  {
+   "title": "NL (new)",
+   "csv": "NL_new.csv"
+  },
+  {
+   "title": "NO (new)",
+   "csv": "NO_new.csv"
+  },
+  {
+   "title": "PL (new)",
+   "csv": "PL_new.csv"
+  },
+  {
+   "title": "PT (new)",
+   "csv": "PT_new.csv"
+  },
+  {
+   "title": "RO (new)",
+   "csv": "RO_new.csv"
+  },
+  {
+   "title": "RS (new)",
+   "csv": "RS_new.csv"
+  },
+  {
+   "title": "SE (new)",
+   "csv": "SE_new.csv"
+  },
+  {
+   "title": "SI (new)",
+   "csv": "SI_new.csv"
+  },
+  {
+   "title": "SK (new)",
+   "csv": "SK_new.csv"
+  },
+  {
+   "title": "UA_W",
+   "csv": "UA_W.csv"
+  }
+ ]
+}

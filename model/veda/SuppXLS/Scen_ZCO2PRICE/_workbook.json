@@ -1,0 +1,45 @@
+{
+ "file": "Scen_ZCO2PRICE.xlsx",
+ "sheets": [
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "UPD",
+   "csv": "UPD.csv"
+  },
+  {
+   "title": "UCT1",
+   "csv": "UCT1.csv"
+  },
+  {
+   "title": "UCT2",
+   "csv": "UCT2.csv"
+  },
+  {
+   "title": "UCT3",
+   "csv": "UCT3.csv"
+  },
+  {
+   "title": "UCT4",
+   "csv": "UCT4.csv"
+  },
+  {
+   "title": "Sheet6",
+   "csv": "Sheet6.csv"
+  },
+  {
+   "title": "Sheet7",
+   "csv": "Sheet7.csv"
+  },
+  {
+   "title": "Sheet8",
+   "csv": "Sheet8.csv"
+  },
+  {
+   "title": "Sheet9",
+   "csv": "Sheet9.csv"
+  }
+ ]
+}

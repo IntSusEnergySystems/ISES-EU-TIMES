@@ -1,0 +1,33 @@
+,NUCLEAR POWER PLANTS IN BULGARIA,,,BG,last update: 15 july 2013,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,Net capacity (latest),Gross capacity (latest),,Load factor      in 2005,Load factor in 2010,,,,,,,,Provisional phase out year,,,,,,Reactor type,Model,Name,Tech lifetime,Start,Tech phase out,Burnup,Gross elec output 2010,Thermo-el eff,Gross thermal output 2010,Uranium input,Input nat.,output / input,output / input
+,,,,~FI_T: Stock~EUR09,,,,,,,,,,,,,,,,,,,,,,,,,MW_thd/MTHM,GWh_el,%,GWh_th,MTU/year,tU/year,GWh_el/tU,PJ/tU
+,TechName,Comm-IN,Comm-OUT,Year,*,*,AFA,AFA~2005,AFA~2010,NCAP_PASTI,CAP_BND~UP,NCAP_BND~FX,START,END,VAROM,INVCOST,*,Life,EFF,Peak,Cap2Act,,,,,,,,,,,,,,,
+,,*Comment row,,,GW,GW,,,,GW,GW,GW,,,Euro/GJ,Euro/kW,,years,%,,PJ/GW,,,,,,,,,,,,,,,
+,ENBG_KOZLODUY-3_00,ELCNUC,ELCHIG,1980,0.408,0.44,0.8323,0.8323,,0.408,,,,,,,2006,26,0.77,1,31.536,,PWR  ,VVER V-230,KOZLODUY-3,30,1980-12-17T00:00:00,2010-12-17T00:00:00,27000,0,0.33,0,0,0,#DIV/0!,#DIV/0!
+,ENBG_KOZLODUY-4_00,ELCNUC,ELCHIG,1982,0.408,0.44,0.7664,0.7664,,0.408,,,,,,,2006,24,0.77,1,31.536,,PWR  ,VVER V-230,KOZLODUY-4,30,1982-05-17T00:00:00,2012-05-17T00:00:00,27000,0,0.33,0,0,0,#DIV/0!,#DIV/0!
+,ENBG_KOZLODUY-5_00,ELCNUC,ELCHIG,1987,0.953,1,0.695,0.6604000000000001,0.8737,0.953,,,,,,,2017,30,0.7775999999999997,1,31.536,,PWR  ,VVER V-320,KOZLODUY-5,30,1987-11-29T00:00:00,2017-11-29T00:00:00,27000,7653.612,0.3333333333333333,22960.836000000003,35.4333888888889,283.4671111111112,215.99999999999994,0.7775999999999997
+,ENBG_KOZLODUY-6_00,ELCNUC,ELCHIG,1991,0.953,1,0.762,0.7367,0.8317,0.953,,,,,,,2019,28,0.7776000000000001,1,31.536,,PWR  ,VVER V-320,KOZLODUY-6,30,1991-08-02T00:00:00,2021-08-02T00:00:00,27000,7285.692,0.3333333333333333,21857.076,33.73005555555555,269.8404444444444,216.00000000000003,0.7776000000000001
+,ENBG_BELENE-1,ELCNUC,ELCHIG,2013,1.06,1.112277019937041,0.92,0.92,0.92,,,1.06,2013,2013,,,2073,60,0.77,1,31.536,,PWR  ,VVER V-466,BELENE-1,60,2013-12-01T00:00:00,2073-12-01T00:00:00,,#REF!,0.3521594684385382,#REF!,#REF!,#REF!,#REF!,#REF!
+,ENBG_BELENE-2,ELCNUC,ELCHIG,2014,1.06,1.112277019937041,0.92,0.92,0.92,,,1.06,2014,2014,,,2074,60,0.77,1,31.536,,PWR  ,VVER V-466,BELENE-2,60,2014-12-01T00:00:00,2074-12-01T00:00:00,,#REF!,0.3521594684385382,#REF!,#REF!,#REF!,#REF!,#REF!
+,ENBG_KOZLODUY-7,ELCNUC,ELCHIG,2026,1.06,,0.92,0.92,0.92,,1,,2026,,,,2086,60,0.7776000000000001,1,31.536,,?,?,KOZLODUY-7,60,2026-01-01T00:00:00,2086-01-01T00:00:00,,0,,#DIV/0!,#DIV/0!,,#DIV/0!,#DIV/0!
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total existing GW,2.722,Deployed GW/yr,0.24745454545454545,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,Total new GW,3.18,Years deployment,11,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,~FI_Process,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,ELE,ENBG_KOZLODUY-3_00,Nuclear Power Plant: KOZLODUY-3,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENBG_KOZLODUY-4_00,Nuclear Power Plant: KOZLODUY-4,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENBG_KOZLODUY-5_00,Nuclear Power Plant: KOZLODUY-5,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENBG_KOZLODUY-6_00,Nuclear Power Plant: KOZLODUY-6,PJ,GW,SEASON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENBG_BELENE-1,Nuclear Power Plant: BELENE-1,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENBG_BELENE-2,Nuclear Power Plant: BELENE-2,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ENBG_KOZLODUY-7,Nuclear Power Plant: KOZLODUY-7,PJ,GW,DAYNITE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

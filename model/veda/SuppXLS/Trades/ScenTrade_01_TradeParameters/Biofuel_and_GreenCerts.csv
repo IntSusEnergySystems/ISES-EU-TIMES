@@ -1,0 +1,10 @@
+,,,,,,,
+,,,,,,,
+,~TFM_INS,,,,,,
+,TimeSlice,LimType,Attribute,Year,Pset_Set,Pset_PN,AllRegions
+,,,ACT_COST,,IRE,TB*BIO*,0.2
+,,,ACT_COST,,IRE,TB*BIOWOO*,2
+,,,ACT_COST,,IRE,*Green*,0.05
+,,,START,,IRE,*Green*,2010
+,,,START,,IRE,TB*BIO*,2010
+,,,ACT_COST,,IRE,EUMrkt-B*,0.005

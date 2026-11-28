@@ -1,0 +1,49 @@
+{
+ "file": "SubRES_11_TECHS_Power_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "AVA",
+   "csv": "AVA.csv"
+  },
+  {
+   "title": "ELC1 Fossil and Bio ETRI",
+   "csv": "ELC1_Fossil_and_Bio_ETRI.csv"
+  },
+  {
+   "title": "ELC2 RES",
+   "csv": "ELC2_RES.csv"
+  },
+  {
+   "title": "ELC2 RES EFF",
+   "csv": "ELC2_RES_EFF.csv"
+  },
+  {
+   "title": "ELC3 Other",
+   "csv": "ELC3_Other.csv"
+  },
+  {
+   "title": "AF solar ocean hydro",
+   "csv": "AF_solar_ocean_hydro.csv"
+  },
+  {
+   "title": "WIND AF ON ENSPRESO",
+   "csv": "WIND_AF_ON_ENSPRESO.csv"
+  },
+  {
+   "title": "Wind ENSPRESO CF",
+   "csv": "Wind_ENSPRESO_CF.csv"
+  },
+  {
+   "title": "Pivot Wind ENSPRESO",
+   "csv": "Pivot_Wind_ENSPRESO.csv"
+  },
+  {
+   "title": "Wind ENSPRESO CF Averages",
+   "csv": "Wind_ENSPRESO_CF_Averages.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "file": "Scen_CO2_100.xlsx",
+ "sheets": [
+  {
+   "title": "Emission_CO2TOT1",
+   "csv": "Emission_CO2TOT1.csv"
+  },
+  {
+   "title": "bound",
+   "csv": "bound.csv"
+  },
+  {
+   "title": "2050 EU27",
+   "csv": "2050_EU27.csv"
+  },
+  {
+   "title": "MS limits",
+   "csv": "MS_limits.csv"
+  },
+  {
+   "title": "EmisNonEU",
+   "csv": "EmisNonEU.csv"
+  },
+  {
+   "title": "HR",
+   "csv": "HR.csv"
+  },
+  {
+   "title": "IS",
+   "csv": "IS.csv"
+  },
+  {
+   "title": "NO",
+   "csv": "NO.csv"
+  },
+  {
+   "title": "CH",
+   "csv": "CH.csv"
+  },
+  {
+   "title": "EU28",
+   "csv": "EU28.csv"
+  }
+ ]
+}

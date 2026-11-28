@@ -1,0 +1,13 @@
+{
+ "file": "Scen_UC_ElcPot_Wind_High.xlsx",
+ "sheets": [
+  {
+   "title": "Wind offshore floating",
+   "csv": "Wind_offshore_floating.csv"
+  },
+  {
+   "title": "OFFSHORE SUMMARY + graph",
+   "csv": "OFFSHORE_SUMMARY_+_graph.csv"
+  }
+ ]
+}

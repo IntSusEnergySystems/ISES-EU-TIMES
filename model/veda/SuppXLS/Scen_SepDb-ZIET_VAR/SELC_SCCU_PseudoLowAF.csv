@@ -1,0 +1,37 @@
+,,,,,,,,,,,,,,,,
+,~UC_Sets: R_E: AllRegions,,,,,,,,,,,,,,,
+,~UC_Sets: T_E:,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,~UC_T,,,,
+,UC_N,Pset_Set,Pset_PN,Pset_CI,Pset_PD,Pset_CO,Cset_SET,Cset_CN,Attribute,Timeslice,Year,LimType,UC_CAP,UC_RHSRT,UC_RHSRT~0,UC_Desc
+,UC_VARU_CAP_SELCH2PEM01,,SELCH2PEM01,,,,,,,,2015,FX,1,0,5,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_SELCH2EC01,,"SELCH2EC01,H2*ele*,-*low*",,,,,,,,2015,FX,1,0,5,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_SELCH2EC02,,SELCH2EC02,,,,,,,,2015,FX,1,0,5,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_SELCH2ED01,,SELCH2ED01,,,,,,,,2015,FX,1,0,5,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_S_CCUS_EMIS,,S_CCUS_EMIS,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMIS_H2T,,S_CCUS_EMIS_H2T,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMIS_H2U,,S_CCUS_EMIS_H2U,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_ATM,,S_CCUS_ATM,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_SNK_DAC,,SNK_DAC,,,,,,,,2015,FX,1,0,5,Fixing Capacity for SNK_DAC with lower AF
+,UC_VARU_CAP_SNK_DAC_GAS,,SNK_DAC_GAS,,,,,,,,2016,FX,1,0,5,Fixing Capacity for SNK_DAC with lower AF
+,UC_VARU_CAP_S_CCUS_P2GU,,S_CCUS_P2GU,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_P2GT,,S_CCUS_P2GT,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMISMeOH,,S_CCUS_EMISMeOH,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMISMeOH_H2,,S_CCUS_EMISMeOH_H2,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_ATM_MeOH,,S_CCUS_ATM_MeOH,,,,,,,,2015,FX,1,0,5,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_SELCH2PEM01,,SELCH2PEM01_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_SELCH2EC01,,"SELCH2EC01_LowAF,h2*low*",,,,,,,,2015,,-1,,,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_SELCH2EC02,,SELCH2EC02_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_SELCH2ED01,,SELCH2ED01_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for SELC with lower AF
+,UC_VARU_CAP_S_CCUS_EMIS,,S_CCUS_EMIS_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMIS_H2T,,S_CCUS_EMIS_H2T_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMIS_H2U,,S_CCUS_EMIS_H2U_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_ATM,,S_CCUS_ATM_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_SNK_DAC,,SNK_DAC_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for SNK_DAC with lower AF
+,UC_VARU_CAP_SNK_DAC_GAS,,SNK_DAC_GAS_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for SNK_DAC with lower AF
+,UC_VARU_CAP_S_CCUS_P2GU,,S_CCUS_P2GU_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_P2GT,,S_CCUS_P2GT_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMISMeOH,,S_CCUS_EMISMeOH_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_EMISMeOH_H2,,S_CCUS_EMISMeOH_H2_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF
+,UC_VARU_CAP_S_CCUS_ATM_MeOH,,S_CCUS_ATM_MeOH_LowAF,,,,,,,,2015,,-1,,,Fixing Capacity for S_CCU with lower AF

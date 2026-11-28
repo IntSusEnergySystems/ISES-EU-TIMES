@@ -1,0 +1,17 @@
+{
+ "file": "SubRES_32_TECHS_BUILDINGS_RSD_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "Cover",
+   "csv": "Cover.csv"
+  },
+  {
+   "title": "RSD_Saving",
+   "csv": "RSD_Saving.csv"
+  },
+  {
+   "title": "RSD_Invcost",
+   "csv": "RSD_Invcost.csv"
+  }
+ ]
+}

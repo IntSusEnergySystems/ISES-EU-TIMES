@@ -1,0 +1,9 @@
+{
+ "file": "Scen_DEMAND_ElastPar.xlsx",
+ "sheets": [
+  {
+   "title": "ELASforVEDA",
+   "csv": "ELASforVEDA.csv"
+  }
+ ]
+}

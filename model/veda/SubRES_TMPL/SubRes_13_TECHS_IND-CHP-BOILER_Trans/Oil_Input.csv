@@ -1,0 +1,521 @@
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,Belgium,Bulgaria,Czech Republic,Denmark,Germany (until 1990 former territory of the FRG),Estonia,Ireland,Greece,Spain,France,Italy,Cyprus,Latvia,Lithuania,Luxembourg,Hungary,Malta,Netherlands,Austria,Poland,Portugal,Romania,Slovenia,Slovakia,Finland,Sweden,United Kingdom,,,,,,,,,
+,,,,,,Total petroleum products,0,0.778,1.292,0,19.78,0,0,0,0,9.645,19.855,0,0,0,0,0,0,0,0.12,0,0.163,0.683,0,0,0.36,0.04,0.68,,,,,,,,,
+,,,,,,Refinery gas and ethane,0,0.09,0,0,4.03,0,0,0,0,0,0.05,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+,,,,,,Refinery gas and ethane,0,0.317,0,1.56,1.436,0,0,0,0,0.446,28.908,0,0,0,0,0,0,12.881,0,0,0,0.337,0,0.099,0,0,0,,,,,,,,,
+,,,,,,Fuel Oil - Low Sulphur (< 1%),0,0,0.158,0,0,0,0,0,0,7.52,2.72,0,0,0,0,0,0,0,0.125,0,0.121,0.079,0,0,0.37,0.04,0.703,,,,,,,,,
+,,,,,,Fuel Oil - Low Sulphur (< 1%),1.16,0,0.039,0.65,0,0,0,0,20.52,6.44,52,0,0,0,0,0.201,0,0.246,0.375,0.36,10.53,0.63,0.16,3.756,2.384,3.16,8.265,,,,,,,,,
+,,,,,,Fuel Oil - High Sulphur (>= 1%),0,0,0.637,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.557,0,0,0,0,0,,,,,,,,,
+,,,,,,Fuel Oil - High Sulphur (>= 1%),0,0.04,0.398,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,aux row,21,36,51,66,81,96,111,126,141,156,171,186,201,216,231,246,261,276,291,306,321,336,351,366,381,396,411,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK,UK,CH,IS,NO,,,,,,
+,,,,,,Total petroleum products,0.12,0,0.778,0,1.292,19.78,0,0,0,0.36,9.645,0,0,0,19.855,0,0,0,0,0,0,0.163,0.683,0.04,0,0,0.68,,,,,,,,,
+,,,,,,Refinery gas and ethane,0,0,0.09,0,0,4.03,0,0,0,0,0,0,0,0,0.05,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+,,,,,,Refinery gas and ethane,0,0,0.317,0,0,1.436,1.56,0,0,0,0.446,0,0,0,28.908,0,0,0,0,12.881,0,0,0.337,0,0,0.099,0,,,,,,,,,
+,,,,,,Fuel Oil - Low Sulphur (< 1%),0.125,0,0,0,0.158,0,0,0,0,0.37,7.52,0,0,0,2.72,0,0,0,0,0,0,0.121,0.079,0.04,0,0,0.703,,,,,,,,,
+,,,,,,Fuel Oil - Low Sulphur (< 1%),0.375,1.16,0,0,0.039,0,0.65,0,20.52,2.384,6.44,0,0.201,0,52,0,0,0,0,0.246,0.36,10.53,0.63,3.16,0.16,3.756,8.265,,,,,,,,,
+,,,,,,Fuel Oil - High Sulphur (>= 1%),0,0,0,0,0.637,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.557,0,0,0,0,,,,,,,,,
+,,,,,,Fuel Oil - High Sulphur (>= 1%),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"Supply, transformation, consumption - oil - annual data [nrg_102a]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Last update,2013-03-20T14:13:28,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Extracted on,2013-04-23T15:25:21.036000,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Source of data,Eurostat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Belgium,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Belgium,
+Transformation input in Main Activity Producer Conventional Power Stations,16043,0,0,0,0,:,:,:,:,16043,0,0,0,0,0,0,0,0,0,0,0,0,1363,0,1363,14680,14680,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,15883,0,0,0,0,:,:,:,:,15883,0,0,0,0,0,0,0,0,0,0,0,0,1363,0,1363,14520,14520,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,160,0,0,0,0,:,:,:,:,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,160,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,1160,0,0,0,0,:,:,:,:,1160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1160,1160,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,1.16,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,1160,0,0,0,0,:,:,:,:,1160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1160,1160,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Bulgaria,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Bulgaria,
+Transformation input in Main Activity Producer Conventional Power Stations,2870,0,0,0,0,:,:,:,:,2870,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1520,119,1392,1350,0,0,0,1350,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.778,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,1360,0,0,0,0,:,:,:,:,1360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1360,40,1312,0,0,0,0,0,0,0,0,0,,,AEO,0.09,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,1510,0,0,0,0,:,:,:,:,1510,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,80,80,1350,0,0,0,1350,0,0,0,0,,,ACHP,0.317,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,4371,0,0,0,0,:,:,:,:,4371,407,407,0,0,0,0,0,0,0,0,0,0,0,0,0,40,0,40,3923,0,0,0,0,0,3923,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,778,0,0,0,0,:,:,:,:,778,90,90,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,688,0,0,0,0,0,688,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,3592,0,0,0,0,:,:,:,:,3592,317,317,0,0,0,0,0,0,0,0,0,0,0,0,0,40,0,40,3236,0,0,0,0,0,3236,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0.04,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Czech Republic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Czech Republic,
+Transformation input in Main Activity Producer Conventional Power Stations,4163,0,0,0,0,:,:,:,:,4163,0,0,0,0,0,0,0,0,0,0,0,0,128,0,125,600,0,597,3435,0,0,0,0,0,3435,0,0,,,Transformation input in Autoproducer Electricity Plants,1.292,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,449,0,0,0,0,:,:,:,:,449,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,0,40,409,0,0,0,0,0,409,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,3714,0,0,0,0,:,:,:,:,3714,0,0,0,0,0,0,0,0,0,0,0,0,128,0,125,560,0,557,3026,0,0,0,0,0,3026,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,2305,0,0,0,0,:,:,:,:,2305,0,0,0,0,0,0,0,0,0,0,0,0,43,0,42,1240,197,1035,1022,0,0,0,0,0,1022,0,0,,,AEO,0.158,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,1292,0,0,0,0,:,:,:,:,1292,0,0,0,0,0,0,0,0,0,0,0,0,43,0,42,800,158,637,450,0,0,0,0,0,450,0,0,,,ACHP,0.039,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,1013,0,0,0,0,:,:,:,:,1013,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,440,39,398,573,0,0,0,0,0,573,0,0,,,AEO,0.637,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0.398,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Denmark,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Denmark,
+Transformation input in Main Activity Producer Conventional Power Stations,12223,0,0,0,0,:,:,:,:,12223,0,0,0,0,0,0,0,0,0,0,0,0,383,0,384,11840,5366,6667,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,168,0,0,0,0,:,:,:,:,168,0,0,0,0,0,0,0,0,0,0,0,0,128,0,128,40,41,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,12056,0,0,0,0,:,:,:,:,12056,0,0,0,0,0,0,0,0,0,0,0,0,256,0,256,11800,5325,6667,0,0,0,0,0,0,0,0,0,,,ACHP,1.56,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,2243,0,0,0,0,:,:,:,:,2243,1560,1560,0,0,0,0,0,0,0,0,0,0,43,0,43,640,650,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.65,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,2243,0,0,0,0,:,:,:,:,2243,1560,1560,0,0,0,0,0,0,0,0,0,0,43,0,43,640,650,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Germany (until 1990 former territory of the FRG),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Germany (until 1990 former territory of the FRG),
+Transformation input in Main Activity Producer Conventional Power Stations,38880,0,0,0,0,:,:,:,:,38880,0,0,0,0,0,0,0,0,0,0,0,0,9457,0,9499,14880,0,0,14542,0,0,0,14542,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,19.78,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,33696,0,0,0,0,:,:,:,:,33696,0,0,0,0,0,0,0,0,0,0,0,0,6433,0,6461,14040,0,0,13223,0,0,0,13223,0,0,0,0,,,AEO,4.03,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,5184,0,0,0,0,:,:,:,:,5184,0,0,0,0,0,0,0,0,0,0,0,0,3025,0,3038,840,0,0,1319,0,0,0,1319,0,0,0,0,,,ACHP,1.436,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,46335,0,0,0,0,:,:,:,:,46335,5466,5466,0,46,0,0,0,0,0,0,0,0,2939,0,2953,36960,0,0,924,0,0,0,0,0,924,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,19780,0,0,0,0,:,:,:,:,19780,4030,4030,0,0,0,0,0,0,0,0,0,0,1150,0,1155,14600,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,26555,0,0,0,0,:,:,:,:,26555,1436,1436,0,46,0,0,0,0,0,0,0,0,1789,0,1797,22360,0,0,924,0,0,0,0,0,924,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Estonia,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Estonia,
+Transformation input in Main Activity Producer Conventional Power Stations,400,0,0,0,0,:,:,:,:,400,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,400,400,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,320,0,0,0,0,:,:,:,:,320,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,320,320,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,80,0,0,0,0,:,:,:,:,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,80,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Ireland,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Ireland,
+Transformation input in Main Activity Producer Conventional Power Stations,32092,0,0,0,0,:,:,:,:,32092,0,0,0,0,0,0,0,0,0,0,0,0,2812,0,2812,29280,29280,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,32092,0,0,0,0,:,:,:,:,32092,0,0,0,0,0,0,0,0,0,0,0,0,2812,0,2812,29280,29280,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Greece,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Greece,
+Transformation input in Main Activity Producer Conventional Power Stations,82075,0,0,0,0,:,:,:,:,82075,0,0,0,0,0,0,0,0,0,0,0,0,18275,0,18275,63800,5120,58680,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,81862,0,0,0,0,:,:,:,:,81862,0,0,0,0,0,0,0,0,0,0,0,0,18062,0,18062,63800,5120,58680,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,213,0,0,0,0,:,:,:,:,213,0,0,0,0,0,0,0,0,0,0,0,0,213,0,213,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,240,0,0,0,0,:,:,:,:,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,240,0,240,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,240,0,0,0,0,:,:,:,:,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,240,0,240,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0.24,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Spain,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Spain,
+Transformation input in Main Activity Producer Conventional Power Stations,184080,0,0,0,0,:,:,:,:,184080,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,177040,105600,71440,7040,0,0,0,7040,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,184080,0,0,0,0,:,:,:,:,184080,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,177040,105600,71440,7040,0,0,0,7040,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,35680,0,0,0,0,:,:,:,:,35680,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,35680,20520,15160,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,20.52,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,35680,0,0,0,0,:,:,:,:,35680,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,35680,20520,15160,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,15.16,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,France,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,France,
+Transformation input in Main Activity Producer Conventional Power Stations,68005,0,0,0,0,:,:,:,:,68005,0,0,0,0,0,0,0,0,0,0,0,0,3621,0,3621,46640,46640,0,17744,0,0,0,6624,0,11120,0,0,,,Transformation input in Autoproducer Electricity Plants,9.645,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,56360,0,0,0,0,:,:,:,:,56360,0,0,0,0,0,0,0,0,0,0,0,0,3536,0,3536,46200,46200,0,6624,0,0,0,6624,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,11645,0,0,0,0,:,:,:,:,11645,0,0,0,0,0,0,0,0,0,0,0,0,85,0,85,440,440,0,11120,0,0,0,0,0,11120,0,0,,,ACHP,0.446,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,23458,0,0,0,0,:,:,:,:,23458,446,0,446,0,0,0,0,0,0,0,0,0,2173,0,2173,13960,13960,0,6880,0,0,0,0,0,6880,0,0,,,AEO,7.52,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,9645,0,0,0,0,:,:,:,:,9645,0,0,0,0,0,0,0,0,0,0,0,0,2045,0,2045,7520,7520,0,80,0,0,0,0,0,80,0,0,,,ACHP,6.44,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,13813,0,0,0,0,:,:,:,:,13813,446,0,446,0,0,0,0,0,0,0,0,0,128,0,128,6440,6440,0,6800,0,0,0,0,0,6800,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Italy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Italy,
+Transformation input in Main Activity Producer Conventional Power Stations,372800,0,0,0,0,:,:,:,:,372800,5000,5000,0,506,0,0,0,0,0,0,0,264,8392,0,8392,258320,214840,43480,100318,0,0,78,0,0,100240,0,0,,,Transformation input in Autoproducer Electricity Plants,19.855,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,256635,0,0,0,0,:,:,:,:,256635,0,0,0,46,0,0,0,0,0,0,0,0,5751,0,5751,246240,202760,43480,4598,0,0,78,0,0,4520,0,0,,,AEO,0.05,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,116165,0,0,0,0,:,:,:,:,116165,5000,5000,0,460,0,0,0,0,0,0,0,264,2641,0,2641,12080,12080,0,95720,0,0,0,0,0,95720,0,0,,,ACHP,28.908,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,132930,0,0,0,0,:,:,:,:,132930,28958,28958,0,506,0,0,0,0,0,0,0,0,298,0,298,66920,54720,12200,36248,0,0,0,8448,0,27800,0,0,,,AEO,2.72,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,19855,0,0,0,0,:,:,:,:,19855,50,50,0,0,0,0,0,0,0,0,0,0,85,0,85,2720,2720,0,17000,0,0,0,0,0,17000,0,0,,,ACHP,52,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,113075,0,0,0,0,:,:,:,:,113075,28908,28908,0,506,0,0,0,0,0,0,0,0,213,0,213,64200,52000,12200,19248,0,0,0,8448,0,10800,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,12.2,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Cyprus,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Cyprus,
+Transformation input in Main Activity Producer Conventional Power Stations,44842,0,0,0,0,:,:,:,:,44842,0,0,0,0,0,0,0,0,0,0,0,0,682,0,682,44160,0,44160,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,44842,0,0,0,0,:,:,:,:,44842,0,0,0,0,0,0,0,0,0,0,0,0,682,0,682,44160,0,44160,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,240,0,0,0,0,:,:,:,:,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,240,0,240,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,240,0,0,0,0,:,:,:,:,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,240,0,240,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0.24,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Latvia,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Latvia,
+Transformation input in Main Activity Producer Conventional Power Stations,560,0,0,0,0,:,:,:,:,560,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,560,0,568,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,560,0,0,0,0,:,:,:,:,560,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,560,0,568,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Lithuania,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Lithuania,
+Transformation input in Main Activity Producer Conventional Power Stations,7437,0,0,0,0,:,:,:,:,7437,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3840,0,3838,3597,0,0,3597,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,7437,0,0,0,0,:,:,:,:,7437,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3840,0,3838,3597,0,0,3597,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Luxembourg,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Luxembourg,
+Transformation input in Main Activity Producer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Hungary,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Hungary,
+Transformation input in Main Activity Producer Conventional Power Stations,4623,0,0,0,0,:,:,:,:,4623,0,0,0,0,0,0,0,0,0,0,0,0,213,0,210,3480,2814,683,930,0,0,0,0,0,930,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,3740,0,0,0,0,:,:,:,:,3740,0,0,0,0,0,0,0,0,0,0,0,0,170,0,168,2640,1970,683,930,0,0,0,0,0,930,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,883,0,0,0,0,:,:,:,:,883,0,0,0,0,0,0,0,0,0,0,0,0,43,0,42,840,844,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,200,0,0,0,0,:,:,:,:,200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,200,201,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.201,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,200,0,0,0,0,:,:,:,:,200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,200,201,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Malta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Malta,
+Transformation input in Main Activity Producer Conventional Power Stations,30497,0,0,0,0,:,:,:,:,30497,0,0,0,0,0,0,0,0,0,0,0,0,6177,2599,3578,24320,24320,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,30497,0,0,0,0,:,:,:,:,30497,0,0,0,0,0,0,0,0,0,0,0,0,6177,2599,3578,24320,24320,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Netherlands,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Netherlands,
+Transformation input in Main Activity Producer Conventional Power Stations,4856,0,0,0,0,:,:,:,:,4856,4022,4022,0,0,0,0,0,0,0,0,0,0,554,0,555,160,164,0,120,0,0,0,0,0,120,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,4856,0,0,0,0,:,:,:,:,4856,4022,4022,0,0,0,0,0,0,0,0,0,0,554,0,555,160,164,0,120,0,0,0,0,0,120,0,0,,,ACHP,12.881,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,18291,0,0,0,0,:,:,:,:,18291,12881,12881,0,0,0,0,0,0,0,0,0,0,170,0,171,240,246,0,5000,0,0,0,0,0,5000,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.246,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,18291,0,0,0,0,:,:,:,:,18291,12881,12881,0,0,0,0,0,0,0,0,0,0,170,0,171,240,246,0,5000,0,0,0,0,0,5000,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Austria,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Austria,
+Transformation input in Main Activity Producer Conventional Power Stations,10490,0,0,0,0,:,:,:,:,10490,0,0,0,0,0,0,0,0,0,0,0,0,170,0,171,10320,0,10746,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.12,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,3403,0,0,0,0,:,:,:,:,3403,0,0,0,0,0,0,0,0,0,0,0,0,43,0,43,3360,0,3499,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,7088,0,0,0,0,:,:,:,:,7088,0,0,0,0,0,0,0,0,0,0,0,0,128,0,128,6960,0,7247,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,480,0,0,0,0,:,:,:,:,480,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,480,499,0,0,0,0,0,0,0,0,0,0,,,AEO,0.125,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,120,0,0,0,0,:,:,:,:,120,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,120,125,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.375,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,360,0,0,0,0,:,:,:,:,360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,360,375,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Poland,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Poland,
+Transformation input in Main Activity Producer Conventional Power Stations,6048,0,0,0,0,:,:,:,:,6048,0,0,0,0,0,0,0,0,0,0,0,0,128,0,128,5920,880,5040,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,6048,0,0,0,0,:,:,:,:,6048,0,0,0,0,0,0,0,0,0,0,0,0,128,0,128,5920,880,5040,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,1080,0,0,0,0,:,:,:,:,1080,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1080,360,720,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.36,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,1080,0,0,0,0,:,:,:,:,1080,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1080,360,720,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0.72,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Portugal,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Portugal,
+Transformation input in Main Activity Producer Conventional Power Stations,64380,0,0,0,0,:,:,:,:,64380,0,0,0,0,0,0,0,0,0,0,0,0,980,980,0,63400,63701,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.163,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,56620,0,0,0,0,:,:,:,:,56620,0,0,0,0,0,0,0,0,0,0,0,0,980,980,0,55640,55904,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,7760,0,0,0,0,:,:,:,:,7760,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7760,7797,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,10685,0,0,0,0,:,:,:,:,10685,0,0,0,0,0,0,0,0,0,0,0,0,85,85,0,10600,10650,0,0,0,0,0,0,0,0,0,0,,,AEO,0.121,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,163,0,0,0,0,:,:,:,:,163,0,0,0,0,0,0,0,0,0,0,0,0,43,43,0,120,121,0,0,0,0,0,0,0,0,0,0,,,ACHP,10.53,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,10523,0,0,0,0,:,:,:,:,10523,0,0,0,0,0,0,0,0,0,0,0,0,43,43,0,10480,10530,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Romania,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Romania,
+Transformation input in Main Activity Producer Conventional Power Stations,29923,0,0,0,0,:,:,:,:,29923,241,241,0,0,0,0,0,0,0,0,0,0,43,43,0,29640,3974,25469,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.683,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,3040,0,0,0,0,:,:,:,:,3040,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3040,157,2865,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,26883,0,0,0,0,:,:,:,:,26883,241,241,0,0,0,0,0,0,0,0,0,0,43,43,0,26600,3817,22604,0,0,0,0,0,0,0,0,0,,,ACHP,0.337,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,2500,0,0,0,0,:,:,:,:,2500,337,337,0,0,0,0,0,0,0,0,0,0,43,43,0,2120,708,1393,0,0,0,0,0,0,0,0,0,,,AEO,0.079,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,683,0,0,0,0,:,:,:,:,683,0,0,0,0,0,0,0,0,0,0,0,0,43,43,0,640,79,557,0,0,0,0,0,0,0,0,0,,,ACHP,0.63,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,1817,0,0,0,0,:,:,:,:,1817,337,337,0,0,0,0,0,0,0,0,0,0,0,0,0,1480,630,836,0,0,0,0,0,0,0,0,0,,,AEO,0.557,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0.836,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Slovenia,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Slovenia,
+Transformation input in Main Activity Producer Conventional Power Stations,208,0,0,0,0,:,:,:,:,208,0,0,0,0,0,0,0,0,0,0,0,0,128,0,128,80,80,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,168,0,0,0,0,:,:,:,:,168,0,0,0,0,0,0,0,0,0,0,0,0,128,0,128,40,40,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,40,0,0,0,0,:,:,:,:,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,40,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,160,0,0,0,0,:,:,:,:,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,160,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.16,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,160,0,0,0,0,:,:,:,:,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,160,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Slovakia,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Slovakia,
+Transformation input in Main Activity Producer Conventional Power Stations,320,0,0,0,0,:,:,:,:,320,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,320,323,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,120,0,0,0,0,:,:,:,:,120,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,120,121,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,200,0,0,0,0,:,:,:,:,200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,200,202,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.099,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,3819,0,0,0,0,:,:,:,:,3819,99,99,0,0,0,0,0,0,0,0,0,0,0,0,0,3720,3756,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,3.756,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,3819,0,0,0,0,:,:,:,:,3819,99,99,0,0,0,0,0,0,0,0,0,0,0,0,0,3720,3756,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Finland,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Finland,
+Transformation input in Main Activity Producer Conventional Power Stations,1358,0,0,0,0,:,:,:,:,1358,110,110,0,0,0,0,0,0,0,0,0,0,128,0,128,1120,1151,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.36,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,523,0,0,0,0,:,:,:,:,523,0,0,0,0,0,0,0,0,0,0,0,0,43,0,43,480,493,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,835,0,0,0,0,:,:,:,:,835,110,110,0,0,0,0,0,0,0,0,0,0,85,0,85,640,658,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,2723,0,0,0,0,:,:,:,:,2723,0,0,0,0,0,0,0,0,0,0,0,0,43,0,43,2680,2754,0,0,0,0,0,0,0,0,0,0,,,AEO,0.37,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,360,0,0,0,0,:,:,:,:,360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,360,370,0,0,0,0,0,0,0,0,0,0,,,ACHP,2.384,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,2363,0,0,0,0,:,:,:,:,2363,0,0,0,0,0,0,0,0,0,0,0,0,43,0,43,2320,2384,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Sweden,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Sweden,
+Transformation input in Main Activity Producer Conventional Power Stations,10059,0,0,0,0,:,:,:,:,10059,0,0,0,230,0,0,0,0,0,0,0,0,1789,0,1789,8040,8040,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.04,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,1543,0,0,0,0,:,:,:,:,1543,0,0,0,0,0,0,0,0,0,0,0,0,383,0,383,1160,1160,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,8516,0,0,0,0,:,:,:,:,8516,0,0,0,230,0,0,0,0,0,0,0,0,1406,0,1406,6880,6880,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,3200,0,0,0,0,:,:,:,:,3200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3200,3200,0,0,0,0,0,0,0,0,0,0,,,AEO,0.04,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,40,0,0,0,0,:,:,:,:,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,40,0,0,0,0,0,0,0,0,0,0,,,ACHP,3.16,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,3160,0,0,0,0,:,:,:,:,3160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3160,3160,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,United Kingdom,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,United Kingdom,
+Transformation input in Main Activity Producer Conventional Power Stations,31876,0,0,0,0,:,:,:,:,31876,0,0,0,0,0,0,0,0,0,0,0,0,2556,0,2556,29320,30291,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.68,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,31876,0,0,0,0,:,:,:,:,31876,0,0,0,0,0,0,0,0,0,0,0,0,2556,0,2556,29320,30291,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,10001,0,0,0,0,:,:,:,:,10001,0,0,0,0,0,0,0,0,0,0,0,0,1321,0,1321,8680,8968,0,0,0,0,0,0,0,0,0,0,,,AEO,0.703,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,680,0,0,0,0,:,:,:,:,680,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,680,703,0,0,0,0,0,0,0,0,0,0,,,ACHP,8.265,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,9321,0,0,0,0,:,:,:,:,9321,0,0,0,0,0,0,0,0,0,0,0,0,1321,0,1321,8000,8265,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Iceland,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Iceland,
+Transformation input in Main Activity Producer Conventional Power Stations,43,:,:,:,:,:,:,:,:,43,:,:,:,:,:,:,:,:,:,:,:,:,43,43,:,0,:,:,:,:,:,:,:,:,:,:,:,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,43,:,:,:,:,:,:,:,:,43,:,:,:,:,:,:,:,:,:,:,:,:,43,43,:,0,:,:,:,:,:,:,:,:,:,:,:,,,AEO,#VALUE!,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,:,:,:,:,:,:,:,:,0,:,:,:,:,:,:,:,:,:,:,:,:,0,:,:,0,:,:,:,:,:,:,:,:,:,:,:,,,ACHP,#VALUE!,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,0,:,:,:,:,:,:,:,:,0,:,:,:,:,:,:,:,:,:,:,:,:,0,:,:,0,:,:,:,:,:,:,:,:,:,:,:,,,AEO,#VALUE!,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,:,:,:,:,:,:,:,:,0,:,:,:,:,:,:,:,:,:,:,:,:,0,:,:,0,:,:,:,:,:,:,:,:,:,:,:,,,ACHP,#VALUE!,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,:,:,:,:,:,:,:,:,0,:,:,:,:,:,:,:,:,:,:,:,:,0,:,:,0,:,:,:,:,:,:,:,:,:,:,:,,,AEO,#VALUE!,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,#VALUE!,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Norway,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Norway,
+Transformation input in Main Activity Producer Conventional Power Stations,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.085,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,85,0,0,0,0,:,:,:,:,85,0,0,0,0,0,0,0,0,0,0,0,0,85,0,86,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,85,0,0,0,0,:,:,:,:,85,0,0,0,0,0,0,0,0,0,0,0,0,85,0,86,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Switzerland,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Switzerland,
+Transformation input in Main Activity Producer Conventional Power Stations,85,0,0,0,0,:,:,:,:,85,0,0,0,0,0,0,0,0,0,0,0,0,85,0,85,0,0,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0.426,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,85,0,0,0,0,:,:,:,:,85,0,0,0,0,0,0,0,0,0,0,0,0,85,0,85,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,1263,0,0,0,0,:,:,:,:,1263,0,0,0,46,0,0,0,0,0,0,0,0,937,0,937,280,288,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,426,0,0,0,0,:,:,:,:,426,0,0,0,0,0,0,0,0,0,0,0,0,426,0,426,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.288,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,837,0,0,0,0,:,:,:,:,837,0,0,0,46,0,0,0,0,0,0,0,0,511,0,511,280,288,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Croatia,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Croatia,
+Transformation input in Main Activity Producer Conventional Power Stations,18053,0,0,0,0,:,:,:,:,18053,0,0,0,0,0,0,0,0,0,0,0,0,213,0,213,17840,2880,14960,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,11488,0,0,0,0,:,:,:,:,11488,0,0,0,0,0,0,0,0,0,0,0,0,128,0,128,11360,1680,9680,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,6565,0,0,0,0,:,:,:,:,6565,0,0,0,0,0,0,0,0,0,0,0,0,85,0,85,6480,1200,5280,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,726,0,0,0,0,:,:,:,:,726,0,0,0,46,0,0,0,0,0,0,0,0,0,0,0,680,0,680,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,726,0,0,0,0,:,:,:,:,726,0,0,0,46,0,0,0,0,0,0,0,0,0,0,0,680,0,680,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0.68,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,"Former Yugoslav Republic of Macedonia, the",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,"Former Yugoslav Republic of Macedonia, the",
+Transformation input in Main Activity Producer Conventional Power Stations,160,0,0,0,0,:,:,:,:,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,164,0,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,0,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,160,0,0,0,0,:,:,:,:,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,164,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.121,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,441,0,0,0,0,:,:,:,:,441,121,121,0,0,0,0,0,0,0,0,0,0,0,0,0,320,327,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,0,0,0,0,0,:,:,:,:,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,ACHP,0.327,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,441,0,0,0,0,:,:,:,:,441,121,121,0,0,0,0,0,0,0,0,0,0,0,0,0,320,327,0,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,0,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UNIT,Terajoule,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TIME,2005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+GEO,Turkey,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+INDIC_NRG/PRODUCT,Total petroleum products,"Crude oil, feedstocks and other hydrocarbons",Crude Oil,Natural Gas Liquids,Crude oil and NGL,Feedstocks and other hydrocarbons,Refinery Feedstocks,Additives/Oxygenates,Other Hydrocarbons,All petroleum products,Refinery gas and ethane,Refinery Gas (not. Liquid),Ethane,LPG,Motor spirit,Motor Gasoline,Aviation Gasoline,Kerosenes - Jet Fuels,Other Kerosene,Gasoline Type  Jet Fuel,Kerosene Type Jet Fuel,Naphta,Gas/Diesel oil,Transport Diesel,Heating and other Gasoil,Residual Fuel Oil,Fuel Oil - Low Sulphur (< 1%),Fuel Oil - High Sulphur (>= 1%),Other petroleum products,White Spirit and SBP,Lubricants,Bitumen,Petroleum Coke,Paraffin Waxes,Other Oil Products,Biogasoline,Biodiesels,,,,Turkey,
+Transformation input in Main Activity Producer Conventional Power Stations,24128,0,0,0,0,:,:,:,:,24128,0,0,0,0,0,0,0,0,0,0,0,88,0,0,0,24040,0,24040,0,0,0,0,0,0,0,0,0,,,Transformation input in Autoproducer Electricity Plants,17.747,Total petroleum products
+Transformation input in Main Activity Producer Electricity Plants,23644,0,0,0,0,:,:,:,:,23644,0,0,0,0,0,0,0,0,0,0,0,44,0,0,0,23600,0,23600,0,0,0,0,0,0,0,0,0,,,AEO,0,Refinery gas and ethane
+Transformation input in Main Activity Producer CHP Plants,484,0,0,0,0,:,:,:,:,484,0,0,0,0,0,0,0,0,0,0,0,44,0,0,0,440,0,440,0,0,0,0,0,0,0,0,0,,,ACHP,0,Refinery gas and ethane
+Transformation input in Autoproducer Conventional Power Stations,26427,0,0,0,0,:,:,:,:,26427,0,0,0,184,0,0,0,0,0,0,0,3080,43,43,0,23120,0,23120,0,0,0,0,0,0,0,0,0,,,AEO,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer Electricity Plants,17747,0,0,0,0,:,:,:,:,17747,0,0,0,0,0,0,0,0,0,0,0,1584,43,43,0,16120,0,16120,0,0,0,0,0,0,0,0,0,,,ACHP,0,Fuel Oil - Low Sulphur (< 1%)
+Transformation input in Autoproducer CHP Plants,8680,0,0,0,0,:,:,:,:,8680,0,0,0,184,0,0,0,0,0,0,0,1496,0,0,0,7000,0,7000,0,0,0,0,0,0,0,0,0,,,AEO,16.12,Fuel Oil - High Sulphur (>= 1%)
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACHP,7,Fuel Oil - High Sulphur (>= 1%)
+Special value:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+:,not available,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

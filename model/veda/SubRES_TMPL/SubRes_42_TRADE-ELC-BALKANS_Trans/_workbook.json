@@ -1,0 +1,25 @@
+{
+ "file": "SubRes_42_TRADE-ELC-BALKANS_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "Export EU28 to Balkan",
+   "csv": "Export_EU28_to_Balkan.csv"
+  },
+  {
+   "title": "Export Balkan to EU28",
+   "csv": "Export_Balkan_to_EU28.csv"
+  },
+  {
+   "title": "Entsoe data",
+   "csv": "Entsoe_data.csv"
+  },
+  {
+   "title": "exchange_NO_CH",
+   "csv": "exchange_NO_CH.csv"
+  },
+  {
+   "title": "AVA",
+   "csv": "AVA.csv"
+  }
+ ]
+}

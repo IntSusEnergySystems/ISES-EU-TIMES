@@ -1,0 +1,33 @@
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Pset_Set,Attrib_Cond,AllRegions,,,,,,,,,,,
+,,,CAP2ACT,,"CHP,ELE",-CAP2ACT,31.536,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,~TFM_MIG,,,,,,,,,,,,,,,,,
+,Attribute,Year2,Pset_SET,PSET_CO,AllRegions,,,,,,,,,,,,,
+,Stock,2030,CHP,INDELC,*1,,,,,,,,,,,,,
+,Stock,2050,CHP,INDELC,0,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,Pset_CO,Pset_CI,Pset_PN,Cset_CN,AllRegions,CY,,,,,,,
+,,UP,NCAP_BND,0,,,GASNAT,"RSD*,COM*",,,2,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,~UC_Sets: R_S: AllRegions,,,,,,,,,,,,,,,,,
+,~UC_Sets: T_E,,,,,,,,,,,,,,,,,
+,,,~UC_T: 2015~UP,,,,,,,,,,,,,,,
+,UC_N,Pset_PN,LimType,UC_ACT,UC_RHST,UC_RHST~0,UC_Desc,,,,,,,Table Name: ExRES_Commodity_GASNAT*,,,,
+,UCS_GasImpShares_AFR,IMPGAS_N_AFR_PIP,,0.56,0,5,,,,,,,,Active Unit: ,,,,
+,,IMPGAS*,,-0.43999999999999995,,,,,,,,,,Scenario,Attribute,Process\Period,2010,
+,UCS_GasImpShares_RUS1,IMPGAS_RU-BY_PIP,,0.7,0,5,,,,,,,,Ref_2050-3_0203,VAR_FOut,IMPGASNATBkStp,214.931796696544,0.04154401962611553
+,,IMPGAS*,,-0.30000000000000004,,,,,,,,,,Ref_2050-3_0203,VAR_FOut,IMPGAS_N_AFR_PIP,2256.55253571429,0.43616749253454046
+,UCS_GasImpShares_RUS2,IMPGAS_RU-UA_PIP,,0.7,0,5,,,,,,,,Ref_2050-3_0203,VAR_FOut,IMPGAS_RU-BY_PIP,1482.41247606805,0.2865344911563745
+,,IMPGAS*,,-0.30000000000000004,,,,,,,,,,Ref_2050-3_0203,VAR_FOut,IMPGAS_RU-UA_PIP,1024.31503625689,0.19798915108713516
+,UCS_GasImpShares_RUS3,IMPGAS_RU_PIP,,0.8,0,5,,,,,,,,Ref_2050-3_0203,VAR_FOut,IMPGAS_RU_PIP,195.379893157421,0.037764845595834394
+,,IMPGAS*,,-0.19999999999999996,,,,,,,,,,,,,,

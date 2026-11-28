@@ -1,0 +1,72 @@
+,,,,,,,,,,,,,,,,,,,
+IgnoreForRegAgg,ProcOrd,Attribute,WAttribute,Vintage,PSET_Set,PSET_PN,PSET_PD,PSET_CI,PSET_CO,CSET_Set,CSET_CN,CSET_CD,Unit,TS,UC_N,Name,Desc,Ldesc,show_me
+,1,VAR_CAP,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,,,GW,,,ECap_<Pset>,<Pset>.Cap,<Pset> - Installed Capacity,p
+,2,VAR_NCAP,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,,,GW,,,NewCap_Elec_<Pset>,<Pset>.NCap,<Pset> - New Capacity ,
+,3,VAR_FOUT,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,NRG,ELC*,,PJe,,,EProd_<Pset>,<Pset>.ElecProd,<Pset> - Electricity Production,ptc
+,4,VAR_FOUT,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,ELCCurt,,PJe,,,EProd_curt_<Pset>,<Pset>.ElecProd_curt,<Pset> - Electricity Production curtailed,
+,5,VAR_FOUT,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,ELCCO2N,,kt,,,Emi_ElcCO2_<Pset>,<Pset>.CO2EmiElec,<Pset> - CO2 Emissions from electricity production,p
+,6,VAR_FOUT,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,ELCSCO2N,,kt,,,Emi_CO2Cap_<Pset>,<Pset>.CO2Cap,<Pset> - CO2 Emissions captured from electricity production,p
+,7,VAR_FIN,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,NRG,,,PJ,,,EFuel_<Pset>,<Pset>.Fuel,<Pset> - Fuel Consumption,pc
+,8,VAR_CAP,,¤,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,,,GW,,,RetCap_<Pset>,<Pset>.RetCap,<Pset> - Retired Capacity,
+Y,9,EQ_COMBALM,VAR_FOUT,,,,,,,,DEMELin,,Eur10/PJ,,,Price_Ann-Elec,Elec.Price-Annual,Electricity - Price - averaged over timeslices,
+,10,VAR_FOUT,,,TRADEENDO,,,,,,,,PJ,,,Imports (endo),Imports (endo),Imports (endo),pc
+,11,VAR_FIN,,,TRADEENDO,,,,,,,,PJNeg,,,Exports (endo),Exports (endo),Exports (endo),pc
+,12,EQ_COMBALM,VAR_FOUT,,,,,,,NRG,,,Eur10/GJ,,,Price_NRG,FuelPrices,all fuel prices,ct
+,13,Cost_ACT,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,,,mEur10,,,Cost-Act_<Pset>,<Pset>.CostAct,<Pset> - Varom,
+,14,Cost_Flo,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,,,mEur10,,,Cost-Deliv_<Pset>,<Pset>.CostDeliv,<Pset> - deivery costs,
+,15,Cost_FOM,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,,,mEur10,,,Cost-FOM_<Pset>,<Pset>.CostFOM,<Pset> - fixom,
+,16,Cost_INV,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,,,,mEur10,,,Cost-INV_<Pset>,<Pset>.CostINV,<Pset> - inv cost,
+,17,Val_Flo,,,"E_COA,E_COA-CCS,E_GAS,E_GAS-CCS,E_GAS-Syn,E_OIL,E_OIL-CCS,E_NUC,E_BGS,E_BIO,E_BIO-CCS,E_GEO,E_H2FC,E_HYD,E_OCE,E_SOL,E_WIN-OF,E_WIN-ON",,,,,NRG,-ELC*,,mEur10,,,Cost-Fuel_<Pset>,<Pset>.CostFuel,<Pset> - cost of fuel consumed,
+,18,Reg_wOBJ,,,,,,,,,,,mEur10,,FIX,OBJ_FIX,FIX_OBJ,,
+,19,Reg_wOBJ,,,,,,,,,,,mEur10,,INV,OBJ_INV,INV_OBJ,,
+,20,Reg_wOBJ,,,,,,,,,,,mEur10,,VAR,OBJ_VAR,VAR_OBJ,,
+,21,Reg_wOBJ,,,,,,,,,,,mEur10,,VARX,OBJ_VARX,VARX_OBJ,,
+,22,Reg_wOBJ,,,,,,,,,,,mEur10,,ELS,OBJ_ELS,ELS_OBJ,,
+,23,Reg_Acost,,,,,,,,,,,mEur10,,FIX,ACost_FIX,FIX_ACost,Annual system costs,
+,24,Reg_Acost,,,,,,,,,,,mEur10,,INV,ACost_INV,INV_ACost,Annual system costs,
+,25,Reg_Acost,,,,,,,,,,,mEur10,,VAR,ACost_VAR,VAR_ACost,Annual system costs,
+,26,Reg_Acost,,,,,,,,,,,mEur10,,VARX,ACost_VARX,VARX_ACost,Annual system costs,
+,27,Reg_Acost,,,,,,,,,,,mEur10,,IRE,ACost_IRE,IRE_ACost,Annual system costs,
+,28,Reg_Acost,,,,,,,,,,,mEur10,,ELS,ACost_ELS,ELS_ACost,Annual system costs,
+,29,VAR_FOUT,,,,IMP*Z,,,,,,,PJ,,,DummyImp,DummyImp,dummy imports,c
+,30,VAR_FOUT,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",DEM,,,mp-t_km,,,TraRoad_service,TraRoad_kms,TraRoad_kms,pc
+,31,VAR_FIN,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",NRG,,,PJ,,,TraRoad_fuel,TraRoad_PJ,TraRoad_PJ,pc
+,32,VAR_FOUT,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",ENV,*CO2*,,kt,,,TraRoad_emission,TraRoad_Emi,TraRoad_Emi,pc
+,33,VAR_CAP,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",,,,000Veh,,,TraRoad_Cap,TraRoad_Cap,TraRoad_Cap,p
+,34,Cost_ACT,,,"DMD,PRE",-Adj*spheat,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF,NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",,,,mEur10,,,Cost-Act_Buildings,Cost-Act_Buildings,Cost-Act_Buildings,
+,35,Cost_Flo,,,"DMD,PRE",-Adj*spheat,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF,NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",,,,mEur10,,,Cost-Deliv_Buildings,Cost-Deliv_Buildings,Cost-Deliv_Buildings,
+,36,Cost_FOM,,,"DMD,PRE",-Adj*spheat,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF,NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",,,,mEur10,,,Cost-FOM_Buildings,Cost-FOM_Buildings,Cost-FOM_Buildings,
+,37,Cost_INV,,,"DMD,PRE",-Adj*spheat,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF,NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",,,,mEur10,,,Cost-INV_Buildings,Cost-INV_Buildings,Cost-INV_Buildings,
+,38,Val_Flo,,,"DMD,PRE",-Adj*spheat,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF,NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",,"RSD*,COM*",,mEur10,,,Cost-Fuel_Buildings,Cost-Fuel_Buildings,Cost-Fuel_Buildings,
+,29,Cost_ACT,,,"PRE,ELE,CHP","I*,CHP*,EAUTO*,-IND*",,,,,,,mEur10,,,Cost-Act_Industry,Cost-Act_Industry,Cost-Act_Industry,
+,30,Cost_Flo,,,"PRE,ELE,CHP","I*,CHP*,EAUTO*,-IND*",,,,,,,mEur10,,,Cost-Deliv_Industry,Cost-Deliv_Industry,Cost-Deliv_Industry,
+,31,Cost_FOM,,,"PRE,ELE,CHP","I*,CHP*,EAUTO*,-IND*",,,,,,,mEur10,,,Cost-FOM_Industry,Cost-FOM_Industry,Cost-FOM_Industry,
+,32,Cost_INV,,,"PRE,ELE,CHP","I*,CHP*,EAUTO*,-IND*",,,,,,,mEur10,,,Cost-INV_Industry,Cost-INV_Industry,Cost-INV_Industry,
+,33,Val_Flo,,,"PRE,ELE,CHP","I*,CHP*,EAUTO*,-IND*",,,,,IND*,,mEur10,,,Cost-Fuel_Industry,Cost-Fuel_Industry,Cost-Fuel_Industry,
+,34,Cost_ACT,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",,,,mEur10,,,Cost-Act_TraRoad,TraRoad.CostAct,TraRoad - Varom,
+,35,Cost_Flo,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",,,,mEur10,,,Cost-Deliv_TraRoad,TraRoad.CostDeliv,TraRoad - deivery costs,
+,36,Cost_FOM,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",,,,mEur10,,,Cost-FOM_TraRoad,TraRoad.CostFOM,TraRoad - fixom,
+,37,Cost_INV,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",,,,mEur10,,,Cost-INV_TraRoad,TraRoad.CostINV,TraRoad - inv cost,
+,38,Val_Flo,,,DMD,,,,"Tbus,Tcar,Thdt,Tlcv,Tmot,Tmop",NRG,TRA*,,mEur10,,,Cost-Fuel_TraRoad,TraRoad.CostFuel,TraRoad - cost of fuel consumed,
+,39,VAR_FOUT,,,,-Adj*spheat,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF",,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF",,PJ,,,RBldg_service,RBldg_service,RBldg_service,p
+,40,VAR_FOUT,,,,,,,"NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",,"NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",,PJ,,,NRBldg_service,NRBldg_service,NRBldg_service,p
+,41,VAR_FIN,,,,-Adj*spheat,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF",NRG,RSD*,,PJ,,,RBldg_fuel,RBldg_fuel,RBldg_fuel,pc
+,42,VAR_FIN,,,,,,,"NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",NRG,COM*,,PJ,,,NRBldg_fuel,NRBldg_fuel,NRBldg_fuel,pc
+,43,VAR_FOUT,,,,,,,"R[_]ES*,RCDR,RCWA,RDWA,RLIG,ROEL,RREF",ENV,*CO2*,,kt,,,RBldg_emission,RBldg_emission,RBldg_emission,pc
+,44,VAR_FOUT,,,,,,,"NR[_]ES*,NR_ICTM,NR_Refrig,NR_StLight,NR_BuildLight,NR_BuildTech,NR_Vent",ENV,*CO2*,,kt,,,NRBldg_emission,NRBldg_emission,NRBldg_emission,pc
+,45,VAR_FIN,,,"IND_ICH,IND_IIS,IND_INF,IND_INM,IND_IOI,IND_NE,IND_PnP,AUT_IND",,,,,"NRG,-Ind_EnSer",,,PJ,,,Industry_fuel,Industry_fuel,Industry_fuel,pc
+,46,VAR_FOUT,,,"IND_ICH,IND_IIS,IND_INF,IND_INM,IND_IOI,IND_NE,IND_PnP",,,,,DEM,,,DemU,,,Industry_service,Industry_service,Industry_service,pc
+,47,VAR_FOUT,,,"IND_ICH,IND_IIS,IND_INF,IND_INM,IND_IOI,IND_NE,IND_PnP,AUT_IND",,,,,ENV,"*CO2*,-*ETS*,-*SCO2*",,kt,,,Industry_emission,Industry_emission,Industry_emission,pc
+,48,VAR_FOUT,,,"IND_ICH,IND_IIS,IND_INF,IND_INM,IND_IOI,IND_NE,IND_PnP,AUT_IND",,,,,ENV,"*SCO2*,-ETS*,-NETS*",,kt,,,Industry_CCS,Industry_CCS,Industry_CCS,pc
+,49,VAR_CAP,,,"S_H2P_BIO,S_H2P_BIO-CCS,S_H2P_COA,S_H2P_COA-CCS,S_H2P_ELC,S_H2P_GAS,S_H2P_GAS-CCS,S_H2P_OIL,S_H2P_NUC",,,,,,,,PJ2gw,,,H2Cap_<Pset>,<Pset>.Cap,<Pset> - Installed Capacity,p
+,50,VAR_NCAP,,,"S_H2P_BIO,S_H2P_BIO-CCS,S_H2P_COA,S_H2P_COA-CCS,S_H2P_ELC,S_H2P_GAS,S_H2P_GAS-CCS,S_H2P_OIL,S_H2P_NUC",,,,,,,,GW,,,NewCap_H2_<Pset>,<Pset>.NCap,<Pset> - New Capacity ,
+,51,VAR_FOUT,,,"S_H2P_BIO,S_H2P_BIO-CCS,S_H2P_COA,S_H2P_COA-CCS,S_H2P_ELC,S_H2P_GAS,S_H2P_GAS-CCS,S_H2P_OIL,S_H2P_NUC",,,,,NRG,SYNH2*,,PJ,,,H2Prod_<Pset>,<Pset>.H2Prod,<Pset> - Hydrogen Production,pc
+,52,VAR_FOUT,,,"S_H2P_BIO,S_H2P_BIO-CCS,S_H2P_COA,S_H2P_COA-CCS,S_H2P_ELC,S_H2P_GAS,S_H2P_GAS-CCS,S_H2P_OIL,S_H2P_NUC",,,,,,SUPCO2N,,kt,,,Emi_H2CO2_<Pset>,<Pset>.CO2EmiH2,<Pset> - CO2 Emissions from Hydrogen production,p
+,53,VAR_FOUT,,,"S_H2P_BIO,S_H2P_BIO-CCS,S_H2P_COA,S_H2P_COA-CCS,S_H2P_ELC,S_H2P_GAS,S_H2P_GAS-CCS,S_H2P_OIL,S_H2P_NUC",,,,,,SUPSCO2N,,kt,,,Emi_CO2CapH2_<Pset>,<Pset>.CO2CapH2,<Pset> - CO2 Emissions captured from Hydrogen production,p
+,54,VAR_FIN,,,"S_H2P_BIO,S_H2P_BIO-CCS,S_H2P_COA,S_H2P_COA-CCS,S_H2P_ELC,S_H2P_GAS,S_H2P_GAS-CCS,S_H2P_OIL,S_H2P_NUC",,,,,NRG,,,PJ,,,H2Fuel_<Pset>,<Pset>.Fuel,<Pset> - Fuel Consumption,pc
+,55,VAR_FIN,,,STG,,,,,NRG,,,PJneg,,,Stg_Chrg,Stg_Chrg,storage charging,pct
+,56,VAR_FOUT,,,STG,,,,,NRG,,,PJ,,,Stg_Dischrg,Stg_Dischrg,storage discharging,pct
+,57,VAR_FOUT,,,DMD,,,,,DEM,,,DemU,,,dmd_out,dmd_out,dmd_out,c
+,58,VAR_FIN,,,DMD,,,,,NRG,,,PJ,,,dmd_in,dmd_in,dmd_in,c
+,59,VAR_FOUT,,,,"C_ES-*,R_ES-*",,,,NRG,,,PJ,,,dmd_out,dmd_out,dmd_out,pc
+,60,VAR_FIN,,,,"C_ES-*,R_ES-*",,,,NRG,,,PJ,,,dmd_in,dmd_in,dmd_in,pc

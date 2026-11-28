@@ -1,0 +1,9 @@
+,,,,,
+Date,Sheet,Cell,Comment,,
+41682,INS,G39:42,Sofia: ,"This PRC_MRK is here to ensure that TCARGSL do not take completely over. Thus, all other fuels in TCAR have to be included. TRAGAS, TRALPG and TRALH2 were missing and were added",
+,,,,,
+Date,Sheet,Cell,Comment,,
+41830,Transport UC,N71:254,Christian,Updated values for the CO2 target function to align with efficiency values of Transport Subres (aligned with Thiel et al. 2014) ,
+41837,Transport Battery,B9-D25,Ale and wouter replaced S_TRABAT by TRABAT_Battery,,
+7/7/2014,Transport_UC,,C30  -C35,Mauri: ,"In this model version TNA and TAV are not consuming TRAGSL, so the tables are deactivated."
+7/7/2014,Transport UC,Lines 65-254,"Ale and wouter: deleted Co2 cap, since it's included in a separate scenario file (run together rather than separately)",,

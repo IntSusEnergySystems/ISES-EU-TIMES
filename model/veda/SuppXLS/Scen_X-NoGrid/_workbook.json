@@ -1,0 +1,13 @@
+{
+ "file": "Scen_X-NoGrid.xlsx",
+ "sheets": [
+  {
+   "title": "NoGridData",
+   "csv": "NoGridData.csv"
+  },
+  {
+   "title": "TechParams",
+   "csv": "TechParams.csv"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "file": "SUBRES_10_TECHS_CHP_SUP_IND.xlsx",
+ "sheets": [
+  {
+   "title": "ELC",
+   "csv": "ELC.csv"
+  },
+  {
+   "title": "ELC_Add",
+   "csv": "ELC_Add.csv"
+  },
+  {
+   "title": "SUP",
+   "csv": "SUP.csv"
+  },
+  {
+   "title": "IND",
+   "csv": "IND.csv"
+  },
+  {
+   "title": "IND_IIS",
+   "csv": "IND_IIS.csv"
+  },
+  {
+   "title": "GDPdeflator",
+   "csv": "GDPdeflator.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  }
+ ]
+}

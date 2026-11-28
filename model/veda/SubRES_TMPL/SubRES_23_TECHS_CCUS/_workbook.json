@@ -1,0 +1,29 @@
+{
+ "file": "SubRES_23_TECHS_CCUS.xlsx",
+ "sheets": [
+  {
+   "title": "SUP_Diesel",
+   "csv": "SUP_Diesel.csv"
+  },
+  {
+   "title": "SUP_Gasoline",
+   "csv": "SUP_Gasoline.csv"
+  },
+  {
+   "title": "SUP_CCU",
+   "csv": "SUP_CCU.csv"
+  },
+  {
+   "title": "Data electrolyser",
+   "csv": "Data_electrolyser.csv"
+  },
+  {
+   "title": "SUP_Diesel_LowAF",
+   "csv": "SUP_Diesel_LowAF.csv"
+  },
+  {
+   "title": "SUP_Gasoline_LowAF",
+   "csv": "SUP_Gasoline_LowAF.csv"
+  }
+ ]
+}

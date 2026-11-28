@@ -1,0 +1,9 @@
+Residential District Heating,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,~FI_T,,,,,,~FI_Process,,,,,,,
+TechName,Comm-IN,Comm-IN-A,Comm-OUT,Start,Life,Cap2Act,Efficiency,,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage
+*Units,,,,,years,,,,*Process Set Membership,Technology Name,Technology Description,Activity Unit,Capacity Unit,,Primary CommGrp,
+R_ES-SH-DH_HET01,RSDHET,,"R_ES-DH-SpHeat, R_ES-DH-WatHeat",2011,20,1,0.95,,PRE,R_ES-SH-DH_HET01,DistrictH_Substation_SH-WH (DH),PJ,000units,,,
+R_ES-SH-DH-70_HET01,RSDHET,,"R_ES-DH-70-SpHeat, R_ES-DH-Watheat",2011,20,1,0.95,,PRE,R_ES-SH-DH-70_HET01,DistrictH_Substation_SH-WH (DH-70),PJ,000units,,,
+R_ES-SH-SD_HET01,RSDHET,,"R_ES-SD-SpHeat, R_ES-SD-WatHeat",2011,20,1,0.95,,PRE,R_ES-SH-SD_HET01,DistrictH_Substation_SH-WH (SD),PJ,000units,,,
+R_ES-SH-FL_HET01,RSDHET,,"R_ES-FL-SpHeat, R_ES-FL-WatHeat",2011,20,1,0.95,,PRE,R_ES-SH-FL_HET01,DistrictH_Substation_SH-WH (FL),PJ,000units,,,

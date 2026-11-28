@@ -1,0 +1,25 @@
+{
+ "file": "Scen_KILLELC_BIOCCS.xlsx",
+ "sheets": [
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "Sheet6",
+   "csv": "Sheet6.csv"
+  },
+  {
+   "title": "Sheet7",
+   "csv": "Sheet7.csv"
+  },
+  {
+   "title": "Sheet8",
+   "csv": "Sheet8.csv"
+  },
+  {
+   "title": "Sheet9",
+   "csv": "Sheet9.csv"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "ScenTrade_02_TradeParameters.xlsx",
+ "sheets": [
+  {
+   "title": "trade_param migrated",
+   "csv": "trade_param_migrated.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  }
+ ]
+}

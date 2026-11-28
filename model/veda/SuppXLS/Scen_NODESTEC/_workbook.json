@@ -1,0 +1,21 @@
+{
+ "file": "Scen_NODESTEC.xlsx",
+ "sheets": [
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "Sheet7",
+   "csv": "Sheet7.csv"
+  },
+  {
+   "title": "Sheet8",
+   "csv": "Sheet8.csv"
+  },
+  {
+   "title": "Sheet9",
+   "csv": "Sheet9.csv"
+  }
+ ]
+}

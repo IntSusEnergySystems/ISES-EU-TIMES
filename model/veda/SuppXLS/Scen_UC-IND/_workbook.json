@@ -1,0 +1,49 @@
+{
+ "file": "Scen_UC-IND.xlsx",
+ "sheets": [
+  {
+   "title": "CHPShares",
+   "csv": "CHPShares.csv"
+  },
+  {
+   "title": "FI",
+   "csv": "FI.csv"
+  },
+  {
+   "title": "UC-IIS",
+   "csv": "UC-IIS.csv"
+  },
+  {
+   "title": "FILL-IIS",
+   "csv": "FILL-IIS.csv"
+  },
+  {
+   "title": "UC-PUP",
+   "csv": "UC-PUP.csv"
+  },
+  {
+   "title": "FILL-PUP",
+   "csv": "FILL-PUP.csv"
+  },
+  {
+   "title": "UC-IALICU",
+   "csv": "UC-IALICU.csv"
+  },
+  {
+   "title": "FILL-IALICU",
+   "csv": "FILL-IALICU.csv"
+  },
+  {
+   "title": "UC-ICM",
+   "csv": "UC-ICM.csv"
+  },
+  {
+   "title": "FILL-ICM",
+   "csv": "FILL-ICM.csv"
+  },
+  {
+   "title": "INDPRC",
+   "csv": "INDPRC.csv"
+  }
+ ]
+}

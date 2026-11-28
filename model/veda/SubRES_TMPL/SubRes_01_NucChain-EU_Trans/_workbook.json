@@ -1,0 +1,13 @@
+{
+ "file": "SubRes_01_NucChain-EU_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "NUC_Chain",
+   "csv": "NUC_Chain.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  }
+ ]
+}

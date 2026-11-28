@@ -1,0 +1,185 @@
+,,,,,,,,,,,,,,
+,PublicationDate,DataSource,Country_code,Country,Format_name,Pollutant_name,Year,Sector_name,Parent_sector_code,Sector_code,Notation,Unit,emissions,emissions CO2 eq
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.8844,0.2635512
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.2048,0.0610304
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.15723,0.04685454
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,9.89106,2.9475358799999998
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.4215,0.125607
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.94794,0.87848612
+,20170601,EEA,BG,Bulgaria,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.86293,0.25715314
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,6.01507,1.7924908599999998
+,20170601,EEA,BE,Belgium,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.25888,0.37514623999999996
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.01809,0.005390819999999999
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.16839,0.050180220000000005
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,16.35868,4.87488664
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.32339,0.6923702199999999
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.0945,0.326161
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,4.58897,1.36751306
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,39.89491,11.88868318
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,39.89491,11.88868318
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,14.89823,4.439672539999999
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,3.84214,1.14495772
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,5.24258,1.5622888400000001
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.75431,0.52278438
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.76065,0.5246737
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.38191,0.41180918
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.06872,0.020478560000000003
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.13672,0.6367425600000001
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.03434,0.01023332
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.57295,0.17073909999999998
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,5.593,1.666714
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,14.89823,4.439672539999999
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,135.62352,40.41580896
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,135.62352,40.41580896
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,5.4441,1.6223417999999998
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,7.78625,2.3203025
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.86541,0.25789217999999997
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.5671,0.7649958
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,MT,Malta,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,18.254,5.439692
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.14707,0.34182686
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.5056,0.1506688
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.11949,0.03560802
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,14.1086,4.2043628
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.95722,0.88125156
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.73359,0.51660982
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.8084,0.5389031999999999
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.95622,0.28495356
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.4184,0.42268320000000004
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.12777,0.33607545999999994
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.007,0.30008599999999996
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,4.14357,1.2347838600000003
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.12072,0.035974559999999996
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.9716,0.28953680000000004
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.91533,0.8687683399999999
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,6.308,1.879784
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,5.54875,1.6535274999999998
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.44791,0.72947718
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.1944,0.057931199999999995
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.94,0.28012
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.53736,0.16013328
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.86788,0.25862824
+,20170601,EEA,FR,France,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,13.76556,4.10213688
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.04479,0.31134742000000004
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.16877,0.050293460000000005
+,20170601,EEA,CY,Cyprus,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,CZ,Czech Republic,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,2.97614,0.88688972
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,LV,Latvia,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.24279,0.37035142000000004
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.68986,0.5035782799999999
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.1275,0.037994999999999994
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,3.98012,1.18607576
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.46907,0.13978286
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,4.74899,1.41519902
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,6.51518,1.94152364
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.62706,0.48486387999999997
+,20170601,EEA,LI,Liechtenstein,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1.86422,0.55553756
+,20170601,EEA,LU,Luxembourg,IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,NO,Gg,0,0
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.84422,0.25157756
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,9.99931,2.97979438
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,N2O,2005,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,1e-05,2.9800000000000003e-06
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2010,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,4.247,1.265606
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,N2O,2015,2.B.2 - Nitric Acid Production,2.B,2.B.2,,Gg,0.147,0.043806
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,AT,Austria,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,12.34173,0.01234173
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,156.78537,0.15678537
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,391.88044,0.39188044
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,EE,Estonia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,210.06376,0.21006376
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,86.09925,0.08609925
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,879.61894,0.87961894
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,391.82235,0.39182235
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,495.50911,0.49550911000000003
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,3049.64926,3.0496492600000003
+,20170601,EEA,EUC,EU (KP),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,1051.27723,1.05127723
+,20170601,EEA,FR,France,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,829.67587,0.82967587
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,39.37701,0.03937701
+,20170601,EEA,FR,France,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,62.15008,0.06215008
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,65.8877,0.0658877
+,20170601,EEA,GR,Greece,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,52.86915,0.05286915
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,HR,Croatia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,103.68675,0.10368675000000001
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,99.17887,0.09917887
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,212.11028,0.21211027999999998
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,955.31845,0.9553184499999999
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,95.27944,0.09527943999999999
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,165.34709,0.16534709
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,400.85869,0.40085869
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,34.2015,0.0342015
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,23.71526,0.023715260000000002
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,25.01184,0.02501184
+,20170601,EEA,SE,Sweden,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,184.37842,0.18437842000000002
+,20170601,EEA,SK,Slovakia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,8.5042,0.008504200000000002
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,142.1289,0.14212889999999997
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,9.6398,0.009639799999999999
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,559.96619,0.55996619
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,513.88273,0.5138827300000001
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,131.95411,0.13195410999999999
+,20170601,EEA,DE,Germany,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,94.90156,0.09490156000000001
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,ES,Spain,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,104.41501,0.10441500999999999
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,CH,Switzerland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,IE,Ireland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,171.65829,0.17165829
+,20170601,EEA,DK,Denmark,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,IT,Italy,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,LT,Lithuania,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,EUA,EU28 (Convention),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,3018.89099,3.01889099
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,102.00696,0.10200696000000001
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,6.50267,0.00650267
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,146.38838,0.14638838
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,PL,Poland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,FI,Finland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,PT,Portugal,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,NO,Gg CO2 equivalent,0,0
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,9.13219,0.00913219
+,20170601,EEA,FR,France,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,52.52821,0.05252821
+,20170601,EEA,SI,Slovenia,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,15.7403,0.0157403
+,20170601,EEA,HU,Hungary,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,277.47546,0.27747546
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,11.26849,0.011268489999999999
+,20170601,EEA,IS,Iceland,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,30.75827,0.03075827
+,20170601,EEA,NL,Netherlands,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,67.21812,0.06721811999999999
+,20170601,EEA,NO,Norway,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2010,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,238.32575,0.23832575
+,20170601,EEA,RO,Romania,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,6.5666,0.0065666000000000006
+,20170601,EEA,TR,Turkey,IPCC Common Reporting Format,PFCs - (CO2 equivalent),2015,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,120.07867,0.12007867
+,20170601,EEA,UK,United Kingdom (Convention),IPCC Common Reporting Format,PFCs - (CO2 equivalent),2005,2.C.3 - Aluminium Production,2.C,2.C.3,,Gg CO2 equivalent,115.47969,0.11547969000000001

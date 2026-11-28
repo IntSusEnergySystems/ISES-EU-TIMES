@@ -1,0 +1,13 @@
+{
+ "file": "Scen_TRA_CO2_target.xlsx",
+ "sheets": [
+  {
+   "title": "Transport_CO2_UC",
+   "csv": "Transport_CO2_UC.csv"
+  },
+  {
+   "title": "CO2 New cars",
+   "csv": "CO2_New_cars.csv"
+  }
+ ]
+}

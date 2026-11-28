@@ -1,0 +1,37 @@
+{
+ "file": "Scen_SepDb-ZIET_VAR_Stor.xlsx",
+ "sheets": [
+  {
+   "title": "UC_VAR2_EXC",
+   "csv": "UC_VAR2_EXC.csv"
+  },
+  {
+   "title": "UC_StorageCompetition",
+   "csv": "UC_StorageCompetition.csv"
+  },
+  {
+   "title": "Output from R Regression",
+   "csv": "Output_from_R_Regression.csv"
+  },
+  {
+   "title": "Pivot Days",
+   "csv": "Pivot_Days.csv"
+  },
+  {
+   "title": "Days",
+   "csv": "Days.csv"
+  },
+  {
+   "title": "Nights",
+   "csv": "Nights.csv"
+  },
+  {
+   "title": "Nights Stor",
+   "csv": "Nights_Stor.csv"
+  },
+  {
+   "title": "Correlate Wind and MS Surface",
+   "csv": "Correlate_Wind_and_MS_Surface.csv"
+  }
+ ]
+}

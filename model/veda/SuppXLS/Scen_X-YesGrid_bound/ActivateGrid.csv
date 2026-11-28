@@ -1,0 +1,41 @@
+De-Activate THOSE Interconnections in the exisitng model that are REPLACED by the grid,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,Please Check if this is correct or country names are the other way around in the names of TB_ELCHIG!,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,AllRegions,Pset_Set,Pset_PN,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD,,,,,,,,,,
+,,,PRC_RESID,,,0,IRE,"TB_ELCHIG_DE_LU_01,TB_ELCHIG_DE_NL_01,TB_ELCHIG_BE_NL_01,TB_ELCHIG_BE_FR_01,TB_ELCHIG_BE_LU_01,TB_ELCHIG_DE_FR_01,TB_ELCHIG_CZ_PL_01,TB_ELCHIG_CZ_SK_01,TB_ELCHIG_PL_SK_01,TB_ELCHIG_CZ_DE_01,TB_ELCHIG_HU_SK_01,TB_ELCHIG_AT_SI_01,TB_ELCHIG_CH_DE_01,TB_ELCHIG_IT_SI_01,TB_ELCHIG_CH_FR_01,TB_ELCHIG_AT_CZ_01,TB_ELCHIG_AT_DE_01,TB_ELCHIG_AT_CH_01,TB_ELCHIG_CH_IT_01,TB_ELCHIG_FR_IT_01,TB_ELCHIG_AT_HU_01,TB_ELCHIG_DE_PL_01,TB_ELCHIG_AT_IT_01,",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,AllRegions,Pset_Set,Pset_PN,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD,,,,,,,,,,
+,,FX,CAP_BND,"2005,2010,2015,2020,2025",,0,IRE,"TB_ELCHIG_DE_LU_01,TB_ELCHIG_DE_NL_01,TB_ELCHIG_BE_NL_01,TB_ELCHIG_BE_FR_01,TB_ELCHIG_BE_LU_01,TB_ELCHIG_DE_FR_01,TB_ELCHIG_CZ_PL_01,TB_ELCHIG_CZ_SK_01,TB_ELCHIG_PL_SK_01,TB_ELCHIG_CZ_DE_01,TB_ELCHIG_HU_SK_01,TB_ELCHIG_AT_SI_01,TB_ELCHIG_CH_DE_01,TB_ELCHIG_IT_SI_01,TB_ELCHIG_CH_FR_01,TB_ELCHIG_AT_CZ_01,TB_ELCHIG_AT_DE_01,TB_ELCHIG_AT_CH_01,TB_ELCHIG_CH_IT_01,TB_ELCHIG_FR_IT_01,TB_ELCHIG_AT_HU_01,TB_ELCHIG_DE_PL_01,TB_ELCHIG_AT_IT_01,",,,,,,,,,,,,,,,
+,,FX,CAP_BND,0,,3,IRE,"TB_ELCHIG_DE_LU_01,TB_ELCHIG_DE_NL_01,TB_ELCHIG_BE_NL_01,TB_ELCHIG_BE_FR_01,TB_ELCHIG_BE_LU_01,TB_ELCHIG_DE_FR_01,TB_ELCHIG_CZ_PL_01,TB_ELCHIG_CZ_SK_01,TB_ELCHIG_PL_SK_01,TB_ELCHIG_CZ_DE_01,TB_ELCHIG_HU_SK_01,TB_ELCHIG_AT_SI_01,TB_ELCHIG_CH_DE_01,TB_ELCHIG_IT_SI_01,TB_ELCHIG_CH_FR_01,TB_ELCHIG_AT_CZ_01,TB_ELCHIG_AT_DE_01,TB_ELCHIG_AT_CH_01,TB_ELCHIG_CH_IT_01,TB_ELCHIG_FR_IT_01,TB_ELCHIG_AT_HU_01,TB_ELCHIG_DE_PL_01,TB_ELCHIG_AT_IT_01,",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,
+Activate the Grid Options,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,Make sure this is alphabetically
+,,,,,,,,,,,,,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,,,,,,,,,,,,Electricity Grid line,To replace this Interconnection in TIMES
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,AllRegions,Pset_Set,Pset_PN,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD,,,,,,,,,GI-DE-N1-LU-N1,TB_ELCHIG_DE_LU_01
+Note,ANNUAL,,PRC_FOFF,BOH-EOH,,1,IRE,*NRGZ,,,,GN*,,,,,,,,,,GI-NL-N1-DE-N1,TB_ELCHIG_DE_NL_01
+,,,,,,,,,,,,,,,,,,,,,,GI-NL-N1-BE-N1,TB_ELCHIG_BE_NL_01
+,,,,,,,,,,,,,,,,,,,,,,GI-FR-N1-BE-N1,TB_ELCHIG_BE_FR_01
+,,,,,,,,,,,,,,,,,,,,,,GI-BE-N1-LU-N1,TB_ELCHIG_BE_LU_01
+,,,,,,,,,,,,,,,,,,,,,,GI-FR-N1-DE-N1,TB_ELCHIG_DE_FR_01
+,,,,,,,,,,,,,,,,,,,,,,GI-PL-N1-CZ-N1,TB_ELCHIG_CZ_PL_01
+,,,,,,,,,,,,,,,,,,,,,,GI-SK-N1-CZ-N1,TB_ELCHIG_CZ_SK_01
+,,,,,,,,,,,,,,,,,,,,,,GI-PL-N1-SK-N1,TB_ELCHIG_PL_SK_01
+,,,,,,,,,,,,,,,,,,,,,,GI-DE-N1-CZ-N1,TB_ELCHIG_CZ_DE_01
+,,,,,,,,,,,,,,,,,,,,,,GI-SK-N1-HU-N1,TB_ELCHIG_HU_SK_01
+,,,,,,,,,,,,,,,,,,,,,,GI-SI-N1-AT-N1,TB_ELCHIG_AT_SI_01
+,,,,,,,,,,,,,,,,,,,,,,GI-CH-N1-DE-N1,TB_ELCHIG_CH_DE_01
+,,,,,,,,,,,,,,,,,,,,,,GI-IT-N1-SI-N1,TB_ELCHIG_IT_SI_01
+,,,,,,,,,,,,,,,,,,,,,,GI-FR-N1-CH-N1,TB_ELCHIG_CH_FR_01
+,~TFM_UPD,,,,,,,,,,,,,,,,,,,,,GI-AT-N1-CZ-N1,TB_ELCHIG_AT_CZ_01
+,TimeSlice,LimType,Attribute,Year,AllRegions,,,,,,,,,,,,,,,,,GI-DE-N1-AT-N1,TB_ELCHIG_AT_DE_01
+,,,PRC_REACT,0,3,,,,,,,,,,,,,,,,,GI-CH-N1-AT-N1,TB_ELCHIG_AT_CH_01
+,,,GR_GENFR,0,3,,,,,,,,,,,,,,,,,GI-CH-N1-IT-N1,TB_ELCHIG_CH_IT_01
+,,,GR_ENDFR,0,3,,,,,,,,,,,,,,,,,GI-FR-N1-IT-N1,TB_ELCHIG_FR_IT_01
+,,,,,,,,,,,,,,,,,,,,,,GI-AT-N1-HU-N1,TB_ELCHIG_AT_HU_01
+,,,,,,,,,,,,,,,,,,,,,,GI-DE-N1-PL-N1,TB_ELCHIG_DE_PL_01
+,,,,,,,,,,,,,,,,,,,,,,GI-AT-N1-IT-N1,TB_ELCHIG_AT_IT_01

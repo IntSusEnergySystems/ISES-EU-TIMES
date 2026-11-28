@@ -1,0 +1,7 @@
+,,,,,,,,,
+,"As P2G in standard runs is very small, we exclude it - always to be tested if this remains the case",,,,,,,,
+,,,,,,,,,
+,~TFM_INS,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,Pset_Set,Pset_PN,ALLREGIONS
+,,UP,NCAP_BND,2006,,,,S_CCUS_P2G*,0
+,,UP,NCAP_BND,0,,,,S_CCUS_P2G*,5

@@ -1,0 +1,23 @@
+,,,,,,,,,,,,,,,,
+,~UC_Sets: R_E: AllRegions,,,,,,,,,,,,,,,
+,~UC_Sets: T_E:,,,,,,,,,,,,,,,
+,,,,,,,~UC_T: FX,,,,,,,,,
+,UC_N,UC_Desc,Pset_PN,Pset_PD,Cset_CN,Top_Check,Year,UC_ACT,UC_FLO,UC_IRE-I,UC_IRE-E,UC_RHSRT,UC_RHSRT~0,,,Notes
+,AUC_Bio1TransCons,Collecting first gen biofuel consumption in transport sector,BLD*,,BIOEMHV,I,2010,,0.037,,,0,3,,,"All expressed in kt, values are conversion factors (see SubRES_22_TECHS_BIOREFINERIES)"
+,,,BLD*,,BIOHVO,I,2010,,0.044,,,,,,,
+,,,,*.1GenBiofuel.*,BIOETHA,O,,,0.027,,,,,,,
+,,,"IMPBIOETH, EUMrkt-*",,BIOETHA,,,,,0.027,,,,,,Rows added to take into account possible net imports (considered all first gen)
+,,,EUMrkt-*,,BIOETHA,,,,,,-0.027,,,,,
+,,,AcctTBiof-g1,,,,,-1,,,,,,,,
+,AUC_Bio2TransCons,Collecting second gen biofuel consumption in transport sector,BLD*,,BIOBTLFTDSL,I,2010,,0.044,,,0,3,,,
+,,,,*.2GenBiofuel.*,BIOETHA,O,,,0.027,,,,,,,
+,,,AcctTBiof-g2,,,,,-1,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,removed row of Bio1. it was double counting consumption ,BLD*,,BIOETBE,I,2010,,0.01584,,,,,,,

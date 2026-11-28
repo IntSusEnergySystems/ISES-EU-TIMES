@@ -1,0 +1,13 @@
+{
+ "file": "SubRES_32_TECHS_BUILDINGS_RSD.xlsx",
+ "sheets": [
+  {
+   "title": "RSD_RetFitTechs",
+   "csv": "RSD_RetFitTechs.csv"
+  },
+  {
+   "title": "RSD_NewHouses",
+   "csv": "RSD_NewHouses.csv"
+  }
+ ]
+}

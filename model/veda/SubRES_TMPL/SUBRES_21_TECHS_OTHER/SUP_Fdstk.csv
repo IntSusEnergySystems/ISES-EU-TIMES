@@ -1,0 +1,14 @@
+,,,,,,,,,,,,,,,,
+,,~FI_T,,,,,~FI_Process,,,,,,,,,Reason
+TechName,Comm-IN,Comm-OUT,EFF,ACTCOST,,,Sets,TechName,TechDesc,Tact,Tcap,Tslvl,PrimaryCG,Vintage,,
+GENOILCONVERTOR,OILCRD,OILOTH,1,0.01,,,*,DUMAFSCOM,Dummy Process to make AFS Feasible,PJ,Pja,,,,,
+,,OILNEU,,,,,*,DUMAFSRSD,Dummy Process to make AFS Feasible,PJ,Pja,,,,,
+,,OILRFG,,,,,PRE,GENOILCONVERTOR,Converting CRD to OTH and NEU,PJ,Pja,,,,,dummy imports due to OILOTH/NEU as they are mainly produced by the refinery that is usually very tight.
+,,OILFDS,,,,,,GENCOALCONVERTOR,Converting HAR to LIG and BRO,PJ,Pja,,,,,COAHAR trade includes all types of coal trade
+,,,,,,,*,CONSERVATION,Dummy Process to account for Conservation,PJ,Pja,,,,,
+,,~FI_T,,,,,*,DUMMYDEMAND,Dummy Process to Increase final energy consumption,PJ,Pja,,,,,
+TechName,Comm-IN,Comm-OUT,EFF,ACTCOST,,,,,,,,,,,,
+GENCOALCONVERTOR,COAHAR,COALIG,1,0.01,,,,,,,,,,,,
+,,COABRO,,,,,*,,,,,,,,,
+,,,,,,,Csets,CommName,CommDesc,Unit,LimType,CTSLvl,PeakTS,Ctype,,
+,,,,,,,DEM,DUMDEM,Dummy Demand,PJ,,,,,,

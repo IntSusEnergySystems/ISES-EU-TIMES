@@ -1,0 +1,15 @@
+,,,,,,,,,
+,,,,~FI_T,,,,,
+,TechName,TechDesc,Comm-IN,Comm-OUT,START,EFF,INVCOST,LIFE,Cap2Act
+,SINKCCU,Removal by CCU,SNKCO2N,CCUCO2,2015,1,0.0001,50,1
+,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+,~FI_Process,,,,,,,,
+,Sets,TechName,TechDesc,Tact,Tcap,,,,
+,PRE,SINKCCU,Removal by CCU,kt,kt_a,,,,
+,,,,,,,,,
+,,,,,,,,,
+,~FI_Comm,,,,,,,,
+,Sets,CommName,CommDesc,Unit,,,,,
+,MAT,CCUCO2,Dmy CCU,kt,,,,,

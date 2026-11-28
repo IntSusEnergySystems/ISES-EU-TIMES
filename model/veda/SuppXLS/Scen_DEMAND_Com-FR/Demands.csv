@@ -1,0 +1,21 @@
+,Demand,Assumptions,Day/Night,Peak of Day,These are the default values of the shares taken for all the countries ,,
+1,Heating Demand Res,"70% share of day hours, 30% share of night hours + HDD",0.7,0.1,,0.7,0.1
+2,Cooling Demand Res,"90% share of  day hours, 10% share of night hours + CDD",0.9,0.1,,0.9,0.1
+3,Warm Water Demand ,"70% share of  day hours, 30% share of night hours + 15% due to HDD",0.7,0.1,,0.7,0.1
+4,Cooking,"80% share of  day hours, 20% share of night hours",0.8,0.1,,0.8,0.1
+5,Lighting Residential,"20% share of  day hours, 80% share of night hours",0.2,0.1,,0.2,0.1
+6,Refrigeration Residential,"70% share of  day hours, 30% share of night hours + 5% CDD",0.7,0.1,,0.7,0.1
+7,Other electricity Residential,60% day,0.6,0.15,,0.6,0.1
+8,Heating demand Com,"70% share of  day hours, 30% share of night hours + HDD",0.7,0.1,,0.7,0.1
+9,Cooling Demand Com,"90% share of  day hours, 10% share of night hours + CDD",0.9,0.15,,0.9,0.15
+10,Warm Water Demand Com,"60% share of  day hours, 40% share of night hours + 10% HDD",0.6,0.1,,0.6,0.1
+11,Cooking Com,"80% share of  day hours, 20% share of night hours",0.8,0.1,,0.8,0.1
+12,Lighting Commercial,"35% share of  day hours, 65% share of night hours",0.35,0.15,,0.35,0.1
+13,Refrigeration Commercial,"60% share of  day hours, 40% share of night hours + 10% CDD",0.6,0.1,,0.6,0.1
+14,Other electricity Commercial,60% day,0.6,0.15,,0.6,0.1
+15,INDUSTRY small,small industry 90% during day ,0.9,0.1,,0.9,0.1
+,INDUSTRY 24/7,,,,,,
+16,Public Lighting,"5% share of  day hours, 95% share of night hours",0.05,0,,0.05,0
+,,,,,,,
+,,,,,Day and Night hours according to the definition in the model,,
+,,,,,(i.e. 12 hours day of which 1 peak and 12 hours night),,

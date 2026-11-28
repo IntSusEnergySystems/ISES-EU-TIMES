@@ -1,0 +1,21 @@
+{
+ "file": "SUBRES_20_TECHS_TRA_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "Fill Data",
+   "csv": "Fill_Data.csv"
+  },
+  {
+   "title": "RdTRABYVals",
+   "csv": "RdTRABYVals.csv"
+  },
+  {
+   "title": "INS",
+   "csv": "INS.csv"
+  },
+  {
+   "title": "Average km per veh",
+   "csv": "Average_km_per_veh.csv"
+  }
+ ]
+}

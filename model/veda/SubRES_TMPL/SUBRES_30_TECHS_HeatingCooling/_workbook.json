@@ -1,0 +1,81 @@
+{
+ "file": "SUBRES_30_TECHS_HeatingCooling.xlsx",
+ "sheets": [
+  {
+   "title": "README",
+   "csv": "README.csv"
+  },
+  {
+   "title": "Availability",
+   "csv": "Availability.csv"
+  },
+  {
+   "title": "Generalized Data",
+   "csv": "Generalized_Data.csv"
+  },
+  {
+   "title": "Heat Pumps ETRI",
+   "csv": "Heat_Pumps_ETRI.csv"
+  },
+  {
+   "title": "RSD_PRandCOM",
+   "csv": "RSD_PRandCOM.csv"
+  },
+  {
+   "title": "RSDTechsCE",
+   "csv": "RSDTechsCE.csv"
+  },
+  {
+   "title": "RSD_H&C",
+   "csv": "RSD_H_C.csv"
+  },
+  {
+   "title": "RSD_DistrictHeating",
+   "csv": "RSD_DistrictHeating.csv"
+  },
+  {
+   "title": "COM_PRandCOM",
+   "csv": "COM_PRandCOM.csv"
+  },
+  {
+   "title": "RSD_RHDH",
+   "csv": "RSD_RHDH.csv"
+  },
+  {
+   "title": "RSD_RHFL",
+   "csv": "RSD_RHFL.csv"
+  },
+  {
+   "title": "RSD_RHSD",
+   "csv": "RSD_RHSD.csv"
+  },
+  {
+   "title": "COM_Other",
+   "csv": "COM_Other.csv"
+  },
+  {
+   "title": "COM_HO",
+   "csv": "COM_HO.csv"
+  },
+  {
+   "title": "COM_HR",
+   "csv": "COM_HR.csv"
+  },
+  {
+   "title": "COM_SR",
+   "csv": "COM_SR.csv"
+  },
+  {
+   "title": "COM_SL",
+   "csv": "COM_SL.csv"
+  },
+  {
+   "title": "COM_SS",
+   "csv": "COM_SS.csv"
+  },
+  {
+   "title": "COM_OF",
+   "csv": "COM_OF.csv"
+  }
+ ]
+}

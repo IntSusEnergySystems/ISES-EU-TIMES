@@ -1,0 +1,7 @@
+,,,,,,,,,
+,~TFM_Fill-R: w=RdTRABYVals; Hcol=Region,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,AllRegions,Pset_CI,Pset_PN,Pset_CO,Cset_CN
+,,,ACTFLO,,1,TRA*,,"TBus,TCar,THDT,TLCV,TMop,TMot",
+,,,AF,,1,TRA*,,"TBus,TCar,THDT,TLCV,TMop,TMot",
+,,,EFF,,1,TRA*,,"TBus,TCar,THDT,TLCV,TMop,Tmot,TRai_Frt,TRai_Pas_Conv,TRai_Pas_Hspd,TRai_Pas_Metro",
+,,,CAP2ACT,,1,TRA*,,"TBus,TCar,THDT,TLCV,TMop,TMot",

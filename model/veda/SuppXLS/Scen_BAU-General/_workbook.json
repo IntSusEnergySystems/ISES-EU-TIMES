@@ -1,0 +1,25 @@
+{
+ "file": "Scen_BAU-General.xlsx",
+ "sheets": [
+  {
+   "title": "Misc",
+   "csv": "Misc.csv"
+  },
+  {
+   "title": "Default Costs",
+   "csv": "Default_Costs.csv"
+  },
+  {
+   "title": "CCS",
+   "csv": "CCS.csv"
+  },
+  {
+   "title": "REN Accounting",
+   "csv": "REN_Accounting.csv"
+  },
+  {
+   "title": "Exog ELC",
+   "csv": "Exog_ELC.csv"
+  }
+ ]
+}

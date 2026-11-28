@@ -1,0 +1,13 @@
+{
+ "file": "SubRes_40_TRADE-EXTRAEU_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "Data_IMP-EXP",
+   "csv": "Data_IMP-EXP.csv"
+  },
+  {
+   "title": "SUP",
+   "csv": "SUP.csv"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+~commodity_map,,,,,,,,,,,,,
+dimension,name,description,cset_set,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+Fuel,"COA???,*COA,*COB,*COL,*COH,COL*,COH*,*COK,*DGS",Coal,,,,,,,,,Fuel,TRADST,Diesel
+Fuel,"ELCHIG*,ELCMED,ELCLOW,???ELC, GN1",Electricity,,,,,,,,,Fuel,TRAELC,Electricity
+Fuel,"GAS???,???GAS,*COG,*BFG,T-GAS*, -BIOGAS,*BFT, *LNG*",Gas,,,,,,,,,Fuel,TRAELC_EV,Electricity
+Fuel,*KER*,Kerosene,,,,,,,,,Fuel,TRAELC_V2G,Electricity
+Fuel,*LPG*,LPG,,,,,,,,,Fuel,TRAETH,Ethanol
+Fuel,*DST*,Diesel,,,,,,,,,Fuel,TRAFTB,Bio FT-diesel
+Fuel,*GSL*,Gasoline,,,,,,,,,Fuel,TRAFTS,Fossil FT-diesel
+Fuel,*HFO,Heavy FO,,,,,,,,,Fuel,TRAGAS,Natural Gas
+Fuel,"*NUC, NUC*",Nuclear,,,,,,,,,Fuel,TRAHFO,Heavy Fuel Oil
+Fuel,"*HTH,*LTH,*HET,*STM, -Subs*,-*Low_Ent_Het,*SpHeat",Heat,,,,,,,,,Fuel,TRAJTK,Jet kerosene
+Fuel,"*BDL*,*BGS,*BIO*,*WOO,*ETH,*MTHB,*BLQ,*FTB*,*ETHM,*BDLM,*DMEB, -TRABDL, -DUM*,-*UC_*",Bioenergy,,,,,,,,,Fuel,TRALPG,Liq Petr Gas
+Fuel,*GEO,Geothermal,,,,,,,,,,,
+Fuel,*HYD,Hydro,,,,,,,,,,,
+Fuel,*SOL*,Solar,,,,,,,,,,,
+Fuel,*WIN*,Wind,,,,,,,,,,,
+Fuel,"*WAV*, *TID*,*OCE",Ocean,,,,,,,,,,,
+Fuel,"*SLU,*MUN, -BIO*",Waste ,,,,,,,,,,,
+Fuel,"SYNH2*,*LH2,*GH2,*HH2",Hydrogen,,,,,,,,,,,
+Fuel,"SYN*,*DME,*MTHS,*DMES,*FTS*,*MTH,TRAMTA*, -BIO*,-*H2*",Synthetic,,,,,,,,,,,
+Fuel,"*AHT,*GHT",Ambient ht,,,,,,,,,,,
+Fuel,"???LFO,???NAP,???RFG,OILNEU,OILOTH,COMOIL,RSDOIL",Oil other,,,,,,,,,,,
+Fuel,"OILCRD,OILRSV",Crude Oil,,,,,,,,,,,
+FuelCoarse,,Coal,ALLCOA,,,,,,,,,,
+FuelCoarse,,Electricity,ALLELC,,,,,,,,,,
+FuelCoarse,,Gas,ALLGAS,,,,,,,,,,
+FuelCoarse,,Oil,ALLOIL,,,,,,,,,,
+FuelCoarse,,Bio,ALLBIOpj,,,,,,,,,,
+FuelCoarse,,Geo,ALLGEO,,,,,,,,,,
+FuelCoarse,,Hydro,ALLHYD,,,,,,,,,,
+FuelCoarse,,Solar,ALLSOL,,,,,,,,,,
+FuelCoarse,,Wind,ALLWIN,,,,,,,,,,
+FuelCoarse,,AmbHeat,ALLAHT,,,,,,,,,,
+FuelCoarse,,Ocean,ALLOCE,,,,,,,,,,
+FuelCoarse,,Hydrogen,AllH2,,,,,,,,,,
+SectorEmi,AGR*CO2*,Agri,,,,AGR,,,,,,,
+SectorEmi,COM*CO2*,Commercial,,,,COM,,,,,,,
+SectorEmi,ELC*CO2*,Electricity,,,,ELC,,,,,,,
+SectorEmi,IND*CO2*,Industry,,,,IND,,,,,,,
+SectorEmi,RSD*CO2*,Residential,,,,RSD,,,,,,,
+SectorEmi,SE_TRA*CO2*,Transport,,,,SE_TRA,,,,,,,
+SectorEmi,SNK*CO2*,Storage,,,,SNK,,,,,,,
+SectorEmi,SUP*CO2*,Energy,,,,SUP,,,,,,,
+Emi/Capture,*CO2*,Emi,,,,,,,,,,,
+Emi/Capture,*SCO2*,Cap,,,,,,,,,,,
+Emi/Capture,SNK*CO2*,Sto,,,,,,,,,,,

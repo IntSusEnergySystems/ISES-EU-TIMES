@@ -1,0 +1,101 @@
+{
+ "file": "SubRes_13_TECHS_IND-CHP-BOILER_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "Explanation",
+   "csv": "Explanation.csv"
+  },
+  {
+   "title": "CHP Fuel_IN Heat_OUT",
+   "csv": "CHP_Fuel_IN_Heat_OUT.csv"
+  },
+  {
+   "title": "CHP BY IND",
+   "csv": "CHP_BY_IND.csv"
+  },
+  {
+   "title": "ELC Autoprod",
+   "csv": "ELC_Autoprod.csv"
+  },
+  {
+   "title": "ToBeSubtracted REKK data",
+   "csv": "ToBeSubtracted_REKK_data.csv"
+  },
+  {
+   "title": "CHP_DATA2005",
+   "csv": "CHP_DATA2005.csv"
+  },
+  {
+   "title": "CAP_Autoproducers",
+   "csv": "CAP_Autoproducers.csv"
+  },
+  {
+   "title": "CHP2002By cycle",
+   "csv": "CHP2002By_cycle.csv"
+  },
+  {
+   "title": "CHP2002bySector",
+   "csv": "CHP2002bySector.csv"
+  },
+  {
+   "title": "BY_Templates_DataAUTO",
+   "csv": "BY_Templates_DataAUTO.csv"
+  },
+  {
+   "title": "Eurostat Resume",
+   "csv": "Eurostat_Resume.csv"
+  },
+  {
+   "title": "Autoproducers Calculations",
+   "csv": "Autoproducers_Calculations.csv"
+  },
+  {
+   "title": "INDCONSby Product",
+   "csv": "INDCONSby_Product.csv"
+  },
+  {
+   "title": "IND_CONS Sector all",
+   "csv": "IND_CONS_Sector_all.csv"
+  },
+  {
+   "title": "Transformation Input",
+   "csv": "Transformation_Input.csv"
+  },
+  {
+   "title": "Electricity Generation",
+   "csv": "Electricity_Generation.csv"
+  },
+  {
+   "title": "EL Cap ALL Autoprod",
+   "csv": "EL_Cap_ALL_Autoprod.csv"
+  },
+  {
+   "title": "Solid Fuels Input",
+   "csv": "Solid_Fuels_Input.csv"
+  },
+  {
+   "title": "Oil Input",
+   "csv": "Oil_Input.csv"
+  },
+  {
+   "title": "Gas Input",
+   "csv": "Gas_Input.csv"
+  },
+  {
+   "title": "Ren & Waste",
+   "csv": "Ren_Waste.csv"
+  },
+  {
+   "title": "Biofuels Input",
+   "csv": "Biofuels_Input.csv"
+  },
+  {
+   "title": "Derived Heat Gen",
+   "csv": "Derived_Heat_Gen.csv"
+  },
+  {
+   "title": "Derived Heat Tot",
+   "csv": "Derived_Heat_Tot.csv"
+  }
+ ]
+}

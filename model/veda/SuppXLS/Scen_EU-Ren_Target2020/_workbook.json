@@ -1,0 +1,45 @@
+{
+ "file": "Scen_EU-Ren_Target2020.xlsx",
+ "sheets": [
+  {
+   "title": "RES Constraint",
+   "csv": "RES_Constraint.csv"
+  },
+  {
+   "title": "Biofuel Target",
+   "csv": "Biofuel_Target.csv"
+  },
+  {
+   "title": "EmissionTargets",
+   "csv": "EmissionTargets.csv"
+  },
+  {
+   "title": "RES Trajectory",
+   "csv": "RES_Trajectory.csv"
+  },
+  {
+   "title": "RES elc data",
+   "csv": "RES_elc_data.csv"
+  },
+  {
+   "title": "Fill",
+   "csv": "Fill.csv"
+  },
+  {
+   "title": "Kill Bio Trade",
+   "csv": "Kill_Bio_Trade.csv"
+  },
+  {
+   "title": "RenELCShare_old",
+   "csv": "RenELCShare_old.csv"
+  },
+  {
+   "title": "Biofuel Target_OLD",
+   "csv": "Biofuel_Target_OLD.csv"
+  },
+  {
+   "title": "CO-IS-NO",
+   "csv": "CO-IS-NO.csv"
+  }
+ ]
+}

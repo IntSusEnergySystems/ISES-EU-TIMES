@@ -1,0 +1,13 @@
+{
+ "file": "Scen_X-YesGrid_NoExtrapoll.xlsm",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "Interpol",
+   "csv": "Interpol.csv"
+  }
+ ]
+}
