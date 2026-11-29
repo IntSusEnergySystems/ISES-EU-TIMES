@@ -586,6 +586,7 @@ the evidence and the fix the corrected cases used (`studio/checks.py`).
 | C08 | info | bounds at ±9,999,999 (run with `TIMES_GRB_INF`) | 124 `COM_BNDNET` | same |
 | C09 | info | bounds and stocks below 1e-12 (run with `TIMES_GRB_TINY`) | 20 | same |
 | C10 | info | the dummies' prices, `VAR_UC` | 2222 / 5555, VAR_UC YES | 22,220 / 55,550 |
+| C11 | warning | a capacity bound (FX/UP) below an earlier fixed or lower one of the same process within its technical life: new capacity cannot retire early, so the model is infeasible (the first regeneration from the workbooks, `docs/data/phase0.md`) | none | none |
 
 How well C03 foresees: of the 34 base-year shortfalls it lists on the published BAU, 33 were met by a dummy import
 in the v3 run (the 34th is 0.0003 units); it finds the stock-limited cases, 7.3 of the 25.3 units of 2010 dummy

@@ -300,7 +300,25 @@ def c10_prices(D: Data, case_dir: Path) -> tuple[Check, float]:
     return c, float(price.iloc[0]) if len(price) and not math.isnan(price.iloc[0]) else 2222.0
 
 
-ALL = ("C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10")
+ALL = ("C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11")
+
+
+def c11_capacity_drops(D: Data) -> Check:
+    c = Check("C11", "Capacity bounds below an earlier fixed or lower bound, within the technical life", "warn",
+              "New capacity lives its whole technical life (no early retirement unless allowed): a capacity fixed at 1.5 "
+              "in 2010 and fixed at 0 in 2015 cannot be met. The first regeneration of JRC_BAU from the workbooks was "
+              "infeasible for 116 such electricity lines (ScenTrade_01's bounds applied after ScenTrade_02's).",
+              "Check the order of the files that set CAP_BND (the later one wins), or allow early retirement.")
+    c.rows = D.q("""WITH b AS (SELECT d1 R, d3 P, d2::INT y, d4 bd, value v FROM p
+                               WHERE param = 'CAP_BND' AND d2 SIMILAR TO '[0-9]{4}' AND d2::INT > 1900),
+                         life AS (SELECT d1 R, d3 P, max(value) l FROM p WHERE param = 'NCAP_TLIFE' GROUP BY ALL)
+                    SELECT lo.R region, lo.P process, lo.y first_year, lo.bd first_bound, lo.v first_value,
+                           hi.y later_year, hi.bd later_bound, hi.v later_value, coalesce(life.l, 30) life
+                    FROM b lo JOIN b hi ON hi.R = lo.R AND hi.P = lo.P AND hi.y > lo.y AND hi.bd IN ('FX', 'UP')
+                    LEFT JOIN life ON life.R = lo.R AND life.P = lo.P
+                    WHERE lo.bd IN ('FX', 'LO') AND lo.v > 0 AND hi.v < lo.v - 1e-6 AND hi.y - lo.y < coalesce(life.l, 30)
+                    ORDER BY lo.v - hi.v DESC""")
+    return c
 
 
 def run(s: scenarios.Scenario, only: list | None = None) -> list[Check]:
@@ -311,7 +329,7 @@ def run(s: scenarios.Scenario, only: list | None = None) -> list[Check]:
            "C03": lambda: c03_base_year_stock(D), "C04": lambda: c04_tiny_availability(D, price),
            "C05": lambda: c05_missing_supply(D), "C06": lambda: c06_production_floors(D),
            "C07": lambda: c07_chp_above_100(D), "C08": lambda: c08_infinities(D), "C09": lambda: c09_noise(D),
-           "C10": lambda: c10}
+           "C10": lambda: c10, "C11": lambda: c11_capacity_drops(D)}
     return [fns[k]() for k in ALL if not only or k in [o.upper() for o in only]]
 
 
