@@ -48,10 +48,10 @@ or under `timeout`.
 
 ## Now
 
-- nic5 jobs 11448140 (BAU) and 11448141 (NetZero), xl2times at patch 25, started 14:07; their chains
-  (`tmp/regen/after_bau.log`, `tmp/regen/after_nz.log`) submit the nic6 solves when they end.
-- Next: read both objectives; if a gap remains, compare costs by process with the published run
-  (`./studio.sh fetch`, then the Cost_* comparison of 29 Nov) and fix the cause in the fork.
+- BAU, patch 25: regenerated (nic5 job 11448140); solve `JRC_BAU_regen-20261129-144801` on nic6 (job 128188,
+  queued at 14:48). NetZero: nic5 job 11448141, its chain (`tmp/regen/after_nz.log`) submits the solve.
+- Next: `./studio.sh status <run>` until done; objective vs the published; if a gap remains, fetch
+  (`./studio.sh fetch <run> --as JRC_BAU_regen_p25`) and compare costs by process with `data/JRC_BAU/results.parquet`.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
