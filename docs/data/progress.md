@@ -48,10 +48,13 @@ or under `timeout`.
 
 ## Now
 
-- BAU, patch 25: regenerated (nic5 job 11448140); solve `JRC_BAU_regen-20261129-144801` on nic6 (job 128188,
-  queued at 14:48). NetZero: nic5 job 11448141, its chain (`tmp/regen/after_nz.log`) submits the solve.
-- Next: `./studio.sh status <run>` until done; objective vs the published; if a gap remains, fetch
-  (`./studio.sh fetch <run> --as JRC_BAU_regen_p25`) and compare costs by process with `data/JRC_BAU/results.parquet`.
+- Full runs, patch 25: BAU 1,525,686 of 1,526,163 values the same, none different; NetZero 1,543,489 of 1,543,994,
+  none different. Their solves are queued on nic6: `JRC_BAU_regen-20261129-144801` (job 128188),
+  `JRC_NetZero_regen-20261129-144901` (job 128189).
+- Found in them: Norway's MINOILRSV2 CUM 0 (patch 27, base-year conditions see no scenario) and NetZero's
+  UCE_LimitAll_EE32_5 without the 28 terms of the French nuclear export links (patch 28, trade-link flows for
+  wildcards: being checked on BAU AT/BE/NO and NetZero AT/BE/FR).
+- Next: the two objectives (patch 25); then full runs with patches 26-28.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
@@ -74,5 +77,7 @@ or under `timeout`.
   all-zero emission flows). AT/BE/NO: no different value left. Each with a regression test (18 in the fork).
 - 29 Nov 14:07: full BAU and NetZero regenerations with patch 25 on nic5.
 - 29 Nov 14:40: patch 26 (RPT_OPT); the 2006 emission factors and IMPNRGZ attributes checked: no effect.
+- 29 Nov 14:50: full runs, patch 25: no different value left in either case; solves queued on nic6.
+- 29 Nov 15:05: patch 27 (BY_Trans conditions), patch 28 (trade-link flows for wildcards).
 - 29 Nov 14:45: phase 0 (c) pipeline: DESNZ (DUKES 1.1, UK balance 1998-2025) and World Bank (GDP, population,
   37 regions) fetchers, in Snakemake; `snakemake -c2 data --forceall` runs all 18 steps.
