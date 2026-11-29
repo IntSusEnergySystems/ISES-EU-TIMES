@@ -21,5 +21,12 @@ pypsa_wal:                # datasets of pypsa-wal's data folder, linked (downloa
     enspreso_biomass: 2019-06-20        # ENSPRESO biomass potentials (E1)
     country_hdd: 2025-08-13             # ERA5 heating degree days per country (C2)
 
+worldbank:                # indicator: years (datapipe.worldbank; the 37 model regions)
+  NY.GDP.MKTP.KD: 1990-2024             # GDP, constant 2015 US$: the non-EU regions (C1)
+  SP.POP.TOTL: 1990-2024                # population (C1, a cross-check of Eurostat's)
+
+desnz:                    # DUKES tables (datapipe.desnz): the UK after 2019, which Eurostat no longer has (A1, B1)
+  - DUKES_1.1                           # aggregate energy balance, 1998 onwards, ktoe
+
 validate:                 # scenarios whose results (data/<scenario>/flows.parquet) are checked against Eurostat
   - JRC_BAU_v4

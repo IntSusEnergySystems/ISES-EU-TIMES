@@ -60,3 +60,34 @@ def test_pypsa_wal_versions_ship_with_the_repo():
     for dataset, version in config["pypsa_wal"]["datasets"].items():
         rows = pypsa_wal.versions(dataset, str(version))
         assert rows and rows[0]["url"].startswith("https://"), dataset
+
+
+def test_worldbank_parse_maps_iso3_to_model_regions():
+    from datapipe import worldbank
+    answer = [{"page": 1}, [
+        {"countryiso3code": "GRC", "date": "2019", "value": 2.1e11},
+        {"countryiso3code": "GBR", "date": "2019", "value": 3.0e12},
+        {"countryiso3code": "XKX", "date": "2019", "value": None},
+    ]]
+    df = worldbank.parse(answer)
+    assert list(df["region"]) == ["EL", "UK"]          # Greece EL, the UK UK; no value: dropped
+    assert df["year"].tolist() == [2019, 2019]
+
+
+def test_desnz_balance_parse(tmp_path):
+    from datapipe import desnz
+    wb = openpyxl.Workbook()
+    wb.active.title = "Contents"
+    ws = wb.create_sheet("2019")
+    ws.append(["Aggregate energy commodity balance, 2019 (ktoe)"])
+    ws.append(["Column1", "Coal", "Natural gas [note 2]", "Total"])
+    ws.append(["Production", 1000.0, 2000.0, 3000.0])
+    ws.append(["Stock change [note 4]", -10.0, 0, -10.0])
+    ws.append(["Notes", None, None, None])
+    path = tmp_path / "DUKES_1.1.xlsx"
+    wb.save(path)
+    df = desnz.parse_balance(path)
+    assert set(df["fuel"]) == {"Coal", "Natural gas", "Total"}
+    row = df[(df["flow"] == "Stock change") & (df["fuel"] == "Coal")].iloc[0]
+    assert row["year"] == 2019 and row["ktoe"] == -10.0 and abs(row["TJ"] + 418.68) < 1e-9
+    assert desnz.link('<a href="https://x/media/abc/DUKES_1.1.xlsx">', "DUKES_1.1") == "https://x/media/abc/DUKES_1.1.xlsx"

@@ -74,3 +74,5 @@ or under `timeout`.
   all-zero emission flows). AT/BE/NO: no different value left. Each with a regression test (18 in the fork).
 - 29 Nov 14:07: full BAU and NetZero regenerations with patch 25 on nic5.
 - 29 Nov 14:40: patch 26 (RPT_OPT); the 2006 emission factors and IMPNRGZ attributes checked: no effect.
+- 29 Nov 14:45: phase 0 (c) pipeline: DESNZ (DUKES 1.1, UK balance 1998-2025) and World Bank (GDP, population,
+  37 regions) fetchers, in Snakemake; `snakemake -c2 data --forceall` runs all 18 steps.

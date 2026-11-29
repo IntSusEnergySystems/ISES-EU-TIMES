@@ -165,5 +165,7 @@ workbook list (`case_files.py`) too, and the job writes `xl2times-runs/bau_full/
 pypsa-wal's `versions.csv`: JRC-IDEES 2023, technology-data v0.14.0, powerplantmatching 0.8.1, SFOE balances,
 ENSPRESO, ERA5 degree days); `snakemake -c1 validate` writes `docs/data/validate_<scenario>.md`
 (`datapipe/validate.py`: final energy by sector, the system Sankey's flows into the end-use sectors, against
-Eurostat's FC_*_E). Not there yet: DESNZ (the UK after 2019; Eurostat has it to 2019, the base year) and the World
-Bank fetcher, which phase 1 needs only for the non-EU regions' GDP.
+Eurostat's FC_*_E). Also fetched: DESNZ's DUKES 1.1, the UK's aggregate balance 1998 onwards (`datapipe/desnz.py`:
+the spreadsheet found on its chapter page by name, as its address changes with each edition; Eurostat stops the UK
+in 2019), and World Bank GDP and population of the 37 regions (`datapipe/worldbank.py`, API v2, no key). The whole
+`data` target reruns through Snakemake (`snakemake -c2 data --forceall`, from the raw caches in `data/raw/`).
