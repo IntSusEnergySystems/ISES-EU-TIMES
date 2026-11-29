@@ -4,7 +4,21 @@ The working log of phase 0 (`docs/data/plan.md`, notes in `docs/data/phase0.md`)
 stands, what runs right now and what comes next. Read this first when resuming (after a pause, a usage limit or a
 wake-up): it is kept current after every step.
 
-## Goal (the phase-0 gate)
+## Overall goal (the user, 29 Nov 2026)
+
+A fully updated, working JRC-EU-TIMES: up-to-date data, a new base year (2019, decision D1), the known bugs and
+gaps solved (corrections C1-C10 of the README become data fixes), and the tool ready with the original scenarios
+and the possibility to adapt them for policy advice (the studio: scenarios, overrides, checks, runs, dashboard).
+The route is the plan's phases (`docs/data/plan.md` section 4):
+
+| Phase | Content | Done when | Status |
+|---|---|---|---|
+| 0 | workbooks as text, xl2times regenerates the published model, pipeline skeleton, validation | regenerated BAU and NetZero = published DD content and objective; `snakemake data` from nothing | in progress (below) |
+| 1 | base year 2019 (B1-B8), milestones 2020-2023/24 calibrated, driver-based demands (C1-C3), prices (G1), 2030/2040/2050 policy (H2, H3, H5, H6) → scenarios v5 BAU and NetZero | 2019-2023 within a few % of statistics by sector, fuel, country; checks clean; solved without dummies or penalties | to do |
+| 2 | technologies (D1-D9), potentials (E1-E5), trade and grid (G3, G4), transport standards (H4), other UCs (H7) | each change run and explained | to do |
+| 3 | time resolution and VRES integration (F1-F3) | strategy to be decided | to do |
+
+## Phase 0 gate
 
 The model rebuilt from the Veda workbooks (`model/veda/`, xl2times fork `ises-eu-times`) must be the published one:
 
