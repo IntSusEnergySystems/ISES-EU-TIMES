@@ -13,12 +13,13 @@ The balances are a long table (sector, product, country, year, PJ) with the temp
 old product codes (2000 solid fuels, 3000 oil, 4000 gas, 5200 derived heat, 6000 electricity); `old_dump` reads the
 template's own dump (2009-2014).
 
-    .venv/bin/python -m datapipe.build.sup [--years 2015-2019] [--source nrg_bal_c|template]
+    .venv/bin/python -m datapipe.build.sup [--years 2015-2019] [--source nrg_bal_c|template] [--write]
 """
 import argparse
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,6 +77,8 @@ def coal_mining(balances: pd.DataFrame, years: range, regions: list | None = Non
     produced = pivot(balances, "Primary production", years).reindex(columns=used.columns)
     rows = {c: used.reindex([g]).iloc[0] / produced.loc["2000"] for c, g in GROUPS.items()}
     table = pd.DataFrame(rows).T.sort_index()
+    # no production (France's coal mines still use energy): blank, as the template's IFERROR
+    table = table.replace([np.inf, -np.inf], np.nan)
     return _with_default(table.where(table != 0), regions)
 
 
@@ -96,7 +99,52 @@ def pipelines(balances: pd.DataFrame, years: range, regions: list | None = None)
     supply = sum(pivot(balances, s, years).reindex(["3000", "4000"]).fillna(0).sum()
                  for s in ("Primary production", "Imports")).reindex(used.columns)
     rows = {c: used.reindex([g]).iloc[0].fillna(0) / supply for c, g in GROUPS.items() if c != "SUPCOA" and c != "SUPHTH"}
-    return _with_default(pd.DataFrame(rows).T.sort_index(), regions)
+    return _with_default(pd.DataFrame(rows).T.sort_index().replace([np.inf, -np.inf], np.nan), regions)
+
+
+# the template's tables the builder rewrites: (sheet, tag, nth), the key column, the computed rows' keys
+TABLES = {"coal": ("VEDA_Tables.csv", "~FI_T: INPUT", 0), "coke": ("VEDA_Tables.csv", "~FI_T: FX", 0),
+          "pipes": ("VEDA_Tables.csv", "~FI_T: INPUT", 1)}
+
+
+def _fill(template: pd.DataFrame, key: str, built: pd.DataFrame, year: int, default: str | None) -> pd.DataFrame:
+    """the template's table with the built values in place: the computed rows (keys of `built`) get the regions'
+    values (new region columns added), their default column (the template's "2010") becomes the base year's;
+    the template's other rows (e.g. COHRSV 1) are kept"""
+    t = template.copy()
+    if default is not None:
+        t = t.rename(columns={default: str(year)})
+    regions = [c for c in built.columns if c != "ALL"]
+    for c in regions:
+        if c not in t.columns:
+            t[c] = ""
+    for i, k in t[key].items():
+        if k in built.index:
+            for c in regions:
+                v = built.at[k, c]
+                t.at[i, c] = "" if pd.isna(v) else v
+            if default is not None and "ALL" in built.columns:
+                t.at[i, str(year)] = built.at[k, "ALL"]
+    return t
+
+
+def write_v5(balances: pd.DataFrame, years: range, base_year: int = 2019) -> Path:
+    """the three tables into model/v5/VT_EUReg_SUP_V2p0 (datapipe.build.vedatable): the template's switched off,
+    the built ones in its Builder sheet"""
+    from datapipe.build import vedatable
+    coal = coal_mining(balances, years)
+    coke = coke_ovens(balances, years)
+    pipes = pipelines(balances, years)
+    out = []
+    t = vedatable.read(TEMPLATE / TABLES["coal"][0], TABLES["coal"][1], TABLES["coal"][2])
+    out.append((TABLES["coal"][1], _fill(t, "Comm-IN", coal, base_year, "2010")))
+    t = vedatable.read(TEMPLATE / TABLES["coke"][0], TABLES["coke"][1], TABLES["coke"][2])
+    key = t["Comm-IN-A"].where(t["Comm-IN-A"] != "", t["Attribute"])
+    filled = _fill(t.assign(_key=key), "_key", coke, base_year, None).drop(columns="_key")
+    out.append((TABLES["coke"][1], filled))
+    t = vedatable.read(TEMPLATE / TABLES["pipes"][0], TABLES["pipes"][1], TABLES["pipes"][2])
+    out.append((TABLES["pipes"][1], _fill(t, "Comm-IN", pipes, base_year, "2010")))
+    return vedatable.write(TEMPLATE.name, list(TABLES.values()), out)
 
 
 def main(argv=None):
@@ -104,9 +152,13 @@ def main(argv=None):
     p.add_argument("--years", default="2015-2019")
     p.add_argument("--source", choices=["nrg_bal_c", "template"], default="nrg_bal_c",
                    help="Eurostat's current balances, or the template's own dump (2009-2014)")
+    p.add_argument("--write", action="store_true", help="write the tables into model/v5 (the updated model)")
     a = p.parse_args(argv)
     y0, y1 = (int(x) for x in a.years.split("-"))
     b, yrs = (nrg_bal_c() if a.source == "nrg_bal_c" else old_dump()), range(y0, y1 + 1)
+    if a.write:
+        print(f"-> {write_v5(b, yrs)}")
+        return
     for name, f in (("coal mining", coal_mining), ("coke ovens", coke_ovens), ("pipelines", pipelines)):
         print(name); print(f(b, yrs).round(5).to_string()[:1500])
 

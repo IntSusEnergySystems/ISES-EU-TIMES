@@ -1,0 +1,11 @@
+# model/v5 — the updated model (phase 1)
+
+An overlay of `model/veda/` (the published JRC-EU-TIMES as CSV, the phase-0 reference): only the sheets the builders
+of `datapipe/build/` change. In a changed workbook the template's replaced tables are switched off (their tag cell
+emptied) and the builder's tables are in an added sheet, `Builder.csv`. `datapipe.build.vedatable.assemble` lays the
+overlay over `model/veda/` into a full CSV tree for `datapipe/veda/csv2xlsx.py` and xl2times. Notes:
+`docs/data/phase1.md`.
+
+| Workbook | Builder | Tables |
+|---|---|---|
+| VT_EUReg_SUP_V2p0 | `datapipe/build/sup.py` | coal mining, coke ovens, pipelines (Eurostat 2015-2019) |

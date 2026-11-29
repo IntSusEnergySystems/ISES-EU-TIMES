@@ -72,4 +72,7 @@ pipelines: Eurostat's 2019 revision of the energy sector's own use). The base-ye
 2015-2019 averages (the template's five years, ending in the base year): `python -m datapipe.build.sup`.
 
 Where the updated model lives: `model/veda/` stays the published model (the phase-0 reference); the 2019 model is
-a copy, `model/v5/`, whose tables the builders write (next: a writer of Veda tables in the CSV sheets).
+an overlay, `model/v5/` (README there): only the sheets the builders change, the template's replaced tables switched
+off and the built ones in a `Builder` sheet (`datapipe/build/vedatable.py`: read, write, assemble; tests). Written so
+far: `python -m datapipe.build.sup --write` (the three SUP tables from Eurostat 2015-2019, extended to the regions
+with data; blanks where a ratio has no denominator, as the template's IFERROR).

@@ -165,3 +165,28 @@ def test_sup_nrg_bal_c_mapping(tmp_path):
     assert abs(coal.at["SUPGAS", "PL"] - 0.042 / 2.1) < 1e-12           # (30 + 12) TJ / (2000 + 100) TJ
     coke = sup.coke_ovens(b, yrs)
     assert list(coke.columns) == ["PL"] and coke.at["Share-O", "PL"] == 0.8 and coke.at["SUPGAS", "PL"] == 0.1
+
+
+def test_vedatable_read_switch_off_and_write(tmp_path):
+    """A template's table read from its CSV sheet; the builder's replacement switches the template's off (tag
+    emptied) and lands in a Builder sheet of the overlay, which assemble lays over the source tree."""
+    from datapipe.build import vedatable
+    src, ovl = tmp_path / "veda", tmp_path / "v5"
+    book = src / "VT_X"
+    book.mkdir(parents=True)
+    (book / "Tables.csv").write_text(",,\n,~FI_T: INPUT,,\n,TechName,AT,BE\n,P1,0.5,\n,P2,1,2\n,,,\n,note,,\n"
+                                     ",,,\n,~FI_T: INPUT,,\n,TechName,AT,\n,P3,1,\n")
+    (book / "_workbook.json").write_text(json.dumps({"file": "VT_X.xlsx", "sheets": [{"title": "Tables", "csv": "Tables.csv"}]}))
+    t = vedatable.read(book / "Tables.csv", "~FI_T: INPUT")
+    assert list(t.columns) == ["TechName", "AT", "BE"] and t["TechName"].tolist() == ["P1", "P2"]
+    new = pd.DataFrame({"TechName": ["P1"], "AT": [0.25], "BE": [float("nan")]})
+    # two tables with the same tag, both switched off (emptying the first renumbers the second)
+    vedatable.write("VT_X", [("Tables.csv", "~FI_T: INPUT", 0), ("Tables.csv", "~FI_T: INPUT", 1)],
+                    [("~FI_T: INPUT", new)], source=src, target=ovl)
+    off = (ovl / "VT_X" / "Tables.csv").read_text()
+    assert "~FI_T" not in off and "P2" in off and "P3" in off  # the template's tables no longer tagged
+    built = vedatable.read(ovl / "VT_X" / "Builder.csv", "~FI_T: INPUT")
+    assert built.at[0, "AT"] == "0.25" and built.at[0, "BE"] == ""
+    full = vedatable.assemble(tmp_path / "full", source=src, overlay=ovl)
+    sheets = json.loads((full / "VT_X" / "_workbook.json").read_text())["sheets"]
+    assert [s["csv"] for s in sheets] == ["Tables.csv", "Builder.csv"]
