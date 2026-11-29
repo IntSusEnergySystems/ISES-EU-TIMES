@@ -28,5 +28,12 @@ worldbank:                # indicator: years (datapipe.worldbank; the 37 model r
 desnz:                    # DUKES tables (datapipe.desnz): the UK after 2019, which Eurostat no longer has (A1, B1)
   - DUKES_1.1                           # aggregate energy balance, 1998 onwards, ktoe
 
+jrc_idees:                # sector workbooks of JRC-IDEES 2023 read into long tables (datapipe.jrc_idees; EU-27, 2000-2023)
+  - Residential
+  - Tertiary                            # with agriculture (AGR, AGR_fec, AGR_ued)
+  - Transport
+  - Industry
+  - EnergyBalance
+
 validate:                 # scenarios whose results (data/<scenario>/flows.parquet) are checked against Eurostat
   - JRC_BAU_v4

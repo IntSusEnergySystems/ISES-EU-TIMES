@@ -9,6 +9,7 @@ EUROSTAT = config["eurostat"]
 PYPSA_WAL = config["pypsa_wal"]["datasets"]
 WORLDBANK = config["worldbank"]
 DESNZ = config["desnz"]
+JRC_IDEES = config["jrc_idees"]
 
 
 rule data:
@@ -17,6 +18,7 @@ rule data:
         expand("data/sources/pypsa-wal/{ds}.json", ds=PYPSA_WAL),
         expand("data/sources/worldbank/{ind}.parquet", ind=WORLDBANK),
         expand("data/sources/desnz/{t}.parquet", t=[t.lower().replace(".", "_") for t in DESNZ]),
+        expand("data/sources/jrc_idees/{s}.parquet", s=[s.lower() for s in JRC_IDEES]),
 
 
 rule validate:
@@ -59,6 +61,17 @@ rule desnz:
         table=lambda w: next(t for t in DESNZ if t.lower().replace(".", "_") == w.t),
     shell:
         "{PY} -m datapipe.desnz {params.table}"
+
+
+rule jrc_idees:
+    input:
+        "data/sources/pypsa-wal/jrc_idees.json",
+    output:
+        "data/sources/jrc_idees/{s}.parquet",
+    params:
+        sector=lambda w: next(s for s in JRC_IDEES if s.lower() == w.s),
+    shell:
+        "{PY} -m datapipe.jrc_idees {params.sector}"
 
 
 rule validate_scenario:

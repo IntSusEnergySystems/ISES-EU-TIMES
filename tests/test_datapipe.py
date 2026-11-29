@@ -243,3 +243,23 @@ def test_elc_district_heat_reproduces_the_template():
             n += 1
     assert n > 1000
     assert abs(float(t.at[0, "2010"]) - eff.reindex(regs).mean()) < 1e-12
+
+
+def test_jrc_idees_sheet_reader(tmp_path):
+    """A JRC-IDEES sheet: years from its first row, labels in the first column, JRC's code in the "Code" column;
+    rows without numbers skipped."""
+    from datapipe import jrc_idees
+    raw = tmp_path / "raw" / "AT"
+    raw.mkdir(parents=True)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "AGR_fec"
+    ws.append(["AT - Agriculture", 2018, 2019, "Code"])
+    ws.append([None, None, None, None])
+    ws.append(["Lighting", 14.0, 15.0, "FEC.ktoe.ktoe.AT.AGR.AGR.LIGHT.GENERIC.ELEC"])
+    ws.append(["Low enthalpy heat", 90.0, 95.0, None])
+    wb.save(raw / "JRC-IDEES-2023_Tertiary_AT.xlsx")
+    d = jrc_idees.read("Tertiary", raw=tmp_path / "raw")
+    assert len(d) == 4 and set(d["year"]) == {2018, 2019}
+    light = d[(d["label"] == "Lighting") & (d["year"] == 2019)].iloc[0]
+    assert light["value"] == 15.0 and light["code"].endswith("LIGHT.GENERIC.ELEC") and light["country"] == "AT"
