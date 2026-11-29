@@ -1,7 +1,7 @@
 From 904644eb9726922072da121507123737a08463ee Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sun, 29 Nov 2026 04:47:43 +0100
-Subject: [PATCH 16/16] Veda fidelity (14, 15): trade scenarios may set data of
+Subject: [PATCH 16/17] Veda fidelity (14, 15): trade scenarios may set data of
  any trade workbook's objects; the records of a module are applied in workbook
  order (ScenTrade_02 after ScenTrade_01), the table types in theirs within a
  workbook

@@ -1,7 +1,7 @@
 From a754efdf9f1133e415578a7d6246192698753f34 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sun, 29 Nov 2026 01:55:23 +0100
-Subject: [PATCH 15/16] Veda fidelity (13): base-year INPUT/OUTPUT of 0 is no
+Subject: [PATCH 15/17] Veda fidelity (13): base-year INPUT/OUTPUT of 0 is no
  flow (no topology, no VDA_FLOP) unless it overrides another value of the flow
 
 ---

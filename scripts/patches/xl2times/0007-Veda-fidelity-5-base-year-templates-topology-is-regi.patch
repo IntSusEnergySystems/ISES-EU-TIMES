@@ -1,7 +1,7 @@
 From 00071efc0df140cab52dc467ba80c53f503bcf64 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 21:53:55 +0100
-Subject: [PATCH 07/16] Veda fidelity (5): base-year templates' topology is
+Subject: [PATCH 07/17] Veda fidelity (5): base-year templates' topology is
  region-specific (a source row's flows only where it has a value; a row
  without any value holds everywhere)
 
