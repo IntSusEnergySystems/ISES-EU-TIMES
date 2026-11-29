@@ -61,6 +61,10 @@ in git; its changes in `scripts/patches/xl2times/`, applied with `git am`) repro
 | An IRE process in no trade link is an import from IMPEXP (or an export); dummy imports for every declared NRG/MAT commodity; UC slack commodities declared in every region | ambient and ground heat for heat pumps (MINRENAHT, MINRENGHT) had no supply |
 | Sets given as attributes are written (PRC_FOFF; END as PRC_NOFF from the year after to EOH); year ranges keep the labels BOH and EOH (year 0 would be an interpolation option); FLO_CUM from BOH to EOH | new nuclear units closed after their END year; the gas-network dummy imports off; no shale gas (FLO_CUM 0) |
 | Wildcards on outputs see emission outputs, including those inserted by an earlier scenario (Scen_EmisCO2 → ZIETASSUMPTIONS: START 2030 for `*SCO2N` producers) | CCS plants from 2030, not 2025 |
+| The UC topology check knows the trade links' flows | the base-year trade calibration UCs (UCE_Base-Imp/Exp-Calib) had no terms on the links |
+| The ACTFLO group is the PCG only where the ACTFLO has a value; a base-year INPUT/OUTPUT of 0 is no flow unless it overrides another value | road vehicles by region; coke ovens without their zero inputs |
+| A pattern of exclusions only (`-BIOETHA, -BIOEMHV` in Pset_CO) selects every item but those, flow or not | NetZero's efficiency target counted the exports |
+| A trade scenario may set data of any trade workbook's objects, and a module's workbooks apply in their order whatever the table types (ScenTrade_02's `~TFM_DINS-AT` after ScenTrade_01's `~TFM_INS`) | **the regenerated BAU was infeasible**: electricity lines fixed to a positive capacity in 2010 and to 0 in 2015 (ScenTrade_01's values, which ScenTrade_02 replaces) |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
 timeslice file), so `newhouses_and_retrofits` was missing.
@@ -102,6 +106,17 @@ What still differs (BAU, AT, BE; 99,399 published values):
 | PRC_RESID | 25 extra | end-of-life zeros | no |
 | ACT_BND, UC_COMPRD, RCAP_BND, CAP_BND | 10-20 each | coke-oven bounds FX vs UP, a few industry UC coefficients 0, retirement years of a few power plants, trade-line bounds 0: not traced yet | to check |
 | Sets: TOP, COM_GMAP | 233, 227 extra | emission outputs whose factor is 0 (ENV_ACT = 0: Veda writes neither), and fuels of base-year rows whose values are all in regions left out of the two-region test | no |
+
+### The objective, and an infeasibility found on the way
+
+The first full regeneration (99.9 % of the values) was **infeasible** — Gurobi's presolve found it in a second. The
+pre-run checks of the studio found nothing (they look for missing data, not contradictions); the two-region model
+solved (HiGHS, locally: `scenarios/JRC_BAU_regen_AT_BE.toml`), so the contradiction was in data outside AT and BE;
+Gurobi's IIS (`ResultFile=*.ilp`) did not finish in two hours on 6.7 million rows. Looking at which bounds the
+regeneration made *tighter* than published (rather than all differences) gave it: 116 capacity bounds of electricity
+lines fixed to 0 in 2015-2020 after a positive fixed capacity in 2010, because xl2times applied ScenTrade_01 after
+ScenTrade_02 (one module, and `~TFM_INS` records were appended after `~TFM_DINS` ones). A check for such cases (a
+fixed or upper capacity bound below an earlier fixed one, within the technical life) belongs in the pre-run checks.
 
 ## 4. The full model
 
