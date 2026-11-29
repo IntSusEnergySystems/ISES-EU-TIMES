@@ -1,0 +1,8 @@
+description = "Diagnostic: JRC_BAU regenerated for AT and BE only (tmp/xl2times/case_r2, datapipe/veda tests), solved locally to look for infeasibilities of the regenerated data; no reference objective (two regions are not the published model)"
+source = "tmp/xl2times/case_r2"
+
+[solve]
+solver = "highs"
+options = ["solver=ipm", "run_crossover=off"]
+cpus = 8
+time = "0-02:00:00"
