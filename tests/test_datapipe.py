@@ -215,3 +215,31 @@ def test_sup_refinery_bounds_reproduce_the_template():
                 assert abs(float(v) - bound.at[c, region]) < 1e-12, (c, col, v, bound.at[c, region])
                 n += 1
     assert n > 500                       # the UP and LO region cells of the 9 commodities
+
+
+def test_elc_district_heat_reproduces_the_template():
+    """EEHP_DistHeating's EFF, heat output (ACT_BND LO, typed with two decimals) and fuel shares (Share-I~UP),
+    rebuilt from the template's own dump (2010-2014), are its published values; the EFF default their mean."""
+    from datapipe.build import elc, vedatable
+    b, yrs = elc.old_dump(), range(2010, 2015)
+    t = vedatable.read(elc.TEMPLATE / "Dist_Heat.csv", "~FI_T: Share-I~UP")
+    regs = [c for c in t.columns[8:] if len(c) == 2]
+    eff, out, sh = elc.efficiency(b, yrs), elc.heat_output(b, yrs), elc.shares(b, yrs)
+    n = 0
+    for _, r in t.iterrows():
+        for c in regs:
+            v = r[c]
+            if v == "":
+                continue
+            if r["Attribute"] == "EFF":
+                got, tol = eff[c], 1e-9
+            elif r["Attribute"] == "ACT_BND":
+                got, tol = out.at[int(r["Year"]), c], 0.0051
+            elif r["Comm-IN"] and r["Year"] and int(r["Year"]) <= 2014:
+                got, tol = sh[r["Comm-IN"]].at[int(r["Year"]), c], 1e-9
+            else:
+                continue
+            assert abs(float(v) - got) <= tol * max(1, abs(float(v))), (r["Attribute"], r["Comm-IN"], r["Year"], c, v, got)
+            n += 1
+    assert n > 1000
+    assert abs(float(t.at[0, "2010"]) - eff.reindex(regs).mean()) < 1e-12

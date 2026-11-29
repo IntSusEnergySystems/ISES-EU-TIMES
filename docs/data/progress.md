@@ -63,7 +63,8 @@ or under `timeout`.
 - Next: the patch-28 objectives, which should now match (solves expected to start ~19:00).
 - Meanwhile, phase 1 (`docs/data/phase1.md`): `model/v5/` overlay and its table writer; SUP builder
   (`datapipe/build/sup.py`): mining, extraction, coke ovens, pipelines reproduced from the template's dump, then
-  written from Eurostat 2015-2019. Next in SUP: the flexible refinery's output shares (B8).
+  written from Eurostat 2015-2019, with the flexible refinery's shares; ELC builder (`datapipe/build/elc.py`):
+  district heating reproduced (1,107 values) and written for 2019-2023. Next: RSD/COM/AGR (JRC-IDEES).
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
