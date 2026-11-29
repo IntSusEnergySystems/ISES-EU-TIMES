@@ -48,13 +48,16 @@ or under `timeout`.
 
 ## Now
 
-- Solves of patch 25 queued on nic6: `JRC_BAU_regen-20261129-144801` (job 128188),
-  `JRC_NetZero_regen-20261129-144901` (job 128189): the first objective readings.
-- Full regenerations with patches 26-28 on nic5 (jobs 11448216 BAU, 11448217 NetZero, from 15:35); their chains
-  (`tmp/regen/after_*.log`) submit the next solves.
-- Checked before: BAU AT/BE/NO 143,422 of 143,467 the same, none different; NetZero AT/BE/FR without any UC_ACT
-  or NCAP_START difference.
-- Next: the patch-25 objectives; then the patch-28 ones; fetch and compare costs if a gap remains.
+- Patch-25 BAU solve: sub-optimal stop (numerical trouble) at 36,800,597, every region at 0.78-0.80 of its
+  published objective while the undiscounted costs (Cost_Act, Cost_Flo, Cost_Fom, Cost_Inv) match within 1 %:
+  a uniform 1.05^-5, i.e. discounted to 2010 instead of 2015. Cause: `run_folder.py` put `output.dd` before
+  TIMES's declarations (`initsys.mod`, `initmty.mod`), where the reference reads its timeslices only; data read
+  there (G_DYEAR) is reset. Fixed (the DD files at the reference's own include points, with a test);
+  36,800,597 x 1.05^5 = 46.97 M vs 47.01 M published.
+- Running: patch-25 NetZero solve on nic6 (job 128189, same include-order bug: expect 54.58 M x 0.78);
+  full regenerations with patches 26-28 on nic5 (jobs 11448216, 11448217): their chains build the run folders
+  with the fixed include order and submit the solves.
+- Next: the patch-28 objectives, which should now match.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
@@ -79,6 +82,7 @@ or under `timeout`.
 - 29 Nov 14:40: patch 26 (RPT_OPT); the 2006 emission factors and IMPNRGZ attributes checked: no effect.
 - 29 Nov 14:50: full runs, patch 25: no different value left in either case; solves queued on nic6.
 - 29 Nov 15:05: patch 27 (BY_Trans conditions), patch 28 (trade-link flows for wildcards).
+- 29 Nov 15:50: patch-25 BAU solved to 36.80 M: the include order of the run file, not the data (fixed).
 - 29 Nov 15:35: patch 28 (trade-link flows for wildcards, on the link's side; NetZero's UCE_LimitAll terms);
   full runs with patches 26-28 submitted.
 - 29 Nov 14:45: phase 0 (c) pipeline: DESNZ (DUKES 1.1, UK balance 1998-2025) and World Bank (GDP, population,

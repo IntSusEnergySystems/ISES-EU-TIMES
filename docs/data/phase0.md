@@ -148,6 +148,13 @@ by captured CO2), because CCS power plants came five years early with a lower di
 rule above). Neither showed in the parameter comparison as missing values: the first was an index (ACT_EFF on ICM
 instead of ICMFINPRO01_MATI), the second a few values (NCAP_START, NCAP_DRATE) among 1.5 million.
 
+With patches 20-25 the regenerated BAU had no different parameter value left, yet solved to 36.80 M: every
+region at 0.78 of its published objective, while the undiscounted costs by type matched within 1 %. The factor is
+1.05^-5: the costs were discounted to 2010, not 2015. `run_folder.py` had put `output.dd` at the run file's first
+`$BATINCLUDE`, the timeslices', which TIMES reads before its declarations (`initsys.mod`, `initmty.mod`) reset
+what was read before them, G_DYEAR among it. The DD files now go where the reference reads its own (test in
+`tests/test_datapipe.py`).
+
 Each failure gets a regression test (`xl2times/tests/test_transforms.py` for the fork's rules: Attrib_Cond's scope,
 the UC slack groups, the own-workbook rule, commodity conditions, COST, CEFF groups, emission outputs in wildcards;
 the studio's check C11 for capacity bounds that drop within a lifetime).

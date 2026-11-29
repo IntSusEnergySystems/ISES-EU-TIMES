@@ -21,7 +21,17 @@ def main(out: str, ref: str, dst: str) -> Path:
     nl = "\r\n" if "\r\n" in text else "\n"
     lines = text.split(nl)
     inc = [i for i, ln in enumerate(lines) if re.match(r"^\$BATINCLUDE\s+\S+\.dd", ln, flags=re.I)]
-    new = lines[:inc[0]] + [f"$BATINCLUDE {f}" for f in dds] + [ln for i, ln in enumerate(lines[inc[0]:], inc[0]) if i not in inc]
+    # the timeslices where the reference reads its own (first, before TIMES's declarations), the data where it reads
+    # its data files (after initsys.mod and initmty.mod: data read before them, G_DYEAR among it, are reset, and
+    # the objective came out discounted to 2010 instead of 2015, 22 % low)
+    ts = next((i for i in inc if re.search(r"ts\.dd\s*$", lines[i], flags=re.I)), None)
+    data = [i for i in inc if i != ts]
+    place = {}
+    if ts is not None and "ts.dd" in dds:
+        place[ts] = "$BATINCLUDE ts.dd"
+    if data and "output.dd" in dds:
+        place[data[0]] = "$BATINCLUDE output.dd"
+    new = [place.get(i, ln) for i, ln in enumerate(lines) if i in place or i not in inc]
     name = d.name.lower()
     body = nl.join(new)
     body = re.sub(r"(\$SET RUN_NAME ')[^']*(')", lambda m: m.group(1) + name + m.group(2), body)

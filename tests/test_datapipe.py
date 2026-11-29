@@ -91,3 +91,18 @@ def test_desnz_balance_parse(tmp_path):
     row = df[(df["flow"] == "Stock change") & (df["fuel"] == "Coal")].iloc[0]
     assert row["year"] == 2019 and row["ktoe"] == -10.0 and abs(row["TJ"] + 418.68) < 1e-9
     assert desnz.link('<a href="https://x/media/abc/DUKES_1.1.xlsx">', "DUKES_1.1") == "https://x/media/abc/DUKES_1.1.xlsx"
+
+
+def test_run_folder_keeps_the_include_order(tmp_path):
+    """The regenerated DD files go where the reference run reads its own: the timeslices first, the data after
+    TIMES's declarations (initmty.mod). Read before them, G_DYEAR was reset and the BAU objective came out 22 % low."""
+    from datapipe.veda import run_folder
+    out, ref = tmp_path / "out", tmp_path / "ref"
+    out.mkdir(); ref.mkdir()
+    (out / "ts.dd").write_text("ts"); (out / "output.dd").write_text("data")
+    (ref / "case.run").write_text("$BATINCLUDE case_ts.dd\n$   BATINCLUDE initsys.mod\n$   BATINCLUDE initmty.mod\n"
+                                  "$BATINCLUDE base.dd\n$BATINCLUDE scen.dd\nSET MILESTONYR /2010/;\n")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "new"))
+    lines = (d / "new.run").read_text().splitlines()
+    assert lines == ["$BATINCLUDE ts.dd", "$   BATINCLUDE initsys.mod", "$   BATINCLUDE initmty.mod",
+                     "$BATINCLUDE output.dd", "SET MILESTONYR /2010/;"]
