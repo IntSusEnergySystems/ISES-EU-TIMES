@@ -14,7 +14,7 @@ The route is the plan's phases (`docs/data/plan.md` section 4):
 | Phase | Content | Done when | Status |
 |---|---|---|---|
 | 0 | workbooks as text, xl2times regenerates the published model, pipeline skeleton, validation | regenerated BAU and NetZero = published DD content and objective; `snakemake data` from nothing | in progress (below) |
-| 1 (`docs/data/phase1.md`) | base year 2019 (B1-B8), milestones 2020-2023/24 calibrated, driver-based demands (C1-C3), prices (G1), 2030/2040/2050 policy (H2, H3, H5, H6) → scenarios v5 BAU and NetZero | 2019-2023 within a few % of statistics by sector, fuel, country; checks clean; solved without dummies or penalties | started: template anatomy |
+| 1 (`docs/data/phase1.md`) | base year 2019 (B1-B8), milestones 2020-2023/24 calibrated, driver-based demands (C1-C3), prices (G1), 2030/2040/2050 policy (H2, H3, H5, H6) → scenarios v5 BAU and NetZero | 2019-2023 within a few % of statistics by sector, fuel, country; checks clean; solved without dummies or penalties | started: template anatomy; SUP builder reproduces the template (1 template bug found) |
 | 2 | technologies (D1-D9), potentials (E1-E5), trade and grid (G3, G4), transport standards (H4), other UCs (H7) | each change run and explained | to do |
 | 3 | time resolution and VRES integration (F1-F3) | strategy to be decided | to do |
 
@@ -85,6 +85,8 @@ or under `timeout`.
 - 29 Nov 14:40: patch 26 (RPT_OPT); the 2006 emission factors and IMPNRGZ attributes checked: no effect.
 - 29 Nov 14:50: full runs, patch 25: no different value left in either case; solves queued on nic6.
 - 29 Nov 15:05: patch 27 (BY_Trans conditions), patch 28 (trade-link flows for wildcards).
+- 29 Nov 17:40: phase 1, SUP builder (`datapipe/build/sup.py`): coal mining and coke ovens reproduced exactly,
+  pipelines except LT/LV, where the template divides by Moldova's supply (a MATCH bug).
 - 29 Nov 17:00: solves wait in nic6's queue (start ~20:30); phase 1 started: template anatomy
   (`scripts/template_anatomy.py`, `docs/data/phase1.md`).
 - 29 Nov 15:50: patch-25 BAU solved to 36.80 M: the include order of the run file, not the data (fixed).

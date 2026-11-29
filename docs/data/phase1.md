@@ -43,3 +43,26 @@ tables of `model/veda/`, from the sources of `data/sources/`:
 
 Order (the plan's priorities): SUP and ELC (smallest, balance-driven: B1, B3, B8), then RSD/COM/AGR (IDEES-driven:
 B4, B5), TRA (B7), IND (B6).
+
+## 3. VT_EUReg_SUP
+
+`datapipe/build/sup.py` rebuilds the template's three balance-driven tables from a long table of balances (sector,
+product, country, year, PJ), in the logic of its "Copied Pivots" and "VEDA Tables" sheets (averages over a span of
+years, 2010-2014 in the template):
+
+| Table | Value per country | Default (all regions) |
+|---|---|---|
+| SPRICOH100 (coal mining) INPUT of SUPCOA/RPP/GAS/HTH/ELC | energy used in coal mines, by product group / primary production of solid fuels | mean of the countries |
+| SSCDCOKE00 (coke ovens) INPUT; Share-O of COAHAR | energy used in coke ovens / their total output; their solid output / total | — |
+| SPIPGAS100, SPIPOIL100 (pipelines) INPUT of SUPRPP/GAS/ELC | energy used for pipeline transport / primary production + imports of oil and gas | mean of the countries |
+
+Step 1, reproduction (`tests/test_datapipe.py`): from the template's own dump (old nrg_100a-110a, 2009-2014), the
+builder gives all 55 coal-mining and 90 coke-oven values of the template, and 104 of its 114 pipeline values.
+
+**Template bug**: the 10 others are Lithuania's and Latvia's pipeline inputs and the defaults that average them.
+The template divides them by Moldova's oil and gas supply: its `MATCH(country, header)` has no exact-match flag,
+and Excel's binary search meets the pivot's unsorted, commented-out `\I:MD` column. Lithuania's gas input for
+pipelines is 0.0090 in the published model, 0.0019 with its own supply. The builder uses each country's own.
+
+Next (step 2): the same tables from `nrg_bal_c` (2019 and a span around it), through a mapping of `nrg_bal` ×
+`siec` to the template's sectors and product groups.

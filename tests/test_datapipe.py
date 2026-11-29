@@ -106,3 +106,41 @@ def test_run_folder_keeps_the_include_order(tmp_path):
     lines = (d / "new.run").read_text().splitlines()
     assert lines == ["$BATINCLUDE ts.dd", "$   BATINCLUDE initsys.mod", "$   BATINCLUDE initmty.mod",
                      "$BATINCLUDE output.dd", "SET MILESTONYR /2010/;"]
+
+
+def test_sup_builder_reproduces_the_template():
+    """VT_EUReg_SUP's coal-mining, coke-oven and pipeline inputs, rebuilt from the template's own Eurostat dump
+    (2010-2014), are its published values: the builder's logic is the template's (phase 1, step 1)."""
+    import csv
+    from datapipe.build import sup
+    rows = list(csv.reader(open(sup.TEMPLATE / "VEDA_Tables.csv")))
+    b, yrs = sup.old_dump(), range(2010, 2015)
+    regions = lambda row, first: [c for c in rows[row][first:] if c]
+
+    def check(header_row, first, last, key, region_from, built, default_col=None, template_bug=()):
+        head = rows[header_row]
+        for r in rows[first:last]:
+            k = key(r)
+            if k not in built.index:
+                continue
+            for j in range(region_from, len(head)):
+                c, v = head[j], r[j] if j < len(r) else ""
+                if c in built.columns and v != "" and c not in template_bug:
+                    assert abs(float(v) - built.at[k, c]) <= 1e-9 * max(1, abs(float(v))), (k, c, v, built.at[k, c])
+            if default_col is not None and r[default_col] and not template_bug:
+                assert abs(float(r[default_col]) - built.at[k, "ALL"]) <= 1e-12, (k, r[default_col], built.at[k, "ALL"])
+
+    # SPRICOH100: Comm-IN, the default ("2010"), the regions
+    check(3, 4, 10, lambda r: r[3], 5, sup.coal_mining(b, yrs, regions(3, 5)), default_col=4)
+    # SSCDCOKE00: INPUT rows keyed by Comm-IN-A, the Share-O row by its attribute
+    check(38, 39, 46, lambda r: r[2] or r[6], 8, sup.coke_ovens(b, yrs))
+    # SPIPGAS100 / SPIPOIL100, with the default over the template's 18 regions. The template's LT and LV (and so
+    # its default) divide by Moldova's oil and gas supply: its MATCH without exact match meets the unsorted
+    # "\\I:MD" column of the pivot (a template bug, docs/data/phase1.md); the builder divides by their own
+    pipes = sup.pipelines(b, yrs, regions(61, 6))
+    check(61, 62, 70, lambda r: r[4], 6, pipes, default_col=5, template_bug=("LT", "LV"))
+    lt = b[(b.country == "LT") & b.year.between(2010, 2014)]
+    own = lt[lt.sector.isin(["Primary production", "Imports"]) & lt["product"].isin(["3000", "4000"])]
+    own = own.groupby(["sector", "product"]).PJ.mean().sum()
+    gas = lt[(lt.sector == "Consumption in Pipeline transport") & (lt["product"] == "4000")].PJ.mean()
+    assert abs(pipes.at["SUPGAS", "LT"] - gas / own) < 1e-12
