@@ -64,6 +64,8 @@ in git; its changes in `scripts/patches/xl2times/`, applied with `git am`) repro
 | The UC topology check knows the trade links' flows | the base-year trade calibration UCs (UCE_Base-Imp/Exp-Calib) had no terms on the links |
 | The ACTFLO group is the PCG only where the ACTFLO has a value; a base-year INPUT/OUTPUT of 0 is no flow unless it overrides another value | road vehicles by region; coke ovens without their zero inputs |
 | A pattern of exclusions only (`-BIOETHA, -BIOEMHV` in Pset_CO) selects every item but those, flow or not | NetZero's efficiency target counted the exports |
+| Fuel-based emissions (VDA_EMCB) make the fuels' consumers emit, for the UC topology check | the 2030 non-ETS CO2 cap counted the international bunkers (its −1 × TRA_Bunk TRACO2N term was dropped): a second cause of infeasibility |
+| A lone limit type in a tag is the limit type (`~FI_T: FX`); a year after a tilde in a tag (`~UC_T: UC_COMPRD~2011`) fills only rows without their own Year | coke ovens' activity fixed, not capped; the industry gas-share UCs' 2025 coefficients |
 | A trade scenario may set data of any trade workbook's objects, and a module's workbooks apply in their order whatever the table types (ScenTrade_02's `~TFM_DINS-AT` after ScenTrade_01's `~TFM_INS`) | **the regenerated BAU was infeasible**: electricity lines fixed to a positive capacity in 2010 and to 0 in 2015 (ScenTrade_01's values, which ScenTrade_02 replaces) |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
@@ -115,8 +117,9 @@ solved (HiGHS, locally: `scenarios/JRC_BAU_regen_AT_BE.toml`), so the contradict
 Gurobi's IIS (`ResultFile=*.ilp`) did not finish in two hours on 6.7 million rows. Looking at which bounds the
 regeneration made *tighter* than published (rather than all differences) gave it: 116 capacity bounds of electricity
 lines fixed to 0 in 2015-2020 after a positive fixed capacity in 2010, because xl2times applied ScenTrade_01 after
-ScenTrade_02 (one module, and `~TFM_INS` records were appended after `~TFM_DINS` ones). A check for such cases (a
-fixed or upper capacity bound below an earlier fixed one, within the technical life) belongs in the pre-run checks.
+ScenTrade_02 (one module, and `~TFM_INS` records were appended after `~TFM_DINS` ones). The studio's check C11 now
+looks for such cases. The model was still infeasible: the 2030 non-ETS CO2 cap lacked its bunker term (above), so
+the international bunkers' emissions counted against national targets, which the UC slack (2010 only) cannot cover.
 
 ## 4. The full model
 
