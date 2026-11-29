@@ -64,7 +64,8 @@ or under `timeout`.
 - Meanwhile, phase 1 (`docs/data/phase1.md`): `model/v5/` overlay and its table writer; SUP builder
   (`datapipe/build/sup.py`): mining, extraction, coke ovens, pipelines reproduced from the template's dump, then
   written from Eurostat 2015-2019, with the flexible refinery's shares; ELC builder (`datapipe/build/elc.py`):
-  district heating reproduced (1,107 values) and written for 2019-2023. Next: RSD/COM/AGR (JRC-IDEES).
+  district heating reproduced (1,107 values) and written for 2019-2023; JRC-IDEES 2023 reader; AGR builder
+  (844 values reproduced, 2019 written). Next: RSD and COM (JRC-IDEES), then TRA, IND.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 

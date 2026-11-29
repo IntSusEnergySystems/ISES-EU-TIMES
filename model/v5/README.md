@@ -10,3 +10,4 @@ overlay over `model/veda/` into a full CSV tree for `datapipe/veda/csv2xlsx.py` 
 |---|---|---|
 | VT_EUReg_SUP_V2p0 | `datapipe/build/sup.py` | coal mining, coke ovens, pipelines (Eurostat 2015-2019) |
 | VT_EUReg_ELC_V2p0 | `datapipe/build/elc.py` | district heating: EFF (2015-2019), heat output and fuel shares 2019-2023, PASTI 2019 |
+| VT_EUReg_AGR_V2p0 | `datapipe/build/agr.py` | agriculture's demand, end-use and fuel shares (JRC-IDEES 2023, 2019, EU-27) |

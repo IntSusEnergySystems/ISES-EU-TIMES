@@ -104,7 +104,7 @@ into the template's "Biomass and renewable wastes"), EFF from 2015-2019, heat ou
 of the calibration years 2019-2023 in place of 2010-2014, PASTI 2019 from their peak; the 2030 rows kept.
 `ELC_ExistingStock` (values) is the power fleet: item B3 (JRC-IDEES 2023 power module, powerplantmatching).
 
-## 5. JRC-IDEES 2023 and VT_EUReg_AGR (next)
+## 5. JRC-IDEES 2023 and VT_EUReg_AGR
 
 `datapipe/jrc_idees.py` reads the JRC-IDEES 2023 sector workbooks (EU-27, 2000-2023; Residential, Tertiary with
 agriculture, Transport, Industry, EnergyBalance) into long tables `data/sources/jrc_idees/<sector>.parquet`
@@ -118,3 +118,11 @@ electric, specific electricity uses, specific heat uses by fuel, ventilation; th
 AGRHET, AGRGAS, AGRGEO, AGRSOL, AGRBIO, AGROIL, AGRLPG, AGRCOA). The 2023 equivalent is the sheet `AGR_fec` (ktoe;
 its rows: Lighting, Ventilation, Motor drives, Low enthalpy heat by fuel, Farming machine drives, Specific heat
 uses by fuel, Pumping devices...), mapped row by row to the template's.
+
+`datapipe/build/agr.py` reproduces both tables from the template's own inputs: all 844 values (the typed shares
+normalised × 0.999; the fuel splits; two hand-typed fixes, Malta's low enthalpy heat and Germany's specific heat
+on diesel where the data had no fuel, kept as an explicit list that applies only while the data have none). For
+v5 (`--write`): JRC-IDEES 2023 `AGR_fec` 2019 by its codes (end use: LIGHT, FANS, MOTOR, LOW_ENTH, FARM_DRIVES,
+HEAT_USE, FARM_PUMP, FARM_PUMP_ELEC, GENERIC; fuel: the code's last part; solar-and-geothermal to solar in low
+enthalpy heat and to geothermal in specific heat, as the template's rows; ambient heat left out), for the EU-27;
+the UK, CH, NO, IS and the Balkans keep the template's values until their sources are in.

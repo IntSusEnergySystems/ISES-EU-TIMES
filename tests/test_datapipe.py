@@ -263,3 +263,23 @@ def test_jrc_idees_sheet_reader(tmp_path):
     assert len(d) == 4 and set(d["year"]) == {2018, 2019}
     light = d[(d["label"] == "Lighting") & (d["year"] == 2019)].iloc[0]
     assert light["value"] == 15.0 and light["code"].endswith("LIGHT.GENERIC.ELEC") and light["country"] == "AT"
+
+
+def test_agr_builder_reproduces_the_template():
+    """VT_EUReg_AGR's demand, end-use shares (typed shares / their sum × 0.999) and fuel splits of low enthalpy heat
+    and specific heat uses (from its IDEES sheet, with the two hand-typed diesel fixes) are its published values."""
+    from datapipe.build import agr, vedatable
+    demand, typed, fuels = agr.template_inputs()
+    shares = typed / typed.sum() * 0.999
+    t1, t2 = agr._fill_tables(demand, shares, agr.fuel_shares(fuels, shares))
+    for built, nth in ((t1, 0), (t2, 1)):
+        pub = vedatable.read(agr.TEMPLATE / "AGR.csv", "~FI_T: FLO_SHAR~LO", nth)
+        n = 0
+        for col in [c for c in pub.columns if len(c) == 2 and c.isupper()]:
+            for i in pub.index:
+                v, got = pub.at[i, col], built.at[i, col]
+                if v == "":
+                    continue
+                assert abs(float(v) - float(got)) <= 1e-9 * max(1, abs(float(v))), (nth, i, col, v, got)
+                n += 1
+        assert n > 300
