@@ -144,3 +144,24 @@ def test_sup_builder_reproduces_the_template():
     own = own.groupby(["sector", "product"]).PJ.mean().sum()
     gas = lt[(lt.sector == "Consumption in Pipeline transport") & (lt["product"] == "4000")].PJ.mean()
     assert abs(pipes.at["SUPGAS", "LT"] - gas / own) < 1e-12
+
+
+def test_sup_nrg_bal_c_mapping(tmp_path):
+    """nrg_bal_c's codes become the template's sectors and product groups (gas: natural and manufactured; solid
+    fuels: coal, peat, oil shale), in PJ; countries without coke ovens get no coke-oven column."""
+    from datapipe.build import sup
+    rows = [("PPRD", "C0000X0350-0370", "PL", "2019", 2000.0), ("PPRD", "P1000", "PL", "2019", 100.0),
+            ("NRG_CM_E", "G3000", "PL", "2019", 30.0), ("NRG_CM_E", "C0350-0370", "PL", "2019", 12.0),
+            ("NRG_CO_E", "G3000", "PL", "2019", 50.0), ("TO_CO", "TOTAL", "PL", "2019", 500.0),
+            ("TO_CO", "C0000X0350-0370", "PL", "2019", 400.0), ("NRG_CO_E", "E7000", "DK", "2019", 1.0),
+            ("NRG_BF_E", "G3000", "PL", "2019", 9.0)]
+    path = tmp_path / "nrg_bal_c.parquet"
+    pd.DataFrame(rows, columns=["nrg_bal", "siec", "geo", "time", "value"]).to_parquet(path)
+    b = sup.nrg_bal_c(path)
+    assert set(b["sector"]) == {"Primary production", "Consumption in Coal Mines", "Consumption in Coke Ovens",
+                                "Transformation output from Coke Ovens"}
+    yrs = range(2019, 2020)
+    coal = sup.coal_mining(b, yrs)
+    assert abs(coal.at["SUPGAS", "PL"] - 0.042 / 2.1) < 1e-12           # (30 + 12) TJ / (2000 + 100) TJ
+    coke = sup.coke_ovens(b, yrs)
+    assert list(coke.columns) == ["PL"] and coke.at["Share-O", "PL"] == 0.8 and coke.at["SUPGAS", "PL"] == 0.1

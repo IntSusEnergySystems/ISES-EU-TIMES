@@ -64,5 +64,12 @@ The template divides them by Moldova's oil and gas supply: its `MATCH(country, h
 and Excel's binary search meets the pivot's unsorted, commented-out `\I:MD` column. Lithuania's gas input for
 pipelines is 0.0090 in the published model, 0.0019 with its own supply. The builder uses each country's own.
 
-Next (step 2): the same tables from `nrg_bal_c` (2019 and a span around it), through a mapping of `nrg_bal` ×
-`siec` to the template's sectors and product groups.
+Step 2, the current balances: `sup.nrg_bal_c()` reads `nrg_bal_c` (TJ) as the template's sectors (PPRD, IMP,
+NRG_CM_E, NRG_OIL_NG_E, NRG_CO_E, TO_CO, FC_TRA_PIPE_E) and product groups (solid fuels: C0000X0350-0370 + P1000 +
+S2000; oil: O4000XBIO; gas: G3000 + C0350-0370; heat: H8000; electricity: E7000). On 2010-2014 the new balances
+give the old dump's values within 1-2 % (median; 90th percentile 9 % for the coke ovens, 44 % coal mining, 67 %
+pipelines: Eurostat's 2019 revision of the energy sector's own use). The base-year coefficients will be the
+2015-2019 averages (the template's five years, ending in the base year): `python -m datapipe.build.sup`.
+
+Where the updated model lives: `model/veda/` stays the published model (the phase-0 reference); the 2019 model is
+a copy, `model/v5/`, whose tables the builders write (next: a writer of Veda tables in the CSV sheets).
