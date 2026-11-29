@@ -103,3 +103,18 @@ heat-only plants (TI_EHG_MAPH_E + TI_EHG_APH_E in, TO_EHG_MAPH + TO_EHG_APH out;
 into the template's "Biomass and renewable wastes"), EFF from 2015-2019, heat output (ACT_BND LO) and fuel shares
 of the calibration years 2019-2023 in place of 2010-2014, PASTI 2019 from their peak; the 2030 rows kept.
 `ELC_ExistingStock` (values) is the power fleet: item B3 (JRC-IDEES 2023 power module, powerplantmatching).
+
+## 5. JRC-IDEES 2023 and VT_EUReg_AGR (next)
+
+`datapipe/jrc_idees.py` reads the JRC-IDEES 2023 sector workbooks (EU-27, 2000-2023; Residential, Tertiary with
+agriculture, Transport, Industry, EnergyBalance) into long tables `data/sources/jrc_idees/<sector>.parquet`
+(country, sheet, row, label, JRC code, year, value; in the Snakefile). The UK, Switzerland, Norway and Iceland are
+not in JRC-IDEES: DESNZ (UK, `datapipe/desnz.py`), SFOE (CH, pypsa-wal), Eurostat (NO, IS) will stand in.
+
+VT_EUReg_AGR: its two `~FI_T: FLO_SHAR~LO` tables (sheet AGR) give each end use's output (AGR + the end use's
+name) a lower bound share: the end use's final energy / agriculture's total × 0.999, from its IDEES sheet (JRC-IDEES
+2015 in PJ: farming machine drives, lighting, low enthalpy heat by fuel, motor drives, pumping devices diesel and
+electric, specific electricity uses, specific heat uses by fuel, ventilation; the fuel commodities AGRDST, AGRELC,
+AGRHET, AGRGAS, AGRGEO, AGRSOL, AGRBIO, AGROIL, AGRLPG, AGRCOA). The 2023 equivalent is the sheet `AGR_fec` (ktoe;
+its rows: Lighting, Ventilation, Motor drives, Low enthalpy heat by fuel, Farming machine drives, Specific heat
+uses by fuel, Pumping devices...), mapped row by row to the template's.
