@@ -54,10 +54,10 @@ or under `timeout`.
   TIMES's declarations (`initsys.mod`, `initmty.mod`), where the reference reads its timeslices only; data read
   there (G_DYEAR) is reset. Fixed (the DD files at the reference's own include points, with a test);
   36,800,597 x 1.05^5 = 46.97 M vs 47.01 M published.
-- Running: patch-25 NetZero solve on nic6 (job 128189, same include-order bug: expect 54.58 M x 0.78);
-  NetZero regeneration with patches 26-28 on nic5 (job 11448217); BAU's ran out of memory (104.7 GB of 100:
-  the trade-side filter's per-row tuples, now a merge) and runs again (job 11448276, 150 GB). Their chains build
-  the run folders with the fixed include order and submit the solves.
+- Patch-25 NetZero solved: 42,514,872 (include-order bug too): x 1.05^5 = 54.26 M vs 54.58 M published (-0.6 %,
+  before patches 26-28).
+- Running: NetZero with patches 26-28 regenerated, solve `JRC_NetZero_regen-20261129-161253` queued on nic6
+  (job 128288, fixed run file); BAU regeneration again on nic5 (job 11448276, 150 GB), its chain submits the solve.
 - Next: the patch-28 objectives, which should now match.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
