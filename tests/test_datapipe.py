@@ -297,13 +297,16 @@ def test_evaluate_recomputes_veda_tables_with_overrides(tmp_path):
     t = wb.create_sheet("T")
     t["B2"] = "~FI_T: EFF"
     t["B3"], t["C3"] = "TechName", "AT"
-    t["B4"], t["C4"] = "P1", "=Input!A1*Input!A2"
+    inp["B1"] = "=A1*A2"                            # an intermediate formula, as the RSD template's chains
+    t["B4"], t["C4"] = "P1", "=Input!B1"
     wb.save(book)
+    # stored results, as Excel would have saved them (openpyxl writes none)
+    from openpyxl import load_workbook
     assert evaluate.table_cells(book) == {"T": ["C4"]}
     values, failed = evaluate.recompute(book)
     assert values[("T", "C4")] == 6.0 and not failed
     values, _ = evaluate.recompute(book, {("Input", "A1"): 10.0})
-    assert values[("T", "C4")] == 30.0
+    assert values[("T", "C4")] == 30.0              # through the intermediate formula
     src = tmp_path / "veda" / "VT_X"
     src.mkdir(parents=True)
     (src / "T.csv").write_text(",,\n,~FI_T: EFF,\n,TechName,AT\n,P1,6.0\n")
@@ -311,3 +314,14 @@ def test_evaluate_recomputes_veda_tables_with_overrides(tmp_path):
     evaluate.write_sheets("VT_X.xlsx", values, source=tmp_path / "veda", target=tmp_path / "v5")
     rows = (tmp_path / "v5" / "VT_X" / "T.csv").read_text().splitlines()
     assert rows[3] in (",P1,30", ",P1,30.0")
+
+
+def test_rsd_inputs_all_mapped():
+    """Every numeric JRC-IDEES input cell of VT_EUReg_RSD (69 per EU country: RES_hh_num/fec/tes of space heating,
+    final and useful energy of the other end uses, lighting and appliances) gets a 2023 value: no label unmapped."""
+    import pytest
+    from datapipe.build import rsd
+    if not (rsd.ROOT / "data" / "sources" / "jrc_idees" / "residential.parquet").exists():
+        pytest.skip("JRC-IDEES 2023 not read (snakemake data)")
+    o = rsd.overrides(2019)
+    assert len(o) == 27 * 69

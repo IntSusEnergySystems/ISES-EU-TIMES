@@ -52,13 +52,22 @@ def table_cells(path: Path) -> dict[str, list[str]]:
 def recompute(path: Path, overrides: dict | None = None) -> tuple[dict, list]:
     """{(sheet, cell): value} of the Veda tables' formula cells, after `overrides` {(sheet, cell): value}; and the
     cells pycel could not evaluate (their stored values kept)"""
-    xl = ExcelCompiler(filename=str(path))
-    for (sheet, cell), v in (overrides or {}).items():
-        xl.evaluate(f"{sheet}!{cell}")             # (pycel sets only the cells it has loaded)
-        xl.set_value(f"{sheet}!{cell}", v)
+    targets = table_cells(path)
+    source = path
+    if overrides:
+        # the new inputs written into a copy of the workbook (formulas kept) and that copy evaluated from scratch:
+        # pycel's set_value propagates only to formulas already loaded and its recalculation trips on OFFSET and
+        # on SUMIFS over IFERROR's "" (the RSD template)
+        wb = openpyxl.load_workbook(path, data_only=False, keep_vba=path.suffix == ".xlsm")
+        for (sheet, cell), v in overrides.items():
+            wb[sheet][cell].value = float(v) if isinstance(v, (int, float)) else v
+        source = ROOT / "tmp" / f"evaluate_{path.name}"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        wb.save(source)
+    xl = ExcelCompiler(filename=str(source))
     stored = openpyxl.load_workbook(path, data_only=True, read_only=False)
     values, failed = {}, []
-    for sheet, cells in table_cells(path).items():
+    for sheet, cells in targets.items():
         for cell in cells:
             try:
                 v = xl.evaluate(f"{sheet}!{cell}")

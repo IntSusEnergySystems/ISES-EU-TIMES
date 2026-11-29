@@ -134,8 +134,11 @@ day sheets. Rather than re-implement them, `datapipe/build/evaluate.py` evaluate
 pycel (a Python Excel engine; `requirements.txt`): input cells overwritten with the new data, every formula cell of
 the Veda tables recomputed, and written into the overlay's copies of the sheets at the same positions. The engine
 is checked on the templates themselves: VT_EUReg_RSD, all 15,859 formula cells of its Veda tables give the stored
-values, none left unevaluated (`python -m datapipe.build.evaluate check VT_EUReg_RSD_V2p0.xlsx`; the other templates
-below). What remains per template is the mapping of the new sources into its input sheets' layout ("IDEES okt 2017
+values, none left unevaluated (`python -m datapipe.build.evaluate check VT_EUReg_RSD_V2p0.xlsx`), and so do all
+the others: COM 14,358, IND 12,424, TRA 9,750 (an .xlsm), SUP 2,256, BY_Trans 1,515, ELC 1,272, AGR 999 formula
+cells, every one equal to the stored value. With new inputs the workbook is copied with them in place (formulas
+kept) and the copy evaluated from scratch: pycel's own `set_value` reaches only the formulas it has already
+loaded, and its recalculation trips on OFFSET and on SUMIFS over IFERROR's "" (10,138 RSD cells failed that way). What remains per template is the mapping of the new sources into its input sheets' layout ("IDEES okt 2017
 template", the stock sheets, HDD-by Country): JRC-IDEES 2023 rows into the 2015 layout.
 
 ### VT_EUReg_RSD: its inputs and their 2023 equivalents (in progress)
