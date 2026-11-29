@@ -60,7 +60,10 @@ or under `timeout`.
   in either (the 465 missing: harmless, `docs/data/progress.md` Open differences); BAU peak memory 75.4 GB again.
 - Running: solves with the fixed run file queued on nic6: `JRC_BAU_regen-20261129-163827` (job 128294),
   `JRC_NetZero_regen-20261129-161253` (job 128288).
-- Next: the patch-28 objectives, which should now match.
+- Next: the patch-28 objectives, which should now match (solves expected to start ~19:00).
+- Meanwhile, phase 1 (`docs/data/phase1.md`): `model/v5/` overlay and its table writer; SUP builder
+  (`datapipe/build/sup.py`): mining, extraction, coke ovens, pipelines reproduced from the template's dump, then
+  written from Eurostat 2015-2019. Next in SUP: the flexible refinery's output shares (B8).
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
