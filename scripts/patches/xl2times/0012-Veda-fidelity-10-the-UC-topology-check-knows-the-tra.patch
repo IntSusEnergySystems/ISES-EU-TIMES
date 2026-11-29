@@ -1,7 +1,7 @@
 From 3b9b7cb550229515ec946cb52042e6bd36de2258 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sun, 29 Nov 2026 00:36:03 +0100
-Subject: [PATCH 12/13] Veda fidelity (10): the UC topology check knows the
+Subject: [PATCH 12/14] Veda fidelity (10): the UC topology check knows the
  trade links' flows (UC_IRE terms on bilateral links, e.g. the base-year trade
  calibration)
 
