@@ -124,7 +124,7 @@ the international bunkers' emissions counted against national targets, which the
 ## 4. The full model
 
 The 31 regions need ~75 GB of memory and 35 minutes with the patches (30 GB before: the update queries copy the
-data table per module; worth optimising): nic5's hmem partition (`tmp/run_bau_full.sbatch`, also kept at
+data table per module; worth optimising): nic5's batch partition with 100 GB (its 257 GB nodes start at once; the hmem queue can take hours) (`tmp/run_bau_full.sbatch`, also kept at
 `nic5:/scratch/ulg/thermlab/squoilin/TIMES/xl2times-runs/`): the fork is copied there (`rsync --exclude .git`), the
 workbook list (`case_files.py`) too, and the job writes `xl2times-runs/bau_full/`. The run folder is built locally with
 `run_folder.py` (`tmp/regen/JRC_BAU/case`, the layout of `regenerate.sh`) and solved with the studio: `./studio.sh run JRC_BAU_regen --on nic6`
