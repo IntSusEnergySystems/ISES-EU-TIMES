@@ -53,14 +53,16 @@ or under `timeout`.
 - Next: read both objectives; if a gap remains, compare costs by process with the published run
   (`./studio.sh fetch`, then the Cost_* comparison of 29 Nov) and fix the cause in the fork.
 
-## Open differences (AT, BE, NO test, patch 25: 143,410 of 143,467 published values the same, none different)
+## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
 - IMPNRGZ (Veda's dummy energy import): its NCAP_TLIFE 10, NCAP_AFA UP 0.2 and FLO_DELIV of electricity are not
-  written (the wildcards are resolved before the dummy imports' flows exist).
-- RPT_OPT (11 reporting switches) missing: no Cost_NPV in the regenerated results (reporting only).
-- FLO_EMIS of 2006 of SubRES_10's industrial processes (INDCO2P, INDCXFN): the 2010 ones are there.
+  written (the wildcards are resolved before the dummy imports' flows exist). No effect: the dummy import is used
+  the same in both solutions (activity cost 105,113 published, 105,127 regenerated).
+- FLO_EMIS of 2006 of SubRES_10's industrial processes (INDCO2P, INDCXFN): equal to the 2010 values that are
+  there, so no effect.
 - VDA_FLOP of 1 on a few synthetic-fuel outputs (SYNMTAH, BIOMTAH), FLO_BND on flows outside the topology,
   PRC_RESID end-of-life zeros: no effect on the model.
+- Fixed since: RPT_OPT (patch 26: the run-file switches, Cost_NPV in the results again).
 
 ## Log
 
@@ -71,3 +73,4 @@ or under `timeout`.
   conditions, COST as ACT_COST, CEFF on default groups, emission outputs in wildcards, CEFF updates leave EFF,
   all-zero emission flows). AT/BE/NO: no different value left. Each with a regression test (18 in the fork).
 - 29 Nov 14:07: full BAU and NetZero regenerations with patch 25 on nic5.
+- 29 Nov 14:40: patch 26 (RPT_OPT); the 2006 emission factors and IMPNRGZ attributes checked: no effect.
