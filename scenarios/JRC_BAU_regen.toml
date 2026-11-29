@@ -1,5 +1,5 @@
 description = "JRC_BAU regenerated from the Veda workbooks (model/veda, as CSV) with the patched xl2times: phase 0 of docs/data/plan.md, which must give the published JRC_BAU"
-source = "tmp/regen/JRC_BAU/case"
+source = "tmp/regen/JRC_BAU/JRC_BAU_regen"
 
 [solve]
 options = ["Method=2", "Crossover=0"]

@@ -10,9 +10,9 @@ STATE=$(ssh $H "sacct -j $JOB -X -n -o State" | tr -d ' ')
 [ "$STATE" = COMPLETED ] && ssh $H "grep -q SUCCESS /scratch/ulg/thermlab/squoilin/TIMES/xl2times-runs/$OUT.log" || { echo "$CASE: job $JOB $STATE"; exit 1; }
 D=tmp/regen/$CASE; mkdir -p $D/dd
 rsync -a $H:/scratch/ulg/thermlab/squoilin/TIMES/xl2times-runs/$OUT/{output.dd,ts.dd,milestonyr.dd} $D/dd/
-rm -rf $D/case $D/data
-.venv/bin/python -m datapipe.veda.run_folder $D/dd TIMES-OS-models/JRC-EU-TIMES/$CASE $D/case > /dev/null
+rm -rf $D/${CASE}_regen $D/data
+.venv/bin/python -m datapipe.veda.run_folder $D/dd TIMES-OS-models/JRC-EU-TIMES/$CASE $D/${CASE}_regen > /dev/null
 [ -n "$SOLVE" ] && ./studio.sh run ${CASE}_regen --on nic6 2>&1 | tail -1 | cut -c1-120
-.venv/bin/python scripts/dd2parquet.py $D/case $D/data > /dev/null
+.venv/bin/python scripts/dd2parquet.py $D/${CASE}_regen $D/data > /dev/null
 .venv/bin/python -m datapipe.veda.compare data/$CASE $D/data $D/compare.csv > $D/compare.txt 2>&1
 head -1 $D/compare.txt | cut -c1-200

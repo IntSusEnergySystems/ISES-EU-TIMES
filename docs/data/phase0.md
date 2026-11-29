@@ -127,7 +127,7 @@ The 31 regions need ~75 GB of memory and 35 minutes with the patches (30 GB befo
 data table per module; worth optimising): nic6 with 56 cores × 1.9 GB (faster; check its free cores first) or nic5's batch partition with 100 GB (the hmem queue can take hours). The batch scripts are in `datapipe/veda/slurm/` (the clusters' scratches are separate: copy the fork, `veda-model/` and the workbook lists to the one used); `datapipe/veda/slurm/after_full.sh` waits for the job, fetches the DD files, builds the run folder, submits the solve and compares (`tmp/run_bau_full.sbatch`, also kept at
 `nic5:/scratch/ulg/thermlab/squoilin/TIMES/xl2times-runs/`): the fork is copied there (`rsync --exclude .git`), the
 workbook list (`case_files.py`) too, and the job writes `xl2times-runs/bau_full/`. The run folder is built locally with
-`run_folder.py` (`tmp/regen/JRC_BAU/case`, the layout of `regenerate.sh`) and solved with the studio: `./studio.sh run JRC_BAU_regen --on nic6`
+`run_folder.py` (`tmp/regen/JRC_BAU/JRC_BAU_regen`, the layout of `regenerate.sh`) and solved with the studio: `./studio.sh run JRC_BAU_regen --on nic6`
 (`scenarios/JRC_BAU_regen.toml`: the published objective as reference).
 
 ## 5. The pipeline skeleton
