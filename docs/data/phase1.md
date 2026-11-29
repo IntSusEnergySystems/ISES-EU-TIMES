@@ -126,3 +126,14 @@ v5 (`--write`): JRC-IDEES 2023 `AGR_fec` 2019 by its codes (end use: LIGHT, FANS
 HEAT_USE, FARM_PUMP, FARM_PUMP_ELEC, GENERIC; fuel: the code's last part; solar-and-geothermal to solar in low
 enthalpy heat and to geothermal in specific heat, as the template's rows; ambient heat left out), for the EU-27;
 the UK, CH, NO, IS and the Balkans keep the template's values until their sources are in.
+
+## 6. The formula-heavy templates: evaluated, not rewritten
+
+VT_EUReg_RSD and VT_EUReg_COM hold ~28,000 formula cells chaining VLOOKUPs across their stock, IDEES 2015 and degree-
+day sheets. Rather than re-implement them, `datapipe/build/evaluate.py` evaluates the template's own formulas with
+pycel (a Python Excel engine; `requirements.txt`): input cells overwritten with the new data, every formula cell of
+the Veda tables recomputed, and written into the overlay's copies of the sheets at the same positions. The engine
+is checked on the templates themselves: VT_EUReg_RSD, all 15,859 formula cells of its Veda tables give the stored
+values, none left unevaluated (`python -m datapipe.build.evaluate check VT_EUReg_RSD_V2p0.xlsx`; the other templates
+below). What remains per template is the mapping of the new sources into its input sheets' layout ("IDEES okt 2017
+template", the stock sheets, HDD-by Country): JRC-IDEES 2023 rows into the 2015 layout.

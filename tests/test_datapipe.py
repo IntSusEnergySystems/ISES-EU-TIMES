@@ -283,3 +283,31 @@ def test_agr_builder_reproduces_the_template():
                 assert abs(float(v) - float(got)) <= 1e-9 * max(1, abs(float(v))), (nth, i, col, v, got)
                 n += 1
         assert n > 300
+
+
+def test_evaluate_recomputes_veda_tables_with_overrides(tmp_path):
+    """A template's Veda-table formulas evaluated by pycel: the stored results without overrides, new results
+    after an input cell is overwritten; written back at the same positions of the sheet's CSV."""
+    from datapipe.build import evaluate
+    book = tmp_path / "VT_X.xlsx"
+    wb = openpyxl.Workbook()
+    inp = wb.active
+    inp.title = "Input"
+    inp["A1"], inp["A2"] = 2.0, 3.0
+    t = wb.create_sheet("T")
+    t["B2"] = "~FI_T: EFF"
+    t["B3"], t["C3"] = "TechName", "AT"
+    t["B4"], t["C4"] = "P1", "=Input!A1*Input!A2"
+    wb.save(book)
+    assert evaluate.table_cells(book) == {"T": ["C4"]}
+    values, failed = evaluate.recompute(book)
+    assert values[("T", "C4")] == 6.0 and not failed
+    values, _ = evaluate.recompute(book, {("Input", "A1"): 10.0})
+    assert values[("T", "C4")] == 30.0
+    src = tmp_path / "veda" / "VT_X"
+    src.mkdir(parents=True)
+    (src / "T.csv").write_text(",,\n,~FI_T: EFF,\n,TechName,AT\n,P1,6.0\n")
+    (src / "_workbook.json").write_text(json.dumps({"file": "VT_X.xlsx", "sheets": [{"title": "T", "csv": "T.csv"}]}))
+    evaluate.write_sheets("VT_X.xlsx", values, source=tmp_path / "veda", target=tmp_path / "v5")
+    rows = (tmp_path / "v5" / "VT_X" / "T.csv").read_text().splitlines()
+    assert rows[3] in (",P1,30", ",P1,30.0")
