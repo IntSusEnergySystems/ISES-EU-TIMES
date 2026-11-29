@@ -74,6 +74,8 @@ submodule: [squoilin/xl2times](https://github.com/squoilin/xl2times), branch `is
 | COST is ACT_COST outside imports, exports and mining | H2TOBRF's ACT_COST (31 regions) |
 | CEFF~MATI is the efficiency of the default group `<process>_MATI` (a user group in Other_Indexes, as CG_ETHA, is not) | **the cement finishing process was unused**: its efficiency sat on its output ICM, and the cement demand went to the dummy imports (5.3 M of the objective) |
 | Wildcards on outputs see the emission outputs that transformation tables insert by pattern (Scen_EmisCO2's ELCSCO2N for `EU*,PU*,CO*` with `*CCS*` descriptions), not those of a zero emission factor | ZIETASSUMPTIONS' START 2030 and the 0.12 discount rate of CCS power plants (they came at 2025 and 0.09), and the industrial gas CHPs at 2015, not 2030 |
+| A CEFF update leaves the EFF (activity efficiency) records alone, as an EFF update leaves the CEFF ones | the base-year ground heat pumps keep their EFF of 3 (Scen_UC_RSD-COM's COP_HP factors are for the new heat pumps' CEFF) |
+| A flow of a data table whose emission factors are all 0 is no flow (no topology, no FLO_EMIS); zeros inserted by transformation tables stay | CHPINDCSGAS15's INDSCO2N of 0 made it a `*SCO2N` producer (START 2030 instead of 2015); 450 extra zero emission factors and 225 extra topology records (AT, BE, NO) |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
 timeslice file), so `newhouses_and_retrofits` was missing.
