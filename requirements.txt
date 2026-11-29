@@ -1,0 +1,12 @@
+# The project's Python environment (.venv): python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# and the xl2times fork: .venv/bin/pip install -e xl2times
+pandas==2.3.3
+pyarrow==26.0.1
+duckdb==1.5.6
+plotly==7.2.0
+dash==4.5.1
+openpyxl==3.1.5
+PyYAML==6.0.4
+snakemake==9.27.2
+pycel==1.0b30          # phase 1: the formula-heavy templates evaluated (datapipe/build/evaluate.py)
+pytest==9.2.0

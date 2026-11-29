@@ -459,7 +459,7 @@ memory, then the comparison with the GAMS objective), `jrc_*_julia.vd/.vde/.vds`
 
 ```bash
 cd /sylvain/mount/git/TIMES
-python3 -m venv .venv && .venv/bin/pip install pandas pyarrow "duckdb<2" plotly dash   # once
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e xl2times   # once
 .venv/bin/python scripts/build_glossary.py TIMES-OS data/glossary.json                # once
 scripts/prepare_case.sh JRC_BAU          # inputs + fetch results from nic6 + convert
 scripts/prepare_case.sh JRC_NetZero
