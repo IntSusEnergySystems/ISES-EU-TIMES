@@ -1,7 +1,7 @@
 From 9ba023598e575ce006b1d0ab9f288ec0acee637d Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 23:56:33 +0100
-Subject: [PATCH 11/17] Veda fidelity (9): wildcard matching sees emission
+Subject: [PATCH 11/18] Veda fidelity (9): wildcard matching sees emission
  outputs (ENV_ACT/FLO_EMIS of the workbooks and of transformation rows naming
  their processes), as Veda's later scenarios do
 

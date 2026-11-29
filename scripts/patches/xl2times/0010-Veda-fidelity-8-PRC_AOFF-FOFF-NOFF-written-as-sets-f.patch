@@ -1,7 +1,7 @@
 From 2934a44cfc4340d4d382218772f27dc3af412e7a Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 23:50:17 +0100
-Subject: [PATCH 10/17] Veda fidelity (8): PRC_AOFF/FOFF/NOFF written as sets
+Subject: [PATCH 10/18] Veda fidelity (8): PRC_AOFF/FOFF/NOFF written as sets
  from attribute rows (END as PRC_NOFF from the year after to EOH), year ranges
  written as BOH/EOH, FLO_CUM from BOH to EOH
 

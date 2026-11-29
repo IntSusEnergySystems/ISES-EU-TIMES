@@ -1,7 +1,7 @@
 From e3f57c1512cbea36c10c74d312b7f7ed24a6756e Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 21:14:38 +0100
-Subject: [PATCH 04/17] Veda fidelity (2): TFM_UPD/MIG match the effective
+Subject: [PATCH 04/18] Veda fidelity (2): TFM_UPD/MIG match the effective
  commodity and the start year, Val_Cond in TFM_INS, region columns override
  AllRegions, Attrib_Cond, TFM_MIG keeps a given Year2 (year ranges no longer
  blank it), topology from INPUT/OUTPUT rows, no base-year process where EFF is
