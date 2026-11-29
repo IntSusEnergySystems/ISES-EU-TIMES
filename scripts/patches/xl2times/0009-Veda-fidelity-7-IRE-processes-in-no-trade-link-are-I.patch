@@ -1,7 +1,7 @@
 From 9eca6367a333745f2bd4711e0c6c2f07726f1e8c Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sat, 28 Nov 2026 22:43:03 +0100
-Subject: [PATCH 09/18] Veda fidelity (7): IRE processes in no trade link are
+Subject: [PATCH 09/19] Veda fidelity (7): IRE processes in no trade link are
  IMPEXP imports (or exports); UC slack commodities declared in every region;
  dummy imports for every declared NRG/MAT/DEM commodity
 

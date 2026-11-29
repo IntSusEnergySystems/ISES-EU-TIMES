@@ -1,7 +1,7 @@
 From 657ff04e1c6a4a7571a495c55a3e74af9f4b0ec2 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sun, 29 Nov 2026 12:29:35 +0100
-Subject: [PATCH 18/18] Veda fidelity (18): Attrib_Cond sees the records of the
+Subject: [PATCH 18/19] Veda fidelity (18): Attrib_Cond sees the records of the
  whole case in the row's region: the data tables, the DINS and the
  unconditional inserts of every scenario (a later scenario's RCAP_BND counts);
  a base-year or SubRES transformation file's records only reach its own

@@ -1,7 +1,7 @@
 From 79be76b8bcda131bb68628b68ea23e8086d39389 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sun, 29 Nov 2026 01:14:35 +0100
-Subject: [PATCH 13/18] Veda fidelity (11): the ACTFLO group is the PCG only in
+Subject: [PATCH 13/19] Veda fidelity (11): the ACTFLO group is the PCG only in
  the regions where the ACTFLO has a value
 
 ---

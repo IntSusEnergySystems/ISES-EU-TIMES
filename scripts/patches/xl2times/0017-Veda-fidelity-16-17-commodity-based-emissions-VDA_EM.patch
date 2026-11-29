@@ -1,7 +1,7 @@
 From 58b5b6ca4d171396c67caae4079ade66d2184595 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sun, 29 Nov 2026 10:23:00 +0100
-Subject: [PATCH 17/18] Veda fidelity (16, 17): commodity-based emissions
+Subject: [PATCH 17/19] Veda fidelity (16, 17): commodity-based emissions
  (VDA_EMCB) are outputs of the fuels' consumers for the UC topology check (the
  ESR target's bunker term); a lone limit type in a tag is the limit type
  (~FI_T: FX), and a year after a tilde in a tag (~UC_T: UC_COMPRD~2011) fills

@@ -67,6 +67,8 @@ in git; its changes in `scripts/patches/xl2times/`, applied with `git am`) repro
 | Fuel-based emissions (VDA_EMCB) make the fuels' consumers emit, for the UC topology check | the 2030 non-ETS CO2 cap counted the international bunkers (its −1 × TRA_Bunk TRACO2N term was dropped): a second cause of infeasibility |
 | A lone limit type in a tag is the limit type (`~FI_T: FX`); a year after a tilde in a tag (`~UC_T: UC_COMPRD~2011`) fills only rows without their own Year | coke ovens' activity fixed, not capped; the industry gas-share UCs' 2025 coefficients |
 | A trade scenario may set data of any trade workbook's objects, and a module's workbooks apply in their order whatever the table types (ScenTrade_02's `~TFM_DINS-AT` after ScenTrade_01's `~TFM_INS`) | **the regenerated BAU was infeasible**: electricity lines fixed to a positive capacity in 2010 and to 0 in 2015 (ScenTrade_01's values, which ScenTrade_02 replaces) |
+| Attrib_Cond looks at the records of the whole case in the row's region: data tables, DINS and the unconditional inserts of every scenario, also later ones; a base-year or SubRES transformation file reaches only its own module's processes (BY_Trans's `E*`) | **a third cause of infeasibility**: Norway's gas CHPs got RCAP_BND FX 0 to 2020 (a no-retirement rule for processes without CAP_BND, which a later scenario gives them) against a fixed 2018 capacity below their residual one; and 150 PRC_CAPACT of new power plants, when BY_Trans's `E*` counted for them |
+| UC slack commodities are their own commodity groups (in COM_GRP, as in Veda's base.dd) | 50 domain violations in TIMES-OS |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
 timeslice file), so `newhouses_and_retrofits` was missing.
@@ -120,6 +122,16 @@ lines fixed to 0 in 2015-2020 after a positive fixed capacity in 2010, because x
 ScenTrade_02 (one module, and `~TFM_INS` records were appended after `~TFM_DINS` ones). The studio's check C11 now
 looks for such cases. The model was still infeasible: the 2030 non-ETS CO2 cap lacked its bunker term (above), so
 the international bunkers' emissions counted against national targets, which the UC slack (2010 only) cannot cover.
+
+It was still infeasible after that. `scripts/feasrelax.py` finds such conflicts directly: TIMES-OS writes the model's
+matrix with TIMES's names (`TIMES.py run <case> --no-solve --jacobian`, a GDX), and Gurobi's feasibility relaxation
+of it (a slack on every row and bound, their sum minimised, barrier without crossover) lists the rows and bounds that
+must give way (`datapipe/veda/slurm/diag_feasrelax_nic6.sbatch`, 15 minutes on nic6). Total violation 0.458: the
+Norwegian gas CHPs' capacity fixed at 0.271 in 2018 against a residual capacity of 0.5 that RCAP_BND FX 0 keeps
+until 2020, i.e. the Attrib_Cond rule above.
+
+Each failure gets a regression test (`xl2times/tests/test_transforms.py` for the fork's rules: Attrib_Cond's scope,
+the UC slack groups; the studio's check C11 for capacity bounds that drop within a lifetime).
 
 ## 4. The full model
 

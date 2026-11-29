@@ -1,7 +1,7 @@
 From 2688d88e03b0106c35e4bd03223c9bd82b5c2277 Mon Sep 17 00:00:00 2001
 From: Sylvain <squoilin@ulg.ac.be>
 Date: Sun, 29 Nov 2026 01:31:36 +0100
-Subject: [PATCH 14/18] Veda fidelity (12): a pattern of exclusions only
+Subject: [PATCH 14/19] Veda fidelity (12): a pattern of exclusions only
  selects every item but those (Pset_CO '-BIOETHA' keeps the export processes)
 
 ---
