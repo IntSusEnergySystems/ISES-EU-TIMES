@@ -1,5 +1,8 @@
 # Third-party content
 
+This repository's own code and documentation are under the MIT licence (`LICENSE`). The content below is not:
+it keeps its own licence.
+
 `model/veda/` and `reference/veda/` are the Veda workbooks of JRC-EU-TIMES converted to CSV (one file per sheet,
 `scripts/xlsx2csv.py`, `datapipe/veda/xlsx2csv.py`), from [EU_TIMES_Veda2.0](https://github.com/KanORS-E4SMA/EU_TIMES_Veda2.0)
 (the `veda-model` submodule). They are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/):

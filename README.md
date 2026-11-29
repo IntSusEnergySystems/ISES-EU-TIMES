@@ -5,6 +5,10 @@ toolchain only — no GAMS, no Veda — on the ULiège/CÉCI cluster **nic6** wi
 interactive **dashboard** (Plotly Dash) to explore both the model inputs and the results, including Sankey
 diagrams of the energy flows, with plain-language explanations of TIMES's cryptic names.
 
+Licence: MIT (`LICENSE`) for this repository's code and documentation; the JRC-EU-TIMES workbooks converted to CSV
+(`model/veda/`, `reference/veda/`) stay under CC BY 4.0 with the JRC's attribution, and the submodules keep their
+own licences (`NOTICE.md`).
+
 ## 0. Status and results in short
 
 | Case | Verdict | Objective (MEUR) | Reference (GAMS + CPLEX) | Rows × columns | Gurobi | Peak memory |
