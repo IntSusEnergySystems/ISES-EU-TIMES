@@ -76,4 +76,8 @@ Where the updated model lives: `model/veda/` stays the published model (the phas
 an overlay, `model/v5/` (README there): only the sheets the builders change, the template's replaced tables switched
 off and the built ones in a `Builder` sheet (`datapipe/build/vedatable.py`: read, write, assemble; tests). Written so
 far: `python -m datapipe.build.sup --write` (the three SUP tables from Eurostat 2015-2019, extended to the regions
-with data; blanks where a ratio has no denominator, as the template's IFERROR).
+with data; blanks where a ratio has no denominator, as the template's IFERROR). Two departures from the template,
+both improvements: the all-region default is the ratio of the totals (use summed / production summed), not the mean
+of the countries' ratios (Italy's coal mines, 0.67 MJ of electricity per MJ of coal on almost no production, made
+the mean 0.059; the ratio of totals is 0.0072); each country divided by its own supply (the LT/LV bug). The
+Balkan regions (not in the downloaded balances, inactive in the model) keep the template's values.

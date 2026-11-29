@@ -65,32 +65,44 @@ def pivot(balances: pd.DataFrame, sector: str, years: range) -> pd.DataFrame:
     return d.pivot_table(index="product", columns="country", values="PJ", aggfunc="mean")
 
 
-def _with_default(table: pd.DataFrame, regions: list | None = None) -> pd.DataFrame:
+def _with_default(table: pd.DataFrame, regions: list | None = None, weighted: pd.Series | None = None) -> pd.DataFrame:
     """the all-region column (the template's "2010"): the mean of the regions' values, blanks left out (the
-    template's own columns: its pipeline table has 18 of the countries with data)"""
+    template's own columns: its pipeline table has 18 of the countries with data); or, for the updated model, the
+    ratio of the totals (`weighted`: numerator / denominator summed over the countries), which a country with
+    almost no production does not dominate (Italy's coal mines: 0.67 MJ of electricity per MJ of coal in 2015-2019)"""
     if regions is not None:
         table = table.reindex(columns=regions)
-    return table.assign(ALL=table.mean(axis=1, skipna=True))[["ALL", *table.columns]]
+    default = weighted if weighted is not None else table.mean(axis=1, skipna=True)
+    return table.assign(ALL=default)[["ALL", *table.columns]]
 
 
-def coal_mining(balances: pd.DataFrame, years: range, regions: list | None = None) -> pd.DataFrame:
+def _ratio_of_totals(used: pd.DataFrame, produced: pd.Series) -> pd.Series:
+    """per product group: the countries' use summed / their production summed (countries with both)"""
+    both = produced[produced > 0].index.intersection(used.columns)
+    return pd.Series({c: used.reindex([g]).iloc[0][both].sum() / produced[both].sum() for c, g in GROUPS.items()})
+
+
+def coal_mining(balances: pd.DataFrame, years: range, regions: list | None = None, weighted: bool = False) -> pd.DataFrame:
     used = pivot(balances, "Consumption in Coal Mines", years)
     produced = pivot(balances, "Primary production", years).reindex(columns=used.columns)
     rows = {c: used.reindex([g]).iloc[0] / produced.loc["2000"] for c, g in GROUPS.items()}
     table = pd.DataFrame(rows).T.sort_index()
     # no production (France's coal mines still use energy): blank, as the template's IFERROR
     table = table.replace([np.inf, -np.inf], np.nan)
-    return _with_default(table.where(table != 0), regions)
+    default = _ratio_of_totals(used, produced.loc["2000"]).reindex(table.index) if weighted else None
+    return _with_default(table.where(table != 0), regions, default)
 
 
-def oil_gas_extraction(balances: pd.DataFrame, years: range, regions: list | None = None) -> pd.DataFrame:
+def oil_gas_extraction(balances: pd.DataFrame, years: range, regions: list | None = None,
+                       weighted: bool = False) -> pd.DataFrame:
     """SPRIGAS100 / SPRIOIL100: energy used in oil and gas extraction / primary production of oil and gas"""
     used = pivot(balances, "Consumption in Oil and gas extraction", years)
     pp = pivot(balances, "Primary production", years).reindex(["3000", "4000"]).fillna(0).sum()
     produced = pp.reindex(used.columns)
     rows = {c: used.reindex([g]).iloc[0] / produced for c, g in GROUPS.items()}
     table = pd.DataFrame(rows).T.sort_index().replace([np.inf, -np.inf], np.nan)
-    return _with_default(table.where(table != 0), regions)
+    default = _ratio_of_totals(used, produced).reindex(table.index) if weighted else None
+    return _with_default(table.where(table != 0), regions, default)
 
 
 def coke_ovens(balances: pd.DataFrame, years: range) -> pd.DataFrame:
@@ -105,12 +117,14 @@ def coke_ovens(balances: pd.DataFrame, years: range) -> pd.DataFrame:
     return pd.DataFrame(rows).T.fillna(0)
 
 
-def pipelines(balances: pd.DataFrame, years: range, regions: list | None = None) -> pd.DataFrame:
+def pipelines(balances: pd.DataFrame, years: range, regions: list | None = None, weighted: bool = False) -> pd.DataFrame:
     used = pivot(balances, "Consumption in Pipeline transport", years)
     supply = sum(pivot(balances, s, years).reindex(["3000", "4000"]).fillna(0).sum()
                  for s in ("Primary production", "Imports")).reindex(used.columns)
     rows = {c: used.reindex([g]).iloc[0].fillna(0) / supply for c, g in GROUPS.items() if c != "SUPCOA" and c != "SUPHTH"}
-    return _with_default(pd.DataFrame(rows).T.sort_index().replace([np.inf, -np.inf], np.nan), regions)
+    table = pd.DataFrame(rows).T.sort_index().replace([np.inf, -np.inf], np.nan)
+    default = _ratio_of_totals(used, supply).reindex(table.index) if weighted else None
+    return _with_default(table, regions, default)
 
 
 # the template's tables the builder rewrites: (sheet, tag, nth), the key column, the computed rows' keys
@@ -144,10 +158,10 @@ def write_v5(balances: pd.DataFrame, years: range, base_year: int = 2019) -> Pat
     """the three tables into model/v5/VT_EUReg_SUP_V2p0 (datapipe.build.vedatable): the template's switched off,
     the built ones in its Builder sheet"""
     from datapipe.build import vedatable
-    coal = coal_mining(balances, years)
-    oilgas = oil_gas_extraction(balances, years)
+    coal = coal_mining(balances, years, weighted=True)
+    oilgas = oil_gas_extraction(balances, years, weighted=True)
     coke = coke_ovens(balances, years)
-    pipes = pipelines(balances, years)
+    pipes = pipelines(balances, years, weighted=True)
     out = []
     # one table: coal and lignite mining (SPRICOH100, SPRICOL100), gas and oil extraction (SPRIGAS100, SPRIOIL100)
     t = vedatable.read(TEMPLATE / TABLES["coal"][0], TABLES["coal"][1], TABLES["coal"][2])
