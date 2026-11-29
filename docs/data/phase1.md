@@ -137,3 +137,23 @@ is checked on the templates themselves: VT_EUReg_RSD, all 15,859 formula cells o
 values, none left unevaluated (`python -m datapipe.build.evaluate check VT_EUReg_RSD_V2p0.xlsx`; the other templates
 below). What remains per template is the mapping of the new sources into its input sheets' layout ("IDEES okt 2017
 template", the stock sheets, HDD-by Country): JRC-IDEES 2023 rows into the 2015 layout.
+
+### VT_EUReg_RSD: its inputs and their 2023 equivalents (in progress)
+
+The formulas read, besides their own sheets, JRC-IDEES 2015 for 2010 in two sheets:
+
+- `IDEES okt 2017` (values per country, columns C onwards, row 2 the country codes): `RES_hh_num` space heating
+  by system (rows 6-15: Solids, LPG, GDO, Gases, Biomass, Geothermal, Derived heat, Advanced and Conventional
+  electric heating), `RES_hh_fec` (rows 35-46, ktoe, with electricity in circulation), `RES_hh_tes` (rows 63-74),
+  `RES_hh_eff` (rows 77-88);
+- `IDEES okt 2017 template` (typed, ktoe 2010): final energy of cooking, cooling, water heating by fuel and
+  lighting and appliances (rows 4-31), and their useful energy (rows 37-63); space heating linked to the sheet above.
+
+JRC-IDEES 2023 has the same sheets (`RES_hh_num`, `RES_hh_fec`, `RES_hh_tes`, `RES_hh_eff`), keyed by codes
+`<FEC|TES|NUM>.<unit>.<country>.Res.HH.Thermal.<SH|SC|WH|CO>.<system>.<fuel>`: the 2015 labels map to the code's
+system part (GDO → Oil, Gases incl. biogas → Gas, Biomass and wastes → Biomass, Geothermal → Geo, Derived heat →
+DistrHeat, Advanced/Conventional electric heating → AdvElc/ConvElc, electricity in circulation →
+TotalCirculation, Solar → TotalSolar/Solar, Electricity → Elc); lighting and appliances are the sum of the sheets
+RES_LI, RES_RF, RES_WM, RES_DW, RES_DR, RES_TV, RES_IT, RES_OA. `RES_summary` adds households, floor area and
+heating degree days (for `Dwelling stock`, `HDD-by Country`). Next: `datapipe/build/rsd.py` writing these 2019
+values into the input cells (EU-27; the others kept) and evaluating the template (`evaluate.recompute`).
