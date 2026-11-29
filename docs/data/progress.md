@@ -48,13 +48,13 @@ or under `timeout`.
 
 ## Now
 
-- Full runs, patch 25: BAU 1,525,686 of 1,526,163 values the same, none different; NetZero 1,543,489 of 1,543,994,
-  none different. Their solves are queued on nic6: `JRC_BAU_regen-20261129-144801` (job 128188),
-  `JRC_NetZero_regen-20261129-144901` (job 128189).
-- Found in them: Norway's MINOILRSV2 CUM 0 (patch 27, base-year conditions see no scenario) and NetZero's
-  UCE_LimitAll_EE32_5 without the 28 terms of the French nuclear export links (patch 28, trade-link flows for
-  wildcards: being checked on BAU AT/BE/NO and NetZero AT/BE/FR).
-- Next: the two objectives (patch 25); then full runs with patches 26-28.
+- Solves of patch 25 queued on nic6: `JRC_BAU_regen-20261129-144801` (job 128188),
+  `JRC_NetZero_regen-20261129-144901` (job 128189): the first objective readings.
+- Full regenerations with patches 26-28 on nic5 (jobs 11448216 BAU, 11448217 NetZero, from 15:35); their chains
+  (`tmp/regen/after_*.log`) submit the next solves.
+- Checked before: BAU AT/BE/NO 143,422 of 143,467 the same, none different; NetZero AT/BE/FR without any UC_ACT
+  or NCAP_START difference.
+- Next: the patch-25 objectives; then the patch-28 ones; fetch and compare costs if a gap remains.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
@@ -79,5 +79,7 @@ or under `timeout`.
 - 29 Nov 14:40: patch 26 (RPT_OPT); the 2006 emission factors and IMPNRGZ attributes checked: no effect.
 - 29 Nov 14:50: full runs, patch 25: no different value left in either case; solves queued on nic6.
 - 29 Nov 15:05: patch 27 (BY_Trans conditions), patch 28 (trade-link flows for wildcards).
+- 29 Nov 15:35: patch 28 (trade-link flows for wildcards, on the link's side; NetZero's UCE_LimitAll terms);
+  full runs with patches 26-28 submitted.
 - 29 Nov 14:45: phase 0 (c) pipeline: DESNZ (DUKES 1.1, UK balance 1998-2025) and World Bank (GDP, population,
   37 regions) fetchers, in Snakemake; `snakemake -c2 data --forceall` runs all 18 steps.
