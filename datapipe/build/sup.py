@@ -4,6 +4,7 @@ country, from Eurostat balances averaged over a span of years, in the template's
 and "VEDA Tables" sheets):
 
 - coal mining, INPUT of c: energy used in coal mines (product group of c) / primary production of solid fuels;
+- oil and gas extraction, INPUT of c: energy used in oil and gas extraction / primary production of oil and gas;
 - coke ovens, INPUT of c: energy used in coke ovens / coke ovens' total output; Share-O: their solid output / total;
 - pipelines, INPUT of c: energy used for pipeline transport / (primary production + imports of oil and of gas);
 
@@ -82,6 +83,16 @@ def coal_mining(balances: pd.DataFrame, years: range, regions: list | None = Non
     return _with_default(table.where(table != 0), regions)
 
 
+def oil_gas_extraction(balances: pd.DataFrame, years: range, regions: list | None = None) -> pd.DataFrame:
+    """SPRIGAS100 / SPRIOIL100: energy used in oil and gas extraction / primary production of oil and gas"""
+    used = pivot(balances, "Consumption in Oil and gas extraction", years)
+    pp = pivot(balances, "Primary production", years).reindex(["3000", "4000"]).fillna(0).sum()
+    produced = pp.reindex(used.columns)
+    rows = {c: used.reindex([g]).iloc[0] / produced for c, g in GROUPS.items()}
+    table = pd.DataFrame(rows).T.sort_index().replace([np.inf, -np.inf], np.nan)
+    return _with_default(table.where(table != 0), regions)
+
+
 def coke_ovens(balances: pd.DataFrame, years: range) -> pd.DataFrame:
     used = pivot(balances, "Consumption in Coke Ovens", years)
     out = pivot(balances, "Transformation output from Coke Ovens", years).reindex(columns=used.columns)
@@ -107,7 +118,8 @@ TABLES = {"coal": ("VEDA_Tables.csv", "~FI_T: INPUT", 0), "coke": ("VEDA_Tables.
           "pipes": ("VEDA_Tables.csv", "~FI_T: INPUT", 1)}
 
 
-def _fill(template: pd.DataFrame, key: str, built: pd.DataFrame, year: int, default: str | None) -> pd.DataFrame:
+def _fill(template: pd.DataFrame, key: str, built: pd.DataFrame, year: int, default: str | None,
+          rows: pd.Series | None = None) -> pd.DataFrame:
     """the template's table with the built values in place: the computed rows (keys of `built`) get the regions'
     values (new region columns added), their default column (the template's "2010") becomes the base year's;
     the template's other rows (e.g. COHRSV 1) are kept"""
@@ -119,7 +131,7 @@ def _fill(template: pd.DataFrame, key: str, built: pd.DataFrame, year: int, defa
         if c not in t.columns:
             t[c] = ""
     for i, k in t[key].items():
-        if k in built.index:
+        if k in built.index and (rows is None or rows[i]):
             for c in regions:
                 v = built.at[k, c]
                 t.at[i, c] = "" if pd.isna(v) else v
@@ -133,11 +145,16 @@ def write_v5(balances: pd.DataFrame, years: range, base_year: int = 2019) -> Pat
     the built ones in its Builder sheet"""
     from datapipe.build import vedatable
     coal = coal_mining(balances, years)
+    oilgas = oil_gas_extraction(balances, years)
     coke = coke_ovens(balances, years)
     pipes = pipelines(balances, years)
     out = []
+    # one table: coal and lignite mining (SPRICOH100, SPRICOL100), gas and oil extraction (SPRIGAS100, SPRIOIL100)
     t = vedatable.read(TEMPLATE / TABLES["coal"][0], TABLES["coal"][1], TABLES["coal"][2])
-    out.append((TABLES["coal"][1], _fill(t, "Comm-IN", coal, base_year, "2010")))
+    mining = t["TechName"].isin(["SPRICOH100", "SPRICOL100"])
+    t = _fill(t, "Comm-IN", coal, base_year, "2010", rows=mining)
+    out.append((TABLES["coal"][1], _fill(t, "Comm-IN", oilgas, base_year, str(base_year),
+                                        rows=t["TechName"].isin(["SPRIGAS100", "SPRIOIL100"]))))
     t = vedatable.read(TEMPLATE / TABLES["coke"][0], TABLES["coke"][1], TABLES["coke"][2])
     key = t["Comm-IN-A"].where(t["Comm-IN-A"] != "", t["Attribute"])
     filled = _fill(t.assign(_key=key), "_key", coke, base_year, None).drop(columns="_key")

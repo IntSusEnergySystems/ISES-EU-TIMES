@@ -52,12 +52,13 @@ years, 2010-2014 in the template):
 
 | Table | Value per country | Default (all regions) |
 |---|---|---|
-| SPRICOH100 (coal mining) INPUT of SUPCOA/RPP/GAS/HTH/ELC | energy used in coal mines, by product group / primary production of solid fuels | mean of the countries |
+| SPRICOH100, SPRICOL100 (coal and lignite mining) INPUT of SUPCOA/RPP/GAS/HTH/ELC | energy used in coal mines, by product group / primary production of solid fuels | mean of the countries |
+| SPRIGAS100, SPRIOIL100 (gas and oil extraction) INPUT | energy used in oil and gas extraction / primary production of oil and gas | mean of the countries |
 | SSCDCOKE00 (coke ovens) INPUT; Share-O of COAHAR | energy used in coke ovens / their total output; their solid output / total | — |
 | SPIPGAS100, SPIPOIL100 (pipelines) INPUT of SUPRPP/GAS/ELC | energy used for pipeline transport / primary production + imports of oil and gas | mean of the countries |
 
 Step 1, reproduction (`tests/test_datapipe.py`): from the template's own dump (old nrg_100a-110a, 2009-2014), the
-builder gives all 55 coal-mining and 90 coke-oven values of the template, and 104 of its 114 pipeline values.
+builder gives all 55 coal-mining, the oil-and-gas extraction and the 90 coke-oven values of the template, and 104 of its 114 pipeline values.
 
 **Template bug**: the 10 others are Lithuania's and Latvia's pipeline inputs and the defaults that average them.
 The template divides them by Moldova's oil and gas supply: its `MATCH(country, header)` has no exact-match flag,

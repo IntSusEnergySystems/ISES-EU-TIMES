@@ -130,8 +130,9 @@ def test_sup_builder_reproduces_the_template():
             if default_col is not None and r[default_col] and not template_bug:
                 assert abs(float(r[default_col]) - built.at[k, "ALL"]) <= 1e-12, (k, r[default_col], built.at[k, "ALL"])
 
-    # SPRICOH100: Comm-IN, the default ("2010"), the regions
+    # SPRICOH100: Comm-IN, the default ("2010"), the regions; SPRIGAS100 (oil and gas extraction) further down
     check(3, 4, 10, lambda r: r[3], 5, sup.coal_mining(b, yrs, regions(3, 5)), default_col=4)
+    check(3, 12, 18, lambda r: r[3], 5, sup.oil_gas_extraction(b, yrs, regions(3, 5)), default_col=4)
     # SSCDCOKE00: INPUT rows keyed by Comm-IN-A, the Share-O row by its attribute
     check(38, 39, 46, lambda r: r[2] or r[6], 8, sup.coke_ovens(b, yrs))
     # SPIPGAS100 / SPIPOIL100, with the default over the template's 18 regions. The template's LT and LV (and so
