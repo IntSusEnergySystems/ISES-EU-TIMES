@@ -76,7 +76,7 @@ and no marginals: fine for the energy balances and costs shown in the dashboard;
 | `data/glossary.json` | meanings of TIMES names (parameters, sets, index dimensions, result attributes) |
 | `data/<case>/` | parquet tables of one scenario, built by the scripts (not in git; rebuild with `scripts/prepare_case.sh`) |
 | `runs/<case>/` | Veda result files and run reports fetched from nic6 (not in git) |
-| `TIMES-OS/` | clone of [kanors-emr/TIMES-OS](https://github.com/kanors-emr/TIMES-OS) (open TIMES in Python/Julia) |
+| `TIMES-OS/` | submodule: our fork of [kanors-emr/TIMES-OS](https://github.com/kanors-emr/TIMES-OS) (open TIMES in Python/Julia) |
 | `cases/<case>_ucfix/` | the corrected cases: links to the published DD files + `zz_ucdummy_cost.dd` (section 4; rebuilt by `scripts/make_ucfix_case.py`) |
 | `cases/<case>_v2/` | the corrected cases v2: as `_ucfix` plus data fixes (section 4.3; rebuilt by `scripts/make_corrected_case.py`) |
 | `cases/<case>_v3/`, `cases/<case>_v4/` | v2 without UC penalty (4.4), and v3 without dummy imports (4.5); same script, with the lists of `scripts/corrections/` |
@@ -88,12 +88,32 @@ and no marginals: fine for the energy balances and costs shown in the dashboard;
 | `model/veda/` | all 154 Veda workbooks of the model as CSV, one file per sheet (the model's inputs in git: `docs/data/phase0.md`) |
 | `datapipe/`, `Snakefile` | the data pipeline: fetchers (Eurostat, pypsa-wal's downloads), the workbooks → DD chain (`datapipe/veda/`), the validation against statistics (`docs/data/plan.md`, `docs/data/phase0.md`) |
 | `docs/data/` | the data plan, phase 0's notes, the input inventory, the validation pages |
-| `veda-model/`, `xl2times/` | clones of the Veda workbooks repository and of xl2times (patched: `scripts/patches/xl2times/`); not in git |
-| `TIMES-OS-models/` | sparse clone of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models), only `JRC-EU-TIMES/` |
+| `veda-model/`, `xl2times/` | submodules: our forks of the Veda workbooks repository and of xl2times (with the Veda-fidelity commits) |
+| `TIMES-OS-models/` | submodule: our fork of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models) (the published DD files; only `JRC-EU-TIMES/` is used) |
 | `.venv/` | local Python environment of the dashboard (on the large disk) |
 | `tmp/` | all temporary files (pip cache, DuckDB spill files) — on the large disk, never on `/` |
 
-On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoilin/TIMES`): the same two clones,
+### Getting the code
+
+```bash
+git clone --recurse-submodules git@github.com:IntSusEnergySystems/ISES-EU-TIMES.git
+```
+
+| Submodule | Our fork (branch `ises-eu-times`) | Upstream | Our commits |
+|---|---|---|---|
+| `xl2times/` | [squoilin/xl2times](https://github.com/squoilin/xl2times) | [etsap-TIMES/xl2times](https://github.com/etsap-TIMES/xl2times) | 19 "Veda fidelity" commits on 5537def (`docs/data/phase0.md`) |
+| `TIMES-OS/` | [squoilin/TIMES-OS](https://github.com/squoilin/TIMES-OS) | [kanors-emr/TIMES-OS](https://github.com/kanors-emr/TIMES-OS) | 4 Gurobi-interface commits on 1.4.2 (section 3) |
+| `veda-model/` | [squoilin/EU_TIMES_Veda2.0](https://github.com/squoilin/EU_TIMES_Veda2.0) | [KanORS-E4SMA/EU_TIMES_Veda2.0](https://github.com/KanORS-E4SMA/EU_TIMES_Veda2.0) | none |
+| `TIMES-OS-models/` | [squoilin/TIMES-OS-models](https://github.com/squoilin/TIMES-OS-models) | [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models) | none |
+
+Each fork keeps `main` (`master` for the workbooks) as upstream's and our work on `ises-eu-times`; this repository
+pins the commit of each that works with it. In a submodule, `origin` is the fork and `upstream` the original.
+Changing one: commit in the submodule, `git push`, then commit the new pin here (`git add xl2times`). Taking an
+upstream release: `git fetch upstream && git rebase upstream/main` on `ises-eu-times`, run its tests and the
+regeneration comparison (`datapipe/veda/regenerate.sh`), push (`--force-with-lease`, the branch was rebased), pin.
+Nothing updates by itself.
+
+On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoilin/TIMES`): the same clones,
 `nic6_env.sh`, the sbatch scripts, `logs/` and `runs/<case>/` (the results).
 
 ## 2. Roadmap (what was done, in order)
@@ -130,7 +150,7 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 | Formulation before solver tuning | On the advice that `NumericFocus` is a last resort, the LP itself was examined (`scripts/lp_coef_report.py` on the arrays TIMES-OS hands to Gurobi; `scripts/uc_slack_report.sh` on a result file). Findings: (1) the barrier does reach a 0.1–0.2 % gap and then breaks down and restarts (BAU at penalty 222, NetZero as published): an end-game problem, not a slow start; (2) the matrix spans 1e-7…1e4, and 80 bounds/right-hand sides are floating-point noise (1e-19…1e-15, from data such as `PRC_RESID` = 1e-20) — `TIMES_GRB_TINY=1e-12` (patch `0002`, opt-in) sets them to 0; (3) the UC violations left in the corrected cases are structurally infeasible constraints (district-heat share floors in services `RCUC-Lo_C_ES-SH-*_HET` in 20 regions and all periods, base-year calibration bounds) — a few hundred units that still cost 10 % of the objective at 2222 MEUR/unit. A penalty of 222 was tried as well (`_ucfix222`): BAU then ended "sub-optimal" (7.039e7) where 2222 had solved, so the penalty size is not the cause and 222 was dropped. (4) Veda writes `$SET VAR_UC YES` (a free variable plus an equality row for each of the ~205,000 UC instances, levels up to 1e7, only so that non-binding UCs show in the results); the TIMES default `VAR_UC NO` would be the cleaner LP, but TIMES-OS does not support it yet (verdict UNSUPPORTED, `make_ucfix_case.py --var-uc-no`). (5) Crossover after the homogeneous barrier needed 3.9 million primal pushes and then went back to dual pushes: cancelled after 1 h 47 min. (6) The v2 data corrections (section 4.3) cut the UC penalty of NetZero from 8.4 to 2.7 million but the barrier still ends "sub-optimal", at 0.009 %. The violations of that point (`solution.db3`, level outside the row bounds) are in the CO2 accounting: 63,000 balance rows of `INDCO2N`, `ELCCO2N` (`EQE_COMBAL`), off by up to 4.4 kt, exactly the gap between production and net emissions (`VAR_COMNET`); and in base-year balances held by the dummy imports. Gurobi's default barrier stops with "numerical trouble... may be infeasible or unbounded", as on the published NetZero; `ScaleFlag=2` follows the same path as without it. The net emissions of `ELCCO2N`, `ETSCO2`, `SUPCO2N`, `TOTCO2` have the lower bound `COM_BNDNET LO -9999999` in every region and period (1,054 columns): Veda's stand-in for minus infinity so that net emissions may be negative, and the reason the bounds span 4e-8…1e7. `TIMES_GRB_INF=9.99e6` (patch `0003`) makes such stand-ins infinite (presolve then removes those columns), and it is the change that made the difference: the homogeneous barrier went past the 0.009 % wall, broke down once at iteration 541 (0.013 %), restarted, and reached a relative gap of 8e-7 with a primal infeasibility of 3e-4 when it hit Gurobi's default limit of 1,000 barrier iterations (`ITERATION_LIMIT`; TIMES-OS writes no result files then). Not the cause: `ScaleFlag=2` (same path as without), Gurobi's default barrier without the fix ("numerical trouble... may be infeasible or unbounded"). The free variables Gurobi keeps (about 1,700) are the phase angles of the DC power-flow grid (`VAR_COMAUX`, `x-yesgrid_bound.dd`) and an auxiliary term of the timeslice-storage equations (`VAR_SOUT(...,'ACT',...)` of the hydrogen storages): TIMES design, as in GAMS. The 2050 regional CO2 caps (`co2_100.dd`, hard bounds without slack) bind in every region. See section 0 for which runs gave the results. |
 | Gurobi module 13.0.1 (not the default 14.0.0) | The CÉCI licence was tested with 13.0.1; TIMES-OS installs the `gurobipy` of the Gurobi version it finds. |
 | 40 cores / 76 GB (BAU) and 48 cores / 91 GB (NetZero), 4–5 h | The published runs peaked at 34 GB (BAU) and 43 GB (NetZero) for preprocessor + Julia, plus 15–23 GB for the solver. nic6 caps memory at 1.9 GB per core, so memory sets the core count; a smaller request than 64 cores let the jobs start without waiting hours in the queue. |
-| **Patch TIMES-OS** (`scripts/patches/0001-*.patch`, committed in the local clones here and on nic6) | TIMES-OS 1.4.x hands the model to Gurobi "directly" and first copies the bounds of every column into arrays sized by the *number* of columns. In both JRC cases the column indices have a gap (6,906,431 columns but an index 6,906,432), so the first runs stopped with `BoundsError` right after the model was built. The patch sizes the arrays by the largest index (5 lines in `times_eq/src/solution.jl`, `Handed`). After patching, TimesEq was recompiled once on the login node (`julia --project=.julia_env -e "using TimesEq"`, 6 min) so the jobs do not spend time compiling. The alternative, `TIMES_LP_DIRECT=0`, would keep JuMP's copy of the model in memory through the solve. |
+| **Patch TIMES-OS** (commits of our fork's `ises-eu-times` branch, here and on nic6) | TIMES-OS 1.4.x hands the model to Gurobi "directly" and first copies the bounds of every column into arrays sized by the *number* of columns. In both JRC cases the column indices have a gap (6,906,431 columns but an index 6,906,432), so the first runs stopped with `BoundsError` right after the model was built. The patch sizes the arrays by the largest index (5 lines in `times_eq/src/solution.jl`, `Handed`). After patching, TimesEq was recompiled once on the login node (`julia --project=.julia_env -e "using TimesEq"`, 6 min) so the jobs do not spend time compiling. The alternative, `TIMES_LP_DIRECT=0`, would keep JuMP's copy of the model in memory through the solve. |
 | Setup on the login node, runs on compute nodes | Setup needs internet (pip, Julia packages). The login node limits threads: the example run at the end of setup failed there with `can't start new thread`; on a compute node it passes. Login and compute nodes have the same CPU (AMD EPYC 9655), so the natively compiled Julia code is valid on both. |
 | All files on the large disk | `/` is 95 % full. Locally everything (venv, pip cache, DuckDB temp, data) is under this folder on `/sylvain/mount`; on nic6 under `$GLOBALSCRATCH` (`TMPDIR`, pip and Julia caches set in `nic6_env.sh`). |
 | v4: dummy imports removed by scaling existing stocks and lowering demands, with the slacks kept at 10× their price | A dummy import is a data inconsistency, so the data are corrected where the run's shadow prices point to (the existing stock at its limit, or a demand nothing in the region can make), rather than the dummies being deleted: deleting them would make the LP infeasible wherever a gap is left, with no indication of where. Kept at 10× (22,220–55,550 MEUR/unit), they are not used where a real technology can serve, however expensive (cold-country air conditioners at 2–5 full-load hours a year cost about as much per PJ as the old dummy price), and the few left are visible and listed. Demands are lowered only when no capacity scaling explains the gap, and through a chain of processes only for a cut of at most 30 %: a larger cut means a missing supply route, which is left visible (section 4.5) |
@@ -342,11 +362,10 @@ is how it was done by hand, and what the studio's nic6 backend automates.
 ssh nic6
 cd $GLOBALSCRATCH/TIMES
 # one-time installation (already done): clones + setup
-git clone https://github.com/kanors-emr/TIMES-OS.git
-git clone --filter=blob:none --sparse https://github.com/kanors-emr/TIMES-OS-models.git
-(cd TIMES-OS-models && git sparse-checkout set JRC-EU-TIMES)
-(cd TIMES-OS && git am --keep-cr ../patches/000[1-4]-*.patch)   # scripts/patches: the fix of section 3, the optional
+git clone -b ises-eu-times https://github.com/squoilin/TIMES-OS.git     # our fork: the fix of section 3, the optional
                                                               # noise cleanup and infinite stand-ins of the Gurobi interface
+git clone --filter=blob:none --sparse https://github.com/squoilin/TIMES-OS-models.git
+(cd TIMES-OS-models && git sparse-checkout set JRC-EU-TIMES)
 source nic6_env.sh && python $TIMESOS/TIMES.py setup      # ~30 min; the example at its end fails on the login node only
 sbatch test_demo_nic6.sbatch                                 # optional smoke test on a compute node
 # the two scenarios

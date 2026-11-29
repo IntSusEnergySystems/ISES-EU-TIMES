@@ -11,7 +11,7 @@ data update of phases 1-3 is a diff of CSV files plus a rerun of this chain, and
 model/veda/<workbook>/<sheet>.csv      the workbooks as CSV, one file per sheet, _workbook.json per workbook
    │  datapipe/veda/csv2xlsx.py        (back to .xlsx: xl2times reads Excel; checked: the same tables)
    ▼
-veda-model/*.xlsx                      the workbooks (KanORS-E4SMA/EU_TIMES_Veda2.0 clone; not in git)
+veda-model/*.xlsx                      the workbooks (submodule: our fork of KanORS-E4SMA/EU_TIMES_Veda2.0)
    │  datapipe/veda/case_files.py      the workbooks of a case: those of its run file's DD files, plus SysSettings,
    │                                   BY_Trans, the VT_* base-year templates, Sets and the trade links
    │  xl2times (patched, below)        → output.dd, ts.dd, milestonyr.dd
@@ -39,8 +39,8 @@ out the interpolation options (year 0), which Veda and xl2times write differentl
 
 [xl2times](https://github.com/etsap-TIMES/xl2times) (ETSAP, MIT licence) reads Veda workbooks; it is tested on the
 DemoS models, not on a model of JRC-EU-TIMES's size and age. Run as released (commit 5537def), it stopped on the
-JRC workbooks; once running, 69.5 % of the published parameter values came out the same. The fork (`xl2times/`, not
-in git; its changes in `scripts/patches/xl2times/`, applied with `git am`) reproduces what Veda does:
+JRC workbooks; once running, 69.5 % of the published parameter values came out the same. The fork (`xl2times/`, a
+submodule: [squoilin/xl2times](https://github.com/squoilin/xl2times), branch `ises-eu-times`) reproduces what Veda does:
 
 | Veda behaviour | Effect in JRC_BAU (AT, BE) |
 |---|---|

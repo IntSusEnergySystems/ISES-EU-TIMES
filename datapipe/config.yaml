@@ -11,8 +11,8 @@ eurostat:                 # dataset: arguments of datapipe.eurostat (the model's
   proj_23np: "--filter sex=T --filter age=TOTAL"    # population projections EUROPOP2023 (C1)
   nama_10_gdp: "--filter na_item=B1GQ --filter unit=CLV20_MEUR"   # GDP, chain-linked 2020 euros (C1)
 
-pypsa_wal:                # datasets already downloaded by pypsa-wal (its versions.csv), linked, not copied
-  root: /sylvain/git/pypsa-wal/data
+pypsa_wal:                # datasets of pypsa-wal's data folder, linked (downloaded when it is not there);
+  root: /sylvain/git/pypsa-wal/data    # their URLs: datapipe/pypsa_wal_versions.csv
   datasets:               # name: version
     jrc_idees: 2023-v1                  # JRC-IDEES 2023, 2000-2023 by sector (B5-B7, C3)
     costs: v0.14.0                      # PyPSA technology-data (D1, decision D4)

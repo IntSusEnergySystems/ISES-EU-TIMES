@@ -1,0 +1,16 @@
+[submodule "xl2times"]
+	path = xl2times
+	url = https://github.com/squoilin/xl2times.git
+	branch = ises-eu-times
+[submodule "TIMES-OS"]
+	path = TIMES-OS
+	url = https://github.com/squoilin/TIMES-OS.git
+	branch = ises-eu-times
+[submodule "veda-model"]
+	path = veda-model
+	url = https://github.com/squoilin/EU_TIMES_Veda2.0.git
+	branch = ises-eu-times
+[submodule "TIMES-OS-models"]
+	path = TIMES-OS-models
+	url = https://github.com/squoilin/TIMES-OS-models.git
+	branch = ises-eu-times

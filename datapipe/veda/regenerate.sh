@@ -1,5 +1,5 @@
 #!/bin/bash
-# Regenerate a published JRC-EU-TIMES case from the Veda workbooks with the patched xl2times (scripts/patches/xl2times)
+# Regenerate a published JRC-EU-TIMES case from the Veda workbooks with our xl2times fork (the xl2times submodule)
 # and compare its inputs with the published DD files: phase 0 of docs/data/plan.md (docs/data/phase0.md).
 #
 #   datapipe/veda/regenerate.sh <case> [regions] [out]

@@ -11,7 +11,7 @@ tmp = "tmp"
 [solve]                     # defaults of a scenario's [solve]; the scenario's own values win
 solver = "gurobi"
 options = ["Method=2", "Crossover=0"]     # barrier without crossover, as the cases' cplex.opt asks of CPLEX
-env = { TIMES_GRB_TINY = "0", TIMES_GRB_INF = "0" }    # patches 0002/0003 of TIMES-OS (README section 3)
+env = { TIMES_GRB_TINY = "0", TIMES_GRB_INF = "0" }    # options of our TIMES-OS fork (README section 3)
 cpus = 40
 time = "0-06:00:00"
 

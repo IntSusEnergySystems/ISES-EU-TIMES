@@ -47,3 +47,16 @@ def test_csv2xlsx_keeps_text_starting_with_equals(tmp_path):
     rows = list(openpyxl.load_workbook(out, read_only=True)["S"].iter_rows(values_only=True))
     assert rows[1][1:4] == ("START", "=2006", 2011)      # a Val_Cond, not a formula
     assert rows[2][3] == 0.35 and rows[2][2] is None
+
+
+def test_pypsa_wal_versions_ship_with_the_repo():
+    """Every dataset of the config has its URL in the repository: a clone without pypsa-wal's folder (the public
+    repository) could not fetch anything when versions.csv was read from there."""
+    import yaml
+
+    from datapipe import pypsa_wal
+
+    config = yaml.safe_load((pypsa_wal.ROOT / "datapipe" / "config.yaml").read_text())
+    for dataset, version in config["pypsa_wal"]["datasets"].items():
+        rows = pypsa_wal.versions(dataset, str(version))
+        assert rows and rows[0]["url"].startswith("https://"), dataset

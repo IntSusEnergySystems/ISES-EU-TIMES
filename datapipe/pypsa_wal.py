@@ -1,6 +1,7 @@
-"""Data already downloaded by pypsa-wal (PyPSA-Eur's data layer: <root>/<dataset>/<source>/<version>/, their URLs and
-versions in <root>/versions.csv), linked into data/raw/pypsa-wal/<dataset>/<version>, with a provenance file
-data/sources/pypsa-wal/<dataset>.json; downloaded from the archive (else primary) URL when pypsa-wal has not got it.
+"""Data already downloaded by pypsa-wal (PyPSA-Eur's data layer: <root>/<dataset>/<source>/<version>/), linked into
+data/raw/pypsa-wal/<dataset>/<version>, with a provenance file data/sources/pypsa-wal/<dataset>.json; downloaded from
+the archive (else primary) URL when pypsa-wal has not got it or is not there. The URLs and versions are the rows of
+PyPSA-Eur's data/versions.csv for our datasets, kept in datapipe/pypsa_wal_versions.csv (a clone needs no pypsa-wal).
 
     .venv/bin/python -m datapipe.pypsa_wal jrc_idees 2023-v1 [--root /sylvain/git/pypsa-wal/data]
 """
@@ -14,19 +15,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PYPSA_WAL = Path("/sylvain/git/pypsa-wal/data")
+VERSIONS = ROOT / "datapipe" / "pypsa_wal_versions.csv"
 
 
-def versions(root: Path, dataset: str, version: str) -> list[dict]:
-    """The rows of versions.csv for that dataset and version, archive first."""
-    with open(root / "versions.csv", newline="") as f:
+def versions(dataset: str, version: str, table: Path = VERSIONS) -> list[dict]:
+    """The rows of the versions table for that dataset and version, archive first."""
+    with open(table, newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["dataset"] == dataset and r["version"] == version]
     return sorted(rows, key=lambda r: r["source"] != "archive")
 
 
 def fetch(dataset: str, version: str, root: Path = PYPSA_WAL) -> dict:
-    rows = versions(root, dataset, version)
+    rows = versions(dataset, version)
     if not rows:
-        sys.exit(f"{dataset} {version} not in {root / 'versions.csv'}")
+        sys.exit(f"{dataset} {version} not in {VERSIONS} (copy its rows from PyPSA-Eur's data/versions.csv)")
     dst = ROOT / "data" / "raw" / "pypsa-wal" / dataset / version
     dst.parent.mkdir(parents=True, exist_ok=True)
     local = next((root / dataset / r["source"] / version for r in rows if (root / dataset / r["source"] / version).is_dir()), None)
