@@ -81,8 +81,11 @@ Two regions (AT, BE), JRC_BAU, after each step: values the same as published, of
 | auxiliary ACT_EFF, conditional inserts, EFFX, CUM, blank cells, FLO_SHAR/FLO_BND groups, regional topology | 99.4 % | 99.3 % |
 | timeslice levels, PCG of vehicles, IRE imports, OFF sets, FLO_CUM, emission outputs in wildcards | **99.5 %** | **99.4 %** |
 
-The full model (31 regions, BAU) before the last two rows: 99.5 % of 1,526,163 parameter values, 99.2 % of 772,828
-set records; the two-region test does not show trade between other regions, nor sets declared only elsewhere.
+The full model (31 regions, BAU), with every patch including UC terms on trade links (patch 10): **99.9 % of the
+1,526,163 published parameter values the same** (1,523,945; 705 different, 1,513 missing, of which FLO_EMIS 279 and
+ACT_CUM 249), 99.4 % of the 772,828 set records. The two-region test does not show trade between other regions, so
+the full run found what it could not: the UC_IRE terms on the electricity and gas links (base-year trade
+calibration), the dummy imports of unused commodities, the ambient-heat supply.
 
 JRC_NetZero, the same chain (`regenerate.sh JRC_NetZero`): 99.4 % of its 100,599 published values (AT, BE), with
 the same differences as BAU plus 8 UC_ACT terms; its `roadtransport_life_shaping.dd` has no workbook but is empty.
