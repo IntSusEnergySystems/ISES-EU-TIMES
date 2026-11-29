@@ -7,6 +7,8 @@ and "VEDA Tables" sheets):
 - oil and gas extraction, INPUT of c: energy used in oil and gas extraction / primary production of oil and gas;
 - coke ovens, INPUT of c: energy used in coke ovens / coke ovens' total output; Share-O: their solid output / total;
 - pipelines, INPUT of c: energy used for pipeline transport / (primary production + imports of oil and of gas);
+- the flexible refinery (SSCDRFLX00), UP and LO output shares by commodity: MIN(sum of its products' max / min
+  shares in the country's refinery output, 1);
 
 each with an all-region default (the column "2010" of the template): the mean of the countries' values.
 
@@ -127,9 +129,60 @@ def pipelines(balances: pd.DataFrame, years: range, regions: list | None = None,
     return _with_default(table, regions, default)
 
 
+# refinery outputs (nrg_bal_c TO_RPI_RO by siec) as the products of the template's "Flexible Refinery" sheet
+REFINERY = {"O4651": "Aviation gasoline", "O4695": "Bitumen", "O4620": "Ethane",
+            "O4671XR5220B": "Gas/diesel oil (without bio components)", "O4652XR5210B": "Gasoline (without bio components)",
+            "O4653": "Gasoline type jet fuel", "O4661XR5230B": "Kerosene type jet fuel (without bio components)",
+            "O4630": "Liquified petroleum gas (LPG)", "O4692": "Lubricants", "O4640": "Naphtha", "O4669": "Other kerosene",
+            "O4699": "Other Oil Products", "O4694": "Paraffin Waxes", "O4693": "Petroleum coke", "O4610": "Refinery gas",
+            "O4680": "Total fuel oil", "O4691": "White Spirit and SBP"}
+
+
+def template_refinery_shares(path: Path = TEMPLATE / "Flexible_Refinery.csv"):
+    """the sheet's two blocks (max and min share of each product in a country's refinery output, Eurostat
+    1990-2014) and the products' model commodities: (max, min) product × country, commodity by product"""
+    import csv
+    rows = list(csv.reader(open(path, newline="")))
+    head = rows[3]
+    cols = [j for j in range(4, len(head)) if head[j].strip()]
+    split = next(j for j in cols[1:] if head[j] == head[cols[0]])          # the country list starts again
+    data = [r for r in rows[5:22] if r and r[0].strip()]
+    label = lambda r: r[0].strip()
+    commodity = {label(r): r[3].strip() for r in data}
+
+    def block(js):
+        return pd.DataFrame({head[j]: {label(r): float(r[j]) if j < len(r) and r[j].strip() else np.nan for r in data}
+                             for j in js})
+    return block([j for j in cols if j < split]), block([j for j in cols if j >= split]), commodity
+
+
+def refinery_shares(path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet", years=range(2015, 2024)):
+    """each product's share in a country's refinery output (TO_RPI_RO), its max and min over the years"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["nrg_bal"] == "TO_RPI_RO") & d["siec"].isin(REFINERY) & d["time"].astype(int).isin(years)]
+    d = d.assign(product=d["siec"].map(REFINERY))
+    total = d.groupby(["geo", "time"])["value"].transform("sum")
+    d = d.assign(share=d["value"] / total)[total > 0]
+    return (d.pivot_table(index="product", columns="geo", values="share", aggfunc="max"),
+            d.pivot_table(index="product", columns="geo", values="share", aggfunc="min"))
+
+
+def refinery_bounds(max_share: pd.DataFrame, min_share: pd.DataFrame, commodity: dict,
+                    default_regions: list | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """the template's UP and LO output shares of SSCDRFLX00 by commodity: MIN(sum of its products' shares, 1); the
+    UP default the mean over `default_regions` (the template's: its columns J:AL, the commented-out Moldova in, the
+    last, Kosovo, out), by default the model regions"""
+    def by_commodity(t):
+        g = t.groupby(t.index.map(commodity)).sum()          # no product: 0 (the template's SUMIF), averaged in
+        return g.clip(upper=1)
+    up = by_commodity(max_share)
+    regions = default_regions if default_regions is not None else [c for c in up.columns if c in COUNTRIES]
+    return up.assign(ALL=up[regions].mean(axis=1, skipna=True))[["ALL", *up.columns]], by_commodity(min_share)
+
+
 # the template's tables the builder rewrites: (sheet, tag, nth), the key column, the computed rows' keys
 TABLES = {"coal": ("VEDA_Tables.csv", "~FI_T: INPUT", 0), "coke": ("VEDA_Tables.csv", "~FI_T: FX", 0),
-          "pipes": ("VEDA_Tables.csv", "~FI_T: INPUT", 1)}
+          "pipes": ("VEDA_Tables.csv", "~FI_T: INPUT", 1), "refinery": ("Flexible_Refinery.csv", "~FI_T: Share-O", 0)}
 
 
 def _fill(template: pd.DataFrame, key: str, built: pd.DataFrame, year: int, default: str | None,
@@ -175,6 +228,22 @@ def write_v5(balances: pd.DataFrame, years: range, base_year: int = 2019) -> Pat
     out.append((TABLES["coke"][1], filled))
     t = vedatable.read(TEMPLATE / TABLES["pipes"][0], TABLES["pipes"][1], TABLES["pipes"][2])
     out.append((TABLES["pipes"][1], _fill(t, "Comm-IN", pipes, base_year, "2010")))
+    # the refinery's output shares: the widest of the template's 1990-2014 range and the 2015-2023 one
+    tmax, tmin, commodity = template_refinery_shares()
+    nmax, nmin = refinery_shares()
+    mx = tmax.combine(nmax.reindex(tmax.index), np.fmax)
+    mn = tmin.combine(nmin.reindex(tmin.index), np.fmin)
+    up, lo = refinery_bounds(mx, mn, commodity)
+    t = vedatable.read(TEMPLATE / TABLES["refinery"][0], TABLES["refinery"][1], TABLES["refinery"][2])
+    for i, c in t["Comm-OUT"].items():
+        if c not in up.index:
+            continue
+        t.at[i, "UP"] = up.at[c, "ALL"]
+        for col in t.columns[9:]:
+            region, bound = (col[:-3], lo) if col.endswith("~LO") else (col, up)
+            if region in COUNTRIES and region in bound.columns and pd.notna(bound.at[c, region]):
+                t.at[i, col] = bound.at[c, region]
+    out.append((TABLES["refinery"][1], t))
     return vedatable.write(TEMPLATE.name, list(TABLES.values()), out)
 
 

@@ -191,3 +191,27 @@ def test_vedatable_read_switch_off_and_write(tmp_path):
     full = vedatable.assemble(tmp_path / "full", source=src, overlay=ovl)
     sheets = json.loads((full / "VT_X" / "_workbook.json").read_text())["sheets"]
     assert [s["csv"] for s in sheets] == ["Tables.csv", "Builder.csv"]
+
+
+def test_sup_refinery_bounds_reproduce_the_template():
+    """SSCDRFLX00's UP and LO output shares: per commodity, MIN(sum of its products' max/min shares, 1), and the
+    UP default the mean of the countries, as the template's "Flexible Refinery" sheet."""
+    from pathlib import Path
+    from datapipe.build import sup, vedatable
+    mx, mn, com = sup.template_refinery_shares()
+    t = vedatable.read(sup.TEMPLATE / "Flexible_Refinery.csv", "~FI_T: Share-O")
+    up, lo = sup.refinery_bounds(mx, mn, com, default_regions=list(t.columns[9:38]))     # its AVERAGE(J:AL)
+    n = 0
+    for _, r in t.iterrows():
+        c = r["Comm-OUT"]
+        if c not in up.index:
+            continue
+        assert abs(float(r["UP"]) - up.at[c, "ALL"]) < 1e-12
+        for col, v in r.items():
+            if v == "" or col in ("UP", "FX") or col.startswith("\\") or not col[:2].isalpha() or col in t.columns[:9]:
+                continue
+            region, bound = (col[:-3], lo) if col.endswith("~LO") else (col, up)
+            if region in bound.columns and region.isupper() and len(region) == 2:
+                assert abs(float(v) - bound.at[c, region]) < 1e-12, (c, col, v, bound.at[c, region])
+                n += 1
+    assert n > 500                       # the UP and LO region cells of the 9 commodities

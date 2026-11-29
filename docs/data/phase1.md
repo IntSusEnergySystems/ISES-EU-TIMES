@@ -56,9 +56,11 @@ years, 2010-2014 in the template):
 | SPRIGAS100, SPRIOIL100 (gas and oil extraction) INPUT | energy used in oil and gas extraction / primary production of oil and gas | mean of the countries |
 | SSCDCOKE00 (coke ovens) INPUT; Share-O of COAHAR | energy used in coke ovens / their total output; their solid output / total | — |
 | SPIPGAS100, SPIPOIL100 (pipelines) INPUT of SUPRPP/GAS/ELC | energy used for pipeline transport / primary production + imports of oil and gas | mean of the countries |
+| SSCDRFLX00 (flexible refinery) Share-O UP and LO by output commodity | MIN(sum of its products' max / min shares in the country's refinery output, 1) | UP: mean of the countries |
 
 Step 1, reproduction (`tests/test_datapipe.py`): from the template's own dump (old nrg_100a-110a, 2009-2014), the
-builder gives all 55 coal-mining, the oil-and-gas extraction and the 90 coke-oven values of the template, and 104 of its 114 pipeline values.
+builder gives all 55 coal-mining, the oil-and-gas extraction, the 90 coke-oven and the refinery's UP and LO
+values of the template (its max/min share blocks, 1990-2014), and 104 of its 114 pipeline values.
 
 **Template bug**: the 10 others are Lithuania's and Latvia's pipeline inputs and the defaults that average them.
 The template divides them by Moldova's oil and gas supply: its `MATCH(country, header)` has no exact-match flag,
@@ -80,4 +82,5 @@ with data; blanks where a ratio has no denominator, as the template's IFERROR). 
 both improvements: the all-region default is the ratio of the totals (use summed / production summed), not the mean
 of the countries' ratios (Italy's coal mines, 0.67 MJ of electricity per MJ of coal on almost no production, made
 the mean 0.059; the ratio of totals is 0.0072); each country divided by its own supply (the LT/LV bug). The
-Balkan regions (not in the downloaded balances, inactive in the model) keep the template's values.
+Balkan regions (not in the downloaded balances, inactive in the model) keep the template's values. The refinery's
+shares: the widest of the template's 1990-2014 range and 2015-2023 (`nrg_bal_c` TO_RPI_RO by product).
