@@ -84,3 +84,19 @@ of the countries' ratios (Italy's coal mines, 0.67 MJ of electricity per MJ of c
 the mean 0.059; the ratio of totals is 0.0072); each country divided by its own supply (the LT/LV bug). The
 Balkan regions (not in the downloaded balances, inactive in the model) keep the template's values. The refinery's
 shares: the widest of the template's 1990-2014 range and 2015-2023 (`nrg_bal_c` TO_RPI_RO by product).
+
+## 4. VT_EUReg_ELC (next)
+
+Its only balance-driven table is district heating, `Dist Heat` → `~FI_T: Share-I~UP` (process EEHP_DistHeating,
+output HETHTH), fed by `distHeat for VEDA` (a pivot of the template's `DistHeat-Eurostat dump`: heat-only plants'
+inputs by fuel and output, nrg_100a, 2010-2014):
+
+- EFF per country: MIN(cap, the mean of the yearly efficiencies 2010-2014) (`distHeat for VEDA`!AJ14...);
+- ACT_BND LO per year 2010-2014: the heat produced (values typed in);
+- PASTI 2010: MAX(ACT_BND LO) / AFA (0.3) / 31.536 (capacity from the peak year);
+- Share-I~UP per input commodity (ELCGAS, ELCCOH, ELCHFO, ELCMUN, ELCWOO, ELCGEO...): the fuels' shares of the
+  input (rows 32-74 ← `distHeat for VEDA`!AG:AK).
+
+For v5: Eurostat `nrg_bal_c` heat-only plants (TI_EHG_E / TO_EHG for heat: the main- and autoproducer heat plants,
+by siec), 2015-2019 for the efficiency and shares, the calibration years 2019-2023 for the ACT_BND LO (D10).
+`ELC_ExistingStock` (values) is the power fleet: item B3 (JRC-IDEES 2023 power module, powerplantmatching).
