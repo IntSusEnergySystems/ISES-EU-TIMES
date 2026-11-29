@@ -57,15 +57,18 @@ or under `timeout`.
 - Patch-25 NetZero solved: 42,514,872 (include-order bug too): x 1.05^5 = 54.26 M vs 54.58 M published (-0.6 %,
   before patches 26-28).
 - Patch 28, full: BAU 1,525,698 of 1,526,163 values the same, NetZero 1,543,529 of 1,543,994, none different
-  in either (the 465 missing: harmless, `docs/data/progress.md` Open differences); BAU peak memory 75.4 GB again.
-- Running: solves with the fixed run file queued on nic6: `JRC_BAU_regen-20261129-163827` (job 128294),
-  `JRC_NetZero_regen-20261129-161253` (job 128288).
+  in either; BAU peak memory 75.4 GB again.
+- Running: solves with the fixed run file queued on nic6 (`JRC_BAU_regen-20261129-163827`, job 128294;
+  `JRC_NetZero_regen-20261129-161253`, job 128288); nic6 is full, starts estimated ~21:45-22:00. nic5 has Gurobi
+  13.0, Julia 1.11, Python 3.11 but no TIMES-OS yet: a second solve site to set up for phase 1's many runs.
 - Next: the patch-28 objectives, which should now match (solves expected to start ~19:00).
 - Meanwhile, phase 1 (`docs/data/phase1.md`): `model/v5/` overlay and its table writer; SUP builder
   (`datapipe/build/sup.py`): mining, extraction, coke ovens, pipelines reproduced from the template's dump, then
   written from Eurostat 2015-2019, with the flexible refinery's shares; ELC builder (`datapipe/build/elc.py`):
   district heating reproduced (1,107 values) and written for 2019-2023; JRC-IDEES 2023 reader; AGR builder
-  (844 values reproduced, 2019 written). Next: RSD and COM (JRC-IDEES), then TRA, IND.
+  (844 values reproduced, 2019 written). RSD: the template evaluated by its own formulas (pycel; every template's
+  Veda-table formulas reproduced), JRC-IDEES 2023 mapped into its 1,863 input cells; its circular reference
+  (dwelling stocks scaled to the heating stock) iterated to a fixed point. Next: COM, then TRA, IND.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 

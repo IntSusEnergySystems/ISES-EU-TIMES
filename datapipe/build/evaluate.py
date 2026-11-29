@@ -49,15 +49,16 @@ def table_cells(path: Path) -> dict[str, list[str]]:
     return out
 
 
-def recompute(path: Path, overrides: dict | None = None) -> tuple[dict, list]:
-    """{(sheet, cell): value} of the Veda tables' formula cells, after `overrides` {(sheet, cell): value}; and the
-    cells pycel could not evaluate (their stored values kept)"""
-    targets = table_cells(path)
+def recompute(path: Path, overrides: dict | None = None, cells: dict | None = None) -> tuple[dict, list]:
+    """{(sheet, cell): value} of the Veda tables' formula cells (or of `cells` {sheet: [cell]}), after `overrides`
+    {(sheet, cell): value}; and the cells pycel could not evaluate (their stored values kept)"""
+    targets = table_cells(path) if cells is None else cells
     source = path
     if overrides:
-        # the new inputs written into a copy of the workbook (formulas kept) and that copy evaluated from scratch:
-        # pycel's set_value propagates only to formulas already loaded and its recalculation trips on OFFSET and
-        # on SUMIFS over IFERROR's "" (the RSD template)
+        # the new inputs written into a copy of the workbook (openpyxl: formulas kept, an override may also replace a
+        # formula by a constant) and the copy evaluated from scratch. pycel's own set_value reaches only the formulas
+        # already loaded and its recalculation trips on OFFSET and SUMIFS; a circular reference (the RSD template's
+        # dwelling stocks) is resolved by the caller, which fixes one link as constants and iterates (rsd.py)
         wb = openpyxl.load_workbook(path, data_only=False, keep_vba=path.suffix == ".xlsm")
         for (sheet, cell), v in overrides.items():
             wb[sheet][cell].value = float(v) if isinstance(v, (int, float)) else v
@@ -78,6 +79,44 @@ def recompute(path: Path, overrides: dict | None = None) -> tuple[dict, list]:
                 failed.append((sheet, cell))
             values[(sheet, cell)] = v
     return values, failed
+
+
+def patch_values(src: Path, dst: Path, overrides: dict) -> int:
+    """a copy of the workbook with the values of `overrides` {(sheet, cell): number} written into its sheets' XML
+    (the cells must hold numbers already: inputs, not formulas), the rest of the file untouched"""
+    import re
+    import zipfile
+    with zipfile.ZipFile(src) as z:
+        names = z.namelist()
+        files = {n: z.read(n) for n in names}
+    wbxml = files["xl/workbook.xml"].decode()
+    rels = files["xl/_rels/workbook.xml.rels"].decode()
+    rid = {m.group(1): m.group(2) for m in re.finditer(r'<sheet [^>]*name="([^"]+)"[^>]*r:id="(rId\d+)"', wbxml)}
+    target = {}
+    for m in re.finditer(r"<Relationship [^>]*>", rels):
+        tag = m.group(0)
+        i, t = re.search(r'Id="([^"]+)"', tag), re.search(r'Target="([^"]+)"', tag)
+        if i and t:
+            target[i.group(1)] = "xl/" + t.group(1).lstrip("/").removeprefix("xl/")
+    by_sheet = {}
+    for (sheet, cell), v in overrides.items():
+        by_sheet.setdefault(target[rid[sheet]], {})[cell] = v
+    done = 0
+    for name, cells in by_sheet.items():
+        xml = files[name].decode()
+        for cell, v in cells.items():
+            pat = re.compile(r'(<c r="' + cell + r'"(?: [^>]*)?>)(.*?)(</c>)', re.S)
+            m = pat.search(xml)
+            if not m or "<f" in m.group(2) or 't="s"' in m.group(1):
+                raise ValueError(f"{name} {cell}: not a numeric input cell")
+            head = re.sub(r' t="\w+"', "", m.group(1))
+            xml = xml[:m.start()] + head + f"<v>{float(v)!r}</v>" + m.group(3) + xml[m.end():]
+            done += 1
+        files[name] = xml.encode()
+    with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
+        for n in names:
+            z.writestr(n, files[n])
+    return done
 
 
 def _same(a, b) -> bool:
