@@ -56,8 +56,10 @@ or under `timeout`.
   36,800,597 x 1.05^5 = 46.97 M vs 47.01 M published.
 - Patch-25 NetZero solved: 42,514,872 (include-order bug too): x 1.05^5 = 54.26 M vs 54.58 M published (-0.6 %,
   before patches 26-28).
-- Running: NetZero with patches 26-28 regenerated, solve `JRC_NetZero_regen-20261129-161253` queued on nic6
-  (job 128288, fixed run file); BAU regeneration again on nic5 (job 11448276, 150 GB), its chain submits the solve.
+- Patch 28, full: BAU 1,525,698 of 1,526,163 values the same, NetZero 1,543,529 of 1,543,994, none different
+  in either (the 465 missing: harmless, `docs/data/progress.md` Open differences); BAU peak memory 75.4 GB again.
+- Running: solves with the fixed run file queued on nic6: `JRC_BAU_regen-20261129-163827` (job 128294),
+  `JRC_NetZero_regen-20261129-161253` (job 128288).
 - Next: the patch-28 objectives, which should now match.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
