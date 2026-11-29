@@ -55,8 +55,9 @@ or under `timeout`.
   there (G_DYEAR) is reset. Fixed (the DD files at the reference's own include points, with a test);
   36,800,597 x 1.05^5 = 46.97 M vs 47.01 M published.
 - Running: patch-25 NetZero solve on nic6 (job 128189, same include-order bug: expect 54.58 M x 0.78);
-  full regenerations with patches 26-28 on nic5 (jobs 11448216, 11448217): their chains build the run folders
-  with the fixed include order and submit the solves.
+  NetZero regeneration with patches 26-28 on nic5 (job 11448217); BAU's ran out of memory (104.7 GB of 100:
+  the trade-side filter's per-row tuples, now a merge) and runs again (job 11448276, 150 GB). Their chains build
+  the run folders with the fixed include order and submit the solves.
 - Next: the patch-28 objectives, which should now match.
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)

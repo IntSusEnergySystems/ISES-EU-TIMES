@@ -4,7 +4,7 @@
 #SBATCH --partition=batch
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=100G
+#SBATCH --mem=150G
 #SBATCH --time=0-03:00:00
 # Full JRC_BAU regeneration from the Veda workbooks (phase 0 of docs/data/plan.md): the 31 model regions
 cd /scratch/ulg/thermlab/squoilin/TIMES
