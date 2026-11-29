@@ -69,6 +69,11 @@ submodule: [squoilin/xl2times](https://github.com/squoilin/xl2times), branch `is
 | A trade scenario may set data of any trade workbook's objects, and a module's workbooks apply in their order whatever the table types (ScenTrade_02's `~TFM_DINS-AT` after ScenTrade_01's `~TFM_INS`) | **the regenerated BAU was infeasible**: electricity lines fixed to a positive capacity in 2010 and to 0 in 2015 (ScenTrade_01's values, which ScenTrade_02 replaces) |
 | Attrib_Cond looks at the records of the whole case in the row's region: data tables, DINS and the unconditional inserts of every scenario, also later ones; a base-year or SubRES transformation file reaches only its own module's processes (BY_Trans's `E*`) | **a third cause of infeasibility**: Norway's gas CHPs got RCAP_BND FX 0 to 2020 (a no-retirement rule for processes without CAP_BND, which a later scenario gives them) against a fixed 2018 capacity below their residual one; and 150 PRC_CAPACT of new power plants, when BY_Trans's `E*` counted for them |
 | UC slack commodities are their own commodity groups (in COM_GRP, as in Veda's base.dd) | 50 domain violations in TIMES-OS |
+| A condition on the attribute the row itself sets does not see its own workbook's inserts of it; one on another attribute does | the nuclear units' 2010 NCAP_COST, FIXOM and VAROM (189 units: their "-NCAP_COST" rows sit beside unconditional rows of 2020-2050), while Power_from_JRC-IDEES-2015's retirements still follow its own CAP_BND |
+| Attrib_Cond and Val_Cond select processes only: a row of commodities keeps them all | REN_Accounting's COM_TAXNET (COM_PROJ >0.001) on every demand of its Cset, as published (129 demands projected at 0) |
+| COST is ACT_COST outside imports, exports and mining | H2TOBRF's ACT_COST (31 regions) |
+| CEFF~MATI is the efficiency of the default group `<process>_MATI` (a user group in Other_Indexes, as CG_ETHA, is not) | **the cement finishing process was unused**: its efficiency sat on its output ICM, and the cement demand went to the dummy imports (5.3 M of the objective) |
+| Wildcards on outputs see the emission outputs that transformation tables insert by pattern (Scen_EmisCO2's ELCSCO2N for `EU*,PU*,CO*` with `*CCS*` descriptions), not those of a zero emission factor | ZIETASSUMPTIONS' START 2030 and the 0.12 discount rate of CCS power plants (they came at 2025 and 0.09), and the industrial gas CHPs at 2015, not 2030 |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
 timeslice file), so `newhouses_and_retrofits` was missing.
@@ -130,8 +135,17 @@ must give way (`datapipe/veda/slurm/diag_feasrelax_nic6.sbatch`, 15 minutes on n
 Norwegian gas CHPs' capacity fixed at 0.271 in 2018 against a residual capacity of 0.5 that RCAP_BND FX 0 keeps
 until 2020, i.e. the Attrib_Cond rule above.
 
+With that rule (patch 18) the regenerated BAU **solved** (nic6, 745 s): 39,568,541, 15.8 % below the published
+47,007,790. The results, compared with the published run's by cost and process (`data/JRC_BAU_regen_p19`, the
+studio's `fetch`), pointed at the rest: 5.3 M of dummy imports of cement (ICM: the CEFF~MATI rule above), and twice
+the published export revenue of synthetic gasoline (EXPOILGSL, from the methanol route S_CCUS_EMISMEOH_H2_LOWAF fed
+by captured CO2), because CCS power plants came five years early with a lower discount rate (the emission-output
+rule above). Neither showed in the parameter comparison as missing values: the first was an index (ACT_EFF on ICM
+instead of ICMFINPRO01_MATI), the second a few values (NCAP_START, NCAP_DRATE) among 1.5 million.
+
 Each failure gets a regression test (`xl2times/tests/test_transforms.py` for the fork's rules: Attrib_Cond's scope,
-the UC slack groups; the studio's check C11 for capacity bounds that drop within a lifetime).
+the UC slack groups, the own-workbook rule, commodity conditions, COST, CEFF groups, emission outputs in wildcards;
+the studio's check C11 for capacity bounds that drop within a lifetime).
 
 ## 4. The full model
 
