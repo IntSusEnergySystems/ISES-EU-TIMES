@@ -121,6 +121,11 @@ def test_run_folder_takes_the_generated_milestones(tmp_path):
     (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\n$BATINCLUDE base.dd\nSET MILESTONYR /2010,2012,2016/;\n")
     d = run_folder.main(str(out), str(ref), str(tmp_path / "new"))
     assert "SET MILESTONYR /2019,2020,2023,2025/;" in (d / "new.run").read_text()
+    # the same start year: the case's own periods stay (NetZero's 11, not SysSettings' default 9)
+    (out / "milestonyr.dd").write_text("SET MILESTONYR / '2010' '2012' '2016' /;")
+    (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\n$BATINCLUDE base.dd\nSET MILESTONYR /2010,2011,2016/;\n")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "new2"))
+    assert "SET MILESTONYR /2010,2011,2016/;" in (d / "new2.run").read_text()
 
 
 def test_sup_builder_reproduces_the_template():
