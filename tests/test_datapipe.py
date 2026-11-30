@@ -110,6 +110,19 @@ def test_run_folder_keeps_the_include_order(tmp_path):
                      "$BATINCLUDE output.dd", "SET MILESTONYR /2010/;"]
 
 
+def test_run_folder_takes_the_generated_milestones(tmp_path):
+    """The run file's SET MILESTONYR is the generated model's (milestonyr.dd), not the reference's: the 2019 base year's
+    smoke test ran on the published 2010, 2012, 2016... periods and its objective was nonsense."""
+    from datapipe.veda import run_folder
+    out, ref = tmp_path / "out", tmp_path / "ref"
+    out.mkdir(); ref.mkdir()
+    (out / "output.dd").write_text("data")
+    (out / "milestonyr.dd").write_text("SET MILESTONYR / '2019' '2020' '2023'\n'2025'  /;")
+    (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\n$BATINCLUDE base.dd\nSET MILESTONYR /2010,2012,2016/;\n")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "new"))
+    assert "SET MILESTONYR /2019,2020,2023,2025/;" in (d / "new.run").read_text()
+
+
 def test_sup_builder_reproduces_the_template():
     """VT_EUReg_SUP's coal-mining, coke-oven and pipeline inputs, rebuilt from the template's own Eurostat dump
     (2010-2014), are its published values: the builder's logic is the template's (phase 1, step 1)."""

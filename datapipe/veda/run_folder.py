@@ -34,6 +34,13 @@ def main(out: str, ref: str, dst: str) -> Path:
     new = [place.get(i, ln) for i, ln in enumerate(lines) if i in place or i not in inc]
     name = d.name.lower()
     body = nl.join(new)
+    # the periods of the generated model: the run file's own SET MILESTONYR overrides the DD's (the v5 smoke test with
+    # base year 2019 ran on the published 2010, 2012, 2016... and gave nonsense)
+    ms = out_p / "milestonyr.dd"
+    if ms.exists():
+        years = re.findall(r"'?(\d{4})'?", re.sub(r"(?s)^.*?/(.*)/.*$", r"\1", ms.read_text()))
+        if years:
+            body = re.sub(r"(?im)^(\s*SET\s+MILESTONYR\s*/)[^/]*(/\s*;?)", lambda m: m.group(1) + ",".join(years) + m.group(2), body)
     body = re.sub(r"(\$SET RUN_NAME ')[^']*(')", lambda m: m.group(1) + name + m.group(2), body)
     with (d / f"{name}.run").open("w", newline="") as f:
         f.write(body)
