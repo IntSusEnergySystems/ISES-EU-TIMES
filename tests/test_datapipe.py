@@ -625,3 +625,16 @@ def test_new_vehicles_have_the_capacity_unit():
     assert checked > 40
     names = {r[1] for r in rows if len(r) > 1}
     assert {"TRA_Car_Bev", "TRA_Bus_Bev_Urb"} <= names
+
+
+def test_validate_carrier_summary_counts_cells_within_tolerance():
+    """The phase-1 gate's table: by sector and carrier, and the share of (country, sector, carrier) cells above 1 TWh
+    within 5 % of Eurostat."""
+    rows = pd.DataFrame([
+        ("AT", 2019, "Residential", "Natural gas", 20.0, 20.5), ("BE", 2019, "Residential", "Natural gas", 30.0, 40.0),
+        ("AT", 2019, "Residential", "Coal", 0.1, 0.2),
+    ], columns=["region", "year", "sector", "carrier", "model_twh", "eurostat_twh"])
+    text = validate.carrier_summary(rows)
+    assert "| Residential | Natural gas | 50 | 60 | 0.83 |" in text
+    assert "1 of 2 (country, sector, carrier) cells above 1 TWh within 5%" in text
+    assert set(validate.SECTORS["Transport"]) == {"FC_TRA_E", "INTAVI", "INTMARB"}

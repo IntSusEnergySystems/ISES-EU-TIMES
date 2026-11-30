@@ -451,3 +451,15 @@ before it; bounds are not interpolated by default (only migrated to their period
 2019 (test `test_run_folder_no_new_technology_in_the_base_year`). Base-year processes without NCAP_START (delivery
 processes, base-year devices, grid links) keep their 2019 investments. Where the base-year stock cannot meet 2019's
 demand, dummy imports show it: that is the calibration gap to close.
+
+## 18. The gate's measure: final energy by country, sector and carrier
+
+`datapipe.validate <case> --carriers --year 2019` compares the model's final energy (the system Sankey's flows into
+the end-use sectors) with Eurostat by country, sector and carrier (electricity E7000, heat H8000, natural gas
+G3000 + manufactured gases, coal, oil products O4000XBIO, bioenergy BIOE, solar thermal, ambient heat, geothermal);
+transport now includes international aviation and maritime bunkers, as the model's demands do. It counts the
+(country, sector, carrier) cells above 1 TWh within 5 %. On the first v5 solve (BEV and base-year-investment bugs
+still in): 78 of 573. Residential is close in total (gas 0.99, electricity 1.03, oil 1.07, heat 1.05, biomass 0.80,
+coal 1.39); transport electricity 4.5 (the BEV bug), oil 0.84; industry coal 2.1, heat 2.4, gas 0.65, bioenergy 0.04;
+services bioenergy 0.03 and ambient heat 0: part of these are how carriers are named (biofuels blended into diesel and
+gasoline count as oil products in the model), part are calibration gaps. To be read again on each v5 solve.

@@ -2,12 +2,13 @@
 flows.parquet and names.parquet, from the studio's fetch) and Eurostat's energy balances (data/sources/eurostat/
 nrg_bal_c.parquet, from datapipe/eurostat.py) — the backcast check of docs/data/plan.md (sections 1 and 5).
 
-    .venv/bin/python -m datapipe.validate <scenario> [--out <file.csv>] [--md <file.md>]
+    .venv/bin/python -m datapipe.validate <scenario> [--carriers] [--year 2019] [--out <file.csv>] [--md <file.md>]
 
 The model's final energy of a sector is what the dashboard's system Sankey shows entering it (dashboard/sankey.py:
 final_energy, by carrier, distribution steps not counted twice). Eurostat's is the final consumption (FC_*_E, energy use) of all
-products (siec TOTAL). The definitions are not aligned yet (item B1 of the plan): the model's transport includes the
-international aviation and navigation bunkers, its industry the blast furnaces' and own-production flows its own way.
+products (siec TOTAL), or with --carriers of the product groups of CARRIERS (the phase-1 gate: by sector, fuel and
+country). Transport is FC_TRA_E plus international aviation and maritime bunkers (INTAVI, INTMARB), which the model's
+transport demands include. Not aligned yet (item B1 of the plan): industry's blast furnaces and own production.
 Only the countries in both, and only the years in both (the model's periods), are compared.
 """
 import argparse
@@ -18,15 +19,20 @@ import duckdb
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTORS = {"Industry": "FC_IND_E", "Transport": "FC_TRA_E", "Residential": "FC_OTH_HH_E",
-           "Commercial": "FC_OTH_CP_E", "Agriculture": "FC_OTH_AF_E"}
+SECTORS = {"Industry": ["FC_IND_E"], "Transport": ["FC_TRA_E", "INTAVI", "INTMARB"], "Residential": ["FC_OTH_HH_E"],
+           "Commercial": ["FC_OTH_CP_E"], "Agriculture": ["FC_OTH_AF_E"]}
+# the Sankey's final carriers -> Eurostat products (siec); hydrogen and synthetic fuels have none
+CARRIERS = {"Electricity": ["E7000"], "Heat": ["H8000"], "Natural gas": ["G3000", "C0350-0370"],
+            "Coal": ["C0000X0350-0370", "P1000", "S2000"], "Oil products": ["O4000XBIO"], "Bioenergy": ["BIOE"],
+            "Solar": ["RA410"], "Ambient heat": ["RA600"], "Geothermal": ["RA200"]}
 TJ_PER_TWH = 3600.0
 PJ_PER_TWH = 3.6
 
 
-def model_final_energy(scenario: str, data: Path = ROOT / "data") -> pd.DataFrame:
-    """region, year, sector, model_twh: the system Sankey's flows into the end-use sectors (dashboard/sankey.py),
-    so that distribution steps (grid electricity -> residential electricity) are not counted twice."""
+def model_final_energy(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -> pd.DataFrame:
+    """region, year, sector, (carrier,) model_twh: the system Sankey's flows into the end-use sectors
+    (dashboard/sankey.py), so that distribution steps (grid electricity -> residential electricity) are not counted
+    twice."""
     sys.path.insert(0, str(ROOT))
     from dashboard import sankey
 
@@ -37,25 +43,36 @@ def model_final_energy(scenario: str, data: Path = ROOT / "data") -> pd.DataFram
     rows = []
     for (region, period), g in flows.groupby(["region", "period"]):
         fe = sankey.final_energy(sankey.annotate(g.drop(columns="region"), names), all_regions=False)
-        for sector, v in fe.groupby("sector")["value"].sum().items():
-            rows.append((region, int(period), sector, v / PJ_PER_TWH))
-    return pd.DataFrame(rows, columns=["region", "year", "sector", "model_twh"])
+        keys = ["sector", "carrier"] if carriers else ["sector"]
+        for k, v in fe.groupby(keys)["value"].sum().items():
+            rows.append((str(region).upper(), int(period), *((k,) if isinstance(k, str) else k), v / PJ_PER_TWH))
+    return pd.DataFrame(rows, columns=["region", "year", *(["sector", "carrier"] if carriers else ["sector"]), "model_twh"])
 
 
-def compare(scenario: str, data: Path = ROOT / "data") -> pd.DataFrame:
-    """One row per region, year and sector (and 'All' for the five together): model and Eurostat TWh, ratio."""
+def compare(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -> pd.DataFrame:
+    """One row per region, year and sector (and 'All' for the five together), or per region, year, sector and carrier
+    (--carriers): model and Eurostat TWh, ratio."""
     d = data / scenario
     eurostat = data / "sources" / "eurostat" / "nrg_bal_c.parquet"
     for f in (d / "flows.parquet", d / "names.parquet", eurostat):
         if not f.exists():
             sys.exit(f"missing {f} (fetch the scenario's results with the studio; datapipe.eurostat for Eurostat)")
-    model = model_final_energy(scenario, data)
-    codes = pd.DataFrame(list(SECTORS.items()), columns=["sector", "nrg_bal"])
-    stat = duckdb.sql(f"""SELECT e.geo AS region, CAST(e.time AS INTEGER) AS year, k.sector,
-                                 e.value / {TJ_PER_TWH} AS eurostat_twh
-                          FROM read_parquet('{eurostat}') e JOIN codes k USING (nrg_bal)
-                          WHERE e.siec = 'TOTAL' AND e.unit = 'TJ' AND e.value IS NOT NULL""").df()
-    cmp = model.merge(stat, on=["region", "year", "sector"])
+    model = model_final_energy(scenario, data, carriers)
+    codes = pd.DataFrame([(s, b) for s, bs in SECTORS.items() for b in bs], columns=["sector", "nrg_bal"])
+    products = pd.DataFrame([(c, p) for c, ps in CARRIERS.items() for p in ps] if carriers else [("", "TOTAL")],
+                            columns=["carrier", "siec"])
+    stat = duckdb.sql(f"""SELECT e.geo AS region, CAST(e.time AS INTEGER) AS year, k.sector, p.carrier,
+                                 sum(e.value) / {TJ_PER_TWH} AS eurostat_twh
+                          FROM read_parquet('{eurostat}') e JOIN codes k USING (nrg_bal) JOIN products p USING (siec)
+                          WHERE e.unit = 'TJ' AND e.value IS NOT NULL GROUP BY ALL""").df()
+    if carriers:
+        keys = ["region", "year", "sector", "carrier"]
+        cmp = model.merge(stat, on=keys, how="outer").dropna(subset=["region"])
+        cmp = cmp[cmp["region"].isin(set(model["region"]) & set(stat["region"]))
+                  & cmp["year"].isin(set(model["year"]) & set(stat["year"]))].fillna({"model_twh": 0.0, "eurostat_twh": 0.0})
+        cmp["ratio"] = cmp["model_twh"] / cmp["eurostat_twh"].where(cmp["eurostat_twh"] != 0)
+        return cmp.sort_values(keys).reset_index(drop=True)
+    cmp = model.merge(stat.drop(columns="carrier"), on=["region", "year", "sector"])
     total = cmp.groupby(["region", "year"], as_index=False)[["model_twh", "eurostat_twh"]].sum().assign(sector="All")
     out = pd.concat([cmp, total], ignore_index=True).sort_values(["region", "year", "sector"])
     out["ratio"] = out["model_twh"] / out["eurostat_twh"].where(out["eurostat_twh"] != 0)
@@ -81,13 +98,38 @@ def summary(rel: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def carrier_summary(rel: pd.DataFrame, tol: float = 0.05) -> str:
+    """Markdown: by sector and carrier, the countries together (model / Eurostat TWh) and how many (country, sector,
+    carrier) cells above 1 TWh are within `tol`"""
+    t = rel.groupby(["sector", "carrier"])[["model_twh", "eurostat_twh"]].sum()
+    big = rel[rel[["model_twh", "eurostat_twh"]].max(axis=1) > 1.0]
+    ok = big[(big["model_twh"] - big["eurostat_twh"]).abs() <= tol * big["eurostat_twh"]]
+    lines = ["| sector | carrier | model TWh | Eurostat TWh | ratio |", "|---|---|--:|--:|--:|"]
+    for (s, c), r in t.iterrows():
+        ratio = r["model_twh"] / r["eurostat_twh"] if r["eurostat_twh"] else float("nan")
+        lines.append(f"| {s} | {c} | {r['model_twh']:,.0f} | {r['eurostat_twh']:,.0f} | {ratio:.2f} |")
+    lines.append(f"\n{len(ok)} of {len(big)} (country, sector, carrier) cells above 1 TWh within {tol:.0%}; "
+                 f"{rel['region'].nunique()} countries.")
+    return "\n".join(lines)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("scenario")
+    ap.add_argument("--carriers", action="store_true", help="by sector and carrier (the phase-1 gate)")
+    ap.add_argument("--year", type=int, help="this year only (with --carriers: the gap table)")
     ap.add_argument("--out", help="CSV of all rows (region, year, sector)")
     ap.add_argument("--md", help="Markdown summary (printed if not given)")
     a = ap.parse_args(argv)
-    rel = compare(a.scenario)
+    rel = compare(a.scenario, carriers=a.carriers)
+    if a.year:
+        rel = rel[rel["year"] == a.year]
+    if a.carriers:
+        if a.out:
+            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+            rel.to_csv(a.out, index=False)
+        print(carrier_summary(rel))
+        return
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         rel.to_csv(a.out, index=False)
