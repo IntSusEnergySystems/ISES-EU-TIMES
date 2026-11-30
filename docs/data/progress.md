@@ -73,9 +73,13 @@ or under `timeout`.
   households with cooling, availability from 2019's useful cooling (34-1,700 h; UK, CH, NO, IS from neighbours).
 - The UC slack (`IMPDUCZ`) was free in v5 as in the published cases: every UC could be violated at no cost (all
   periods). Priced at 2222 in the v5 settings (phase1.md section 14, test).
-  Running with both: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:12; nic5 job 11453935): xl2times on
-  nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1 now in its options).
-- Next: read that solution (dummies, UC slack), then re-base the 2010-calibrated UCs on 2019 (UC_CO2_CARS, the
+- Base-year BEVs had no CAP2ACT (1 instead of 0.001: 1,000 times the mileage): 2019's cars ran on them (phase1.md
+  section 16; tra.py fixed, test). The calibration corridors (Scen_ZATEMP_Calibration, 2015-based) analysed and a
+  2019 re-base prepared (`calibration.py`), not applied until the base year matches Eurostat (section 15).
+  Running with all three fixes: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:47; nic5 job 11453983):
+  xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
+- Next: read that solution (dummies, UC slack at its price, where the 2015 corridor binds; the base year's
+  aggregates against Eurostat 2019 = the calibration gap), then calibrate the base year and re-base the 2010-calibrated UCs on 2019 (UC_CO2_CARS, the
   CO2TARGET 2030 UCs, UC_VAR4_IMP, adequacy, refineries, DAC, synthetic fuels), bunkers and materials, the projections
   of D3 and D5, the Python ports of RSD/COM/IND (D11).
 - Local machine: heavy jobs only through `scripts/capped.sh` (MemoryMax 8G, no swap, 2 GB log cap, one at a time;

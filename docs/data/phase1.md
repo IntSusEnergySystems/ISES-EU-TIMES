@@ -405,3 +405,35 @@ targets, refinery limits, heat-pump capacity floors...). The list of "violated" 
 ones the 2019 data contradict. `datapipe/build/settings.py` now writes `ACTCOST 2222` for `IMPDUCZ` into the overlay's
 `SysSettings/Interpolation_etc` (test `test_uc_slack_has_a_price`): what the slack still carries at that price is
 what has to be re-based.
+
+## 15. The calibration corridors (Scen_ZATEMP_Calibration): analysis, re-base prepared
+
+`Calibration 2015-2050` bounds the production of the sectors' final-energy aggregates (COM_BNDPRD of INDFINSOLID,
+INDFINGAS, TRAFINOIL, RSD/COM FINOIL, GAS, HET, BIO, RSDCOA) with Eurostat's 2015 final consumption (nrg_110a)
+times factors: 0.95-1.05 in 2015 (bio 0.9), 0.5-2 in 2030 and 2050. LO has interpolation option 1 (the data years
+only: 2030 in v5), UP option 5 (interpolated, extrapolated forward): in 2019 the cap is about 1.17 x the 2015 value.
+Findings:
+
+- On the first v5 solve the TRAFINOIL cap binds in CY, PL and MT (production equal to the cap): transport oil grew
+  from 2015 to 2019 (PL +25 %), and the model's TRAFINOIL counts the maritime bunkers' diesel (TRADST), which
+  Eurostat's final consumption never contained; Malta's new bunker demand (JRC-IDEES 2019) is where it showed, as
+  unmet TBUNK (12.6 units, 2019-2025).
+- The template's residential solid-fuel UP block is labelled INDFINSOLID (households' values under industry's
+  commodity); the DD keeps industry's values, so it has no effect.
+- `datapipe/build/calibration.py` re-bases the corridor on Eurostat 2019 (nrg_bal_c in the old definitions:
+  industry in the old blast-furnace convention via `ind.balance`, transport with international aviation as the old
+  balances and the model's aviation demands have it, plus the bunkers' non-fuel-oil part; products mapped to the old
+  groups). On 2015 it reproduces the template's EU totals within 1-5 % (transport oil +2.4 %: the bunkers' diesel).
+- Not applied: the first v5 solve's 2019 aggregates differ from Eurostat 2019 by more than 5 % in 253 of 304
+  (region, aggregate) pairs (median ratio 0.99; from 0.05 to 8). A 2019 point at +-5 % would contradict the base year
+  (hard bounds, no slack). It goes in once the base year is calibrated to Eurostat by sector and fuel, which is the
+  phase-1 gate anyway; until then the 2015 corridor stays, and where it binds is read from the solutions.
+
+## 16. Base-year battery-electric vehicles: capacity unit (bug)
+
+The first v5 solve ran 2019's cars largely on the new base-year battery-electric cars (`TRA_Car_Bev`, added by
+`tra.py`): in Spain 150 billion vkm from 26,800 vehicles, while 4 million gasoline cars stood idle (transport
+electricity 111 PJ in Spain, 188 PJ in Germany). The mileage table (`~FI_T: AF`, kmPerVeh) carries CAP2ACT = 0.001
+(thousand vehicles to billion vkm) in a column of its own; the new rows left it empty, so TIMES took 1 and each BEV
+could drive 1,000 times its mileage. `tra.py` now gives new rows the table's CAP2ACT (test
+`test_new_vehicles_have_the_capacity_unit`). The same applies to the BEV buses and vans.

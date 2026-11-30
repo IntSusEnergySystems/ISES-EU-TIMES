@@ -298,6 +298,8 @@ def write_v5(year: int = 2019) -> Path:
                 for c, v in b[kind].get(n, {}).items():
                     if c in t.columns and v is not None:
                         row[c] = repr(float(v))
+                if "CAP2ACT" in t.columns:          # thousand vehicles -> billion vkm, as the table's other vehicles
+                    row["CAP2ACT"] = t["CAP2ACT"][t["CAP2ACT"].astype(str).str.strip() != ""].mode().iloc[0]
                 t = pd.concat([t, pd.DataFrame([row])], ignore_index=True)
             tables.append((tag, t))
             switch.append((f, tag, nth))

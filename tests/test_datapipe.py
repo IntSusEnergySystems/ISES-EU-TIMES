@@ -577,3 +577,28 @@ def test_cooling_capacity_from_cooled_households():
         assert abs(float(afc_new[12][acol[c]]) - f * float(afc_old[12][acol[c]])) < 1e-12
     assert afc_new[12][acol["RS"]] == afc_old[12][acol["RS"]]
     assert cooling.table().equals(t)
+
+
+def test_new_vehicles_have_the_capacity_unit():
+    """The base-year battery-electric cars, buses and vans that tra.py adds had no CAP2ACT in the mileage table
+    (`~FI_T: AF`, thousand vehicles -> billion vkm: 0.001), so TIMES took 1: each car could drive 1,000 times its
+    mileage, and the first v5 solve ran 2019's cars on 27,000 Spanish BEVs (150 billion vkm). Every vehicle row of
+    the written AF tables has the table's CAP2ACT."""
+    import csv
+    rows = list(csv.reader(open(Path(__file__).resolve().parents[1] / "model" / "v5" / "VT_EUReg_TRA_V2p0" / "Builder.csv")))
+    checked = 0
+    for i, r in enumerate(rows):
+        if r and r[0].strip() == "~FI_T: AF":
+            head = rows[i + 1]
+            assert "CAP2ACT" in head
+            j, k = head.index("CAP2ACT"), head.index("TechName")
+            for row in rows[i + 2:]:
+                if not row or not any(row):
+                    break
+                if row[0].startswith("\\I:"):
+                    continue
+                assert row[j] == "0.001", row[k]
+                checked += 1
+    assert checked > 40
+    names = {r[1] for r in rows if len(r) > 1}
+    assert {"TRA_Car_Bev", "TRA_Bus_Bev_Urb"} <= names
