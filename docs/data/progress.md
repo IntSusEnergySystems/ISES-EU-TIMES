@@ -52,15 +52,17 @@ or under `timeout`.
   NetZero 54,844,824 (+4.9e-3, all in the salvage value; see phase0.md). Patch 30 (Pset_CI matched in the row's
   region: the 33 extra industry discount rates, the emission factors on fuels not used there): NetZero regenerated
   (1,543,529 of 1,543,994 values the same, none different; extras down from 2,343 to 953: zero-valued FLO_BND and
-  PRC_RESID, 93 particulate-matter factors, 8 UC slack terms), solve queued on nic6 (job 130204); BAU regenerating
-  (nic5 job 11449460); units `after-JRC_BAU-p30`, `after-JRC_NetZero-p30` (logs
+  PRC_RESID, 93 particulate-matter factors, 8 UC slack terms), solve on nic5 (the second solve site, set up today: TIMES-OS + Gurobi 12; job 11449974). BAU regenerated (none
+  different, extras down to 947); its solve stopped sub-optimal (barrier stalled at 0.5 % gap, OTHER_LIMIT),
+  rerun on nic5 with BarHomogeneous=1 (job 11449988); units `after-JRC_BAU-p30`, `after-JRC_NetZero-p30` (logs
   `tmp/after_<case>_p30.log`) fetch, solve on nic6 and compare. nic6 runs out of memory on the full regeneration
   (108 GB peak vs 75 GB on nic5, also with 8 workers): regenerate on nic5.
 - Phase 1, built so far (`model/v5/`, `docs/data/phase1.md` sections 6-11): base year 2019 and the D10 milestones,
   RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,
   aviation, navigation, bunkers; base-year BEVs), SUP, ELC, AGR, demand projection rescaled to 2019 (interim C1),
   prices from 2019 (World Bank, interim G1), power and CHP fleet to 2019 (JRC-IDEES PowerGen, B3).
-- Running: the first full 31-region v5 model (`v5-JRC_BAU` unit, `datapipe/veda/slurm/v5_full.sh`, log
+- The first full v5 solve stopped in TIMES's QA check (zero PRC_ACTFLO of vans in BG, EE, IE: JRC-IDEES vehicles
+  without tonne-km; fixed in tra.py, test). Running again: (`v5-JRC_BAU` unit, `datapipe/veda/slurm/v5_full.sh`, log
   `tmp/v5_JRC_BAU.log`): xl2times on nic5, then the solve on nic6 (`scenarios/JRC_BAU_v5.toml`). The 3-region smoke
   test solves (2.17 M) but leans on demand dummies for a few demands and is too small to judge EU-wide constraints.
 - Next: read the full v5 solution (dummy imports, UC slack, unmet demands, 2019 vs statistics), then re-base the
