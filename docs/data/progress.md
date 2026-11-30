@@ -50,8 +50,10 @@ or under `timeout`.
 
 - Phase 0 gate: patch 29 (zero-valued inputs, TFM_AVA flows) solved: BAU 47,014,393 (+1.40e-4; patch 28 -6.1e-4),
   NetZero 54,844,824 (+4.9e-3, all in the salvage value; see phase0.md). Patch 30 (Pset_CI matched in the row's
-  region: the 33 extra industry discount rates, the emission factors on fuels not used there) running on nic5: BAU
-  job 11449460, NetZero job 11449318; units `after-JRC_BAU-p30`, `after-JRC_NetZero-p30` (logs
+  region: the 33 extra industry discount rates, the emission factors on fuels not used there): NetZero regenerated
+  (1,543,529 of 1,543,994 values the same, none different; extras down from 2,343 to 953: zero-valued FLO_BND and
+  PRC_RESID, 93 particulate-matter factors, 8 UC slack terms), solve queued on nic6 (job 130204); BAU regenerating
+  (nic5 job 11449460); units `after-JRC_BAU-p30`, `after-JRC_NetZero-p30` (logs
   `tmp/after_<case>_p30.log`) fetch, solve on nic6 and compare. nic6 runs out of memory on the full regeneration
   (108 GB peak vs 75 GB on nic5, also with 8 workers): regenerate on nic5.
 - Phase 1, built so far (`model/v5/`, `docs/data/phase1.md` sections 6-11): base year 2019 and the D10 milestones,
