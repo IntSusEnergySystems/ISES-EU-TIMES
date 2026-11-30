@@ -173,3 +173,24 @@ the 1,863 input cells (69 per EU-27 country; the others keep the template's) and
 15,859 Veda-table cells evaluated, 7,794 of the 32,445 numbers of the written sheets changed (new/old median 1.01,
 80 % within 0.62-1.55), in `model/v5/VT_EUReg_RSD_V2p0`. Still 2010 data: the dwelling stock, heat-pump stock and
 degree days (B4).
+
+### VT_EUReg_COM: its inputs and their 2023 equivalents
+
+The tertiary template reads JRC-IDEES 2015 (2010) in two sheets, countries in columns: `IDEES`, final energy
+(rows 4-32, ktoe) and useful energy (rows 38-64) of the thermal uses (catering, cooling, hot water, space heating)
+by fuel, with the specific electricity uses and the total; `IDEES(ELC)`, specific electricity by appliance type
+(rows 4-10) and the appliance stocks (rows 31-36). Everything else (efficiencies, the split by building type, the
+Veda tables) is formulas. JRC-IDEES 2023 has the same content under codes
+`<FEC|TES>.ktoe.<country>.Ser.Bld.Thermal.<SH|SC|HW|CA>.<system>.<fuel>` (`SER_hh_fec`, `SER_hh_tes`) and
+`FEC.ktoe.<country>.Ser.SEU.<BL|BT|IT|CR|SL|VE>`, `NUM.<unit>.<country>.Ser.SEU.<...>` (`SER_se-appl`). The 2015
+fuels are sums of 2023 systems: gas = gas boilers + gas heat pumps (GasTH, GasHP; cooling: GasHP), space heating's
+electricity = advanced + conventional + circulation, cooling's electricity = AC. Building lighting's stock was
+serviced floor area in 2015 (million m2) and is a lamp count in 2023: the floor area stands for it (AT: 157.9
+serviced in 2010, 163.2 floor area in 2019).
+
+`datapipe/build/com.py` writes the 2019 values into the 1,863 input cells (69 per EU-27 country; each end use's
+fuels add up to its total: test) and recalculates: all 14,358 Veda-table cells evaluated, 9,726 of the 31,548 numbers
+of the written sheets changed (new/old median 1.11, 80 % within 0.54-2.24), in `model/v5/VT_EUReg_COM_V2p0`. Still
+2010 data: the building stock and floor areas by building type (`Building stock`, `Areas_Entranze_BPIE`,
+`Breakdown of cons by bldg type`) and the non-EU countries' balances (`Eurostat`: IS, ME, MK, NO).
+

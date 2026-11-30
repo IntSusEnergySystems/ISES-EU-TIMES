@@ -333,3 +333,22 @@ def test_rsd_inputs_all_mapped():
         pytest.skip("JRC-IDEES 2023 not read (snakemake data)")
     o = rsd.overrides(2019)
     assert len(o) == 27 * 69
+
+
+def test_com_inputs_all_mapped_and_consistent():
+    """Every numeric JRC-IDEES input cell of VT_EUReg_COM gets a 2023 value (56 per EU country in IDEES: final and
+    useful energy by end use and fuel; 13 in IDEES(ELC): specific electricity and stocks), and each end use's fuels
+    add up to its total (the 2015 fuels map to the 2023 systems without loss or double counting)."""
+    from datapipe.build import com
+    if not (com.ROOT / "data" / "sources" / "jrc_idees" / "tertiary.parquet").exists():
+        pytest.skip("JRC-IDEES 2023 not read (snakemake data)")
+    o = com.overrides(2019)
+    assert len(o) == 27 * (56 + 13)
+    blocks = ((5, range(6, 10)), (10, range(11, 13)), (13, range(14, 22)), (22, range(23, 31)),
+              (39, range(40, 44)), (44, range(45, 47)), (47, range(48, 56)), (56, range(57, 65)))
+    for col in "EFGHIJKLMNOPQRSTUVWXYZ":
+        for total, rows in blocks:
+            t = o.get(("IDEES", f"{col}{total}"))
+            if t is not None:
+                s = sum(o.get(("IDEES", f"{col}{r}"), 0.0) for r in rows)
+                assert abs(s - t) <= 1e-6 * max(1.0, t), (col, total, t, s)
