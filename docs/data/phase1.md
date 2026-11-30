@@ -555,3 +555,17 @@ size and fuel shares TUC_TRA_CAR_SMA, TUC_TRA_CAR-GSL; heat-pump minimum capacit
 stocks from JRC-IDEES do not meet. Allowing base-year investment hides the conflict at a cost no statistic supports;
 the base-year rule stays, and the UCs that act in 2019-2020 are the next step (re-based on 2019 or dropped where they
 only calibrated the 2010-2015 transition).
+
+## 23. The fourth v5 solve and the building demands
+
+With the narrowed base-year rule the v5 BAU solves to 68,206,119 (`docs/data/v5_diagnose.md`): no more dummy wood;
+discounted dummies: energy 1.2 M, demand 12.4 M, materials 0.06 M; UC slack 9.2 M. The demand dummy is almost all the
+dwelling stock of 2019 (2.6 million dwellings in CH, NO, IS, UK, BE, CY, EL, HR) and 155 PJ of service-building
+space heat: both demands (Scen_NewHouses_and_retrofits: dwellings by type, Stock.csv; service-building floor area,
+ServBldg_Projection.csv) ran from the published 2010 stock to 2050/2060, so their 2019 value was interpolated above
+the base-year stock (Belgium's semi-detached houses: 1,762 against 1,687 thousand), and new buildings cannot be
+built in the base year. `datapipe/build/dwellings.py` (after rsd in `build.all`): the dwellings' 2010 point becomes
+2019 at the base-year stock (RSD's Dwelling stock, the PASTI vintages summed by type; every vintage alive), the
+service buildings' 2010 point becomes 2019 at the same value (their NCAP_PASTI at the start year is that value; test
+`test_building_demands_start_from_the_base_year_stock`). The non-EU countries' dwelling stock is still the published
+2010 one, now in 2019, and their demand follows it: their 2010-2019 growth is to be added with their sources.

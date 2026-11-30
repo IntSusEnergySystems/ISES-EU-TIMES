@@ -1,0 +1,45 @@
+{
+ "file": "Scen_NewHouses_and_retrofits.xlsx",
+ "sheets": [
+  {
+   "title": "Fill Data",
+   "csv": "Fill_Data.csv"
+  },
+  {
+   "title": "OldHouses",
+   "csv": "OldHouses.csv"
+  },
+  {
+   "title": "Stock",
+   "csv": "Stock.csv"
+  },
+  {
+   "title": "Input",
+   "csv": "Input.csv"
+  },
+  {
+   "title": "Retrofit control",
+   "csv": "Retrofit_control.csv"
+  },
+  {
+   "title": "ServBldg",
+   "csv": "ServBldg.csv"
+  },
+  {
+   "title": "ServBldg Projection",
+   "csv": "ServBldg_Projection.csv"
+  },
+  {
+   "title": "Data EU Buildings Observatory",
+   "csv": "Data_EU_Buildings_Observatory.csv"
+  },
+  {
+   "title": "Major refurbishment speed",
+   "csv": "Major_refurbishment_speed.csv"
+  },
+  {
+   "title": "Demolition",
+   "csv": "Demolition.csv"
+  }
+ ]
+}

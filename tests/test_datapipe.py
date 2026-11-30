@@ -721,3 +721,24 @@ def test_dead_yearless_bounds_stay_dead():
     head = next(r for r in written if "BNDACT~LO" in r)
     row = next(r for r in written if "TRAGSLE85" in r)
     assert row[head.index("BNDACT~LO")] == "0"
+
+
+def test_building_demands_start_from_the_base_year_stock():
+    """The dwelling and service-building demands (Scen_NewHouses_and_retrofits) ran from the published 2010 stock to
+    2050/2060; with the start year 2019, the demand of 2019 was interpolated above the base-year stock, and as new
+    dwellings cannot be built in the base year the third v5 solve imported 2.6 million dummy dwellings (12 M of the
+    objective) and 155 PJ of dummy service-building heat. Their 2010 point is now 2019 at the stock."""
+    import csv
+    from datapipe.build import dwellings
+    base = dwellings.stock(dwellings._read(dwellings.STOCK))
+    assert abs(base[("BE", "R_SDetH")] - 1686.7679) < 0.01          # the model's 2019 output of RDW_SDETH in Belgium
+    rows = list(csv.reader(open(dwellings.V5 / dwellings.PROJ)))
+    head = next(r for r in rows if "Attribute" in r and "CSET_CN" in r)
+    years = {r[head.index("Year")] for r in rows if len(r) > 4 and r[head.index("Attribute")] == "COM_PROJ"}
+    assert "2010" not in years and "2019" in years
+    row = next(r for r in rows if len(r) > 4 and r[head.index("CSET_CN")] == "R_SDetH" and r[head.index("Year")] == "2019")
+    assert float(row[head.index("BE")]) == base[("BE", "R_SDetH")]
+    serv = list(csv.reader(open(dwellings.V5 / dwellings.SERV)))
+    old = list(csv.reader(open(dwellings.VEDA / dwellings.SERV)))
+    assert [r[5:] for r in serv] == [r[5:] for r in old]                 # the values kept, the year moved
+    assert sum(r[3] == "2019" for r in serv) == 6 and not any(r[3] == "2010" for r in serv)
