@@ -420,3 +420,12 @@ def test_settings_base_year_2019():
     col = rows[i + 1].index(settings.NAME)
     assert [int(r[col]) for r in rows[i + 2:] if len(r) > col and r[col]] == settings.MILESTONES
     assert "msy10_2060" in rows[i + 1]
+
+
+def test_overlay_values_are_plain_numbers():
+    """No cell of the updated model's CSVs holds a numpy repr ("np.float64(0.40)"): TIMES could not read the demand
+    projection written that way (the v5 smoke test of 30 Nov 2026 stopped on output.dd)."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "model" / "v5"
+    bad = [str(f) for f in root.rglob("*.csv") if "np.float" in f.read_text() or "np.int" in f.read_text()]
+    assert not bad, bad

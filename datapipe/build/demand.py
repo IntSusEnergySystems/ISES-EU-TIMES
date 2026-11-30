@@ -70,7 +70,7 @@ def rescale(rows: list[list[str]], base: pd.Series) -> tuple[list[list[str]], pd
             new = base[(c, r[com_j].upper())]
             o19 = o15 + (o20 - o15) * (START - 2015) / 5 if o15 is not None and o20 is not None else o20
             if o19:
-                r[col[c]] = repr(float(r[col[c]]) * new / o19)
+                r[col[c]] = repr(float(float(r[col[c]]) * new / o19))
                 if y == 2020:
                     factors.append({"country": c, "demand": r[com_j], "old_2019": o19, "new_2019": new,
                                     "factor": new / o19})
