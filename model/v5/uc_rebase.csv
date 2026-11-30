@@ -2,3 +2,5 @@ uc,action,reason
 UC_RSD_MINCAP-AHP_HIGH,drop_before_start,"minimum air heat-pump capacity: its 2014 point (EHPA's 2014 stock) interpolated into 2019 above the base year's heat-pump stock (JRC-IDEES 2019): 1,822 units of UC slack in 17 regions in the fourth v5 solve; the base year now gives the stock, the minimum applies from 2020"
 UC_RSD_MINCAP-GHP_HIGH,drop_before_start,"minimum ground heat-pump capacity: as the air heat pumps (237 units of slack in 15 regions)"
 TUC_TRA_CAR-GSL,drop_before_start,"gasoline cars' minimum share of car-km: 0.72 in 2011 and 2015 (DE), 0.36 in 2025: interpolated into 2019 above the base year's fleet (JRC-IDEES 2019), 464 units of slack in 23 regions; the 2025-2050 path stays"
+UC_VARI_CAP_SYSTEMADEQUACY,skip_start_year,"system adequacy (firm capacity against peak demand): the base year's power fleet is history (stock), not adaptable to it; 113 units of slack in 19 regions in 2019; applies from 2020"
+UC_VARI_MINDISP,skip_start_year,"minimum share of dispatchable generation by timeslice: as adequacy, for the historical fleet of 2019 (132 units of slack in 5 regions); applies from 2020"

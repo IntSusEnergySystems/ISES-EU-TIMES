@@ -784,3 +784,17 @@ def test_car_size_shares_from_the_base_year_fleet():
                 and r[head.index("UC_N")][-3:] in tra.SIZES) / 3
     assert 0.95 < total <= 0.99
     assert rows[0:3] == list(csv.reader(open(tra.TYPE_UC)))[0:3]
+
+
+def test_uc_skip_start_year_lists_the_later_periods(tmp_path):
+    """skip_start_year in uc_rebase.csv: the UC applies from the period after the start year (UC_T_EACH listed,
+    without the start year) in the regions where it is on: system adequacy and the minimum dispatchable share bound
+    the historical fleet of 2019, which the base year gives as stock (113 and 132 units of slack)."""
+    from datapipe.veda import run_folder
+    rules = tmp_path / "rules.csv"
+    rules.write_text("uc,action,reason\nUC_ADEQ,skip_start_year,x\nUC_MIN,drop_before_start,y\n")
+    dd = tmp_path / "output.dd"
+    dd.write_text("SET UC_R_EACH\n/\n'AT'.'UC_ADEQ'\n'BE'.'UC_ADEQ'\n'AT'.'UC_OTHER'\n/;\n")
+    each = run_folder.skip_start_year(dd, [2019, 2020, 2030], rules)
+    assert sorted(each) == ["'AT'.'UC_ADEQ'.'2020'", "'AT'.'UC_ADEQ'.'2030'", "'BE'.'UC_ADEQ'.'2020'", "'BE'.'UC_ADEQ'.'2030'"]
+    assert run_folder.rebase_ucs(dd, 2019, rules) == []          # the other actions ignore skip_start_year

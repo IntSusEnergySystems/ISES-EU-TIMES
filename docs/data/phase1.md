@@ -587,3 +587,9 @@ TUC_TRA_CAR_SMA, TUC_TRA_CAR-LPG, TUC_TRA_BUS-CNG), the power system's dispatch 
 UC_VARI_CAP_SYSTEMADEQUACY, UC_VARU_CAP_EEPP_*), electricity trade calibration (UCE_BASE-*-CALIB-*), the old
 dwelling stock's path (UCR_OLDSTOCK-*, CY and EL), district heat in services (RCUC-LO_C_ES-SH-*_HET: the v4
 correction C3 found them infeasible already), pumped-storage discharge (UC_PHS-STG_DISCHLIMIT).
+
+A third action, `skip_start_year`, makes a UC apply from the period after the start year: `run_folder` lists its
+periods (UC_T_EACH, without 2019) in the regions where it is on; without UC_T_EACH a UC applies to every period. For
+the forward-looking requirements of the power system, which bound the historical fleet of 2019 (given as stock, not
+adaptable): system adequacy (UC_VARI_CAP_SYSTEMADEQUACY, 113 units of slack in 19 regions) and the minimum share of
+dispatchable generation (UC_VARI_MINDISP, 132 in 5 regions); test `test_uc_skip_start_year_lists_the_later_periods`.

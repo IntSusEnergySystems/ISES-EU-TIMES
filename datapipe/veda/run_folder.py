@@ -77,6 +77,7 @@ def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
     if not rules.exists():
         return []
     act = {r["uc"].upper(): r["action"] for r in _csv.DictReader(open(rules, newline="", encoding="utf-8"))}
+    act = {u: a for u, a in act.items() if a in ("drop_before_start", "drop")}
     if not act:
         return []
     lines = dd.read_text(errors="replace").split("\n")
@@ -113,6 +114,32 @@ def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
     if drop:
         dd.write_text("\n".join(line for i, line in enumerate(lines) if i not in drop))
     return log
+
+
+def skip_start_year(dd: Path, milestones: list[int], rules: Path = UC_REBASE) -> list[str]:
+    """UC_T_EACH(r, uc, t) for the milestones after the start year, for the UCs of model/v5/uc_rebase.csv with the
+    action skip_start_year, in the regions where they are on (UC_R_EACH): without UC_T_EACH a UC applies to every period;
+    with it, to those listed. For the forward-looking requirements of the system (adequacy, a minimum share of
+    dispatchable generation): the base year's fleet is history, given as stock, and cannot be adapted to them."""
+    import csv as _csv
+    if not rules.exists():
+        return []
+    ucs = {r["uc"].upper() for r in _csv.DictReader(open(rules, newline="", encoding="utf-8")) if r["action"] == "skip_start_year"}
+    if not ucs:
+        return []
+    regions, inside = [], False
+    with dd.open(errors="replace") as f:
+        for line in f:
+            if line.startswith("SET UC_R_EACH"):
+                inside = True
+                continue
+            if inside and line.startswith("/;"):
+                break
+            if inside:
+                parts = re.findall(r"'([^']*)'", line)
+                if len(parts) == 2 and parts[1].upper() in ucs:
+                    regions.append((parts[0], parts[1]))
+    return [f"'{r}'.'{u}'.'{t}'" for r, u in regions for t in milestones[1:]]
 
 
 def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:
@@ -171,14 +198,16 @@ def main(out: str, ref: str, dst: str) -> Path:
             body = re.sub(r"(?im)^(\s*SET\s+MILESTONYR\s*/)[^/]*(/\s*;?)", lambda m: m.group(1) + ",".join(years) + m.group(2), body)
             bnd = base_year_bounds(d / "output.dd", int(years[0]))
             past = past_investments(d / "output.dd", int(years[0]))
-            if bnd or past:
+            each = skip_start_year(d / "output.dd", [int(y) for y in years])
+            if bnd or past or each:
                 (d / "base_year.dd").write_text("\n".join(
-                    ["$ONEMPTY", "$ONEPS", "$ONWARNING", "", "* the base year: no new technology in it, and the investments "
-                     "fixed before it as past ones (datapipe/veda/run_folder.py)", "PARAMETER", "", "NCAP_BND ' '/", *bnd,
-                     "/;", "PARAMETER", "", "NCAP_PASTI ' '/", *past, "/;", ""]))
+                    ["$ONEMPTY", "$ONEPS", "$ONWARNING", "", "* the base year: no new technology in it, the investments "
+                     "fixed before it as past ones, the UCs that start after it (datapipe/veda/run_folder.py)",
+                     "PARAMETER", "", "NCAP_BND ' '/", *bnd, "/;", "PARAMETER", "", "NCAP_PASTI ' '/", *past, "/;",
+                     "SET UC_T_EACH", "/", *each, "/;", ""]))
                 body = re.sub(r"(?im)^(\$BATINCLUDE output\.dd[^\n]*\n)", lambda m: m.group(1) + "$BATINCLUDE base_year.dd" + nl,
                               body, count=1)
-                dds.append(f"base_year.dd ({len(bnd)} bounds, {len(past)} past investments)")
+                dds.append(f"base_year.dd ({len(bnd)} bounds, {len(past)} past investments, {len(each)} UC periods)")
             edits = rebase_ucs(d / "output.dd", int(years[0]))
             if edits:
                 (d / "uc_rebase.log").write_text("\n".join(edits) + "\n")
