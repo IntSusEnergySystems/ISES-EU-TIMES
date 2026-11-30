@@ -286,6 +286,8 @@ freight extra-EU 1.95 and intra-EU 0.56 (the template's swap undone); tertiary I
 The COM builder had taken the appliances' penetration rates (`NUM.number_per_capita...`, the same code depth) for
 their stocks: ICT demand 0.40 instead of 3,583 thousand units for AT. Fixed, with a check in the test.
 
-First v5 smoke test (AT, BE, NO; base year 2019; published BAU scenario list, before the demand rescaling): solved,
-objective 1,125,240 (nic6, 26 s of barrier).
+The first v5 smoke tests (AT, BE, NO) "solved" to 1,125,240 before and after the demand rescaling: the run file
+kept the published `SET MILESTONYR /2010,2012,2016,.../`, which overrides the DD's, so the 2019 data ran on the old
+periods (imports and export revenues of 1e11 cancelling out). `run_folder.py` now writes the generated milestones
+into the run file (test).
 

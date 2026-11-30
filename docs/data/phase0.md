@@ -161,6 +161,19 @@ Each failure gets a regression test (`xl2times/tests/test_transforms.py` for the
 the UC slack groups, the own-workbook rule, commodity conditions, COST, CEFF groups, emission outputs in wildcards;
 the studio's check C11 for capacity bounds that drop within a lifetime).
 
+### Patch 29 (zero-valued inputs, TFM_AVA flows) and NetZero
+
+With patch 29 the regenerated NetZero's topology is the published one exactly, and every parameter value present in
+both is the same. It solves to 54,844,824 (+4.9e-3; patch 28: 54,553,655, -4.0e-4): the investment, activity, fixed
+and flow costs are within 0.2 % of the published (patch 28: up to 9 % off), the whole gap is the salvage value
+(-273,164 of 4.35 M, -6.3 %: fewer late investments in PV, hydro, new dwellings, electric cars). Checked and ruled
+out: the 1,326 extra non-zero emission factors (all on flows outside the topology, or particulate matter on
+activity), the extra regions of UC_LIM_P2X and UC_INTERCONN_INV_EU (no terms there in either model), the gas storages'
+extra PRE mapping and NEUDEMAND00's timeslice level (both already in patch 28), elastic demands (not active: no base
+prices, no TIMESED), the methanol processes' VDA_FLOP of 1 on their primary output (Veda writes it when the PrimaryCG
+is given in mixed case, e.g. "SYNMtaH"; redundant in TIMES). Remaining suspect: the 33 extra NCAP_DRATE of 0.12 on
+industry processes (ZIETASSUMPTIONS_DRATE's Pset_CI `IND*`), and the run itself (to be compared with BAU, patch 29).
+
 ## 4. The full model
 
 The 31 regions need ~75-100 GB of memory (nic5 jobs ask 150 GB) and 35 minutes with the patches (30 GB before: the update queries copy the
