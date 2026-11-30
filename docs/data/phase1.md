@@ -497,3 +497,21 @@ table that a 2010 value of another table overrode in the published model (e.g. t
 NCAP_CHPR: 1.2 in 2019 against calibrated 1.99-2.87 in 2010). To be sorted by source.
 
 `datapipe/build/all.py` runs every builder in order (the overlay's CSV files are their outputs).
+
+## 21. The year shift sorted by source
+
+The 3,246 values of the v5 DD that differ between 2010 and 2019 for the same key, by origin:
+
+- the builders' 2019 data, intended: base-year vehicle efficiencies (tra.py: TRA_CAR, TRA_RAI, TRA_AVI, TRA_BUS...),
+  industry's flows (ind.py: IPP*, IIS*), stocks and vintages (PRC_RESID, NCAP_PASTI, ELE/CHP vintages moved from
+  2018 to 2019 with their ACT_COST);
+- the existing power fleet's calibration (Scen_Power_from_JRC-IDEES-2015, Other_charact: AFA FX, EFF FX, CHPR FX by
+  fuel for ECHP*/EEPP*, all for 2010): before the horizon, SubRES's year-less defaults won from 2019 (CHPR 1.2 for
+  every CHP plant instead of 0.5-3.6 by region and fuel). powerplants.py now moves the table to 2019 with the values
+  kept (test in `test_powerplants_vintages`); a 2019 recalibration from JRC-IDEES PowerGen (generation, CHP heat,
+  fuel input, rate of use by fuel) is a step of its own: JRC-IDEES 2023 does not reproduce the template's 2010
+  values with plain definitions (AT coal CHP: CHPR 2.87 in the template, heat/electricity 1.76 in JRC-IDEES 2023);
+- the E85 blender's dead floor (section 20);
+- minor: new technologies whose SubRES value without a year now sits at 2019 while a scenario gives 2010 and later
+  points (second-generation biorefineries BRF2: input 5 at 2019, 6.1 at 2010): only the interpolation before the
+  scenario's next point moves, for technologies that start in 2020-2030; green certificates' ACT_COST likewise.

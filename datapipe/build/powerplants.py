@@ -9,6 +9,12 @@ natural-gas plants of their turbine type; dedicated waste plants with biomass; i
 autoproducers, elsewhere in the model). The template's CAP_BND block beside the PASTI table has no tag of its own and
 never reached the model: not written.
 
+Other_charact, the existing fleet's calibration (AFA FX, EFF FX, CHPR FX by input fuel, ECHP*/EEPP*), is given for
+2010: in the published model it overrode SubRES's year-less defaults at the base year and was extrapolated; in v5 a
+2010 value is before the horizon and the defaults won from 2019 (CHPR 1.2 for every CHP plant). Its year is moved to
+2019 (the values kept: JRC-IDEES 2023 does not reproduce them with plain definitions, so their 2019 recalibration is
+a step of its own; docs/data/phase1.md section 21).
+
     .venv/bin/python -m datapipe.build.powerplants [--write]
 """
 import argparse
@@ -24,6 +30,7 @@ SOURCE = ROOT / "model" / "veda" / "SuppXLS" / "Scen_Power_from_JRC-IDEES-2015"
 TARGET = ROOT / "model" / "v5" / "SuppXLS" / "Scen_Power_from_JRC-IDEES-2015"
 POWERGEN = ROOT / "data" / "sources" / "jrc_idees" / "powergen.parquet"
 FILES = {"ElecOnly": "ELE_VEDA.csv", "CHP": "CHP_VEDA.csv"}
+CHARACT = "Other_charact.csv"
 VINTAGES = {2010: range(2001, 2011), 2015: range(2011, 2016), 2019: range(2016, 2020)}
 THERMAL = {   # (fuel, technology) -> process suffix (EEPP_ for electricity only, ECHP_ for CHP)
     ("Coal", "IGCC"): "coal_CCGT", ("Coal", "SCST"): "coal_thermal", ("Coal", "FBC"): "coal_thermal",
@@ -127,8 +134,28 @@ def write_v5() -> Path:
         with open(TARGET / f, "w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerows(out)
         print(f"{f}: {n} rows")
+    rows = list(csv.reader(open(SOURCE / CHARACT, newline="", encoding="utf-8")))
+    out, n = calibration_year(rows)
+    with open(TARGET / CHARACT, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    print(f"{CHARACT}: {n} rows to 2019")
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     return TARGET
+
+
+def calibration_year(rows: list[list[str]], old: str = "2010", new: str = "2019") -> tuple[list[list[str]], int]:
+    """Other_charact with its tables' Year `old` made `new`"""
+    out, n, col = [list(r) for r in rows], 0, None
+    for r in out:
+        if "Attribute" in r and "Year" in r:
+            col = r.index("Year")
+            continue
+        if not any(c.strip() for c in r):
+            col = None
+        elif col is not None and len(r) > col and r[col].strip() == old:
+            r[col] = new
+            n += 1
+    return out, n
 
 
 def main(argv=None):

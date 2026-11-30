@@ -555,6 +555,13 @@ def test_powerplants_vintages():
     assert abs(v.loc[("DE", "ElecOnly", "EEPP_naturalgas_CCGT")].sum() - total) < 1e-9
     net = caps.xs(2019, level="year")["CapNet"].groupby(level="process").sum()
     assert 140 < net["EEPP_windON"] < 175 and 90 < net["EEPP_PV"] < 140
+    # the fleet's calibration (Other_charact: AFA, EFF, CHPR of 2010) moves to the base year: before the horizon it
+    # lost to SubRES's year-less defaults (CHPR 1.2 for every CHP plant in the first v5 solves)
+    import csv
+    rows = list(csv.reader(open(powerplants.SOURCE / powerplants.CHARACT)))
+    out, n = powerplants.calibration_year(rows)
+    assert n == 30 and not any(len(r) > 5 and r[5] == "2010" for r in out)
+    assert [r[6:] for r in out] == [r[6:] for r in rows]
 
 
 def test_com_non_eu_columns_kept_and_capacity_factors_positive():
