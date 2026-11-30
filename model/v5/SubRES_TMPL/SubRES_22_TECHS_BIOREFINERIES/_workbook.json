@@ -1,0 +1,25 @@
+{
+ "file": "SubRES_22_TECHS_BIOREFINERIES.xlsx",
+ "sheets": [
+  {
+   "title": "SUP_Supply",
+   "csv": "SUP_Supply.csv"
+  },
+  {
+   "title": "SUP_Gen1",
+   "csv": "SUP_Gen1.csv"
+  },
+  {
+   "title": "SUP_Gen2",
+   "csv": "SUP_Gen2.csv"
+  },
+  {
+   "title": "SUP_Blending",
+   "csv": "SUP_Blending.csv"
+  },
+  {
+   "title": "UPS_BiofuelAcct",
+   "csv": "UPS_BiofuelAcct.csv"
+  }
+ ]
+}

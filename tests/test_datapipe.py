@@ -693,3 +693,20 @@ def test_run_folder_empties_period_ends_of_other_periods(tmp_path):
     (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\n$BATINCLUDE base.dd\nSET MILESTONYR /2010,2012,2060/;\n")
     d = run_folder.main(str(out), str(ref), str(tmp_path / "bau"))
     assert (d / "output.dd").read_text() == dd
+
+
+def test_dead_yearless_bounds_stay_dead():
+    """A bound without a year overridden in the same row by the published base year 2010 never applied; with the
+    start year 2019 it would become the 2019 bound (the E85 blender's floor of 0.12 PJ in every region: no base-year
+    vehicle burns E85, and the v5 model was infeasible). datapipe.build.legacy gives it the row's 2010 value; other
+    attributes (the nuclear AFA) keep Veda's meaning."""
+    import csv
+    from datapipe.build import legacy
+    rows = [["", "TechName", "AFA", "AFA~2010", "BNDACT~LO", "BNDACT~LO~2010", "BNDACT~LO~2030"],
+            ["", "BLDGSLE85", "", "", "0.12", "0", "0"], ["", "ENFR_X", "0.7", "0.6", "", "", ""], [""]]
+    out, n = legacy.rewrite(rows)
+    assert n == 1 and out[1][4] == "0" and out[2][2] == "0.7"
+    written = list(csv.reader(open(legacy.V5 / "SubRES_TMPL" / "SubRES_22_TECHS_BIOREFINERIES" / "SUP_Blending.csv")))
+    head = next(r for r in written if "BNDACT~LO" in r)
+    row = next(r for r in written if "TRAGSLE85" in r)
+    assert row[head.index("BNDACT~LO")] == "0"

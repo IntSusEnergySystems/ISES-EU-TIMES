@@ -474,3 +474,26 @@ horizon are dropped by TIMES, so v5 (from 2019) had none of this capacity. `run_
 `test_run_folder_no_new_technology_in_the_base_year`). Olkiluoto 3 (in operation 2023) and Flamanville 3 (connected
 2024) enter the 2019 stock this way, 4-5 years early, until the nuclear plans are updated (their dates are spread
 over SubRES_00_Nuc-EU, its Updates and Scen_ENUC_PlannedKilled).
+
+## 20. The second v5 solve: infeasible (E85), and values without a year
+
+With the four fixes of sections 13-17 the v5 BAU was infeasible (Gurobi's presolve, 2 s). The feasibility
+relaxation (`datapipe/veda/slurm/diag_feasrelax_v5_nic5.sbatch`, total violation 3.72, 175 rows and bounds, all but
+one kind numerical noise) named the E85 balance (TRAGSLE85, an equality balance) of 2019 in all 31 regions: the
+blender BLDGSLE85 has an activity floor of 0.12 PJ in 2019, and no base-year vehicle burns E85 (the flex-fuel cars
+are new technologies, not allowed in the base year any more). The floor comes from SubRES_22's SUP_Blending row
+BNDACT~LO = 0.12 with BNDACT~LO~2010 = 0 and ~2030 = 0: the year-less value goes to the start year, which in the
+published model is 2010, where the explicit 0 overrode it; it never applied. With the start year 2019 it does.
+
+`datapipe/build/legacy.py`: for bound attributes, a year-less value that the same row overrides at 2010 takes the
+2010 value (test `test_dead_yearless_bounds_stay_dead`); one row in the model. Other attributes keep Veda's
+meaning: the nuclear plants' year-less availability (AFA, a long-run value; 189 rows in SubRES_00_Nuc-EU and
+Scen_ENFR_extend) now applies from 2019, where the published model extrapolated 2010's actual availability.
+
+Open: the same shift across tables. In the v5 DD, 3,246 values differ between 2010 and 2019 for the same key
+(ACT_EFF 1,363, VDA_FLOP 791, ACT_COST 610, NCAP_CHPR 162, NCAP_AFA 143, NCAP_PASTI 102, PRC_RESID 28, NCAP_TLIFE
+15): part are the builders' 2019 data (stocks, vintages, base-year efficiencies), part are year-less values of one
+table that a 2010 value of another table overrode in the published model (e.g. the CHP plants' power-to-heat ratio
+NCAP_CHPR: 1.2 in 2019 against calibrated 1.99-2.87 in 2010). To be sorted by source.
+
+`datapipe/build/all.py` runs every builder in order (the overlay's CSV files are their outputs).
