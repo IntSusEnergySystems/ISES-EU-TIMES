@@ -65,7 +65,9 @@ or under `timeout`.
   is CSV + Python only). Transport built in Python (`tra.py`: road, rail, aviation, navigation, bunkers from JRC-IDEES 2023;
   new base-year BEVs; aviation freight's swapped intra/extra-EU fixed). Base-year switch written (`settings.py`, fork 1914006 reads ~Milestoneyears; `build_v5.sh`), first
   v5 smoke test on AT, BE, NO solved (1.13 M); demand projection rescaled to the 2019 levels (`demand.py`,
-  interim C1); COM appliance stocks fixed (penetration rates had been read). Next: B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
+  interim C1); COM appliance stocks fixed (penetration rates had been read). v5 smoke test solves on the right periods (run file
+  milestones fixed) but leans on dummy imports and an oil-product arbitrage: 2019 prices (G1), trade bounds, power
+  sector 2019 (B3) next. Then B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
 - Local machine: heavy jobs only through `scripts/capped.sh` (systemd-run, MemoryMax 8G, no swap, 2 GB log cap, one at
   a time; verified to OOM-kill at the limit) (the desktop app wedged
   after 8-14 GB jobs on 28-30 Nov; crash investigation of 30 Nov).

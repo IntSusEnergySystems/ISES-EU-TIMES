@@ -291,3 +291,11 @@ kept the published `SET MILESTONYR /2010,2012,2016,.../`, which overrides the DD
 periods (imports and export revenues of 1e11 cancelling out). `run_folder.py` now writes the generated milestones
 into the run file (test).
 
+With the generated milestones, the smoke test (AT, BE, NO) solves to 619,126 but is not yet a model of 2019: dummy
+imports cover base-year shortfalls (electricity, heat, some fuels: the supply side is still 2010's), and an
+arbitrage loop imports oil products and EV electricity (through TRABAT_Output, fed by the dummy import) and sells
+them with revenues of ~1e11 per period: the fuel prices and the trade and calibration bounds were defined for
+2010-2016 and no longer hold in 2019. Next, in this order: fuel prices from 2019 (G1, decision D5: World Bank history
+and futures), trade and import/export bounds of 2019 (Eurostat), the power sector's 2019 capacities and the
+retirement schedule (Power_from_JRC-IDEES-2015, B3), then the remaining base-year data (B4 stocks).
+
