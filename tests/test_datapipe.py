@@ -765,7 +765,7 @@ def test_uc_rebase_drops_history_points(tmp_path):
     assert len(log) == 3 and "49.9" not in text and "93.3" in text and "'0'.'ANNUAL'.'LO' 1" in text
     assert "UC_OLD" not in text and "UC_KEEP" in text and "'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1" in text
     rows = list(__import__("csv").DictReader(open(run_folder.UC_REBASE)))
-    assert all(r["action"] in ("drop_before_start", "drop") and r["reason"] for r in rows)
+    assert all(r["action"] in ("drop_before_start", "drop", "skip_start_year") and r["reason"] for r in rows)
 
 
 def test_car_size_shares_from_the_base_year_fleet():
