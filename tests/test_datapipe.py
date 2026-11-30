@@ -147,6 +147,16 @@ def test_run_folder_no_new_technology_in_the_base_year(tmp_path):
     assert run[1:3] == ["$BATINCLUDE output.dd", "$BATINCLUDE base_year.dd"]
     bnd = (d / "base_year.dd").read_text()
     assert "'DE'.'2019'.'C_LPG01'.'UP' 0" in bnd and "'FR'.'2019'.'E_PV'.'UP' 0" in bnd and "C_NEW" not in bnd
+    # investments fixed before the start year are past investments (TIMES drops bounds before the horizon): the
+    # published pumped storage is an investment fixed in 2010
+    (out / "output.dd").write_text("PARAMETER\nNCAP_START ' '/\n'DE'.'C_LPG01' 2011\n/;\nNCAP_BND ' '/\n"
+                                   "'DE'.'2010'.'P_PS' 'FX' 6.9\n'DE'.'2010'.'P_PS'.'FX' 6.9\n'AT'.'2010'.'B_TR'.'LO' 5\n"
+                                   "'AT'.'2010'.'B_TR'.'UP' 9\n'FR'.'2025'.'E_N'.'FX' 1.6\n'FR'.'2015'.'E_Z'.'FX' 0\n/;\n"
+                                   "NCAP_PASTI ' '/\n'AT'.'2010'.'B_TR' 2\n/;\n")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "past"))
+    past = (d / "base_year.dd").read_text().split("NCAP_PASTI ' '/")[1]
+    assert "'DE'.'2010'.'P_PS' 6.9" in past and "'AT'.'2010'.'B_TR' 7.0" in past
+    assert "E_N" not in past and "E_Z" not in past
     (out / "milestonyr.dd").write_text("SET MILESTONYR / '2010' '2012' /;")
     d = run_folder.main(str(out), str(ref), str(tmp_path / "same"))
     assert not (d / "base_year.dd").exists() and "base_year" not in (d / "same.run").read_text()

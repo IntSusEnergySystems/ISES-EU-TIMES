@@ -30,6 +30,32 @@ def base_year_bounds(dd: Path, start: int) -> list[str]:
     return out
 
 
+def past_investments(dd: Path, start: int) -> list[str]:
+    """NCAP_PASTI(r, y, p) for every fixed or minimum new capacity (NCAP_BND FX/LO > 0) of a year before the start
+    year, added to the past investment of that year if there is one: the published model enters some existing
+    capacity as investments in its first periods (pumped storage P_ESTHYDPS101 in 2010, 49 GW; LNG terminals and
+    storage 2006-2016; biofuel plants 2005-2010; two nuclear new builds), which TIMES drops once they are before the
+    horizon. Olkiluoto 3 (2013 in the data, in operation 2023) and Flamanville 3 (2018, connected 2024) come into
+    the 2019 stock this way until the nuclear plans are updated."""
+    bnd, pasti, section = {}, {}, None
+    with dd.open(errors="replace") as f:
+        for line in f:
+            m = re.match(r"^([A-Z_]+) ' '/", line)
+            if m:
+                section = m.group(1)
+                continue
+            if section == "NCAP_BND":
+                m = re.match(r"'([^']+)'\.'(\d+)'\.'([^']+)'\.'(FX|LO)' ([-\d.eE+]+)", line)
+                if m and 1900 < int(m.group(2)) < start and float(m.group(5)) > 0:
+                    key = (m.group(1), m.group(2), m.group(3))
+                    bnd[key] = max(bnd.get(key, 0.0), float(m.group(5)))
+            elif section == "NCAP_PASTI":
+                m = re.match(r"'([^']+)'\.'(\d+)'\.'([^']+)' ([-\d.eE+]+)", line)
+                if m:
+                    pasti[(m.group(1), m.group(2), m.group(3))] = float(m.group(4))
+    return [f"'{r}'.'{y}'.'{p}' {v + pasti.get((r, y, p), 0.0)!r}" for (r, y, p), v in sorted(bnd.items())]
+
+
 def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:
     """Empty the DD's period ends E when they are not the run's periods; the number of values removed.
 
@@ -85,13 +111,15 @@ def main(out: str, ref: str, dst: str) -> Path:
         if years and ref_years and years[0] != ref_years[0]:
             body = re.sub(r"(?im)^(\s*SET\s+MILESTONYR\s*/)[^/]*(/\s*;?)", lambda m: m.group(1) + ",".join(years) + m.group(2), body)
             bnd = base_year_bounds(d / "output.dd", int(years[0]))
-            if bnd:
+            past = past_investments(d / "output.dd", int(years[0]))
+            if bnd or past:
                 (d / "base_year.dd").write_text("\n".join(
-                    ["$ONEMPTY", "$ONEPS", "$ONWARNING", "", "* no new technology in the base year "
-                     "(datapipe/veda/run_folder.py)", "PARAMETER", "", "NCAP_BND ' '/", *bnd, "/;", ""]))
+                    ["$ONEMPTY", "$ONEPS", "$ONWARNING", "", "* the base year: no new technology in it, and the investments "
+                     "fixed before it as past ones (datapipe/veda/run_folder.py)", "PARAMETER", "", "NCAP_BND ' '/", *bnd,
+                     "/;", "PARAMETER", "", "NCAP_PASTI ' '/", *past, "/;", ""]))
                 body = re.sub(r"(?im)^(\$BATINCLUDE output\.dd[^\n]*\n)", lambda m: m.group(1) + "$BATINCLUDE base_year.dd" + nl,
                               body, count=1)
-                dds.append(f"base_year.dd ({len(bnd)} bounds)")
+                dds.append(f"base_year.dd ({len(bnd)} bounds, {len(past)} past investments)")
     run_ms = re.search(r"(?im)^\s*SET\s+MILESTONYR\s*/([^/]*)/", body)
     if run_ms and "output.dd" in dds and drop_foreign_period_ends(d / "output.dd", re.findall(r"\d{4}", run_ms.group(1))):
         dds.append("(E of other periods emptied)")

@@ -463,3 +463,14 @@ still in): 78 of 573. Residential is close in total (gas 0.99, electricity 1.03,
 coal 1.39); transport electricity 4.5 (the BEV bug), oil 0.84; industry coal 2.1, heat 2.4, gas 0.65, bioenergy 0.04;
 services bioenergy 0.03 and ambient heat 0: part of these are how carriers are named (biofuels blended into diesel and
 gasoline count as oil products in the model), part are calibration gaps. To be read again on each v5 solve.
+
+## 19. Investments fixed before the base year
+
+The published model enters some existing capacity as investments fixed in its first periods (NCAP_BND FX or LO):
+pumped storage P_ESTHYDPS101 in 2010 (49 GW in 29 regions), LNG terminals and storage (2006-2016), biofuel plants
+(2005-2010), and two nuclear new builds (Olkiluoto 3 in 2013, Flamanville 3 in 2018 in the data). Bounds before the
+horizon are dropped by TIMES, so v5 (from 2019) had none of this capacity. `run_folder.py` adds them to
+`base_year.dd` as past investments (NCAP_PASTI of the bound's year, added to an existing one): 126 values (test in
+`test_run_folder_no_new_technology_in_the_base_year`). Olkiluoto 3 (in operation 2023) and Flamanville 3 (connected
+2024) enter the 2019 stock this way, 4-5 years early, until the nuclear plans are updated (their dates are spread
+over SubRES_00_Nuc-EU, its Updates and Scen_ENUC_PlannedKilled).
