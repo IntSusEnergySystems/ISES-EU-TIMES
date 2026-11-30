@@ -311,3 +311,13 @@ oil products, European gas for gas and LNG, Australian/South African coal for co
 trends next); the US$-based index ignores the euro's real exchange rate (to refine). A test checks that no export
 price exceeds its import price.
 
+With the prices, the smoke test (AT, BE, NO) solves to 2,149,437 without the arbitrage. What it still leans on:
+- demand dummies (IMPDEMZ, 1.54 M of the objective): a few demands not met, growing from 2020: AT residential
+  other electric uses (13.5 PJ by 2050), NO vans, AT paper and pulp (IPL, IPH; NO and BE IPH too), AT mopeds,
+  aluminium, chlorine, copper, AT cars after 2045. Capacity that cannot be replaced or expanded after the base year:
+  new technologies' start years, availability or growth bounds written for 2010 (to look at one by one);
+- UC slack (IMPDUCZ) in every period for UC_VAR4_IMP and the 2030 CO2 targets (all sectors, ETS): constraints
+  calibrated on 2010 emissions or imports that the 2019 base year exceeds (to re-base on 2019);
+- the power sector is still 2010's (JRC-IDEES 2015): JRC-IDEES 2023's PowerGen workbooks are now read
+  (`data/sources/jrc_idees/powergen.parquet`, 41 sheets) for the B3 builder.
+

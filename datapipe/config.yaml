@@ -34,6 +34,7 @@ jrc_idees:                # sector workbooks of JRC-IDEES 2023 read into long ta
   - Transport
   - Industry
   - EnergyBalance
+  - PowerGen                            # power and CHP capacities by technology and year, generation, fuel (B3)
 
 validate:                 # scenarios whose results (data/<scenario>/flows.parquet) are checked against Eurostat
   - JRC_BAU_v4
