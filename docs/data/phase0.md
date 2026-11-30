@@ -181,7 +181,21 @@ industry processes (ZIETASSUMPTIONS_DRATE's Pset_CI `IND*`), and the run itself 
 Patch 30 (Pset_CI by region) left both objectives as they were (the discount rates were on base-year processes that do
 not invest). Patch 31 (end-of-life zeros only with a lifetime) closed BAU's gap: **47,007,789.776 against
 47,007,790.077 published, -6.4e-9** (nic6, Gurobi 13, barrier with BarHomogeneous=1: the scenario's plain barrier
-stalls at 0.3 % on this model, as it did on patch 30's). NetZero with patch 31: solve queued.
+stalls at 0.3 % on this model, as it did on patch 30's). NetZero with patch 31: 54,839,997.5 (+4.85e-3), still all
+in the salvage value.
+
+### NetZero: the period ends (run folder)
+
+The published NetZero DD re-solved with today's TIMES-OS (nic6) gives 54,575,413.0994181, the published objective
+exactly: the solver chain is not the cause. The salvage values of identical investments (new dwellings: same VAR_NCAP,
+same Cost_Inv) were about 5 % lower, the signature of one more year of discounting, and the last period's discount
+weight (Time_NPV of 2060) was 1.180 against 1.097. Veda writes the period ends `E` of the definition it generates: in
+the published BAU (2060 -> 2066) but none in NetZero, which has periods of its own (2010, 2011, 2016, ..., 2060); TIMES
+recomputes every period end from the milestones except the last, which it keeps when it is given (within 15 years of
+milestone + 15), and computes otherwise (2065 for NetZero). xl2times writes SysSettings' active definition for every
+case, so the regenerated NetZero ran on its own milestones with BAU's E(2060) = 2066: a horizon one year longer.
+`datapipe/veda/run_folder.py` now empties E when its years are not the run's milestones (test
+`test_run_folder_empties_period_ends_of_other_periods`); BAU, whose E matches, is unchanged. NetZero re-solving.
 
 ## 4. The full model
 

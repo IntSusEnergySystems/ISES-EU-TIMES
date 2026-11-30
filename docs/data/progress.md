@@ -60,6 +60,11 @@ or under `timeout`.
   full regenerations: none different (extras 699 BAU, 705 NetZero). BAU's solve stalled again with the scenario's
   options (barrier, no crossover: sub-optimal at 0.3 % gap); rerun with BarHomogeneous=1 on nic5 and nic6 (the first to
   start is kept), NetZero queued on both too.
+- NetZero's gap found: the published DD re-solved today gives the published objective exactly, so the data differ;
+  xl2times writes the period ends E of the default (BAU) periods for every case, and NetZero ran its own milestones
+  with BAU's E(2060) = 2066 (Veda writes none there; TIMES computes 2065): the salvage value was discounted a year
+  more. run_folder now empties a foreign E (test; phase0.md). Re-solving: `JRC_NetZero_regen-20261130-203841`
+  (nic6 job 132387), expected 54,575,413.10 within 1e-6.
 - nic5 is a second solve site (TIMES-OS + Gurobi 12, `--on nic5`); NetZero on nic5 reproduced nic6's objective.
 - Phase 1, built so far (`model/v5/`, `docs/data/phase1.md` sections 6-11): base year 2019 and the D10 milestones,
   RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,

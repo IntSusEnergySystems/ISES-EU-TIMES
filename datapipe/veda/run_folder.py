@@ -30,6 +30,25 @@ def base_year_bounds(dd: Path, start: int) -> list[str]:
     return out
 
 
+def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:
+    """Empty the DD's period ends E when they are not the run's periods; the number of values removed.
+
+    Veda writes E for the period definition it generates (the published BAU: 2060 -> 2066) and none for a case with
+    periods of its own (NetZero), whose ends TIMES then computes (the last: 2065). xl2times writes SysSettings'
+    active definition for every case: NetZero ran on its own milestones with BAU's E, TIMES kept E(2060) = 2066 (it
+    recomputes every end but the last), and the salvage value was discounted one year more: +4.85e-3 on the
+    objective, all in Cost_Salv. The block stays, empty ($ONEMPTY)."""
+    text = dd.read_text(errors="replace")
+    m = re.search(r"(?m)^E ' '/\n(.*?)^/;", text, flags=re.S)
+    if not m:
+        return 0
+    keys = re.findall(r"^'?(\d{4})'?\s", m.group(1), flags=re.M)
+    if not keys or sorted(keys) == sorted(milestones):
+        return 0
+    dd.write_text(text[:m.start(1)] + text[m.end(1):])
+    return len(keys)
+
+
 def main(out: str, ref: str, dst: str) -> Path:
     out_p, ref_p, d = Path(out), Path(ref), Path(dst)
     d.mkdir(parents=True, exist_ok=True)
@@ -73,6 +92,9 @@ def main(out: str, ref: str, dst: str) -> Path:
                 body = re.sub(r"(?im)^(\$BATINCLUDE output\.dd[^\n]*\n)", lambda m: m.group(1) + "$BATINCLUDE base_year.dd" + nl,
                               body, count=1)
                 dds.append(f"base_year.dd ({len(bnd)} bounds)")
+    run_ms = re.search(r"(?im)^\s*SET\s+MILESTONYR\s*/([^/]*)/", body)
+    if run_ms and "output.dd" in dds and drop_foreign_period_ends(d / "output.dd", re.findall(r"\d{4}", run_ms.group(1))):
+        dds.append("(E of other periods emptied)")
     body = re.sub(r"(\$SET RUN_NAME ')[^']*(')", lambda m: m.group(1) + name + m.group(2), body)
     with (d / f"{name}.run").open("w", newline="") as f:
         f.write(body)

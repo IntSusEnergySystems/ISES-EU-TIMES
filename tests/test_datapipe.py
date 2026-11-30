@@ -663,3 +663,23 @@ def test_diagnose_reads_dummies_slack_and_base_year(tmp_path):
     assert list(b["prefix"]) == ["C_ES-CK-HR"] and b.iloc[0]["capacity"] == 281.0
     assert diagnose.dumped(r).iloc[0]["commodity"] == "COMBIO"
     assert diagnose.costs(r)["IMPNRGZ"] == 7.0
+
+
+def test_run_folder_empties_period_ends_of_other_periods(tmp_path):
+    """xl2times writes the period ends E of SysSettings' active definition (BAU's: 2060 -> 2066) for every case;
+    Veda wrote none for NetZero, which has periods of its own, and TIMES computed its last end (2065). With BAU's E,
+    NetZero's horizon ran a year longer and the salvage value was discounted once more (+4.85e-3, phase 0). The run
+    folder empties E when its years are not the run's milestones, and keeps it when they are."""
+    from datapipe.veda import run_folder
+    out, ref = tmp_path / "out", tmp_path / "ref"
+    out.mkdir(); ref.mkdir()
+    dd = "PARAMETER\nCOST ' '/\n'AT' 1\n/;\nPARAMETER\nE ' '/\n'2010' 2010\n'2012' 2014\n'2060' 2066\n\n/;\nPARAMETER\nX ' '/\n'2060' 1\n/;\n"
+    (out / "output.dd").write_text(dd)
+    (out / "milestonyr.dd").write_text("SET MILESTONYR / '2010' '2012' '2060' /;")
+    (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\n$BATINCLUDE base.dd\nSET MILESTONYR /2010,2011,2060/;\n")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "nz"))
+    text = (d / "output.dd").read_text()
+    assert "PARAMETER\nE ' '/\n/;" in text and "2066" not in text and "'2060' 1" in text
+    (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\n$BATINCLUDE base.dd\nSET MILESTONYR /2010,2012,2060/;\n")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "bau"))
+    assert (d / "output.dd").read_text() == dd
