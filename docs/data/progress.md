@@ -13,7 +13,7 @@ The route is the plan's phases (`docs/data/plan.md` section 4):
 
 | Phase | Content | Done when | Status |
 |---|---|---|---|
-| 0 | workbooks as text, xl2times regenerates the published model, pipeline skeleton, validation | regenerated BAU and NetZero = published DD content and objective; `snakemake data` from nothing | in progress (below) |
+| 0 | workbooks as text, xl2times regenerates the published model, pipeline skeleton, validation | regenerated BAU and NetZero = published DD content and objective; `snakemake data` from nothing | **gate met** 30 Nov: BAU −6.4e-9, NetZero +5.4e-10 (below) |
 | 1 (`docs/data/phase1.md`) | base year 2019 (B1-B8), milestones 2020-2023/24 calibrated, driver-based demands (C1-C3), prices (G1), 2030/2040/2050 policy (H2, H3, H5, H6) → scenarios v5 BAU and NetZero | 2019-2023 within a few % of statistics by sector, fuel, country; checks clean; solved without dummies or penalties | started: template anatomy; SUP builder reproduces the template (1 template bug found) |
 | 2 | technologies (D1-D9), potentials (E1-E5), trade and grid (G3, G4), transport standards (H4), other UCs (H7) | each change run and explained | to do |
 | 3 | time resolution and VRES integration (F1-F3) | strategy to be decided | to do |
@@ -24,8 +24,8 @@ The model rebuilt from the Veda workbooks (`model/veda/`, xl2times fork `ises-eu
 
 | Case | Published objective (TIMES-OS + Gurobi) | Regenerated | Status |
 |---|--:|--:|---|
-| JRC_BAU | 47,007,790.077 | 46,979,268.81 (patch 28, −6.1e-4) | patch 29 running |
-| JRC_NetZero | 54,575,413.099 | 54,553,655.41 (patch 28, −4.0e-4) | patch 29 running |
+| JRC_BAU | 47,007,790.077 | 47,007,789.776 (patch 31, −6.4e-9) | **met** (30 Nov) |
+| JRC_NetZero | 54,575,413.099 | 54,575,413.129 (patch 31 + run folder's period ends, +5.4e-10) | **met** (30 Nov) |
 
 Done when both regenerated cases solve to their published objective within solver tolerance (rel. diff. < 1e-6, as
 `studio verify` reports), and the remaining DD differences are explained in `docs/data/phase0.md`.
@@ -48,6 +48,8 @@ or under `timeout`.
 
 ## Now
 
+- **Phase 0 gate MET for both cases** (30 Nov, 21:05): NetZero regenerated, with the run folder's period-end rule,
+  solves to 54,575,413.129 against 54,575,413.099 published (+5.4e-10; nic6, 961 s). Details below and phase0.md.
 - Phase 0 gate, BAU: MET with patch 31: 47,007,789.776 vs 47,007,790.077 published (-6.4e-9; BarHomogeneous=1,
   nic6). NetZero with patch 31: 54,839,997.5 (+4.85e-3; patch 31 moved it by -4,800 only): the gap is still all in the
   salvage value, with identical investments (new dwellings: same VAR_NCAP and Cost_Inv by period, salvage -5 %). The
@@ -63,8 +65,8 @@ or under `timeout`.
 - NetZero's gap found: the published DD re-solved today gives the published objective exactly, so the data differ;
   xl2times writes the period ends E of the default (BAU) periods for every case, and NetZero ran its own milestones
   with BAU's E(2060) = 2066 (Veda writes none there; TIMES computes 2065): the salvage value was discounted a year
-  more. run_folder now empties a foreign E (test; phase0.md). Re-solving: `JRC_NetZero_regen-20261130-203841`
-  (nic6 job 132387), expected 54,575,413.10 within 1e-6.
+  more. run_folder now empties a foreign E (test; phase0.md): `JRC_NetZero_regen-20261130-203841` solved to
+  54,575,413.129 (+5.4e-10).
 - nic5 is a second solve site (TIMES-OS + Gurobi 12, `--on nic5`); NetZero on nic5 reproduced nic6's objective.
 - Phase 1, built so far (`model/v5/`, `docs/data/phase1.md` sections 6-11): base year 2019 and the D10 milestones,
   RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,
@@ -83,7 +85,7 @@ or under `timeout`.
   2019 re-base prepared (`calibration.py`), not applied until the base year matches Eurostat (section 15).
 - No new technology in the base year (phase1.md section 17): SubRES processes with START <= 2019 were built in
   2019 (936 investments); `run_folder.py` bounds their 2019 new capacity at 0 for cases with a moved start year (test).
-  Running with all four fixes: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:19; nic5 job 11453983):
+  Solving with all four fixes (`JRC_BAU_v5-20261130-210034`, nic5 job 11454049), after: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:19; nic5 job 11453983):
   xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
 - Tools for reading each solve: `datapipe.diagnose <case>` (dummies, UC slack, first-period investments, dumped
   energy, costs) and `datapipe.validate <case> --carriers --year 2019` (the gate's table: 78 of 573 cells within 5 %

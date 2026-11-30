@@ -195,7 +195,9 @@ recomputes every period end from the milestones except the last, which it keeps 
 milestone + 15), and computes otherwise (2065 for NetZero). xl2times writes SysSettings' active definition for every
 case, so the regenerated NetZero ran on its own milestones with BAU's E(2060) = 2066: a horizon one year longer.
 `datapipe/veda/run_folder.py` now empties E when its years are not the run's milestones (test
-`test_run_folder_empties_period_ends_of_other_periods`); BAU, whose E matches, is unchanged. NetZero re-solving.
+`test_run_folder_empties_period_ends_of_other_periods`); BAU, whose E matches, is unchanged. **NetZero: 54,575,413.129
+against 54,575,413.099 published, +5.4e-10** (nic6, BarHomogeneous=1, 961 s). With BAU's -6.4e-9, the phase-0 gate
+is met for both cases: the open chain (workbooks as CSV, the xl2times fork, TIMES-OS) rebuilds the published model.
 
 ## 4. The full model
 
