@@ -1,0 +1,256 @@
+"""VT_EUReg_TRA, road transport (docs/data/phase1.md section 7): the base-year vehicle stocks, mileages, efficiencies,
+occupancies and demands from JRC-IDEES 2023 (TrRoad_act, TrRoad_ene), EU-27; the other countries keep the
+template's values (TRACCS/TREMOVE, 2010).
+
+JRC-IDEES gives each vehicle type by powertrain (cars, buses, light commercial vehicles: gasoline, diesel, LPG,
+natural gas, plug-in hybrid, battery electric; heavy goods vehicles: diesel; powered two-wheelers: gasoline): stock,
+vehicle-km, passenger- or tonne-km and energy (incl. blended biofuels). The template splits them further: cars in
+four size classes (Exe, Lom, Sma, Upm), buses in coaches and urban buses, two-wheelers in mopeds and motorcycles. A
+type-fuel total is spread over its classes with the country's 2010 template values: stock shares, mileages and
+efficiencies relative to the class average (the EU average where the country had none), scaled so that the classes
+add up to the 2019 stock, vehicle-km and energy exactly. Plug-in hybrids go with gasoline cars (their electricity,
+0.03 % of road energy in 2019, with them). Battery-electric cars, buses and vans get base-year processes of their own
+(TRA_Car_Bev, TRA_Bus_Bev_Urb, TRA_Lcv_Bev: TRAELC in), which the template did not have. Flexi-fuel and "other" cars,
+gasoline heavy trucks: none in JRC-IDEES (stock 0).
+
+Units, as the template's: stock in thousand vehicles (capacity), mileage in thousand km per vehicle (AF: activity in
+million vehicle-km), efficiency in million vehicle-km per TJ (EFF), occupancy or load in passenger- or tonne-km per
+vehicle-km (ACTFLO), demand in billion passenger- or tonne-km.
+
+    .venv/bin/python -m datapipe.build.tra [--year 2019] [--check 2010] [--write]
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+TEMPLATE = ROOT / "model" / "veda" / "VT_EUReg_TRA_V2p0"
+SOURCE = ROOT / "data" / "sources" / "jrc_idees" / "transport.parquet"
+KTOE_TJ = 41.868
+# (mode, JRC-IDEES prefix after Tr.Road.) and the template's fuel codes -> JRC-IDEES powertrains (summed)
+MODES = {"Car": "Passenger.Car", "Bus": "Passenger.Bus", "Lcv": "Freight.LCV", "Hdt": "Freight.HGV_All",
+         "P2W": "Passenger.P2W"}
+FUELS = {"Gas": ["ICE.Gasoline", "PHEV.Gasoline"], "Dis": ["ICE.Diesel"], "Lpg": ["ICE.LPG"], "Cng": ["ICE.NGas"],
+         "Bev": ["BEV"]}
+DEMAND = {"TCar": ["Car"], "TBus": ["Bus"], "TLCV": ["Lcv"], "THDT": ["Hdt"], "TMop": ["Mop"], "TMot": ["Mot"]}
+NEW = {"TRA_Car_Bev": ("TCar", "Road Transport Cars Battery electric"),
+       "TRA_Bus_Bev_Urb": ("TBus", "Road Transport Buses Battery electric"),
+       "TRA_Lcv_Bev": ("TLCV", "Road Transport LCVs Battery electric")}
+TABLES = {"stock": ("000Veh.csv", "~FI_T: Stock"), "actflo": ("Occupancy.csv", "~FI_T: ACTFLO"),
+          "eff": ("mvkmPerTJ.csv", "~FI_T: EFF"), "af": ("kmPerVeh.csv", "~FI_T: AF")}
+
+
+def idees(year: int, path: Path = SOURCE) -> pd.DataFrame:
+    """(country, mode, fuel) -> stock (vehicles), vkm (million), act (million pkm or tkm), TJ"""
+    d = pd.read_parquet(path, columns=["country", "sheet", "code", "year", "value"])
+    d = d[(d["year"] == year) & d["sheet"].isin(["TrRoad_act", "TrRoad_ene"]) & d["code"].notna()
+          & (d["country"].str.len() == 2)]                                  # not the EU aggregate
+    v = dict(zip(d["code"], d["value"]))
+    rows = []
+    for c in sorted(d["country"].unique()):
+        for mode, prefix in MODES.items():
+            unit = "Mtkm" if prefix.startswith("Freight") else "Mpkm"
+            fuels = {"Dis": [""]} if mode == "Hdt" else {"Gas": [""]} if mode == "P2W" else FUELS
+            for fuel, parts in fuels.items():
+                def get(kind, unit_):
+                    keys = [f"{kind}.{unit_}.{c}.Tr.Road.{prefix}" + (f".{p}" if p else "") for p in parts]
+                    vals = [v.get(k) for k in keys]
+                    return sum(x for x in vals if x is not None) if any(x is not None for x in vals) else None
+                stock, vkm = get("Stock", "number"), get("VehicleKm", "Mkm")
+                act, ktoe = get("Activity", unit), get("FEC", "ktoe")
+                if stock is None:
+                    continue
+                rows.append({"country": c, "mode": mode, "fuel": fuel, "stock": stock, "vkm": vkm or 0.0,
+                             "act": act or 0.0, "TJ": (ktoe or 0.0) * KTOE_TJ})
+    return pd.DataFrame(rows).set_index(["country", "mode", "fuel"])
+
+
+def template_values() -> dict:
+    """{kind: {process: {country: value}}} of the template's stock, ACTFLO, EFF and AF tables (both blocks)"""
+    from datapipe.build import vedatable
+    out = {}
+    for kind, (f, tag) in TABLES.items():
+        out[kind] = {}
+        for nth in (0, 1):
+            t = vedatable.read(TEMPLATE / f, tag, nth)
+            for _, r in t.iterrows():
+                name = str(r["TechName"]).strip()
+                if not name.startswith("TRA_"):
+                    continue
+                vals = {}
+                for col in t.columns:
+                    if len(col) == 2 and col.isupper():
+                        try:
+                            vals[col] = float(r[col])
+                        except (TypeError, ValueError):
+                            pass
+                out[kind].setdefault(name, {}).update(vals)
+    return out
+
+
+def _classes(mode: str, fuel: str) -> list[str]:
+    """the template's processes of a JRC-IDEES (mode, fuel)"""
+    if mode == "Car":
+        if fuel == "Bev":
+            return ["TRA_Car_Bev"]
+        return [f"TRA_Car_{fuel}_{s}" for s in ("Exe", "Lom", "Sma", "Upm")]
+    if mode == "Bus":
+        return ["TRA_Bus_Bev_Urb"] if fuel == "Bev" else [f"TRA_Bus_{fuel}_{s}" for s in ("Coa", "Urb")]
+    if mode == "Lcv":
+        return [f"TRA_Lcv_{fuel}"]
+    if mode == "Hdt":
+        return ["TRA_Hdt_Dis"]
+    return ["TRA_Mop_Gas", "TRA_Mot_Gas"]
+
+
+def _normalised(share: pd.Series, af: pd.Series, eff: pd.Series) -> pd.DataFrame:
+    """shares summing to 1, mileages with a stock-weighted mean of 1, efficiencies with a vkm-weighted harmonic mean
+    of 1: the classes then add up to the type-fuel's stock, vehicle-km and energy"""
+    share = share / share.sum()
+    af = af / (share * af).sum()
+    vkm = share * af
+    eff = eff / (vkm.sum() / (vkm / eff).sum())
+    return pd.DataFrame({"share": share, "af": af, "eff": eff})
+
+
+def _profile(tv: dict, names: list[str], c: str, countries: list[str]) -> pd.DataFrame:
+    """per class: 2010 stock share, mileage and efficiency relative to the class average, of country c (or the
+    mean of the other countries' profiles where c has no stock in these classes)"""
+    def one(cc):
+        s = pd.Series({n: tv["stock"].get(n, {}).get(cc, 0.0) for n in names}).fillna(0.0)
+        af = pd.Series({n: tv["af"].get(n, {}).get(cc) for n in names}, dtype=float)
+        eff = pd.Series({n: tv["eff"].get(n, {}).get(cc) for n in names}, dtype=float)
+        if s.sum() <= 0 or af[s > 0].isna().any() or eff[s > 0].isna().any() or (eff[s > 0] <= 0).any():
+            return None
+        return _normalised(s, af.fillna(af[s > 0].mean()), eff.fillna(eff[s > 0].mean()))
+    p = one(c)
+    if p is not None:
+        return p
+    others = [o for o in (one(cc) for cc in countries if cc != c) if o is not None]
+    if not others:
+        n = len(names)
+        return _normalised(pd.Series(1.0, index=names), pd.Series(1.0, index=names), pd.Series(1.0, index=names))
+    mean = sum(others) / len(others)
+    return _normalised(mean["share"], mean["af"], mean["eff"])
+
+
+def build(year: int) -> dict:
+    """{kind: {process: {country: value}}} for stock, af, eff, actflo, and {"demand": {commodity: {country: value}}}"""
+    data = idees(year)
+    tv = template_values()
+    countries = sorted(data.index.get_level_values("country").unique())
+    tcountries = sorted({c for v in tv["stock"].values() for c in v})
+    out = {k: {} for k in ("stock", "af", "eff", "actflo", "demand")}
+
+    def put(kind, name, c, value):
+        out[kind].setdefault(name, {})[c] = value
+
+    for (c, mode, fuel), r in data.iterrows():
+        names = _classes(mode, fuel)
+        prof = _profile(tv, names, c, tcountries)
+        stock = r["stock"] / 1000                                           # thousand vehicles
+        af = r["vkm"] * 1000 / r["stock"] if r["stock"] > 0 else None        # thousand km per vehicle
+        occ = r["act"] / r["vkm"] if r["vkm"] > 0 else None
+        for n in names:
+            put("stock", n, c, stock * prof.at[n, "share"])
+            put("af", n, c, af * prof.at[n, "af"] if af else None)
+            put("actflo", n, c, occ)
+        if r["TJ"] > 0 and r["vkm"] > 0:
+            eff = r["vkm"] / r["TJ"]                                          # million vkm per TJ
+            for n in names:
+                put("eff", n, c, eff * prof.at[n, "eff"])
+        else:
+            for n in names:
+                put("eff", n, c, None)
+        dem = r["act"] / 1000
+        if mode == "P2W":
+            vkm = prof["share"] * prof["af"]
+            for n, com in (("TRA_Mop_Gas", "TMop"), ("TRA_Mot_Gas", "TMot")):
+                out["demand"].setdefault(com, {})[c] = out["demand"].get(com, {}).get(c, 0.0) + dem * vkm[n] / vkm.sum()
+        else:
+            com = {"Car": "TCar", "Bus": "TBus", "Lcv": "TLCV", "Hdt": "THDT"}[mode]
+            out["demand"].setdefault(com, {})[c] = out["demand"].get(com, {}).get(c, 0.0) + dem
+    # what JRC-IDEES does not have: flexi-fuel and "other" cars, gasoline heavy trucks
+    for c in countries:
+        for n in [f"TRA_Car_{f}_{s}" for f in ("Fle_Fue", "Oth") for s in ("Exe", "Lom", "Sma", "Upm")] + ["TRA_Hdt_Gas"]:
+            put("stock", n, c, 0.0)
+    return out
+
+
+def check(year: int = 2010) -> pd.DataFrame:
+    """JRC-IDEES 2023's values of `year` against the template's (stock-weighted by mode and fuel group), per country"""
+    b, tv = build(year), template_values()
+    rows = []
+    for kind in ("stock", "af", "eff", "actflo"):
+        for n, vals in b[kind].items():
+            for c, v in vals.items():
+                old = tv[kind].get(n, {}).get(c)
+                if v is not None and old is not None and old != 0 and not n.startswith(("TRA_Car_Fle", "TRA_Car_Oth")):
+                    rows.append({"kind": kind, "process": n, "country": c, "template": old, "idees": v})
+    return pd.DataFrame(rows)
+
+
+def write_v5(year: int = 2019) -> Path:
+    from datapipe.build import vedatable
+    b = build(year)
+    tables, switch = [], []
+    for kind, (f, tag) in TABLES.items():
+        for nth in (0, 1):
+            t = vedatable.read(TEMPLATE / f, tag, nth)
+            for i, r in t.iterrows():
+                name = str(r["TechName"]).strip()
+                for c, v in b[kind].get(name, {}).items():
+                    if c in t.columns and v is not None:
+                        t.at[i, c] = repr(float(v))
+            if nth == 1 or kind != "stock":
+                pass
+            extra = [n for n in NEW if (nth == 1) == (n != "TRA_Lcv_Bev")]
+            for n in extra:
+                row = {col: "" for col in t.columns}
+                row["TechName"] = n
+                if kind == "stock":
+                    row["Comm-IN"], row["Comm-OUT"] = "TRAELC", NEW[n][0]
+                if kind == "actflo":
+                    row["CommName"] = "DEMO"
+                for c, v in b[kind].get(n, {}).items():
+                    if c in t.columns and v is not None:
+                        row[c] = repr(float(v))
+                t = pd.concat([t, pd.DataFrame([row])], ignore_index=True)
+            tables.append((tag, t))
+            switch.append((f, tag, nth))
+    # the new processes' declarations, beside the template's (its FI_Process tables stay)
+    decl = pd.DataFrame([{"Sets": "DMD", "TechName": n, "TechDesc": d, "Tact": "MVkms", "Tcap": "000Veh",
+                          "Tslvl": "", "PrimaryCG": ""} for n, (_, d) in NEW.items()])
+    tables.append(("~FI_Process", decl))
+    dem = vedatable.read(TEMPLATE / "000Veh.csv", "~FI_T: Demand", 0)
+    for i, r in dem.iterrows():
+        for c, v in b["demand"].get(str(r["CommName"]).strip(), {}).items():
+            if c in dem.columns:
+                dem.at[i, c] = repr(float(v))
+    tables.append(("~FI_T: Demand", dem))
+    switch.append(("000Veh.csv", "~FI_T: Demand", 0))
+    return vedatable.write(TEMPLATE.name, switch, tables)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--year", type=int, default=2019)
+    p.add_argument("--check", type=int, help="compare JRC-IDEES 2023's values of this year with the template's")
+    p.add_argument("--write", action="store_true")
+    a = p.parse_args(argv)
+    if a.check:
+        d = check(a.check)
+        d["ratio"] = d["idees"] / d["template"]
+        print(d.groupby("kind")["ratio"].describe(percentiles=[0.1, 0.5, 0.9]).round(3).to_string())
+        return
+    if a.write:
+        print(f"-> {write_v5(a.year)}")
+        return
+    b = build(a.year)
+    print(pd.DataFrame(b["demand"]).round(2).to_string())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -54,13 +54,16 @@ or under `timeout`.
   were usable. Patch 29 (fork 97afecf, tests): an INPUT/OUTPUT of 0 is no flow on that side; TFM_AVA 0 drops the
   module's flows. AT/BE/NO: 143,422 of 143,467 values the same, none different; the 39 extra flows left there are
   an artifact of the 3-region subset (share rows with values only in other countries look like declarations).
-- Running (systemd user units, survive a Claude restart): full regenerations with patch 29, BAU on nic6 (job 129996),
+- The BAU regeneration on nic6 ran out of memory (104 GB): xl2times sized its pools by the node's 384 CPUs (192
+  workers with a copy of the data each). Fixed in the fork (73c5d20: allocated CPUs, at most 8 workers; test).
+- Running (systemd user units, survive a Claude restart): full regenerations with patch 29, BAU on nic6 (job 130086),
   NetZero on nic5 (job 11449181); `after-JRC_BAU-p29`, `after-JRC_NetZero-p29` fetch, build the run folders, solve
   on nic6 and compare (`tmp/after_<case>_p29.log`, `systemctl --user status after-*`).
 - Phase 1: the template evaluator now recalculates with LibreOffice (pycel dropped: it ignored OFFSET targets; see
   `docs/data/phase1.md` section 6); RSD, COM and IND v5 written (2019 from JRC-IDEES 2023 and nrg_bal_c; `datapipe/build/{rsd,com,ind}.py`), by
   LibreOffice recalculation: an interim step and the reference for their Python ports (decision D11: the final model
-  is CSV + Python only). Next: TRA (VBA functions); B4 stocks; the base-year switch; then the Python ports.
+  is CSV + Python only). Road transport built in Python (`tra.py`: JRC-IDEES 2023, new base-year BEVs). Next: rail, aviation,
+  navigation, bunkers; B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
 - Local machine: heavy jobs only through `scripts/capped.sh` (systemd-run, MemoryMax 8G, no swap, 2 GB log cap, one at
   a time; verified to OOM-kill at the limit) (the desktop app wedged
   after 8-14 GB jobs on 28-30 Nov; crash investigation of 30 Nov).

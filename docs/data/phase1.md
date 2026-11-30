@@ -223,3 +223,29 @@ of 69,197 numbers changed (new/old median 1.006, 80 % within 0.39-1.88), in `mod
 2010: the autoproducers' inputs and outputs (their outputs need nrg_bal_peh; inputs and outputs change together), the
 IEA balances of AL, BA, KS, CH, and the non-IDEES physical outputs (USGS...).
 
+## 7. VT_EUReg_TRA: road transport, built in Python
+
+The transport template holds values more than formulas (TRACCS/TREMOVE 2010: stocks, mileages, efficiencies,
+occupancies, demands; its 235 VBA-function cells only check them), so `datapipe/build/tra.py` writes its road tables
+directly (decision D11), from JRC-IDEES 2023 (`TrRoad_act`, `TrRoad_ene`, EU-27): each vehicle type by powertrain
+with stock, vehicle-km, passenger- or tonne-km and energy (incl. blended biofuels). The template's own units are
+kept: stock in thousand vehicles, mileage (AF) in thousand km per vehicle (activity in million vehicle-km),
+efficiency (EFF) in million vehicle-km per TJ, occupancy or load (ACTFLO) per vehicle-km, demand in billion pkm/tkm.
+
+The template is finer than JRC-IDEES: cars in four size classes, buses in coaches and urban buses, two-wheelers in
+mopeds and motorcycles. A type-fuel total is spread over its classes with the country's 2010 profile (stock shares,
+mileage and efficiency relative to the class average; the mean of the other countries' profiles where the country
+had none), normalised so that the classes add up to JRC-IDEES's stock, vehicle-km, energy and pkm exactly (test,
+per country). Plug-in hybrids go with gasoline cars (their electricity is 0.03 % of road energy); battery-electric
+cars, buses and vans get base-year processes of their own (`TRA_Car_Bev`, `TRA_Bus_Bev_Urb`, `TRA_Lcv_Bev`, TRAELC
+in; 641,000 cars in the EU-27 in 2019); JRC-IDEES has no flexi-fuel or "other" cars and no gasoline heavy trucks
+(stock 0). EU-27 road energy 2019: 11,325 PJ.
+
+On 2010 data, JRC-IDEES 2023 and the template agree on stocks (median ratio 0.99) and occupancies (1.00); mileages
+and efficiencies are ~20 % lower in JRC-IDEES (more energy per vehicle-km: it is calibrated to Eurostat's energy),
+and its demands too: cars -10 %, buses -29 %, heavy trucks -32 %, light commercial vehicles -62 % (JRC-IDEES loads
+vans with 0.07 t per vehicle-km, the template with 0.5). The model's demands are therefore JRC-IDEES's, in its
+definitions, and their projections (C1-C3) start from them.
+
+Not yet updated: rail, aviation, navigation and bunkers (same approach, next), and the non-EU countries.
+

@@ -376,3 +376,25 @@ def test_ind_balance_mapped_in_the_old_convention():
                 old += ws[cell].value
                 new += v
         assert abs(new - old) <= 0.02 * old, (indic, old, new)
+
+
+def test_tra_parameters_close_on_jrc_idees():
+    """The road transport parameters (stock x mileage / efficiency, x occupancy) give back JRC-IDEES 2023's energy and
+    passenger-/tonne-km of 2019 for each EU country, once spread over the template's size classes (a guard against
+    unit slips; the EU aggregate once counted as a 28th country doubled the road energy)."""
+    from datapipe.build import tra
+    if not tra.SOURCE.exists():
+        pytest.skip("JRC-IDEES 2023 not read (snakemake data)")
+    b, d = tra.build(2019), tra.idees(2019)
+    assert 10000 < d["TJ"].sum() / 1000 < 13000                     # EU-27 road energy, PJ
+    energy, demand = {}, {}
+    for n, vals in b["stock"].items():
+        for c, s in vals.items():
+            af, eff, occ = (b[k].get(n, {}).get(c) for k in ("af", "eff", "actflo"))
+            if s and af and eff:
+                energy[c] = energy.get(c, 0.0) + s * af / eff
+            if s and af and occ:
+                demand[c] = demand.get(c, 0.0) + s * af * occ / 1000
+    for c in ("AT", "DE", "FR", "PL", "SE"):
+        assert abs(energy[c] - d.loc[c, "TJ"].sum()) <= 1e-6 * energy[c], c
+        assert abs(demand[c] - sum(v[c] for v in b["demand"].values() if c in v)) <= 1e-6 * demand[c], c
