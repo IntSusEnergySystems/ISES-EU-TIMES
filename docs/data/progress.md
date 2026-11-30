@@ -88,7 +88,10 @@ or under `timeout`.
   Solving with all four fixes (regenerating 22:45, with E85, past investments and the fleet calibration fixes), after: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:19; nic5 job 11453983):
   xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
 - 1 Dec 01:10: the narrowed base-year rule solves to 68.21 M (no more dummy wood); the building demands now start
-  from the 2019 stock (dwellings.py, phase1.md section 23); v5 regenerating. Before: v5 BAU solved (1 Dec 00:00,
+  from the 2019 stock (dwellings.py, phase1.md section 23). UC re-base started (`model/v5/uc_rebase.csv`, applied by
+  run_folder; section 24): heat-pump minima and gasoline-car shares lose their pre-2019 points, adequacy and minimum
+  dispatchable share apply from 2020, car size shares from the 2019 fleet (tra.py). v5 regenerating (02:05, nic5 job
+  11454449). Before: v5 BAU solved (1 Dec 00:00,
   nic6): 82.85 M, the base year 2019 on dummies (wood, dwellings, biomass, heat-pump and
   power-calibration UCs): what the published model built in 2011-2016 has no 2019 stock in v5 (phase1.md section
   22). Gate table: 119 of 556 cells within 5 %. Experiment running: `JRC_BAU_v5_inv` (investment allowed in 2019,
