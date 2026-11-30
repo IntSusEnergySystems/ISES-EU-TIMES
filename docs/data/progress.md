@@ -49,7 +49,7 @@ or under `timeout`.
 ## Now
 
 - Phase 0 gate, BAU: MET with patch 31: 47,007,789.776 vs 47,007,790.077 published (-6.4e-9; BarHomogeneous=1,
-  nic6). NetZero with patch 31 queued. Before: patches 29 and 30 gave BAU 47,014,393.8 (+1.40e-4) and NetZero 54,844,823.8 (+4.9e-3; patch 30 left
+  nic6). NetZero with patch 31 solving on nic6. Before: patches 29 and 30 gave BAU 47,014,393.8 (+1.40e-4) and NetZero 54,844,823.8 (+4.9e-3; patch 30 left
   both unchanged: the extra discount rates were on base-year processes without investments). NetZero's gap is all
   in the salvage value. Cause found: the fork wrote an end-of-life zero for a single stock with a default lifetime of
   30 where none is given (the tertiary fuel techs COM*00 and RSDHET00, 8 x 31 regions): their stock ended in 2040,
@@ -64,7 +64,9 @@ or under `timeout`.
   prices from 2019 (World Bank, interim G1), power and CHP fleet to 2019 (JRC-IDEES PowerGen, B3).
 - The full v5 model was infeasible: Iceland's tertiary cooking with a negative PRC_CAPACT (EU averages in the
   template's formulas for non-IDEES countries); RSD and COM now recalculate the EU-27 columns only (phase1.md
-  section 12). Rerunning (`v5-JRC_BAU`, solve on nic5). Before that, the first full v5 solve stopped in TIMES's QA check (zero PRC_ACTFLO of vans in BG, EE, IE: JRC-IDEES vehicles
+  section 12). The full v5 model now solves (near-optimal at 0.07 %, 23.7 M; BarHomogeneous=1 rerun on nic5/nic6):
+  dummies 2 % of the objective (unmet residential cooling, bunkers), the 2010-calibrated UCs on the start year's
+  slack (car CO2, 2030 CO2 targets, imports): to re-base next. Before that, the first full v5 solve stopped in TIMES's QA check (zero PRC_ACTFLO of vans in BG, EE, IE: JRC-IDEES vehicles
   without tonne-km; fixed in tra.py, test). Running again: (`v5-JRC_BAU` unit, `datapipe/veda/slurm/v5_full.sh`, log
   `tmp/v5_JRC_BAU.log`): xl2times on nic5, then the solve on nic6 (`scenarios/JRC_BAU_v5.toml`). The 3-region smoke
   test solves (2.17 M) but leans on demand dummies for a few demands and is too small to judge EU-wide constraints.

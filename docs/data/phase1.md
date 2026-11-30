@@ -360,3 +360,12 @@ with EU averages, which the 2019 data moved. RSD and COM now write recalculated 
 (`evaluate.eu_only`); the other countries keep their published values until their sources are in (test). IND is not
 restricted: its non-EU countries' balances are Eurostat's 2019 ones.
 
+With that fix the full v5 model (31 regions, base year 2019, BAU's scenario list) solves (nic6, barrier near-optimal
+at 0.07 %: 23.7 M; rerunning with BarHomogeneous=1). Dummy imports are 2 % of the objective (467,000): unmet
+residential space cooling (R_ES-DH/SD/FL-SPCOOL, 98 PJ over the periods: the near-zero availability factors of the
+cooling devices, C3/C7), maritime bunkers (TBUNK 12.7), small amounts of aluminium and copper materials, domestic
+aviation and navigation. The start year's UC slack (free, 2019 only) carries the constraints calibrated on 2010: the
+car CO2 standard (UC_CO2_CARS), the 2030 CO2 targets (all sectors, ETS, ESR), electricity imports (UC_VAR4_IMP),
+system adequacy, refinery limits, DAC and synthetic-fuel caps. Next: re-base these on 2019, the cooling devices'
+availability (C3), the bunkers' and materials' supply.
+
