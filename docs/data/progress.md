@@ -48,16 +48,14 @@ or under `timeout`.
 
 ## Now
 
-- Phase 0 gate: patch 29 (zero-valued inputs, TFM_AVA flows) solved: BAU 47,014,393 (+1.40e-4; patch 28 -6.1e-4),
-  NetZero 54,844,824 (+4.9e-3, all in the salvage value; see phase0.md). Patch 30 (Pset_CI matched in the row's
-  region: the 33 extra industry discount rates, the emission factors on fuels not used there): NetZero regenerated
-  (1,543,529 of 1,543,994 values the same, none different; extras down from 2,343 to 953: zero-valued FLO_BND and
-  PRC_RESID, 93 particulate-matter factors, 8 UC slack terms), solved on nic5 (the second solve site, set up today: TIMES-OS + Gurobi 12) to 54,550,804, but on BAU's 9 periods:
-  run_folder had taken SysSettings' default milestones instead of NetZero's 11 (fixed, test); solving again on nic5. BAU regenerated (none
-  different, extras down to 947); its solve stopped sub-optimal (barrier stalled at 0.5 % gap, OTHER_LIMIT),
-  rerun on nic5 with BarHomogeneous=1 (job 11449988); units `after-JRC_BAU-p30`, `after-JRC_NetZero-p30` (logs
-  `tmp/after_<case>_p30.log`) fetch, solve on nic6 and compare. nic6 runs out of memory on the full regeneration
-  (108 GB peak vs 75 GB on nic5, also with 8 workers): regenerate on nic5.
+- Phase 0 gate: patches 29 and 30 give BAU 47,014,393.8 (+1.40e-4) and NetZero 54,844,823.8 (+4.9e-3; patch 30 left
+  both unchanged: the extra discount rates were on base-year processes without investments). NetZero's gap is all
+  in the salvage value. Cause found: the fork wrote an end-of-life zero for a single stock with a default lifetime of
+  30 where none is given (the tertiary fuel techs COM*00 and RSDHET00, 8 x 31 regions): their stock ended in 2040,
+  while Veda writes no zero and TIMES keeps it. Patch 31 (fork 5151d9f, test): AT/BE/NO without new differences;
+  full BAU and NetZero regenerating on nic5 (jobs 11450163, 11450164), units `after-<case>-p31` solve on nic5
+  (`SOLVE_ON=nic5`; nic6's queue is hours long) and compare.
+- nic5 is a second solve site (TIMES-OS + Gurobi 12, `--on nic5`); NetZero on nic5 reproduced nic6's objective.
 - Phase 1, built so far (`model/v5/`, `docs/data/phase1.md` sections 6-11): base year 2019 and the D10 milestones,
   RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,
   aviation, navigation, bunkers; base-year BEVs), SUP, ELC, AGR, demand projection rescaled to 2019 (interim C1),
