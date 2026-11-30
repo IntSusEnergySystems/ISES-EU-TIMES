@@ -64,7 +64,7 @@ or under `timeout`.
   `tmp/v5_JRC_BAU.log`): xl2times on nic5, then the solve on nic6 (`scenarios/JRC_BAU_v5.toml`). The 3-region smoke
   test solves (2.17 M) but leans on demand dummies for a few demands and is too small to judge EU-wide constraints.
 - Next: read the full v5 solution (dummy imports, UC slack, unmet demands, 2019 vs statistics), then re-base the
-  2010-calibrated constraints, B4 stocks, the projections of D3 and D5, the Python ports of RSD/COM/IND.
+  2010-calibrated constraints, B4 (dwelling stock and degree days done; heat-pump stock next), the projections of D3 and D5, the Python ports of RSD/COM/IND.
 - Local machine: heavy jobs only through `scripts/capped.sh` (MemoryMax 8G, no swap, 2 GB log cap, one at a time;
   verified to OOM-kill at the limit); cluster pipelines as systemd user units (they survive a Claude restart).
 

@@ -173,8 +173,13 @@ RES_LI, RES_RF, RES_WM, RES_DW, RES_DR, RES_TV, RES_IT, RES_OA. `RES_summary` ad
 heating degree days (for `Dwelling stock`, `HDD-by Country`). `datapipe/build/rsd.py` writes these 2019 values into
 the 1,863 input cells (69 per EU-27 country; the others keep the template's) and recalculates the template: all
 15,859 Veda-table cells evaluated, 7,794 of the 32,445 numbers of the written sheets changed (new/old median 1.01,
-80 % within 0.62-1.55), in `model/v5/VT_EUReg_RSD_V2p0`. Still 2010 data: the dwelling stock, heat-pump stock and
-degree days (B4).
+80 % within 0.62-1.55), in `model/v5/VT_EUReg_RSD_V2p0`.
+
+B4, first part (`rsd.stock_overrides`): the dwelling stock (ENTRANZE, ~2008, thousand dwellings by construction period)
+grown by JRC-IDEES's households from 2008 to 2019 (AT +11 %; age shares kept: no construction period after 2008
+yet), and the degree days of `HDD-by Country`: "Adjusted" = JRC-IDEES's mean of 2000-2020, the template's "HDD 2010"
+column = 2019's actual degree days, so that its factor still brings 2019's consumption to a normal climate. Still to
+do: the heat-pump stock (HP-Stock, EHPA ~2015), a 2009-2019 construction period.
 
 ### VT_EUReg_COM: its inputs and their 2023 equivalents
 

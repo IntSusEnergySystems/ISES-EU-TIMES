@@ -64,6 +64,54 @@ def _system(label: str, end_use: str) -> str | None:
 
 
 def overrides(year: int = 2019) -> dict:
+    """{(sheet, cell): value} of the template's input cells: JRC-IDEES energy (idees_overrides), the dwelling stock and
+    the degree days (stock_overrides), for the countries JRC-IDEES 2023 has"""
+    return {**idees_overrides(year), **stock_overrides(year)}
+
+
+def summary(path: Path = ROOT / "data" / "sources" / "jrc_idees" / "residential.parquet") -> pd.DataFrame:
+    """RES_summary's households and degree days: (country, year) x {HH, HDD_actual, HDD_mean}"""
+    d = pd.read_parquet(path, columns=["country", "sheet", "code", "year", "value"])
+    d = d[(d["sheet"] == "RES_summary") & (d["country"].str.len() == 2)]
+    out = {}
+    for name, pat in (("HH", "NUM.number.{c}.Res.HH"), ("HDD_actual", "HDD.Celsius.{c}.Actual"),
+                      ("HDD_mean", "HDD.Celsius.{c}.Mean")):
+        rows = d[d["code"] == d["country"].map(lambda c: pat.format(c=c))]
+        out[name] = rows.set_index(["country", "year"])["value"]
+    return pd.DataFrame(out)
+
+
+def stock_overrides(year: int = 2019, base: int = 2008) -> dict:
+    """Dwelling stock (ENTRANZE, ~2008, thousand dwellings by construction period, rows 4-40) grown by the households'
+    growth from 2008 to `year` (JRC-IDEES; the age shares kept, no period after 2008 yet); HDD-by Country: "Adjusted"
+    (C) the mean of 2000-2020 and the year's actual degree days (F, the template's "HDD 2010"), so that its factor
+    still brings the year's consumption to a normal climate"""
+    sm = summary()
+    wb = openpyxl.load_workbook(BOOK, data_only=False)
+    out = {}
+    ws = wb["Dwelling stock"]
+    for r in range(4, 41):
+        c = ws.cell(r, 1).value
+        if (c, year) not in sm.index or (c, base) not in sm.index:
+            continue
+        growth = sm.at[(c, year), "HH"] / sm.at[(c, base), "HH"]
+        for j in range(5, 11):                            # E..J: < 1945 ... 2000-2008
+            v = ws.cell(r, j).value
+            if isinstance(v, (int, float)):
+                out[("Dwelling stock", ws.cell(r, j).coordinate)] = float(v) * growth
+    ws = wb["HDD-by Country"]
+    for r in range(4, ws.max_row + 1):
+        c = ws.cell(r, 1).value
+        if (c, year) not in sm.index:
+            continue
+        if isinstance(ws.cell(r, 3).value, (int, float)):
+            out[("HDD-by Country", ws.cell(r, 3).coordinate)] = float(sm.at[(c, year), "HDD_mean"])
+        if isinstance(ws.cell(r, 6).value, (int, float)):
+            out[("HDD-by Country", ws.cell(r, 6).coordinate)] = float(sm.at[(c, year), "HDD_actual"])
+    return out
+
+
+def idees_overrides(year: int = 2019) -> dict:
     """{(sheet, cell): value} of the template's JRC-IDEES input cells, for the countries JRC-IDEES 2023 has"""
     ix = index_2023(year)
     have = {c for (_, c, _, _) in ix}

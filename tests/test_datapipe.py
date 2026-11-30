@@ -344,8 +344,12 @@ def test_rsd_inputs_all_mapped():
     from datapipe.build import rsd
     if not (rsd.ROOT / "data" / "sources" / "jrc_idees" / "residential.parquet").exists():
         pytest.skip("JRC-IDEES 2023 not read (snakemake data)")
-    o = rsd.overrides(2019)
+    o = rsd.idees_overrides(2019)
     assert len(o) == 27 * 69
+    # the dwelling stock (6 construction periods) and the degree days (normal, actual) of each EU country (B4)
+    s = rsd.stock_overrides(2019)
+    assert sum(k[0] == "Dwelling stock" for k in s) == 27 * 6 and sum(k[0] == "HDD-by Country" for k in s) == 27 * 2
+    assert 1.05 < s[("Dwelling stock", "E5")] / 858.822929 < 1.2      # AT: households +11 % from 2008 to 2019
 
 
 def test_com_inputs_all_mapped_and_consistent():
