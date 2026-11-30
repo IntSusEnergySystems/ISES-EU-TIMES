@@ -1,0 +1,85 @@
+{
+ "file": "SUBRES_30_TECHS_HeatingCooling_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "Fill Data",
+   "csv": "Fill_Data.csv"
+  },
+  {
+   "title": "RES_SpHeat",
+   "csv": "RES_SpHeat.csv"
+  },
+  {
+   "title": "RES_WatHeat",
+   "csv": "RES_WatHeat.csv"
+  },
+  {
+   "title": "RES_SpCool",
+   "csv": "RES_SpCool.csv"
+  },
+  {
+   "title": "RES_Others",
+   "csv": "RES_Others.csv"
+  },
+  {
+   "title": "RSD_HeatCAPEX",
+   "csv": "RSD_HeatCAPEX.csv"
+  },
+  {
+   "title": "RSD_DistrictHCAPEX_OPEX",
+   "csv": "RSD_DistrictHCAPEX_OPEX.csv"
+  },
+  {
+   "title": "RSD_HeatOPEX",
+   "csv": "RSD_HeatOPEX.csv"
+  },
+  {
+   "title": "RSDTechsCE",
+   "csv": "RSDTechsCE.csv"
+  },
+  {
+   "title": "RSD_HP",
+   "csv": "RSD_HP.csv"
+  },
+  {
+   "title": "RSD_SpaceHeat",
+   "csv": "RSD_SpaceHeat.csv"
+  },
+  {
+   "title": "RSD_WaterHeat",
+   "csv": "RSD_WaterHeat.csv"
+  },
+  {
+   "title": "RSD_SpCool",
+   "csv": "RSD_SpCool.csv"
+  },
+  {
+   "title": "Country aggregations",
+   "csv": "Country_aggregations.csv"
+  },
+  {
+   "title": "RES_Share",
+   "csv": "RES_Share.csv"
+  },
+  {
+   "title": "COM_All",
+   "csv": "COM_All.csv"
+  },
+  {
+   "title": "INS-UPD Heat",
+   "csv": "INS-UPD_Heat.csv"
+  },
+  {
+   "title": "INS-UPD WaterHeat",
+   "csv": "INS-UPD_WaterHeat.csv"
+  },
+  {
+   "title": "INS-UPD SpCool",
+   "csv": "INS-UPD_SpCool.csv"
+  },
+  {
+   "title": "INS-UPD Others",
+   "csv": "INS-UPD_Others.csv"
+  }
+ ]
+}

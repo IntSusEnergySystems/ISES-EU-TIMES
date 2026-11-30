@@ -189,6 +189,8 @@ def write_v5(year: int = 2019) -> Path:
     values = evaluate.eu_only(BOOK, values)          # the other countries keep their published values
     evaluate.write_sheets(BOOK.name, values)
     print(f"{len(values):,} cells recomputed, {len(failed)} kept as stored")
+    from datapipe.build import cooling
+    cooling.write_v5(year)                           # the air conditioners: over TechCool-RES, and the SubRES rows
     return ROOT / "model" / "v5" / BOOK.stem
 
 

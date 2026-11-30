@@ -530,3 +530,35 @@ def test_com_non_eu_columns_kept_and_capacity_factors_positive():
                 assert float(x) >= 0, r[2]
             except ValueError:
                 pass
+
+
+def test_cooling_capacity_from_cooled_households():
+    """The residential air conditioners (datapipe.build.cooling): the template gave every dwelling one, so the
+    availability that reproduced the base year was 2-5 full-load hours in the cold countries, and SubRES_30's UPD gave
+    it to the new coolers too (the v5 BAU left 14 PJ a year of cooling unmet, C7). The rebuilt capacity carries the
+    same useful cooling, at a plausible number of hours, in TechCool-RES, the UPD row and the heat pumps' AFC alike;
+    the builder reads only the published template, so a second run writes the same."""
+    import csv
+    from datapipe.build import cooling
+    tech = cooling._read(cooling.VEDA / cooling.TECH)
+    assert [float(tech[r][43]) for r in cooling.KW] == list(cooling.KW.values())   # column AR: kW per dwelling
+    t = cooling.table()
+    eu = [c for c in t.index if c not in ("CH", "UK", "NO", "IS", "AL", "BA", "ME", "MK", "RS", "KS")]
+    assert len(eu) == 27
+    on = t[t["useful"] > 0]
+    assert (abs(on["capacity_new"] * on["afa_new"] * cooling.PJ_PER_GW - on["useful"]) < 1e-9 * on["useful"]).all()
+    assert (on.loc[[c for c in eu if c in on.index], "hours"].between(20, 5000)).all()
+    for c in ("PL", "RO", "HU", "FI", "UK"):
+        assert t.at[c, "hours"] > 100 and t.at[c, "afa_new"] > 20 * t.at[c, "afa"], c
+    assert t.at["RS", "afa_new"] == t.at["RS", "afa"]                   # the western Balkans kept
+    v5 = cooling._read(cooling.V5 / cooling.TECH)
+    upd = cooling._read(cooling.V5 / cooling.UPD)
+    afc_old, afc_new = cooling._read(cooling.VEDA / cooling.AFC), cooling._read(cooling.V5 / cooling.AFC)
+    col, ucol, acol = (cooling._columns(x) for x in (v5[2], upd[2], afc_new[11]))
+    for c in ("RO", "UK", "DE"):
+        assert float(v5[cooling.AFA_ROWS[0]][col[c]]) == float(upd[3][ucol[c]]) == t.at[c, "afa_new"]
+        assert abs(sum(float(v5[r][col[c]]) for r in cooling.KW) - t.at[c, "capacity_new"]) < 1e-9
+        f = t.at[c, "afa_new"] / float(cooling._read(cooling.VEDA / cooling.UPD)[3][ucol[c]])
+        assert abs(float(afc_new[12][acol[c]]) - f * float(afc_old[12][acol[c]])) < 1e-12
+    assert afc_new[12][acol["RS"]] == afc_old[12][acol["RS"]]
+    assert cooling.table().equals(t)

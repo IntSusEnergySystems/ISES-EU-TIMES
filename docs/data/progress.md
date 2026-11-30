@@ -65,16 +65,17 @@ or under `timeout`.
   RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,
   aviation, navigation, bunkers; base-year BEVs), SUP, ELC, AGR, demand projection rescaled to 2019 (interim C1),
   prices from 2019 (World Bank, interim G1), power and CHP fleet to 2019 (JRC-IDEES PowerGen, B3).
-- The full v5 model was infeasible: Iceland's tertiary cooking with a negative PRC_CAPACT (EU averages in the
-  template's formulas for non-IDEES countries); RSD and COM now recalculate the EU-27 columns only (phase1.md
-  section 12). The full v5 model now solves: 23,676,207 (BarHomogeneous=1, nic6):
-  dummies 2 % of the objective (unmet residential cooling, bunkers), the 2010-calibrated UCs on the start year's
-  slack (car CO2, 2030 CO2 targets, imports): to re-base next. Before that, the first full v5 solve stopped in TIMES's QA check (zero PRC_ACTFLO of vans in BG, EE, IE: JRC-IDEES vehicles
-  without tonne-km; fixed in tra.py, test). Running again: (`v5-JRC_BAU` unit, `datapipe/veda/slurm/v5_full.sh`, log
-  `tmp/v5_JRC_BAU.log`): xl2times on nic5, then the solve on nic6 (`scenarios/JRC_BAU_v5.toml`). The 3-region smoke
-  test solves (2.17 M) but leans on demand dummies for a few demands and is too small to judge EU-wide constraints.
-- Next: read the full v5 solution (dummy imports, UC slack, unmet demands, 2019 vs statistics), then re-base the
-  2010-calibrated constraints, B4 (dwelling stock and degree days done; heat-pump stock next), the projections of D3 and D5, the Python ports of RSD/COM/IND.
+- The full v5 model was infeasible (Iceland's tertiary cooking, negative PRC_CAPACT; RSD and COM now recalculate the
+  EU-27 columns only, phase1.md section 12), then solved: 23,676,207 (BarHomogeneous=1, nic6), with dummies 2 % of
+  the objective (unmet residential cooling, bunkers) and the 2010-calibrated UCs on the start year's slack.
+- Unmet cooling fixed (phase1.md section 13, `datapipe/build/cooling.py`, test): the template gave every dwelling an
+  air conditioner and SubRES_30's UPD gave all coolers its 2-7 h availability; now capacity from JRC-IDEES's
+  households with cooling, availability from 2019's useful cooling (34-1,700 h; UK, CH, NO, IS from neighbours).
+  Running: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, started 20:02): xl2times on nic5, then the solve on nic5
+  (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1 now in its options).
+- Next: read that solution (dummies, UC slack), then re-base the 2010-calibrated UCs on 2019 (UC_CO2_CARS, the
+  CO2TARGET 2030 UCs, UC_VAR4_IMP, adequacy, refineries, DAC, synthetic fuels), bunkers and materials, the projections
+  of D3 and D5, the Python ports of RSD/COM/IND (D11).
 - Local machine: heavy jobs only through `scripts/capped.sh` (MemoryMax 8G, no swap, 2 GB log cap, one at a time;
   verified to OOM-kill at the limit); cluster pipelines as systemd user units (they survive a Claude restart).
 
@@ -91,6 +92,8 @@ or under `timeout`.
 
 ## Log
 
+- 30 Nov 19:30-20:10: v5 BAU read (dummies 2 %: residential cooling); cause traced to the coolers' capacity and
+  SubRES_30's UPD; `cooling.py` builder, test; v5 BAU regenerating.
 - 30 Nov 10:00-11:10: patch 30; phase 1: TRA, demand rescaling, prices, power fleet, base-year switch and the v5 build
   chain (`build_v5.sh`, `base_v5.sh`, `v5_full.sh`); smoke tests on AT/BE/NO.
 - 30 Nov 09:00-10:00: after a restart, patch 29 (zero INPUT/OUTPUT, TFM_AVA flows) validated on AT/BE/NO, full runs

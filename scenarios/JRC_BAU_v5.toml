@@ -2,6 +2,6 @@ description = "The updated model, phase 1 (model/v5 over model/veda: base year 2
 source = "tmp/v5/JRC_BAU/case"
 
 [solve]
-options = ["Method=2", "Crossover=0"]
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1"]   # without it the barrier stalled (OTHER_LIMIT, 30 Nov)
 cpus = 40
 time = "0-05:00:00"

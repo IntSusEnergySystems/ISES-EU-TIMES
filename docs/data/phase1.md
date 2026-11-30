@@ -369,3 +369,29 @@ car CO2 standard (UC_CO2_CARS), the 2030 CO2 targets (all sectors, ETS, ESR), el
 system adequacy, refinery limits, DAC and synthetic-fuel caps. Next: re-base these on 2019, the cooling devices'
 availability (C3), the bunkers' and materials' supply.
 
+
+## 13. Residential air conditioners (B5, C7)
+
+The unmet residential cooling of the first v5 solve (about 14 PJ a year from 2030, in UK, RO, HU, FI, PL) has one
+cause: the template (VT_EUReg_RSD, TechCool-RES) gives every dwelling an air conditioner (2 kW per flat, 5 kW per
+house), so the availability that reproduces the base year's useful cooling (NCAP_AFA UP = useful / (capacity x
+31.536)) is 2-7 full-load hours a year in the cold countries, and SubRES_30's `~TFM_UPD` (INS-UPD_SpCool) gives the
+2010 value to every `R_ES-SC-*` cooler, the base-year ones and the new ones (`_ELC01`..`_ELC08`). A PJ of new
+cooling then costs as much as the dummy import. In v5 the UPD also overrode the recalculated base-year availability,
+so 2019's useful cooling (JRC-IDEES 2023: 3.6 PJ in RO against 0.3 PJ in 2010) did not fit the base-year stock.
+
+`datapipe/build/cooling.py` (called at the end of `rsd.write_v5`) rebuilds the coolers from JRC-IDEES 2023:
+
+- EU-27: capacity = households with space cooling (`RES_hh_num`, 2019) x the template's mix of dwelling types x its
+  kW per dwelling; availability = 2019 useful cooling (thermal energy service) / capacity: 34 (AT) to 1,700 (EL)
+  full-load hours, 226 in RO, 234 in PL, 303 in HU, 400 in FI.
+- CH, UK, NO, IS (no JRC-IDEES): the mean availability of neighbours (CH: AT, DE, FR, IT; UK: IE, FR, BE, NL; NO and
+  IS: SE, FI, DK) when above their own (UK: 259 h), the capacity following from their template's useful cooling; the
+  western Balkans keep theirs (200-570 h).
+- The same availability goes to TechCool-RES (base year) and the UPD row (all coolers); the reversible heat pumps'
+  cooling output (RSD_SpCool: NCAP_AFC of `R_ES_SH*` on `R_ES-*-SpCool`, published at about 0.15 of the coolers')
+  is scaled by the same factor.
+
+It reads only the published template and JRC-IDEES, so it can run again (test
+`test_cooling_capacity_from_cooled_households`: the useful cooling is kept, hours in 20-5,000, the three tables agree).
+The commercial coolers (TechCool-COM) did not leave demand unmet and are unchanged.
