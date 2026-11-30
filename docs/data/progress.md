@@ -60,7 +60,9 @@ or under `timeout`.
   RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,
   aviation, navigation, bunkers; base-year BEVs), SUP, ELC, AGR, demand projection rescaled to 2019 (interim C1),
   prices from 2019 (World Bank, interim G1), power and CHP fleet to 2019 (JRC-IDEES PowerGen, B3).
-- The first full v5 solve stopped in TIMES's QA check (zero PRC_ACTFLO of vans in BG, EE, IE: JRC-IDEES vehicles
+- The full v5 model (31 regions, base year 2019) is INFEASIBLE (nic5 and nic6): Gurobi's feasibility relaxation
+  running on nic5 (job 11450197, `datapipe/veda/slurm/diag_feasrelax_v5_nic5.sbatch`, result `diag/v5_feasrelax.csv`
+  there) to name the rows and bounds that conflict. Before that, the first full v5 solve stopped in TIMES's QA check (zero PRC_ACTFLO of vans in BG, EE, IE: JRC-IDEES vehicles
   without tonne-km; fixed in tra.py, test). Running again: (`v5-JRC_BAU` unit, `datapipe/veda/slurm/v5_full.sh`, log
   `tmp/v5_JRC_BAU.log`): xl2times on nic5, then the solve on nic6 (`scenarios/JRC_BAU_v5.toml`). The 3-region smoke
   test solves (2.17 M) but leans on demand dummies for a few demands and is too small to judge EU-wide constraints.
