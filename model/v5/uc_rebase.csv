@@ -1,0 +1,3 @@
+uc,action,reason
+UC_RSD_MINCAP-AHP_HIGH,drop_before_start,"minimum air heat-pump capacity: its 2014 point (EHPA's 2014 stock) interpolated into 2019 above the base year's heat-pump stock (JRC-IDEES 2019): 1,822 units of UC slack in 17 regions in the fourth v5 solve; the base year now gives the stock, the minimum applies from 2020"
+UC_RSD_MINCAP-GHP_HIGH,drop_before_start,"minimum ground heat-pump capacity: as the air heat pumps (237 units of slack in 15 regions)"

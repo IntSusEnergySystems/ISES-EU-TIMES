@@ -569,3 +569,21 @@ built in the base year. `datapipe/build/dwellings.py` (after rsd in `build.all`)
 service buildings' 2010 point becomes 2019 at the same value (their NCAP_PASTI at the start year is that value; test
 `test_building_demands_start_from_the_base_year_stock`). The non-EU countries' dwelling stock is still the published
 2010 one, now in 2019, and their demand follows it: their 2010-2019 growth is to be added with their sources.
+
+## 24. Re-basing the user constraints
+
+53 UCs of the v5 DD have right-hand-side points before and after 2019. Most are harmless (potentials grown from 2006
+to 2050, district-heat caps from 2015); a few calibrated the published model's transition from 2010 and now bind
+the 2019 base year against its stocks. They are re-based one family at a time in `model/v5/uc_rebase.csv` (UC,
+action, reason), which `datapipe/veda/run_folder.py` applies to the generated DD of a model with a moved start year
+(log `uc_rebase.log` in the case; test `test_uc_rebase_drops_history_points`). Actions: `drop_before_start` (the
+values of years before the start year: history the base year now gives; unlike bounds, UC values interpolate into
+2019) and `drop` (the whole RHS). A DD-level table rather than edits of the scenario workbooks: the UCs are spread
+over many tables of different layouts; the table is data, versioned, and each row says why. First rows: the
+heat-pump minimum capacities (UC_RSD_MINCAP-AHP_HIGH, -GHP_HIGH: their 2014 EHPA stock; 42 values).
+
+Next families, from the fourth solve's 2019 slack: the car fleet's fuel and size shares (TUC_TRA_CAR-GSL,
+TUC_TRA_CAR_SMA, TUC_TRA_CAR-LPG, TUC_TRA_BUS-CNG), the power system's dispatch and adequacy (UC_VARI_MINDISP,
+UC_VARI_CAP_SYSTEMADEQUACY, UC_VARU_CAP_EEPP_*), electricity trade calibration (UCE_BASE-*-CALIB-*), the old
+dwelling stock's path (UCR_OLDSTOCK-*, CY and EL), district heat in services (RCUC-LO_C_ES-SH-*_HET: the v4
+correction C3 found them infeasible already), pumped-storage discharge (UC_PHS-STG_DISCHLIMIT).

@@ -63,6 +63,42 @@ def past_investments(dd: Path, start: int) -> list[str]:
     return [f"'{r}'.'{y}'.'{p}' {v + pasti.get((r, y, p), 0.0)!r}" for (r, y, p), v in sorted(bnd.items())]
 
 
+UC_REBASE = Path(__file__).resolve().parents[2] / "model" / "v5" / "uc_rebase.csv"
+
+
+def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
+    """Apply model/v5/uc_rebase.csv to the user constraints' right-hand sides (UC_RHS, UC_RHSR, UC_RHST, UC_RHSRT and
+    their timeslice forms) of a model with a moved start year; the edits made. Actions: drop_before_start (the values of
+    years before the start year: history the base year now gives; they would interpolate into it), drop (the whole
+    RHS: the UC then has no bound). The UCs calibrated on the published base year's transition are re-based one by one
+    there, each with its reason (docs/data/phase1.md section 24)."""
+    import csv as _csv
+    if not rules.exists():
+        return []
+    act = {r["uc"].upper(): r["action"] for r in _csv.DictReader(open(rules, newline="", encoding="utf-8"))}
+    if not act:
+        return []
+    lines, out, section, log = dd.read_text(errors="replace").split("\n"), [], None, []
+    for line in lines:
+        m = re.match(r"^([A-Z_]+) ' '/", line)
+        if m:
+            section = m.group(1)
+        elif line.startswith("/"):
+            section = None
+        elif section and section.startswith("UC_RHS"):
+            parts = re.findall(r"'([^']*)'", line)
+            uc = next((p.upper() for p in parts if p.upper() in act), None)
+            if uc:
+                years = [int(p) for p in parts if p.isdigit() and len(p) == 4]
+                if act[uc] == "drop" or (act[uc] == "drop_before_start" and years and years[0] < start):
+                    log.append(f"{section}: {line.strip()}")
+                    continue
+        out.append(line)
+    if log:
+        dd.write_text("\n".join(out))
+    return log
+
+
 def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:
     """Empty the DD's period ends E when they are not the run's periods; the number of values removed.
 
@@ -127,6 +163,10 @@ def main(out: str, ref: str, dst: str) -> Path:
                 body = re.sub(r"(?im)^(\$BATINCLUDE output\.dd[^\n]*\n)", lambda m: m.group(1) + "$BATINCLUDE base_year.dd" + nl,
                               body, count=1)
                 dds.append(f"base_year.dd ({len(bnd)} bounds, {len(past)} past investments)")
+            edits = rebase_ucs(d / "output.dd", int(years[0]))
+            if edits:
+                (d / "uc_rebase.log").write_text("\n".join(edits) + "\n")
+                dds.append(f"UC re-base: {len(edits)} values removed (uc_rebase.log)")
     run_ms = re.search(r"(?im)^\s*SET\s+MILESTONYR\s*/([^/]*)/", body)
     if run_ms and "output.dd" in dds and drop_foreign_period_ends(d / "output.dd", re.findall(r"\d{4}", run_ms.group(1))):
         dds.append("(E of other periods emptied)")

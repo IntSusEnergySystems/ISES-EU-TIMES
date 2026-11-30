@@ -742,3 +742,22 @@ def test_building_demands_start_from_the_base_year_stock():
     old = list(csv.reader(open(dwellings.VEDA / dwellings.SERV)))
     assert [r[5:] for r in serv] == [r[5:] for r in old]                 # the values kept, the year moved
     assert sum(r[3] == "2019" for r in serv) == 6 and not any(r[3] == "2010" for r in serv)
+
+
+def test_uc_rebase_drops_history_points(tmp_path):
+    """model/v5/uc_rebase.csv re-bases UCs calibrated on the published base year's transition: drop_before_start
+    removes their right-hand sides of years before the start year (the heat-pump minimum capacity's 2014 stock
+    interpolated into 2019 above the base year's stock: 1,822 units of UC slack), drop removes the whole RHS."""
+    from datapipe.veda import run_folder
+    rules = tmp_path / "rules.csv"
+    rules.write_text("uc,action,reason\nUC_MIN,drop_before_start,x\nUC_OLD,drop,y\n")
+    dd = tmp_path / "output.dd"
+    dd.write_text("PARAMETER\nUC_RHSRTS ' '/\n'AT'.'UC_MIN'.'0'.'ANNUAL'.'LO' 1\n'AT'.'UC_MIN'.'2014'.'ANNUAL'.'LO' 49.9\n"
+                  "'AT'.'UC_MIN'.'2020'.'ANNUAL'.'LO' 93.3\n'AT'.'UC_OLD'.'2030'.'ANNUAL'.'UP' 5\n"
+                  "'AT'.'UC_KEEP'.'2010'.'ANNUAL'.'UP' 7\n/;\nPARAMETER\nACT_BND ' '/\n'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1\n/;\n")
+    log = run_folder.rebase_ucs(dd, 2019, rules)
+    text = dd.read_text()
+    assert len(log) == 2 and "49.9" not in text and "93.3" in text and "'0'.'ANNUAL'.'LO' 1" in text
+    assert "UC_OLD" not in text and "UC_KEEP" in text and "'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1" in text
+    rows = list(__import__("csv").DictReader(open(run_folder.UC_REBASE)))
+    assert all(r["action"] in ("drop_before_start", "drop") and r["reason"] for r in rows)
