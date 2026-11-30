@@ -10,6 +10,26 @@ import sys
 from pathlib import Path
 
 
+def base_year_bounds(dd: Path, start: int) -> list[str]:
+    """NCAP_BND(r, start, p, UP) = 0 for every process whose NCAP_START is at or before the start year: new
+    technologies (the SubRES ones, START 2011...) come in the period after the base year, as in the published model
+    (base year 2010, START 2011, first periods 2010, 2012). With the base year moved to 2019 they could be built in
+    2019 itself, and were: 936 base-year investments in the first v5 solve, among them 28 %-efficient LPG stoves
+    burning a surplus of refinery LPG. The base year is its stocks (PRC_RESID, NCAP_PASTI to 2019)."""
+    out, inside = [], False
+    with dd.open(errors="replace") as f:
+        for line in f:
+            if not inside:
+                inside = line.startswith("NCAP_START")
+                continue
+            if line.startswith("/"):
+                break
+            m = re.match(r"'([^']+)'\.'([^']+)' (\d+)", line)
+            if m and int(m.group(3)) <= start:
+                out.append(f"'{m.group(1)}'.'{start}'.'{m.group(2)}'.'UP' 0")
+    return out
+
+
 def main(out: str, ref: str, dst: str) -> Path:
     out_p, ref_p, d = Path(out), Path(ref), Path(dst)
     d.mkdir(parents=True, exist_ok=True)
@@ -45,6 +65,14 @@ def main(out: str, ref: str, dst: str) -> Path:
         ref_years = re.findall(r"\d{4}", own.group(1))
         if years and ref_years and years[0] != ref_years[0]:
             body = re.sub(r"(?im)^(\s*SET\s+MILESTONYR\s*/)[^/]*(/\s*;?)", lambda m: m.group(1) + ",".join(years) + m.group(2), body)
+            bnd = base_year_bounds(d / "output.dd", int(years[0]))
+            if bnd:
+                (d / "base_year.dd").write_text("\n".join(
+                    ["$ONEMPTY", "$ONEPS", "$ONWARNING", "", "* no new technology in the base year "
+                     "(datapipe/veda/run_folder.py)", "PARAMETER", "", "NCAP_BND ' '/", *bnd, "/;", ""]))
+                body = re.sub(r"(?im)^(\$BATINCLUDE output\.dd[^\n]*\n)", lambda m: m.group(1) + "$BATINCLUDE base_year.dd" + nl,
+                              body, count=1)
+                dds.append(f"base_year.dd ({len(bnd)} bounds)")
     body = re.sub(r"(\$SET RUN_NAME ')[^']*(')", lambda m: m.group(1) + name + m.group(2), body)
     with (d / f"{name}.run").open("w", newline="") as f:
         f.write(body)

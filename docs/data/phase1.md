@@ -437,3 +437,17 @@ electricity 111 PJ in Spain, 188 PJ in Germany). The mileage table (`~FI_T: AF`,
 (thousand vehicles to billion vkm) in a column of its own; the new rows left it empty, so TIMES took 1 and each BEV
 could drive 1,000 times its mileage. `tra.py` now gives new rows the table's CAP2ACT (test
 `test_new_vehicles_have_the_capacity_unit`). The same applies to the BEV buses and vans.
+
+## 17. No new technology in the base year
+
+The published model's base year 2010 came before every SubRES technology (NCAP_START 2011; first periods 2010,
+2012). With the start year 2019 those technologies (29,407 process-region pairs with START 2011-2019) could be built in
+the base year itself, and the first v5 solve built 936 of them in 2019 (162,000 capacity units): new LPG stoves of 28 %
+efficiency in services (109 PJ of LPG in Germany: a surplus of refinery LPG, negative marginal value, burnt where the
+existing electric stoves stood idle), heating devices, power plants. The base year is meant to be its stocks
+(PRC_RESID, NCAP_PASTI up to 2019). `datapipe/veda/run_folder.py` now writes, for a case whose start year moved,
+`base_year.dd` (read after output.dd) with NCAP_BND = 0 in the start year for every process whose NCAP_START is at or
+before it; bounds are not interpolated by default (only migrated to their period's milestone), so the bound stays in
+2019 (test `test_run_folder_no_new_technology_in_the_base_year`). Base-year processes without NCAP_START (delivery
+processes, base-year devices, grid links) keep their 2019 investments. Where the base-year stock cannot meet 2019's
+demand, dummy imports show it: that is the calibration gap to close.

@@ -129,6 +129,29 @@ def test_run_folder_takes_the_generated_milestones(tmp_path):
     assert "SET MILESTONYR /2010,2011,2016/;" in (d / "new2.run").read_text()
 
 
+def test_run_folder_no_new_technology_in_the_base_year(tmp_path):
+    """With the start year moved to 2019, the SubRES technologies (NCAP_START 2011...) could be built in the base
+    year itself, as the published model's (START 2011 after the base year 2010) could not: the first v5 solve made
+    936 base-year investments, 28 %-efficient LPG stoves among them. The run folder bounds their new capacity at 0 in
+    the start year (base_year.dd, read after output.dd); a case on its own start year gets nothing."""
+    from datapipe.veda import run_folder
+    out, ref = tmp_path / "out", tmp_path / "ref"
+    out.mkdir(); ref.mkdir()
+    (out / "output.dd").write_text("PARAMETER\nNCAP_START ' '/\n'DE'.'C_LPG01' 2011\n'DE'.'C_NEW' 2025\n"
+                                   "'FR'.'E_PV' 2019\n/;\nNCAP_COST ' '/\n'DE'.'2011'.'C_LPG01'.'EUR10' 1\n/;\n")
+    (out / "milestonyr.dd").write_text("SET MILESTONYR / '2019' '2020' /;")
+    (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\r\n$BATINCLUDE base.dd\r\n$BATINCLUDE x.dd\r\n"
+                                  "SET MILESTONYR /2010,2012/;\r\n")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "new"))
+    run = (d / "new.run").open(newline="").read().split("\r\n")
+    assert run[1:3] == ["$BATINCLUDE output.dd", "$BATINCLUDE base_year.dd"]
+    bnd = (d / "base_year.dd").read_text()
+    assert "'DE'.'2019'.'C_LPG01'.'UP' 0" in bnd and "'FR'.'2019'.'E_PV'.'UP' 0" in bnd and "C_NEW" not in bnd
+    (out / "milestonyr.dd").write_text("SET MILESTONYR / '2010' '2012' /;")
+    d = run_folder.main(str(out), str(ref), str(tmp_path / "same"))
+    assert not (d / "base_year.dd").exists() and "base_year" not in (d / "same.run").read_text()
+
+
 def test_sup_builder_reproduces_the_template():
     """VT_EUReg_SUP's coal-mining, coke-oven and pipeline inputs, rebuilt from the template's own Eurostat dump
     (2010-2014), are its published values: the builder's logic is the template's (phase 1, step 1)."""
