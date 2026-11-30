@@ -81,6 +81,8 @@ submodule: [squoilin/xl2times](https://github.com/squoilin/xl2times), branch `is
 | Wildcards on inputs and outputs see the trade links' flows, on the link's side (an export's input in its origin, an import's output in its destination); patterns of exclusions only mark no side | NetZero's UCE_LimitAll_EE32_5 counts the French nuclear export links (28 terms) |
 | In any data table, a row whose INPUT/OUTPUT values in a region are all 0 has no flow there (no topology, no data), whatever else the row holds (AF, costs); a 0 in one region of a row with a value for all regions keeps the flow and its 0 | 385 extra input flows in the full BAU: non-energy use (NEUDEMAND00) and navigation fuels, coke ovens' inputs where 0, SubRES_10's INDCOK of the cement kiln ICMDRYPRD01 and INDGAS of the arc furnace IISELAFUR01; Scen_EmisCO2's ETS factors (Pset_CI) and the 0.12 industry discount rate (Pset_CI `IND*`) followed them |
 | A SubRES process made unavailable by its `~TFM_AVA` loses that module's flows, also where the process exists in the base year | ICLSTDPRO01 kept SubRES_10's ICLHTH → SYNH2CT flows (without data) |
+| Pset_CI is matched in the row's region: a process keeps a transformation row only where it has such an input there | ZIETASSUMPTIONS_DRATE's 0.12 on 33 industry processes without IND* input in that country; emission factors on fuels not used there |
+| A single stock's end-of-life zero only where a lifetime is given (no default lifetime) | the tertiary fuel techs COM*00 and RSDHET00 lost their stock in 2040: NetZero +0.5 % (salvage value -6 %), BAU +1.4e-4 |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
 timeslice file), so `newhouses_and_retrofits` was missing.
@@ -173,6 +175,13 @@ extra PRE mapping and NEUDEMAND00's timeslice level (both already in patch 28), 
 prices, no TIMESED), the methanol processes' VDA_FLOP of 1 on their primary output (Veda writes it when the PrimaryCG
 is given in mixed case, e.g. "SYNMtaH"; redundant in TIMES). Remaining suspect: the 33 extra NCAP_DRATE of 0.12 on
 industry processes (ZIETASSUMPTIONS_DRATE's Pset_CI `IND*`), and the run itself (to be compared with BAU, patch 29).
+
+### Patches 30 and 31: the BAU gate met
+
+Patch 30 (Pset_CI by region) left both objectives as they were (the discount rates were on base-year processes that do
+not invest). Patch 31 (end-of-life zeros only with a lifetime) closed BAU's gap: **47,007,789.776 against
+47,007,790.077 published, -6.4e-9** (nic6, Gurobi 13, barrier with BarHomogeneous=1: the scenario's plain barrier
+stalls at 0.3 % on this model, as it did on patch 30's). NetZero with patch 31: solve queued.
 
 ## 4. The full model
 
