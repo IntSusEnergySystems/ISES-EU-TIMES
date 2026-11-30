@@ -134,7 +134,9 @@ day sheets. Rather than re-implement them, `datapipe/build/evaluate.py` runs the
 is copied with its input cells overwritten by the new data (openpyxl: formulas kept, no stored results), the copy is
 recalculated by LibreOffice (headless, every formula on load, ~10 s for RSD), and the Veda tables' cells are written
 into the overlay's copies of the sheets at the same positions. Excel is only the calculator here: what enters the
-model is CSV (`model/v5/`), as every other table.
+model is CSV (`model/v5/`), as every other table. This is an interim step and a reference (decision D11 of
+`plan.md`): the final model is built by Python alone, so each template's formulas are ported to Python (as SUP, ELC and
+AGR already are), and the recalculated tables check the port value by value.
 
 The engine is checked on the templates themselves, from a copy without stored results (a full recalculation):
 `python -m datapipe.build.evaluate check <workbook>` gives every Veda-table formula cell equal to Excel's stored value
@@ -193,4 +195,31 @@ fuels add up to its total: test) and recalculates: all 14,358 Veda-table cells e
 of the written sheets changed (new/old median 1.11, 80 % within 0.54-2.24), in `model/v5/VT_EUReg_COM_V2p0`. Still
 2010 data: the building stock and floor areas by building type (`Building stock`, `Areas_Entranze_BPIE`,
 `Breakdown of cons by bldg type`) and the non-EU countries' balances (`Eurostat`: IS, ME, MK, NO).
+
+### VT_EUReg_IND: the 2010 Eurostat balance and the physical outputs
+
+The industry template's formulas read the industry part of Eurostat's 2010 energy balance in the old codes (sheet
+`EUROSTAT_VBE_IND_2010`: indic_nrg `B_1018xx` by subsector, blast furnaces `B_101006/101106/101315`, non-energy use
+`B_101605`; 51 products `2121 [Coke Oven Coke]`...; TJ), IEA balances for AL, BA, KS, CH, the autoproducers' inputs and
+outputs, and physical outputs (`Demands_Sources`: JRC-IDEES 2015 for steel, aluminium, other non-ferrous metals,
+cement, ceramics, glass, paper, pulp, printing; USGS and others elsewhere). `datapipe/build/ind.py` maps the 18
+indicators to nrg_bal_c's (`B_101805` → `FC_IND_IS_E`...) and the 51 products to SIEC codes, for every country
+nrg_bal_c has in the year (EU-27, IS, NO, UK... in 2019), and the outputs to JRC-IDEES 2023's
+`OUTPUT.kt.<country>.<subsector>.<process>` (EU-27; steel = BF-BOF + EAF, aluminium = primary + secondary).
+
+The 2019 balance methodology counts everything a blast furnace takes in (coke, injected coal) as transformation
+input and the gases it burns as energy-sector use; the old balances counted as input only the coke matching the
+gases produced, the rest in iron and steel's final consumption. On 2010 data, iron and steel is 1,212 PJ in the new
+convention and 2,205 PJ in the old (EU+), so the builder converts back: blast furnaces' coke input = their gas
+output, the rest of their input and their own use (outside the template's B_101315 rows) into iron and steel and the
+industry total. Rebuilt for 2010, the balance then matches the template's: iron and steel 2,211 PJ (2,205), blast
+furnaces 557 (554), industry 12,593 (12,481); what remains are Eurostat's revisions of 2010 and the chemical
+industry's feedstock reclassification (test). The physical outputs of 2010 match exactly for steel, cement, glass,
+paper and pulp; ceramics, printing and other non-ferrous metals were redefined in the 2023 release (taken as they
+are, consistent with its energy data).
+
+Written for 2019: 21,973 input cells (21,750 balance, 223 outputs), all 12,424 Veda-table cells recalculated, 3,924
+of 69,197 numbers changed (new/old median 1.006, 80 % within 0.39-1.88), in `model/v5/VT_EUReg_IND_V2p0`. Still
+2010: the autoproducers' inputs and outputs (their outputs need nrg_bal_peh; inputs and outputs change together), the
+IEA balances of AL, BA, KS, CH, and the non-IDEES physical outputs (USGS...).
 

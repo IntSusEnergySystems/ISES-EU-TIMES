@@ -219,6 +219,7 @@ zero or explained).
 | D8 | Weather years | one, several, or a long series (ERA5 1941-2023) | default taken (no objection): 30 years for degree days, 2010 + 2013 for profiles until phase 3 |
 | D9 | UK and CH sources | DESNZ and SFOE / keep the old data | default taken (no objection): DESNZ and SFOE (Eurostat covers the UK in 2019, the new base year) |
 | D10 | Milestone years | e.g. 2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 | **decided: 2019, 2020, 2023 (calibrated), 2025, 2030, 2035, 2040, 2045, 2050, 2060** (10 periods) |
+| D11 | Form of the updated model (the user, 30 Nov 2026) | Excel templates recalculated / CSV + Python | **decided: CSV + Python only**. The final model's tables are CSV written by Python builders from the sources; no Excel or LibreOffice in its build. Recalculating the original templates with LibreOffice (`datapipe/build/evaluate.py`) is for comparison only: a reference for porting each template's formulas to Python, and for checking the ports |
 ## 8. Sources and versions (checked 28 November 2026)
 
 | Source | Latest | Access | Licence | Already here |

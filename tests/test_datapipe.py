@@ -352,3 +352,27 @@ def test_com_inputs_all_mapped_and_consistent():
             if t is not None:
                 s = sum(o.get(("IDEES", f"{col}{r}"), 0.0) for r in rows)
                 assert abs(s - t) <= 1e-6 * max(1.0, t), (col, total, t, s)
+
+
+def test_ind_balance_mapped_in_the_old_convention():
+    """Every row of VT_EUReg_IND's 2010 Eurostat balance has its indicator and product in the 2019 codes, and the
+    blast furnaces are converted back to the old convention the formulas expect: rebuilt from nrg_bal_c for 2010, the
+    EU+ iron and steel total and the blast furnaces' coke input are within 2 % of the template's (in the new
+    convention, iron and steel is 45 % lower: the furnaces' coke and coal count as transformation input)."""
+    from datapipe.build import ind
+    if not ind.BOOK.exists() or not (ind.ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet").exists():
+        pytest.skip("template or nrg_bal_c not available")
+    stored = openpyxl.load_workbook(ind.BOOK, data_only=True)
+    ws = stored[ind.BALANCE]
+    for r in range(7, ws.max_row + 1):
+        if ws.cell(r, 3).value:
+            assert ind._code(ws.cell(r, 3).value) in ind.INDIC and ind._code(ws.cell(r, 4).value) in ind.PRODUCT, r
+    o = ind.overrides(2010)
+    for indic in ("B_101805", "B_101006"):
+        old = new = 0.0
+        for (sheet, cell), v in o.items():
+            r = ws[cell].row
+            if sheet == ind.BALANCE and ind._code(ws.cell(r, 3).value) == indic and isinstance(ws[cell].value, (int, float)):
+                old += ws[cell].value
+                new += v
+        assert abs(new - old) <= 0.02 * old, (indic, old, new)

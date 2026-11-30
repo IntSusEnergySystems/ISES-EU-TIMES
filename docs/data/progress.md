@@ -58,9 +58,11 @@ or under `timeout`.
   NetZero on nic5 (job 11449181); `after-JRC_BAU-p29`, `after-JRC_NetZero-p29` fetch, build the run folders, solve
   on nic6 and compare (`tmp/after_<case>_p29.log`, `systemctl --user status after-*`).
 - Phase 1: the template evaluator now recalculates with LibreOffice (pycel dropped: it ignored OFFSET targets; see
-  `docs/data/phase1.md` section 6); RSD and COM v5 written (EU-27 2019 from JRC-IDEES 2023; `datapipe/build/{rsd,com}.py`). Next: IND, then
-  TRA (VBA functions); B4 stocks; the base-year switch.
-- Local machine: heavy jobs only under `systemd-run --user -p MemoryMax=8G ...`, one at a time (the desktop app wedged
+  `docs/data/phase1.md` section 6); RSD, COM and IND v5 written (2019 from JRC-IDEES 2023 and nrg_bal_c; `datapipe/build/{rsd,com,ind}.py`), by
+  LibreOffice recalculation: an interim step and the reference for their Python ports (decision D11: the final model
+  is CSV + Python only). Next: TRA (VBA functions); B4 stocks; the base-year switch; then the Python ports.
+- Local machine: heavy jobs only through `scripts/capped.sh` (systemd-run, MemoryMax 8G, no swap, 2 GB log cap, one at
+  a time; verified to OOM-kill at the limit) (the desktop app wedged
   after 8-14 GB jobs on 28-30 Nov; crash investigation of 30 Nov).
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)

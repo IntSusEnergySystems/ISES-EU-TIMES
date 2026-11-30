@@ -13,3 +13,4 @@ overlay over `model/veda/` into a full CSV tree for `datapipe/veda/csv2xlsx.py` 
 | VT_EUReg_AGR_V2p0 | `datapipe/build/agr.py` | agriculture's demand, end-use and fuel shares (JRC-IDEES 2023, 2019, EU-27) |
 | VT_EUReg_RSD_V2p0 | `datapipe/build/rsd.py` | the template recalculated (LibreOffice) with JRC-IDEES 2023's 2019 households, final and useful energy (EU-27); its own sheets' Veda tables |
 | VT_EUReg_COM_V2p0 | `datapipe/build/com.py` | the template recalculated (LibreOffice) with JRC-IDEES 2023's 2019 tertiary final and useful energy, specific electricity and appliance stocks (EU-27) |
+| VT_EUReg_IND_V2p0 | `datapipe/build/ind.py` | the template recalculated (LibreOffice) with Eurostat's 2019 industry balance (nrg_bal_c, in the old blast-furnace convention) and JRC-IDEES 2023's physical outputs |
