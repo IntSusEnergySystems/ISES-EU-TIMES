@@ -398,3 +398,21 @@ def test_tra_parameters_close_on_jrc_idees():
     for c in ("AT", "DE", "FR", "PL", "SE"):
         assert abs(energy[c] - d.loc[c, "TJ"].sum()) <= 1e-6 * energy[c], c
         assert abs(demand[c] - sum(v[c] for v in b["demand"].values() if c in v)) <= 1e-6 * demand[c], c
+
+
+def test_settings_base_year_2019():
+    """The updated model's SysSettings: start year 2019 and the D10 milestones as a ~Milestoneyears list made active,
+    the template's own lists left in place."""
+    import csv
+    from datapipe.build import settings
+    rows = settings.time_periods(list(csv.reader(open(settings.SOURCE / "TimePeriods.csv", newline=""))))
+    flat = [(i, j, v) for i, r in enumerate(rows) for j, v in enumerate(r)]
+    at = lambda tag: next((i, j) for i, j, v in flat if v.strip().lower() == tag)
+    i, j = at("~startyear")
+    assert rows[i + 1][j] == "2019"
+    i, j = at("~activepdef")
+    assert rows[i + 1][j] == settings.NAME
+    i, j = at("~milestoneyears")
+    col = rows[i + 1].index(settings.NAME)
+    assert [int(r[col]) for r in rows[i + 2:] if len(r) > col and r[col]] == settings.MILESTONES
+    assert "msy10_2060" in rows[i + 1]

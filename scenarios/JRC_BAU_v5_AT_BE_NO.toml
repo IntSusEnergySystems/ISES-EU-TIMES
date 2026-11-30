@@ -1,0 +1,7 @@
+description = "The updated model (phase 1, model/v5 over model/veda: base year 2019, milestones of decision D10) for AT, BE and NO, through the xl2times fork (datapipe/veda/build_v5.sh); the published JRC_BAU's scenario list. A smoke test of the base-year switch, not a calibrated result."
+source = "tmp/v5/JRC_BAU_AT_BE_NO/case"
+
+[solve]
+options = ["Method=2", "Crossover=0"]
+cpus = 16
+time = "0-02:00:00"

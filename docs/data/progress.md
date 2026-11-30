@@ -63,7 +63,8 @@ or under `timeout`.
   `docs/data/phase1.md` section 6); RSD, COM and IND v5 written (2019 from JRC-IDEES 2023 and nrg_bal_c; `datapipe/build/{rsd,com,ind}.py`), by
   LibreOffice recalculation: an interim step and the reference for their Python ports (decision D11: the final model
   is CSV + Python only). Transport built in Python (`tra.py`: road, rail, aviation, navigation, bunkers from JRC-IDEES 2023;
-  new base-year BEVs; aviation freight's swapped intra/extra-EU fixed). Next: B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
+  new base-year BEVs; aviation freight's swapped intra/extra-EU fixed). Base-year switch written (`settings.py`, fork 1914006 reads ~Milestoneyears; `build_v5.sh`), first
+  v5 smoke test on AT, BE, NO solving on nic6. Next: B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
 - Local machine: heavy jobs only through `scripts/capped.sh` (systemd-run, MemoryMax 8G, no swap, 2 GB log cap, one at
   a time; verified to OOM-kill at the limit) (the desktop app wedged
   after 8-14 GB jobs on 28-30 Nov; crash investigation of 30 Nov).

@@ -1,0 +1,41 @@
+{
+ "file": "SysSettings.xlsx",
+ "sheets": [
+  {
+   "title": "RTT",
+   "csv": "RTT.csv"
+  },
+  {
+   "title": "Interpolation etc.",
+   "csv": "Interpolation_etc.csv"
+  },
+  {
+   "title": "TimePeriods",
+   "csv": "TimePeriods.csv"
+  },
+  {
+   "title": "Constant",
+   "csv": "Constant.csv"
+  },
+  {
+   "title": "euro-dollar-exch-rate-history",
+   "csv": "euro-dollar-exch-rate-history.csv"
+  },
+  {
+   "title": "User Defined CG",
+   "csv": "User_Defined_CG.csv"
+  },
+  {
+   "title": "Defaults",
+   "csv": "Defaults.csv"
+  },
+  {
+   "title": "Runfile Switches",
+   "csv": "Runfile_Switches.csv"
+  },
+  {
+   "title": "Comms",
+   "csv": "Comms.csv"
+  }
+ ]
+}

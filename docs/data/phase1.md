@@ -257,3 +257,17 @@ tkm per PJ and fuel shares, and all their demands. The template had aviation fre
 
 Not yet updated: the non-EU countries (template values, 2010).
 
+## 8. The base-year switch (D1, D10)
+
+`datapipe/build/settings.py` writes SysSettings' TimePeriods into the overlay: start year 2019, and the milestones
+2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 as a `~Milestoneyears` list made active (`msy10_2019`).
+Period lengths alone cannot give these (2023 and 2025 cannot both be period midpoints); the xl2times fork now reads
+milestone lists (1914006), and TIMES, given milestones that are not midpoints, puts the period boundaries halfway
+between them (ppmain's ALTOBJ, as for the published model): 2019, 2020-21, 2022-24, 2025-27, 2028-32, ... 2056-65.
+
+`datapipe/veda/build_v5.sh <case> [regions]` assembles the overlay over `model/veda/`, rebuilds the workbooks, runs
+the fork on the case's workbooks (the published run file's DD list) and builds the run folder. First smoke test:
+JRC_BAU's scenario list on AT, BE, NO (`scenarios/JRC_BAU_v5_AT_BE_NO.toml`). Expected gaps before a meaningful
+solve: the demand projections are still the old ones (Scen_DEMAND_REF2016: 2020 onwards from 2010 data, C1-C3),
+calibration constraints of 2010-2016 now fall before the start year, and the non-EU countries keep 2010 values.
+
