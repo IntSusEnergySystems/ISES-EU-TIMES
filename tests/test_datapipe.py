@@ -416,6 +416,9 @@ def test_tra_parameters_close_on_jrc_idees():
                 energy[c] = energy.get(c, 0.0) + s * af / eff
             if s and af and occ:
                 demand[c] = demand.get(c, 0.0) + s * af * occ / 1000
+    # no zero occupancy, mileage or efficiency written (TIMES stopped on BG's zero PRC_ACTFLO of CNG vans)
+    for kind in ("actflo", "af", "eff"):
+        assert all(v is None or v > 0 for vals in b[kind].values() for v in vals.values()), kind
     for c in ("AT", "DE", "FR", "PL", "SE"):
         assert abs(energy[c] - d.loc[c, "TJ"].sum()) <= 1e-6 * energy[c], c
         assert abs(demand[c] - sum(v[c] for v in b["demand"].values() if c in v)) <= 1e-6 * demand[c], c

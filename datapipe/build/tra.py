@@ -157,8 +157,10 @@ def build(year: int) -> dict:
         names = _classes(mode, fuel)
         prof = _profile(tv, names, c, tcountries)
         stock = r["stock"] / 1000                                           # thousand vehicles
-        af = r["vkm"] * 1000 / r["stock"] if r["stock"] > 0 else None        # thousand km per vehicle
-        occ = r["act"] / r["vkm"] if r["vkm"] > 0 else None
+        # no ratio where JRC-IDEES has the vehicles but not the activity (BG's CNG vans: vehicle-km, no tonne-km):
+        # a zero ACTFLO is a fatal error in TIMES, a zero AF makes the stock useless; the template's value stays
+        af = r["vkm"] * 1000 / r["stock"] if r["stock"] > 0 and r["vkm"] > 0 else None   # thousand km per vehicle
+        occ = r["act"] / r["vkm"] if r["vkm"] > 0 and r["act"] > 0 else None
         for n in names:
             put("stock", n, c, stock * prof.at[n, "share"])
             put("af", n, c, af * prof.at[n, "af"] if af else None)
