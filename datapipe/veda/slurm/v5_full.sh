@@ -1,0 +1,49 @@
+#!/bin/bash
+# The updated model (model/v5 over model/veda) for all 31 regions: assembled and rebuilt as workbooks here, read by the
+# xl2times fork on nic5 (~76 GB: too much for this machine), the DD fetched back, the run folder built (the generated
+# milestones in the run file) and the solve submitted on nic6 with the studio (scenarios/<case>_v5.toml).
+#   datapipe/veda/slurm/v5_full.sh <case>          e.g. JRC_BAU; run it detached (systemd-run --user ...): ~1 h
+set -euo pipefail
+cd "$(dirname "$0")/../../.."
+ROOT=$PWD
+CASE=${1:?usage: v5_full.sh <case>}
+LOW=$(echo "$CASE" | tr '[:upper:]' '[:lower:]')
+OUT=$ROOT/tmp/v5/$CASE
+REMOTE=/scratch/ulg/thermlab/squoilin/TIMES
+H=nic5
+export TMPDIR=$ROOT/tmp
+PY=$ROOT/.venv/bin/python
+REF=$ROOT/TIMES-OS-models/JRC-EU-TIMES/$CASE
+mkdir -p "$OUT"
+$PY -c "from pathlib import Path; from datapipe.build.vedatable import assemble; assemble(Path('$OUT/csv'))"
+rm -rf "$OUT/xlsx"
+$PY -m datapipe.veda.csv2xlsx "$OUT/csv" "$OUT/xlsx" > /dev/null
+$PY -m datapipe.veda.case_files "$(ls "$REF"/*.run | head -1)" "$OUT/xlsx" | sed "s#$OUT/xlsx#$REMOTE/v5/$CASE/xlsx#" > "$OUT/books_remote.txt"
+rsync -a --delete "$OUT/xlsx/" $H:$REMOTE/v5/$CASE/xlsx/
+rsync -a "$OUT/books_remote.txt" $H:$REMOTE/v5/$CASE/books.txt
+rsync -a --delete --exclude .git --exclude __pycache__ xl2times/ $H:$REMOTE/xl2times/
+cat > "$OUT/job.sbatch" <<EOF
+#!/bin/bash
+#SBATCH --job-name=v5_$LOW
+#SBATCH --output=$REMOTE/v5/$CASE/xl2times.log
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=150G
+#SBATCH --time=0-03:00:00
+cd $REMOTE
+module load releases/2023b Python/3.11.5-GCCcore-13.2.0
+export TMPDIR=$REMOTE/tmp XL2TIMES_WORKERS=8
+rm -rf v5/$CASE/dd
+/usr/bin/time -v xl2times-venv/bin/xl2times \$(cat v5/$CASE/books.txt) --regions AT,BE,BG,CH,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,MT,NL,NO,PL,PT,RO,SE,SI,SK,UK --include_dummy_imports --dd --output_dir v5/$CASE/dd
+EOF
+rsync -a "$OUT/job.sbatch" $H:$REMOTE/v5/$CASE/job.sbatch
+JOB=$(ssh $H "sbatch --parsable $REMOTE/v5/$CASE/job.sbatch")
+echo "$CASE v5: xl2times job $JOB on $H"
+until ! ssh -o ConnectTimeout=15 $H "squeue -h -j $JOB 2>/dev/null | grep -q ." 2>/dev/null; do sleep 60; done
+ssh $H "grep -q SUCCESS $REMOTE/v5/$CASE/xl2times.log" || { echo "$CASE v5: job $JOB failed"; ssh $H "tail -5 $REMOTE/v5/$CASE/xl2times.log"; exit 1; }
+mkdir -p "$OUT/dd"
+rsync -a $H:$REMOTE/v5/$CASE/dd/{output.dd,ts.dd,milestonyr.dd} "$OUT/dd/"
+rm -rf "$OUT/case"
+$PY -m datapipe.veda.run_folder "$OUT/dd" "$REF" "$OUT/case" > /dev/null
+./studio.sh run ${CASE}_v5 --on nic6 2>&1 | tail -1 | cut -c1-160

@@ -1,0 +1,7 @@
+description = "The updated model, phase 1 (model/v5 over model/veda: base year 2019, milestones of D10, 2019 base-year data for the EU-27, prices from 2019, power fleet to 2019, rescaled demand projection), all 31 regions, the published JRC_BAU's scenario list (datapipe/veda/slurm/v5_full.sh). Work in progress: not calibrated yet."
+source = "tmp/v5/JRC_BAU/case"
+
+[solve]
+options = ["Method=2", "Crossover=0"]
+cpus = 40
+time = "0-05:00:00"

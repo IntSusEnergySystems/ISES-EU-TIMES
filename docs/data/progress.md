@@ -48,29 +48,23 @@ or under `timeout`.
 
 ## Now
 
-- Patch 28 solved: BAU 46,979,269 (−6.1e-4), NetZero 54,553,655 (−4.0e-4). The gap: 385 extra input flows in the
-  regenerated BAU (zero-valued INPUT rows made flows, and a SubRES process switched off by TFM_AVA kept its SubRES
-  flows); Scen_EmisCO2's ETS factors (Pset_CI) and the 0.12 industry discount rate followed them, and the fuels
-  were usable. Patch 29 (fork 97afecf, tests): an INPUT/OUTPUT of 0 is no flow on that side; TFM_AVA 0 drops the
-  module's flows. AT/BE/NO: 143,422 of 143,467 values the same, none different; the 39 extra flows left there are
-  an artifact of the 3-region subset (share rows with values only in other countries look like declarations).
-- The BAU regeneration on nic6 ran out of memory (104 GB): xl2times sized its pools by the node's 384 CPUs (192
-  workers with a copy of the data each). Fixed in the fork (73c5d20: allocated CPUs, at most 8 workers; test).
-- Running (systemd user units, survive a Claude restart): full regenerations with patch 29, BAU on nic6 (job 130086),
-  NetZero on nic5 (job 11449181); `after-JRC_BAU-p29`, `after-JRC_NetZero-p29` fetch, build the run folders, solve
-  on nic6 and compare (`tmp/after_<case>_p29.log`, `systemctl --user status after-*`).
-- Phase 1: the template evaluator now recalculates with LibreOffice (pycel dropped: it ignored OFFSET targets; see
-  `docs/data/phase1.md` section 6); RSD, COM and IND v5 written (2019 from JRC-IDEES 2023 and nrg_bal_c; `datapipe/build/{rsd,com,ind}.py`), by
-  LibreOffice recalculation: an interim step and the reference for their Python ports (decision D11: the final model
-  is CSV + Python only). Transport built in Python (`tra.py`: road, rail, aviation, navigation, bunkers from JRC-IDEES 2023;
-  new base-year BEVs; aviation freight's swapped intra/extra-EU fixed). Base-year switch written (`settings.py`, fork 1914006 reads ~Milestoneyears; `build_v5.sh`), first
-  v5 smoke test on AT, BE, NO solved (1.13 M); demand projection rescaled to the 2019 levels (`demand.py`,
-  interim C1); COM appliance stocks fixed (penetration rates had been read). v5 smoke test solves on the right periods (run file
-  milestones fixed); prices from 2019 (`prices.py`, World Bank) removed the oil arbitrage (2.15 M); still demand
-  dummies for a few demands and UC slack on 2030 CO2 targets and UC_VAR4_IMP. Power fleet from JRC-IDEES 2023 PowerGen (`powerplants.py`, B3). Next: re-basing 2010-calibrated constraints, the unmet demands one by one. Then B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
-- Local machine: heavy jobs only through `scripts/capped.sh` (systemd-run, MemoryMax 8G, no swap, 2 GB log cap, one at
-  a time; verified to OOM-kill at the limit) (the desktop app wedged
-  after 8-14 GB jobs on 28-30 Nov; crash investigation of 30 Nov).
+- Phase 0 gate: patch 29 (zero-valued inputs, TFM_AVA flows) solved: BAU 47,014,393 (+1.40e-4; patch 28 -6.1e-4),
+  NetZero 54,844,824 (+4.9e-3, all in the salvage value; see phase0.md). Patch 30 (Pset_CI matched in the row's
+  region: the 33 extra industry discount rates, the emission factors on fuels not used there) running on nic5: BAU
+  job 11449460, NetZero job 11449318; units `after-JRC_BAU-p30`, `after-JRC_NetZero-p30` (logs
+  `tmp/after_<case>_p30.log`) fetch, solve on nic6 and compare. nic6 runs out of memory on the full regeneration
+  (108 GB peak vs 75 GB on nic5, also with 8 workers): regenerate on nic5.
+- Phase 1, built so far (`model/v5/`, `docs/data/phase1.md` sections 6-11): base year 2019 and the D10 milestones,
+  RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,
+  aviation, navigation, bunkers; base-year BEVs), SUP, ELC, AGR, demand projection rescaled to 2019 (interim C1),
+  prices from 2019 (World Bank, interim G1), power and CHP fleet to 2019 (JRC-IDEES PowerGen, B3).
+- Running: the first full 31-region v5 model (`v5-JRC_BAU` unit, `datapipe/veda/slurm/v5_full.sh`, log
+  `tmp/v5_JRC_BAU.log`): xl2times on nic5, then the solve on nic6 (`scenarios/JRC_BAU_v5.toml`). The 3-region smoke
+  test solves (2.17 M) but leans on demand dummies for a few demands and is too small to judge EU-wide constraints.
+- Next: read the full v5 solution (dummy imports, UC slack, unmet demands, 2019 vs statistics), then re-base the
+  2010-calibrated constraints, B4 stocks, the projections of D3 and D5, the Python ports of RSD/COM/IND.
+- Local machine: heavy jobs only through `scripts/capped.sh` (MemoryMax 8G, no swap, 2 GB log cap, one at a time;
+  verified to OOM-kill at the limit); cluster pipelines as systemd user units (they survive a Claude restart).
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
@@ -85,6 +79,8 @@ or under `timeout`.
 
 ## Log
 
+- 30 Nov 10:00-11:10: patch 30; phase 1: TRA, demand rescaling, prices, power fleet, base-year switch and the v5 build
+  chain (`build_v5.sh`, `base_v5.sh`, `v5_full.sh`); smoke tests on AT/BE/NO.
 - 30 Nov 09:00-10:00: after a restart, patch 29 (zero INPUT/OUTPUT, TFM_AVA flows) validated on AT/BE/NO, full runs
   submitted; NetZero patch 28 solved (54,553,655). Evaluator on LibreOffice, RSD v5 built in 35 s.
 - 30 Nov 00:20-08:50: a pycel RSD build logged 55 GB and swapped the machine; the desktop app wedged until a restart.
