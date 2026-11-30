@@ -638,3 +638,28 @@ def test_validate_carrier_summary_counts_cells_within_tolerance():
     assert "| Residential | Natural gas | 50 | 60 | 0.83 |" in text
     assert "1 of 2 (country, sector, carrier) cells above 1 TWh within 5%" in text
     assert set(validate.SECTORS["Transport"]) == {"FC_TRA_E", "INTAVI", "INTMARB"}
+
+
+def test_diagnose_reads_dummies_slack_and_base_year(tmp_path):
+    """datapipe.diagnose: dummy imports by commodity, UC slack by constraint and side, the first period's new capacity
+    and dumped energy, from a results table (Malta's region read back from the names table's "Mt")."""
+    from datapipe import diagnose
+    rows = [("VAR_FOut", "R_ES-DH-SPCOOL", "IMPNRGZ", "2030", "RO", 3.0), ("VAR_FOut", "TBUNK", "IMPDEMZ", "2019", "Mt", 2.0),
+            ("VAR_FOut", "UC_CO2_CARS-", "IMPDUCZ", "2019", "AT", 5.0), ("VAR_FOut", "UC_X_", "IMPDUCZ", "2020", "BE", 1.0),
+            ("VAR_Ncap", "-", "C_ES-CK-HR_LPG01", "2019", "DE", 281.0), ("VAR_Ncap", "-", "C_ES-CK-HR_LPG01", "2020", "DE", 9.0),
+            ("EQ_Combal", "COMBIO", "-", "2019", "DE", 98.0), ("Cost_NPV", "-", "IMPNRGZ", "-", "RO", 7.0)]
+    r = pd.DataFrame(rows, columns=["attribute", "commodity", "process", "period", "region", "value"])
+    for c in ("vintage", "timeslice", "uc"):
+        r[c] = "-"
+    (tmp_path / "case").mkdir()
+    r[["attribute", "commodity", "process", "period", "region", "vintage", "timeslice", "uc", "value"]].to_parquet(
+        tmp_path / "case" / "results.parquet")
+    r = diagnose.load("case", tmp_path)
+    d = diagnose.dummies(r)
+    assert list(d["commodity"]) == ["R_ES-DH-SPCOOL", "TBUNK"] and d.iloc[1]["regions"] == "MT"
+    u = diagnose.uc_slack(r)
+    assert list(zip(u["uc"], u["side"])) == [("UC_CO2_CARS", "-"), ("UC_X", "+")]
+    b = diagnose.base_year_investments(r)
+    assert list(b["prefix"]) == ["C_ES-CK-HR"] and b.iloc[0]["capacity"] == 281.0
+    assert diagnose.dumped(r).iloc[0]["commodity"] == "COMBIO"
+    assert diagnose.costs(r)["IMPNRGZ"] == 7.0
