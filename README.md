@@ -140,9 +140,10 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 8. **Data plan** (`docs/data/plan.md`): every input reviewed, sources and versions, decisions D1-D10 taken.
 9. **Phase 0 of the plan** (`docs/data/phase0.md`): the workbooks as CSV in `model/veda/`, regenerated into DD files
    by a patched xl2times (`datapipe/veda/regenerate.sh`), compared value by value with the published ones (AT, BE,
-   NO: 143,410 of 143,467 values the same, none different; full model 99.9 %); the regenerated BAU solves
-   (39.57 M before the last fixes, published 47.01 M); the pipeline skeleton (`Snakefile`, `datapipe/`). In
-   progress: the objectives of both cases (running log: `docs/data/progress.md`).
+   NO: 143,410 of 143,467 values the same, none different; full model 99.9 %); the pipeline skeleton
+   (`Snakefile`, `datapipe/`). **Gate met (30 Nov 2026)**: the regenerated cases solve to the published objectives,
+   BAU 47,007,789.8 (−6.4e-9) and NetZero 54,575,413.1 (+5.4e-10). Phase 1 (base year 2019, the v5 model) is under
+   way (`docs/data/phase1.md`; running log: `docs/data/progress.md`).
 
 ## 3. Decisions (and why)
 
