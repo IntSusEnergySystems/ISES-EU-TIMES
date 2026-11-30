@@ -19,6 +19,7 @@ $PY -c "from pathlib import Path; from datapipe.build.vedatable import assemble;
 rm -rf "$OUT/xlsx"
 $PY -m datapipe.veda.csv2xlsx "$OUT/csv" "$OUT/xlsx" > /dev/null
 $PY -m datapipe.veda.case_files "$(ls "$REF"/*.run | head -1)" "$OUT/xlsx" | sed "s#$OUT/xlsx#$REMOTE/v5/$CASE/xlsx#" > "$OUT/books_remote.txt"
+ssh $H "mkdir -p $REMOTE/v5/$CASE $REMOTE/tmp"
 rsync -a --delete "$OUT/xlsx/" $H:$REMOTE/v5/$CASE/xlsx/
 rsync -a "$OUT/books_remote.txt" $H:$REMOTE/v5/$CASE/books.txt
 rsync -a --delete --exclude .git --exclude __pycache__ xl2times/ $H:$REMOTE/xl2times/
