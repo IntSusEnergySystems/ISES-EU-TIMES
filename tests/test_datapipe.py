@@ -350,6 +350,9 @@ def test_rsd_inputs_all_mapped():
     s = rsd.stock_overrides(2019)
     assert sum(k[0] == "Dwelling stock" for k in s) == 27 * 6 and sum(k[0] == "HDD-by Country" for k in s) == 27 * 2
     assert 1.05 < s[("Dwelling stock", "E5")] / 858.822929 < 1.2      # AT: households +11 % from 2008 to 2019
+    # the heat-pump stock (EHPA, "stock 2010") grown by JRC-IDEES's heat-pump-heated dwellings: AT ground/water
+    h = rsd.heat_pump_overrides(2019)
+    assert len(h) >= 16 * 6 and h[("HP-Stock", "E18")] > 69213
 
 
 def test_com_inputs_all_mapped_and_consistent():

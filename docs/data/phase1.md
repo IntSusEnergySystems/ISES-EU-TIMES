@@ -178,8 +178,10 @@ the 1,863 input cells (69 per EU-27 country; the others keep the template's) and
 B4, first part (`rsd.stock_overrides`): the dwelling stock (ENTRANZE, ~2008, thousand dwellings by construction period)
 grown by JRC-IDEES's households from 2008 to 2019 (AT +11 %; age shares kept: no construction period after 2008
 yet), and the degree days of `HDD-by Country`: "Adjusted" = JRC-IDEES's mean of 2000-2020, the template's "HDD 2010"
-column = 2019's actual degree days, so that its factor still brings 2019's consumption to a normal climate. Still to
-do: the heat-pump stock (HP-Stock, EHPA ~2015), a 2009-2019 construction period.
+column = 2019's actual degree days, so that its factor still brings 2019's consumption to a normal climate. The
+heat-pump stock (HP-Stock: EHPA units by type, "stock 2010") grown by JRC-IDEES's dwellings heated by heat pumps from
+2010 to 2019 (x2.7 to x7.4: IE 2.7, CZ 3.0, BE 4.3, PL 4.4, NL 5.2, HU 6.8, SK 7.4), the type split kept; UK, CH, NO
+keep theirs. Still to do: a 2009-2019 construction period.
 
 ### VT_EUReg_COM: its inputs and their 2023 equivalents
 

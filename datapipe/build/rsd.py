@@ -66,7 +66,7 @@ def _system(label: str, end_use: str) -> str | None:
 def overrides(year: int = 2019) -> dict:
     """{(sheet, cell): value} of the template's input cells: JRC-IDEES energy (idees_overrides), the dwelling stock and
     the degree days (stock_overrides), for the countries JRC-IDEES 2023 has"""
-    return {**idees_overrides(year), **stock_overrides(year)}
+    return {**idees_overrides(year), **stock_overrides(year), **heat_pump_overrides(year)}
 
 
 def summary(path: Path = ROOT / "data" / "sources" / "jrc_idees" / "residential.parquet") -> pd.DataFrame:
@@ -108,6 +108,26 @@ def stock_overrides(year: int = 2019, base: int = 2008) -> dict:
             out[("HDD-by Country", ws.cell(r, 3).coordinate)] = float(sm.at[(c, year), "HDD_mean"])
         if isinstance(ws.cell(r, 6).value, (int, float)):
             out[("HDD-by Country", ws.cell(r, 6).coordinate)] = float(sm.at[(c, year), "HDD_actual"])
+    return out
+
+
+def heat_pump_overrides(year: int = 2019, base: int = 2010) -> dict:
+    """HP-Stock (EHPA, "Stock 2010", units by heat-pump type, rows 5-25) grown by JRC-IDEES's dwellings heated by heat
+    pumps (space heating's "advanced electric heating", RES_hh_num) from 2010 to `year`, the type split kept; EU
+    countries only (UK, CH, NO keep theirs)"""
+    now, then = index_2023(year), index_2023(base)
+    wb = openpyxl.load_workbook(BOOK, data_only=False)
+    ws = wb["HP-Stock"]
+    out = {}
+    for r in range(5, 26):
+        c = ws.cell(r, 2).value
+        a, b = now.get(("NUM", c, "SH", "AdvElc")), then.get(("NUM", c, "SH", "AdvElc"))
+        if not a or not b:
+            continue
+        for j in range(3, 9):                              # C..H: exhaust air ... sanitary hot water
+            v = ws.cell(r, j).value
+            if isinstance(v, (int, float)):
+                out[("HP-Stock", ws.cell(r, j).coordinate)] = float(v) * a / b
     return out
 
 
