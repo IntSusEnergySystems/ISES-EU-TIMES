@@ -24,8 +24,8 @@ The model rebuilt from the Veda workbooks (`model/veda/`, xl2times fork `ises-eu
 
 | Case | Published objective (TIMES-OS + Gurobi) | Regenerated | Status |
 |---|--:|--:|---|
-| JRC_BAU | 47,007,790.077 | 39,568,541 (patch 19) | patches 20-25 running |
-| JRC_NetZero | 54,575,413.099 | not solved yet | patches 20-25 running |
+| JRC_BAU | 47,007,790.077 | 46,979,268.81 (patch 28, −6.1e-4) | patch 29 running |
+| JRC_NetZero | 54,575,413.099 | 54,553,655.41 (patch 28, −4.0e-4) | patch 29 running |
 
 Done when both regenerated cases solve to their published objective within solver tolerance (rel. diff. < 1e-6, as
 `studio verify` reports), and the remaining DD differences are explained in `docs/data/phase0.md`.
@@ -48,27 +48,20 @@ or under `timeout`.
 
 ## Now
 
-- Patch-25 BAU solve: sub-optimal stop (numerical trouble) at 36,800,597, every region at 0.78-0.80 of its
-  published objective while the undiscounted costs (Cost_Act, Cost_Flo, Cost_Fom, Cost_Inv) match within 1 %:
-  a uniform 1.05^-5, i.e. discounted to 2010 instead of 2015. Cause: `run_folder.py` put `output.dd` before
-  TIMES's declarations (`initsys.mod`, `initmty.mod`), where the reference reads its timeslices only; data read
-  there (G_DYEAR) is reset. Fixed (the DD files at the reference's own include points, with a test);
-  36,800,597 x 1.05^5 = 46.97 M vs 47.01 M published.
-- Patch-25 NetZero solved: 42,514,872 (include-order bug too): x 1.05^5 = 54.26 M vs 54.58 M published (-0.6 %,
-  before patches 26-28).
-- Patch 28, full: BAU 1,525,698 of 1,526,163 values the same, NetZero 1,543,529 of 1,543,994, none different
-  in either; BAU peak memory 75.4 GB again.
-- Running: solves with the fixed run file queued on nic6 (`JRC_BAU_regen-20261129-163827`, job 128294;
-  `JRC_NetZero_regen-20261129-161253`, job 128288); nic6 is full, starts estimated ~21:45-22:00. nic5 has Gurobi
-  13.0, Julia 1.11, Python 3.11 but no TIMES-OS yet: a second solve site to set up for phase 1's many runs.
-- Next: the patch-28 objectives, which should now match (solves expected to start ~19:00).
-- Meanwhile, phase 1 (`docs/data/phase1.md`): `model/v5/` overlay and its table writer; SUP builder
-  (`datapipe/build/sup.py`): mining, extraction, coke ovens, pipelines reproduced from the template's dump, then
-  written from Eurostat 2015-2019, with the flexible refinery's shares; ELC builder (`datapipe/build/elc.py`):
-  district heating reproduced (1,107 values) and written for 2019-2023; JRC-IDEES 2023 reader; AGR builder
-  (844 values reproduced, 2019 written). RSD: the template evaluated by its own formulas (pycel; every template's
-  Veda-table formulas reproduced), JRC-IDEES 2023 mapped into its 1,863 input cells; its circular reference
-  (dwelling stocks scaled to the heating stock) iterated to a fixed point. Next: COM, then TRA, IND.
+- Patch 28 solved: BAU 46,979,269 (−6.1e-4), NetZero 54,553,655 (−4.0e-4). The gap: 385 extra input flows in the
+  regenerated BAU (zero-valued INPUT rows made flows, and a SubRES process switched off by TFM_AVA kept its SubRES
+  flows); Scen_EmisCO2's ETS factors (Pset_CI) and the 0.12 industry discount rate followed them, and the fuels
+  were usable. Patch 29 (fork 97afecf, tests): an INPUT/OUTPUT of 0 is no flow on that side; TFM_AVA 0 drops the
+  module's flows. AT/BE/NO: 143,422 of 143,467 values the same, none different; the 39 extra flows left there are
+  an artifact of the 3-region subset (share rows with values only in other countries look like declarations).
+- Running (systemd user units, survive a Claude restart): full regenerations with patch 29, BAU on nic6 (job 129996),
+  NetZero on nic5 (job 11449181); `after-JRC_BAU-p29`, `after-JRC_NetZero-p29` fetch, build the run folders, solve
+  on nic6 and compare (`tmp/after_<case>_p29.log`, `systemctl --user status after-*`).
+- Phase 1: the template evaluator now recalculates with LibreOffice (pycel dropped: it ignored OFFSET targets; see
+  `docs/data/phase1.md` section 6); RSD v5 written (EU-27 2019 from JRC-IDEES 2023). Next: COM with the same
+  approach, then TRA (VBA functions), IND; B4 stocks; the base-year switch.
+- Local machine: heavy jobs only under `systemd-run --user -p MemoryMax=8G ...`, one at a time (the desktop app wedged
+  after 8-14 GB jobs on 28-30 Nov; crash investigation of 30 Nov).
 
 ## Open differences (AT, BE, NO test, patch 26: 143,421 of 143,467 published values the same, none different)
 
@@ -83,6 +76,9 @@ or under `timeout`.
 
 ## Log
 
+- 30 Nov 09:00-10:00: after a restart, patch 29 (zero INPUT/OUTPUT, TFM_AVA flows) validated on AT/BE/NO, full runs
+  submitted; NetZero patch 28 solved (54,553,655). Evaluator on LibreOffice, RSD v5 built in 35 s.
+- 30 Nov 00:20-08:50: a pycel RSD build logged 55 GB and swapped the machine; the desktop app wedged until a restart.
 - 29 Nov, morning: full regenerations 99.9 % of the values; BAU infeasible in presolve. Causes fixed one by one:
   trade parameter order (patch 14-15), ESR bunker term (16-17), Attrib_Cond over the whole case (18).
 - 29 Nov 13:00: patch 19 (UC slack in COM_GRP). First feasible regenerated BAU: 39,568,541 (15.8 % low).

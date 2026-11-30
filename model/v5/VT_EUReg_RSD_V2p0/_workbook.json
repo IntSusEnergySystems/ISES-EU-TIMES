@@ -1,0 +1,153 @@
+{
+ "file": "VT_EUReg_RSD_V2p0.xlsx",
+ "sheets": [
+  {
+   "title": "Cover",
+   "csv": "Cover.csv"
+  },
+  {
+   "title": "TechComm",
+   "csv": "TechComm.csv"
+  },
+  {
+   "title": "Dwelling stock",
+   "csv": "Dwelling_stock.csv"
+  },
+  {
+   "title": "All Stock",
+   "csv": "All_Stock.csv"
+  },
+  {
+   "title": "TechHeat-RES",
+   "csv": "TechHeat-RES.csv"
+  },
+  {
+   "title": "IDEES okt 2017 template",
+   "csv": "IDEES_okt_2017_template.csv"
+  },
+  {
+   "title": "IDEES okt 2017",
+   "csv": "IDEES_okt_2017.csv"
+  },
+  {
+   "title": "IDEES 2015",
+   "csv": "IDEES_2015.csv"
+  },
+  {
+   "title": "HP-Stock",
+   "csv": "HP-Stock.csv"
+  },
+  {
+   "title": "HDD-by Country",
+   "csv": "HDD-by_Country.csv"
+  },
+  {
+   "title": "TechWaterHeat-RES",
+   "csv": "TechWaterHeat-RES.csv"
+  },
+  {
+   "title": "TechWaterHeat-RES per dwelling",
+   "csv": "TechWaterHeat-RES_per_dwelling.csv"
+  },
+  {
+   "title": "TechCool-RES",
+   "csv": "TechCool-RES.csv"
+  },
+  {
+   "title": "TechCool-RES per dwelling",
+   "csv": "TechCool-RES_per_dwelling.csv"
+  },
+  {
+   "title": "TechCook-RES",
+   "csv": "TechCook-RES.csv"
+  },
+  {
+   "title": "TechELC-RES",
+   "csv": "TechELC-RES.csv"
+  },
+  {
+   "title": "RES_Fuel",
+   "csv": "RES_Fuel.csv"
+  },
+  {
+   "title": "EMI",
+   "csv": "EMI.csv"
+  },
+  {
+   "title": "IDEES(ELC)",
+   "csv": "IDEES_ELC.csv"
+  },
+  {
+   "title": "Eurostat-IEA",
+   "csv": "Eurostat-IEA.csv"
+  },
+  {
+   "title": "Ceiling-U",
+   "csv": "Ceiling-U.csv"
+  },
+  {
+   "title": "Wall-U",
+   "csv": "Wall-U.csv"
+  },
+  {
+   "title": "Floor-U",
+   "csv": "Floor-U.csv"
+  },
+  {
+   "title": "Window-U",
+   "csv": "Window-U.csv"
+  },
+  {
+   "title": "Data by dwelling type",
+   "csv": "Data_by_dwelling_type.csv"
+  },
+  {
+   "title": "Energy Efficiency Measures-DBT",
+   "csv": "Energy_Efficiency_Measures-DBT.csv"
+  },
+  {
+   "title": "Detached",
+   "csv": "Detached.csv"
+  },
+  {
+   "title": "Semidetached",
+   "csv": "Semidetached.csv"
+  },
+  {
+   "title": "Flat",
+   "csv": "Flat.csv"
+  },
+  {
+   "title": "Savings_Detached",
+   "csv": "Savings_Detached.csv"
+  },
+  {
+   "title": "Savings_SemiDet",
+   "csv": "Savings_SemiDet.csv"
+  },
+  {
+   "title": "Savings_Flat",
+   "csv": "Savings_Flat.csv"
+  },
+  {
+   "title": "SubRes-RSD_Saving",
+   "csv": "SubRes-RSD_Saving.csv"
+  },
+  {
+   "title": "SubRes-RSD_MaxRetrofit",
+   "csv": "SubRes-RSD_MaxRetrofit.csv"
+  },
+  {
+   "title": "SubRes-RSD_Invcost",
+   "csv": "SubRes-RSD_Invcost.csv"
+  },
+  {
+   "title": "Population",
+   "csv": "Population.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  }
+ ]
+}

@@ -130,16 +130,26 @@ the UK, CH, NO, IS and the Balkans keep the template's values until their source
 ## 6. The formula-heavy templates: evaluated, not rewritten
 
 VT_EUReg_RSD and VT_EUReg_COM hold ~28,000 formula cells chaining VLOOKUPs across their stock, IDEES 2015 and degree-
-day sheets. Rather than re-implement them, `datapipe/build/evaluate.py` evaluates the template's own formulas with
-pycel (a Python Excel engine; `requirements.txt`): input cells overwritten with the new data, every formula cell of
-the Veda tables recomputed, and written into the overlay's copies of the sheets at the same positions. The engine
-is checked on the templates themselves: VT_EUReg_RSD, all 15,859 formula cells of its Veda tables give the stored
-values, none left unevaluated (`python -m datapipe.build.evaluate check VT_EUReg_RSD_V2p0.xlsx`), and so do all
-the others: COM 14,358, IND 12,424, TRA 9,750 (an .xlsm), SUP 2,256, BY_Trans 1,515, ELC 1,272, AGR 999 formula
-cells, every one equal to the stored value. With new inputs the workbook is copied with them in place (formulas
-kept) and the copy evaluated from scratch: pycel's own `set_value` reaches only the formulas it has already
-loaded, and its recalculation trips on OFFSET and on SUMIFS over IFERROR's "" (10,138 RSD cells failed that way). What remains per template is the mapping of the new sources into its input sheets' layout ("IDEES okt 2017
-template", the stock sheets, HDD-by Country): JRC-IDEES 2023 rows into the 2015 layout.
+day sheets. Rather than re-implement them, `datapipe/build/evaluate.py` runs the template's own formulas: the workbook
+is copied with its input cells overwritten by the new data (openpyxl: formulas kept, no stored results), the copy is
+recalculated by LibreOffice (headless, every formula on load, ~10 s for RSD), and the Veda tables' cells are written
+into the overlay's copies of the sheets at the same positions. Excel is only the calculator here: what enters the
+model is CSV (`model/v5/`), as every other table.
+
+The engine is checked on the templates themselves, from a copy without stored results (a full recalculation):
+`python -m datapipe.build.evaluate check <workbook>` gives every Veda-table formula cell equal to Excel's stored value
+for RSD (15,859), COM (14,358), IND (12,424), ELC (1,272) and AGR (999, of which 39 use the workbook's VBA functions
+and keep their stored value). SUP differs in 10 cells, the pipelines of LT and LV: an approximate MATCH on an
+unsorted list, which Excel and LibreOffice resolve differently (the template bug of section 3; the SUP builder does
+not use this path). TRA (an .xlsm) has 235 cells on VBA functions and 145 different (vehicle stocks summed by
+SUMIF over those): to be handled when TRA is built.
+
+pycel (a Python Excel engine) was used first and dropped: it does not follow OFFSET's target as a dependency, so on a
+copy without stored results the RSD template's dwelling stocks came out empty and `OFFSET(...)*x` as #VALUE!; its
+checks had passed only because it read Excel's stored results. It also produced a false circular reference: All
+Stock's scale factors (row 23) read the unscaled dwelling stocks (Dwelling stock rows 122-144, through OFFSET),
+which the factors then scale in G46:AQ63; there is no cycle. A failing pycel run logged a traceback per nested cell
+(55 GB, 30 Nov) and took the machine into swap.
 
 ### VT_EUReg_RSD: its inputs and their 2023 equivalents (in progress)
 
@@ -158,5 +168,8 @@ system part (GDO → Oil, Gases incl. biogas → Gas, Biomass and wastes → Bio
 DistrHeat, Advanced/Conventional electric heating → AdvElc/ConvElc, electricity in circulation →
 TotalCirculation, Solar → TotalSolar/Solar, Electricity → Elc); lighting and appliances are the sum of the sheets
 RES_LI, RES_RF, RES_WM, RES_DW, RES_DR, RES_TV, RES_IT, RES_OA. `RES_summary` adds households, floor area and
-heating degree days (for `Dwelling stock`, `HDD-by Country`). Next: `datapipe/build/rsd.py` writing these 2019
-values into the input cells (EU-27; the others kept) and evaluating the template (`evaluate.recompute`).
+heating degree days (for `Dwelling stock`, `HDD-by Country`). `datapipe/build/rsd.py` writes these 2019 values into
+the 1,863 input cells (69 per EU-27 country; the others keep the template's) and recalculates the template: all
+15,859 Veda-table cells evaluated, 7,794 of the 32,445 numbers of the written sheets changed (new/old median 1.01,
+80 % within 0.62-1.55), in `model/v5/VT_EUReg_RSD_V2p0`. Still 2010 data: the dwelling stock, heat-pump stock and
+degree days (B4).

@@ -1,8 +1,10 @@
 """The data pipeline's own logic (no network, no xl2times run)."""
 import json
+import shutil
 
 import openpyxl
 import pandas as pd
+import pytest
 
 from datapipe import validate
 from datapipe.veda import case_files, csv2xlsx
@@ -285,9 +287,12 @@ def test_agr_builder_reproduces_the_template():
         assert n > 300
 
 
+@pytest.mark.skipif(shutil.which("soffice") is None, reason="LibreOffice not installed")
 def test_evaluate_recomputes_veda_tables_with_overrides(tmp_path):
-    """A template's Veda-table formulas evaluated by pycel: the stored results without overrides, new results
-    after an input cell is overwritten; written back at the same positions of the sheet's CSV."""
+    """A template's Veda-table formulas recalculated by LibreOffice: the stored results without overrides, new
+    results after an input cell is overwritten, also through OFFSET (the RSD template's dwelling stocks: pycel left
+    them empty on a copy without stored results, and OFFSET(...)*x as #VALUE!); written back at the same positions of
+    the sheet's CSV."""
     from datapipe.build import evaluate
     book = tmp_path / "VT_X.xlsx"
     wb = openpyxl.Workbook()
@@ -299,14 +304,17 @@ def test_evaluate_recomputes_veda_tables_with_overrides(tmp_path):
     t["B3"], t["C3"] = "TechName", "AT"
     inp["B1"] = "=A1*A2"                            # an intermediate formula, as the RSD template's chains
     t["B4"], t["C4"] = "P1", "=Input!B1"
+    inp["C1"], inp["C2"] = "AT", "=A1+1"            # an OFFSET target that is itself a formula
+    t["B5"], t["C5"] = "P2", "=OFFSET(Input!$C$1,MATCH(\"AT\",Input!$C$1:$C$1,0),0)*2"
     wb.save(book)
     # stored results, as Excel would have saved them (openpyxl writes none)
     from openpyxl import load_workbook
-    assert evaluate.table_cells(book) == {"T": ["C4"]}
+    assert evaluate.table_cells(book) == {"T": ["C4", "C5"]}
     values, failed = evaluate.recompute(book)
-    assert values[("T", "C4")] == 6.0 and not failed
+    assert values[("T", "C4")] == 6.0 and values[("T", "C5")] == 6.0 and not failed
     values, _ = evaluate.recompute(book, {("Input", "A1"): 10.0})
     assert values[("T", "C4")] == 30.0              # through the intermediate formula
+    assert values[("T", "C5")] == 22.0              # through OFFSET
     src = tmp_path / "veda" / "VT_X"
     src.mkdir(parents=True)
     (src / "T.csv").write_text(",,\n,~FI_T: EFF,\n,TechName,AT\n,P1,6.0\n")

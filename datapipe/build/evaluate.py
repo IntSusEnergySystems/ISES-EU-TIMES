@@ -1,23 +1,38 @@
 """The formula-heavy templates (VT_EUReg_RSD, VT_EUReg_COM: ~28,000 formula cells reading JRC-IDEES 2015, stocks and
-degree days) recomputed with their own formulas: the workbook in `veda-model/` evaluated by pycel (a Python Excel
-engine), after its input cells are overwritten with new data, and the Veda tables' cells written into the updated
-model's sheets (model/v5/, the same positions as model/veda's CSV). The engine is checked first: without overrides,
-every formula cell of the Veda tables must give the workbook's stored value (`check`). Cells whose formulas use what
-pycel cannot evaluate (the custom VBA name functions of the .xlsm templates) keep their stored value, listed.
+degree days) recomputed with their own formulas: the workbook in `veda-model/` copied with its input cells overwritten
+by new data, the copy recalculated by LibreOffice (headless, every formula on load), and the Veda tables' cells written
+into the updated model's sheets (model/v5/, the same positions as model/veda's CSV). The engine is checked first:
+without overrides, every formula cell of the Veda tables must give the workbook's stored value (`check`; the copy
+has no stored results, so this is a full recalculation). Cells LibreOffice cannot evaluate (the custom VBA name
+functions of the .xlsm templates) keep their stored value, listed.
+
+pycel (a Python Excel engine) was used first and dropped: it does not follow OFFSET's target as a dependency (on a
+copy without stored results, the RSD template's dwelling stocks came out empty, and OFFSET(...)*x as #VALUE!), and
+its check passed only because it read Excel's stored results.
 
     .venv/bin/python -m datapipe.build.evaluate check VT_EUReg_RSD_V2p0.xlsx
 """
 import argparse
 import csv
 import math
+import os
+import subprocess
 import sys
 from pathlib import Path
 
 import openpyxl
-from pycel import ExcelCompiler
 
 ROOT = Path(__file__).resolve().parents[2]
 BOOKS = ROOT / "veda-model"
+WORK = ROOT / "tmp" / "evaluate"
+PROFILE = ROOT / "tmp" / "lo_profile"            # LibreOffice's user profile: on the large disk, recalculate on load
+RECALC = """<?xml version="1.0" encoding="UTF-8"?>
+<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="OOXMLRecalcMode" oor:op="fuse"><value>0</value></prop></item>
+<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="ODFRecalcMode" oor:op="fuse"><value>0</value></prop></item>
+</oor:items>
+"""
 
 
 def table_cells(path: Path) -> dict[str, list[str]]:
@@ -49,32 +64,44 @@ def table_cells(path: Path) -> dict[str, list[str]]:
     return out
 
 
+def recalculate(src: Path) -> Path:
+    """`src` recalculated by LibreOffice (headless): every formula evaluated on load, saved as .xlsx in WORK/out"""
+    xcu = PROFILE / "user" / "registrymodifications.xcu"
+    if not xcu.exists():
+        xcu.parent.mkdir(parents=True, exist_ok=True)
+        xcu.write_text(RECALC)
+    out = WORK / "out"
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / (src.stem + ".xlsx")
+    target.unlink(missing_ok=True)
+    subprocess.run(["soffice", "--headless", "--norestore", f"-env:UserInstallation=file://{PROFILE}", "--calc",
+                    "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", str(out), str(src)],
+                   check=True, capture_output=True, timeout=3600, env={**os.environ, "TMPDIR": str(ROOT / "tmp")})
+    if not target.exists():
+        raise RuntimeError(f"LibreOffice wrote no {target}")
+    return target
+
+
 def recompute(path: Path, overrides: dict | None = None, cells: dict | None = None) -> tuple[dict, list]:
     """{(sheet, cell): value} of the Veda tables' formula cells (or of `cells` {sheet: [cell]}), after `overrides`
-    {(sheet, cell): value}; and the cells pycel could not evaluate (their stored values kept)"""
+    {(sheet, cell): value}; and the cells LibreOffice could not evaluate (their stored values kept)"""
     targets = table_cells(path) if cells is None else cells
-    source = path
-    if overrides:
-        # the new inputs written into a copy of the workbook (openpyxl: formulas kept, an override may also replace a
-        # formula by a constant) and the copy evaluated from scratch. pycel's own set_value reaches only the formulas
-        # already loaded and its recalculation trips on OFFSET and SUMIFS; a circular reference (the RSD template's
-        # dwelling stocks) is resolved by the caller, which fixes one link as constants and iterates (rsd.py)
-        wb = openpyxl.load_workbook(path, data_only=False, keep_vba=path.suffix == ".xlsm")
-        for (sheet, cell), v in overrides.items():
-            wb[sheet][cell].value = float(v) if isinstance(v, (int, float)) else v
-        source = ROOT / "tmp" / f"evaluate_{path.name}"
-        source.parent.mkdir(parents=True, exist_ok=True)
-        wb.save(source)
-    xl = ExcelCompiler(filename=str(source))
-    stored = openpyxl.load_workbook(path, data_only=True, read_only=False)
+    # the new inputs written into a copy (openpyxl: formulas kept, no stored results; an override may also replace a
+    # formula by a constant); a circular reference (the RSD template's dwelling stocks) is resolved by the caller,
+    # which fixes one link as constants and iterates (rsd.py)
+    wb = openpyxl.load_workbook(path, data_only=False, keep_vba=path.suffix == ".xlsm")
+    for (sheet, cell), v in (overrides or {}).items():
+        wb[sheet][cell].value = float(v) if isinstance(v, (int, float)) else v
+    WORK.mkdir(parents=True, exist_ok=True)
+    source = WORK / path.name
+    wb.save(source)
+    new = openpyxl.load_workbook(recalculate(source), data_only=True)
+    stored = openpyxl.load_workbook(path, data_only=True)
     values, failed = {}, []
     for sheet, cells in targets.items():
         for cell in cells:
-            try:
-                v = xl.evaluate(f"{sheet}!{cell}")
-                if isinstance(v, str) and v.startswith("#"):
-                    raise ValueError(v)
-            except Exception:
+            v = new[sheet][cell].value
+            if isinstance(v, str) and (v.startswith("#") or v.startswith("Err:")):
                 v = stored[sheet][cell].value
                 failed.append((sheet, cell))
             values[(sheet, cell)] = v

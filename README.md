@@ -460,6 +460,7 @@ memory, then the comparison with the GAMS objective), `jrc_*_julia.vd/.vde/.vds`
 ```bash
 cd /sylvain/mount/git/TIMES
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e xl2times   # once
+# the phase-1 builders of the formula-heavy templates also need LibreOffice (soffice), e.g. apt install libreoffice-calc
 .venv/bin/python scripts/build_glossary.py TIMES-OS data/glossary.json                # once
 scripts/prepare_case.sh JRC_BAU          # inputs + fetch results from nic6 + convert
 scripts/prepare_case.sh JRC_NetZero

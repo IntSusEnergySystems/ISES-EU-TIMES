@@ -79,6 +79,8 @@ submodule: [squoilin/xl2times](https://github.com/squoilin/xl2times), branch `is
 | RPT_OPT's Other_Indexes `NCAP~1` is the item and the option | the 11 run-file switches (Cost_NPV reported again) |
 | A base-year or SubRES transformation file's Attrib_Cond sees the base-year and SubRES data only | BY_Trans's CUM 0 of the reserves without COST reaches Norway's MINOILRSV2, which only a scenario prices (the regenerated BAU drew on it) |
 | Wildcards on inputs and outputs see the trade links' flows, on the link's side (an export's input in its origin, an import's output in its destination); patterns of exclusions only mark no side | NetZero's UCE_LimitAll_EE32_5 counts the French nuclear export links (28 terms) |
+| In any data table, a row whose INPUT/OUTPUT values in a region are all 0 has no flow there (no topology, no data), whatever else the row holds (AF, costs); a 0 in one region of a row with a value for all regions keeps the flow and its 0 | 385 extra input flows in the full BAU: non-energy use (NEUDEMAND00) and navigation fuels, coke ovens' inputs where 0, SubRES_10's INDCOK of the cement kiln ICMDRYPRD01 and INDGAS of the arc furnace IISELAFUR01; Scen_EmisCO2's ETS factors (Pset_CI) and the 0.12 industry discount rate (Pset_CI `IND*`) followed them |
+| A SubRES process made unavailable by its `~TFM_AVA` loses that module's flows, also where the process exists in the base year | ICLSTDPRO01 kept SubRES_10's ICLHTH → SYNH2CT flows (without data) |
 
 One bug of xl2times's case selection was ours: `case_files.py` dropped the DD names ending in "ts" (meant for the
 timeslice file), so `newhouses_and_retrofits` was missing.

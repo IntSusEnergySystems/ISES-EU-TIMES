@@ -113,40 +113,11 @@ def overrides(year: int = 2019) -> dict:
     return out
 
 
-def scale_fixed_point(inputs: dict, tol: float = 1e-9, max_iter: int = 40) -> dict:
-    """The template's circular reference: each country's dwelling stock (Dwelling stock G46:AQ63) is scaled by its
-    row 67, =IF(D23=0, 1, D23) of All Stock (D23 = MIN(1, (heat demand / stock)^0.5), the stock being the scaled
-    one). Row 67 fixed as constants, the factors evaluated, fed back until they no longer move (Excel's iteration)."""
-    from datapipe.build import evaluate
-    stored = openpyxl.load_workbook(BOOK, data_only=True)
-    formulas = openpyxl.load_workbook(BOOK, data_only=False)
-    ds, al = formulas["Dwelling stock"], stored["All Stock"]
-    cols = [j for j in range(7, ds.max_column + 1) if isinstance(ds.cell(67, j).value, str)]
-    # the country of each row-67 column (row 45) and its column in All Stock (row 19)
-    country = {j: stored["Dwelling stock"].cell(45, j).value for j in cols}
-    acol = {al.cell(19, k).value: k for k in range(4, al.max_column + 1)}
-    g = {j: stored["Dwelling stock"].cell(67, j).value for j in cols}
-    for it in range(max_iter):
-        fixed = {("Dwelling stock", ds.cell(67, j).coordinate): v for j, v in g.items()}
-        want = {"All Stock": [al.cell(23, acol[country[j]]).coordinate for j in cols if country[j] in acol]}
-        vals, _ = evaluate.recompute(BOOK, {**inputs, **fixed}, cells=want)
-        new = {}
-        for j in cols:
-            k = acol.get(country[j])
-            d23 = vals.get(("All Stock", al.cell(23, k).coordinate)) if k else None
-            new[j] = 1.0 if not isinstance(d23, (int, float)) or d23 == 0 else d23
-        delta = max(abs(new[j] - g[j]) for j in cols)
-        g = new
-        print(f"  iteration {it + 1}: max change of the dwelling-stock scales {delta:.2e}", flush=True)
-        if delta < tol:
-            break
-    return {("Dwelling stock", ds.cell(67, j).coordinate): v for j, v in g.items()}
-
-
 def write_v5(year: int = 2019) -> Path:
     from datapipe.build import evaluate
-    inputs = overrides(year)
-    values, failed = evaluate.recompute(BOOK, {**inputs, **scale_fixed_point(inputs)})
+    # (no circular reference: All Stock's scale factors (row 23) read the unscaled dwelling stocks (Dwelling stock
+    # rows 122-144, through OFFSET), which the factors then scale in G46:AQ63)
+    values, failed = evaluate.recompute(BOOK, overrides(year))
     evaluate.write_sheets(BOOK.name, values)
     print(f"{len(values):,} cells recomputed, {len(failed)} kept as stored")
     return ROOT / "model" / "v5" / BOOK.stem
