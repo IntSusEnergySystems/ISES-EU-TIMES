@@ -271,3 +271,21 @@ JRC_BAU's scenario list on AT, BE, NO (`scenarios/JRC_BAU_v5_AT_BE_NO.toml`). Ex
 solve: the demand projections are still the old ones (Scen_DEMAND_REF2016: 2020 onwards from 2010 data, C1-C3),
 calibration constraints of 2010-2016 now fall before the start year, and the non-EU countries keep 2010 values.
 
+## 9. Demand projections, interim (C1)
+
+`datapipe/build/demand.py` rescales the published projection (Scen_20_Demand_REF2016: COM_PROJ of 2010-2050, EU
+Reference Scenario 2016) so that each demand's trajectory passes through the new 2019 base-year demand: new(t) =
+old(t) x base_2019 / old_2019 (old_2019 between 2015 and 2020); years before 2019 dropped. The growth paths stay the
+2016 Reference's until the driver-based projection (D3); the levels become the 2019 data's. The 2019 demands come from
+the base-year workbooks through xl2times (`datapipe/veda/base_v5.sh`, all regions, ~2 min). Factors
+(`docs/data/phase1_demand_factors.csv`, 2019 new / old, median by demand): residential appliances and industry ~1;
+cars 0.93, buses 0.71, two-wheelers 0.75, heavy trucks 0.57, vans 0.29 (JRC-IDEES's definitions, section 7); aviation
+freight extra-EU 1.95 and intra-EU 0.56 (the template's swap undone); tertiary ICT 3.8 and street lighting 2.4
+(JRC-IDEES 2023 counts more units). Agriculture keeps its published projection (no COM_PROJ in its base year).
+
+The COM builder had taken the appliances' penetration rates (`NUM.number_per_capita...`, the same code depth) for
+their stocks: ICT demand 0.40 instead of 3,583 thousand units for AT. Fixed, with a check in the test.
+
+First v5 smoke test (AT, BE, NO; base year 2019; published BAU scenario list, before the demand rescaling): solved,
+objective 1,125,240 (nic6, 26 s of barrier).
+

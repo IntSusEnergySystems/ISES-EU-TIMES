@@ -344,6 +344,10 @@ def test_com_inputs_all_mapped_and_consistent():
         pytest.skip("JRC-IDEES 2023 not read (snakemake data)")
     o = com.overrides(2019)
     assert len(o) == 27 * (56 + 13)
+    # the stocks, not the penetration rates that share their code depth (NUM.number_per_capita...): AT 2019
+    ix = com.index_2023(2019)
+    assert 1000 < ix[("STOCK", "AT", "IT")] < 10000 and 100 < ix[("STOCK", "AT", "CR")] < 1000
+    assert 10 < ix[("STOCK", "AT", "VE")] < 500 and 100 < ix[("STOCK", "AT", "SL")] < 10000
     blocks = ((5, range(6, 10)), (10, range(11, 13)), (13, range(14, 22)), (22, range(23, 31)),
               (39, range(40, 44)), (44, range(45, 47)), (47, range(48, 56)), (56, range(57, 65)))
     for col in "EFGHIJKLMNOPQRSTUVWXYZ":

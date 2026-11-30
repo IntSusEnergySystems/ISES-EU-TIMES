@@ -52,8 +52,8 @@ def index_2023(year: int, path: Path = ROOT / "data" / "sources" / "jrc_idees" /
                 deep[(p[0], c, p[6], p[7])] = deep.get((p[0], c, p[6], p[7]), 0.0) + v
         elif sheet == "SER_se-appl" and p[:2] == ["FEC", "ktoe"] and p[3:5] == ["Ser", "SEU"]:
             out[("SEU", c, p[5] if len(p) > 5 else "ALL")] = v
-        elif sheet == "SER_se-appl" and p[0] == "NUM" and p[3:5] == ["Ser", "SEU"] and len(p) == 6:
-            out[("STOCK", c, p[5])] = v
+        elif sheet == "SER_se-appl" and p[0] == "NUM" and p[1] in ("k", "Msqm") and p[3:5] == ["Ser", "SEU"] and len(p) == 6:
+            out[("STOCK", c, p[5])] = v                   # thousand units or million m2 (not the penetration rates)
         elif sheet == "SER_summary" and code == f"SurfaceArea.ksqm.{c}.Ser.Bld":
             out[("AREA", c)] = v
         elif sheet == "SER_summary" and code == f"FEC.ktoe.{c}.Ser":
