@@ -456,7 +456,7 @@ demand, dummy imports show it: that is the calibration gap to close.
 
 `datapipe.validate <case> --carriers --year 2019` compares the model's final energy (the system Sankey's flows into
 the end-use sectors) with Eurostat by country, sector and carrier (electricity E7000, heat H8000, natural gas
-G3000 + manufactured gases, coal, oil products O4000XBIO, bioenergy BIOE, solar thermal, ambient heat, geothermal);
+G3000, coal with the manufactured gases (the model names the steel works' gases coal), oil products O4000XBIO, bioenergy BIOE, solar thermal, ambient heat, geothermal);
 transport now includes international aviation and maritime bunkers, as the model's demands do. It counts the
 (country, sector, carrier) cells above 1 TWh within 5 %. On the first v5 solve (BEV and base-year-investment bugs
 still in): 78 of 573. Residential is close in total (gas 0.99, electricity 1.03, oil 1.07, heat 1.05, biomass 0.80,

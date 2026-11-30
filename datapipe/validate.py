@@ -21,9 +21,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 SECTORS = {"Industry": ["FC_IND_E"], "Transport": ["FC_TRA_E", "INTAVI", "INTMARB"], "Residential": ["FC_OTH_HH_E"],
            "Commercial": ["FC_OTH_CP_E"], "Agriculture": ["FC_OTH_AF_E"]}
-# the Sankey's final carriers -> Eurostat products (siec); hydrogen and synthetic fuels have none
-CARRIERS = {"Electricity": ["E7000"], "Heat": ["H8000"], "Natural gas": ["G3000", "C0350-0370"],
-            "Coal": ["C0000X0350-0370", "P1000", "S2000"], "Oil products": ["O4000XBIO"], "Bioenergy": ["BIOE"],
+# the Sankey's final carriers -> Eurostat products (siec); hydrogen and synthetic fuels have none; the steel works'
+# gases (blast furnace, coke oven) are Coal in the model's names, manufactured gases in Eurostat's
+CARRIERS = {"Electricity": ["E7000"], "Heat": ["H8000"], "Natural gas": ["G3000"],
+            "Coal": ["C0000X0350-0370", "C0350-0370", "P1000", "S2000"], "Oil products": ["O4000XBIO"], "Bioenergy": ["BIOE"],
             "Solar": ["RA410"], "Ambient heat": ["RA600"], "Geothermal": ["RA200"]}
 TJ_PER_TWH = 3600.0
 PJ_PER_TWH = 3.6
