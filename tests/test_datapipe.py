@@ -754,10 +754,15 @@ def test_uc_rebase_drops_history_points(tmp_path):
     dd = tmp_path / "output.dd"
     dd.write_text("PARAMETER\nUC_RHSRTS ' '/\n'AT'.'UC_MIN'.'0'.'ANNUAL'.'LO' 1\n'AT'.'UC_MIN'.'2014'.'ANNUAL'.'LO' 49.9\n"
                   "'AT'.'UC_MIN'.'2020'.'ANNUAL'.'LO' 93.3\n'AT'.'UC_OLD'.'2030'.'ANNUAL'.'UP' 5\n"
-                  "'AT'.'UC_KEEP'.'2010'.'ANNUAL'.'UP' 7\n/;\nPARAMETER\nACT_BND ' '/\n'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1\n/;\n")
+                  "'AT'.'UC_KEEP'.'2010'.'ANNUAL'.'UP' 7\n/;\nPARAMETER\nACT_BND ' '/\n'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1\n/;\n"
+                  "PARAMETER\nUC_COMPRD ' '/\n'UC_MIN'.'LHS'.'AT'.'2011'.'TCAR'.'ANNUAL' -0.72\n"
+                  "'UC_MIN'.'LHS'.'AT'.'2025'.'TCAR'.'ANNUAL' -0.36\n/;\nPARAMETER\nUC_FLO ' '/\n"
+                  "'UC_MIN'.'LHS'.'AT'.'2011'.'P_GAS'.'TCAR'.'ANNUAL' 1\n/;\n")
     log = run_folder.rebase_ucs(dd, 2019, rules)
     text = dd.read_text()
-    assert len(log) == 2 and "49.9" not in text and "93.3" in text and "'0'.'ANNUAL'.'LO' 1" in text
+    # a coefficient given before and after the start year loses its history; one given only before it is kept
+    assert "-0.72" not in text and "-0.36" in text and "'P_GAS'.'TCAR'.'ANNUAL' 1" in text
+    assert len(log) == 3 and "49.9" not in text and "93.3" in text and "'0'.'ANNUAL'.'LO' 1" in text
     assert "UC_OLD" not in text and "UC_KEEP" in text and "'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1" in text
     rows = list(__import__("csv").DictReader(open(run_folder.UC_REBASE)))
     assert all(r["action"] in ("drop_before_start", "drop") and r["reason"] for r in rows)

@@ -580,7 +580,7 @@ action, reason), which `datapipe/veda/run_folder.py` applies to the generated DD
 values of years before the start year: history the base year now gives; unlike bounds, UC values interpolate into
 2019) and `drop` (the whole RHS). A DD-level table rather than edits of the scenario workbooks: the UCs are spread
 over many tables of different layouts; the table is data, versioned, and each row says why. First rows: the
-heat-pump minimum capacities (UC_RSD_MINCAP-AHP_HIGH, -GHP_HIGH: their 2014 EHPA stock; 42 values).
+heat-pump minimum capacities (UC_RSD_MINCAP-AHP_HIGH, -GHP_HIGH: their 2014 EHPA stock) and the gasoline cars' share of car-km (TUC_TRA_CAR-GSL: 0.72 in 2011-2015 for Germany, 0.36 in 2025; the 2025-2050 path stays). drop_before_start applies to the coefficients too, but only where the same entry also has a value at or after the start year (the gasoline cars' flow terms are given for 2011 only and stay): 1,468 values. TUC_TRA_CAR_SMA (a constant small-car share, 0.40 for Germany) needs a value from the 2019 fleet, not a dropped year.
 
 Next families, from the fourth solve's 2019 slack: the car fleet's fuel and size shares (TUC_TRA_CAR-GSL,
 TUC_TRA_CAR_SMA, TUC_TRA_CAR-LPG, TUC_TRA_BUS-CNG), the power system's dispatch and adequacy (UC_VARI_MINDISP,

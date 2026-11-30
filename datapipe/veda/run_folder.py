@@ -67,35 +67,51 @@ UC_REBASE = Path(__file__).resolve().parents[2] / "model" / "v5" / "uc_rebase.cs
 
 
 def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
-    """Apply model/v5/uc_rebase.csv to the user constraints' right-hand sides (UC_RHS, UC_RHSR, UC_RHST, UC_RHSRT and
-    their timeslice forms) of a model with a moved start year; the edits made. Actions: drop_before_start (the values of
-    years before the start year: history the base year now gives; they would interpolate into it), drop (the whole
-    RHS: the UC then has no bound). The UCs calibrated on the published base year's transition are re-based one by one
-    there, each with its reason (docs/data/phase1.md section 24)."""
+    """Apply model/v5/uc_rebase.csv to the user constraints of a model with a moved start year (their right-hand sides
+    UC_RHS* and their coefficients UC_FLO, UC_COMPRD, UC_CAP...); the edits made. Actions: drop_before_start (a value of
+    a year before the start year, where the same entry also has one at or after it: history the base year now gives;
+    UC values interpolate into 2019, unlike bounds; an entry given only before the start year is kept, as it
+    extrapolates), drop (the whole RHS: the UC then has no bound). The UCs calibrated on the published base year's
+    transition are re-based one by one there, each with its reason (docs/data/phase1.md section 24)."""
     import csv as _csv
     if not rules.exists():
         return []
     act = {r["uc"].upper(): r["action"] for r in _csv.DictReader(open(rules, newline="", encoding="utf-8"))}
     if not act:
         return []
-    lines, out, section, log = dd.read_text(errors="replace").split("\n"), [], None, []
-    for line in lines:
+    lines = dd.read_text(errors="replace").split("\n")
+
+    def parse(i, section, line):
+        parts = re.findall(r"'([^']*)'", line)
+        uc = next((p.upper() for p in parts if p.upper() in act), None)
+        if not uc:
+            return None
+        ys = [k for k, p in enumerate(parts) if p.isdigit() and len(p) == 4]
+        if not ys:
+            return uc, None, None
+        k = ys[0]
+        return uc, int(parts[k]), (section, tuple(parts[:k] + parts[k + 1:]))
+
+    section, rows = None, {}
+    for i, line in enumerate(lines):
         m = re.match(r"^([A-Z_]+) ' '/", line)
         if m:
             section = m.group(1)
         elif line.startswith("/"):
             section = None
-        elif section and section.startswith("UC_RHS"):
-            parts = re.findall(r"'([^']*)'", line)
-            uc = next((p.upper() for p in parts if p.upper() in act), None)
-            if uc:
-                years = [int(p) for p in parts if p.isdigit() and len(p) == 4]
-                if act[uc] == "drop" or (act[uc] == "drop_before_start" and years and years[0] < start):
-                    log.append(f"{section}: {line.strip()}")
-                    continue
-        out.append(line)
-    if log:
-        dd.write_text("\n".join(out))
+        elif section and section.startswith("UC_"):
+            r = parse(i, section, line)
+            if r:
+                rows[i] = (section, *r)
+    later = {key for (_, uc, y, key) in rows.values() if y is not None and y >= start}
+    drop, log = set(), []
+    for i, (section, uc, y, key) in rows.items():
+        if (act[uc] == "drop" and section.startswith("UC_RHS")) or \
+                (act[uc] == "drop_before_start" and y is not None and y < start and key in later):
+            drop.add(i)
+            log.append(f"{section}: {lines[i].strip()}")
+    if drop:
+        dd.write_text("\n".join(line for i, line in enumerate(lines) if i not in drop))
     return log
 
 
