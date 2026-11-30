@@ -546,3 +546,12 @@ The rule of section 17 is narrowed: only processes with an investment cost (26,0
 The other 3,350 (biomass supply MINBIO*, feed-in tariffs and subsidies, LOWAF accounting, sinks, storage accounts,
 bio trade) have no stock but an accounting capacity: bounded, they could not run in 2019, which is where the 1,442 PJ
 of dummy wood came from (test updated). Solving: `JRC_BAU_v5-20261201-000302` (nic6), beside the experiment.
+
+The experiment with investment allowed in 2019 (`JRC_BAU_v5_inv`, `docs/data/v5_inv_diagnose.md`) solves to
+48,956,343 with almost no dummies (discounted: energy 0.36 M, demand 0.14 M; UC slack 2.9 M), by building in 2019 57.7
+million cars (23.9 million small diesel cars alone; EU sales were about 15 million in 2019) and 10,100 units of
+residential heating. Those purchases serve the calibration UCs of the near term, written for the 2010 fleet (car
+size and fuel shares TUC_TRA_CAR_SMA, TUC_TRA_CAR-GSL; heat-pump minimum capacities UC_RSD_MINCAP-*), which the 2019
+stocks from JRC-IDEES do not meet. Allowing base-year investment hides the conflict at a cost no statistic supports;
+the base-year rule stays, and the UCs that act in 2019-2020 are the next step (re-based on 2019 or dropped where they
+only calibrated the 2010-2015 transition).
