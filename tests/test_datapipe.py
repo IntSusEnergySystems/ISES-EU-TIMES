@@ -766,3 +766,21 @@ def test_uc_rebase_drops_history_points(tmp_path):
     assert "UC_OLD" not in text and "UC_KEEP" in text and "'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1" in text
     rows = list(__import__("csv").DictReader(open(run_folder.UC_REBASE)))
     assert all(r["action"] in ("drop_before_start", "drop") and r["reason"] for r in rows)
+
+
+def test_car_size_shares_from_the_base_year_fleet():
+    """Scen_UC_TRA's minimum car-km shares by size class (TUC_TRA_Car_Exe/Lom/Sma/Upm, 0.99 x the 2010 mix) bound
+    the 2019 fleet from JRC-IDEES (Germany's small cars: 0.395 required, 0.33 in 2019; 335 units of slack in 28
+    regions, and 57.7 million cars bought in 2019 when base-year investment was allowed). tra.py writes 0.99 x the
+    2019 shares."""
+    import csv
+    from datapipe.build import tra
+    rows = list(csv.reader(open(tra.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_TRA" / "TypeUC.csv")))
+    head = next(r for r in rows if "UC_N" in r)
+    sma = [r for r in rows if len(r) > 3 and r[head.index("UC_N")] == "TUC_TRA_Car_Sma"]
+    de = [-float(r[head.index("DE")]) for r in sma]
+    assert len(de) == 3 and all(abs(v - de[0]) < 1e-12 for v in de) and 0.25 < de[0] < 0.37
+    total = sum(-float(r[head.index("DE")]) for r in rows if len(r) > 3 and r[head.index("UC_N")].startswith("TUC_TRA_Car_")
+                and r[head.index("UC_N")][-3:] in tra.SIZES) / 3
+    assert 0.95 < total <= 0.99
+    assert rows[0:3] == list(csv.reader(open(tra.TYPE_UC)))[0:3]

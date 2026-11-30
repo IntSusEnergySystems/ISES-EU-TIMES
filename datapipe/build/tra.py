@@ -273,9 +273,59 @@ def _other_modes(year: int, path: Path = SOURCE) -> list:
             ("Bunkers.csv", "~FI_T: Demand", 0, ["CommName"], bunk_dem)]
 
 
+SIZES = ("Exe", "Lom", "Sma", "Upm")
+TYPE_UC = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_TRA" / "TypeUC.csv"
+
+
+def size_shares(b: dict) -> pd.DataFrame:
+    """country x size class: the car-km share of executive, lower-medium, small and upper-medium cars in the base
+    year (stock x mileage of the builder's classes; the denominator all cars, battery-electric ones included)"""
+    vkm = {}
+    for name, by_c in b["stock"].items():
+        if not name.startswith("TRA_Car_"):
+            continue
+        for c, st in by_c.items():
+            af = b["af"].get(name, {}).get(c)
+            if st is not None and af is not None:
+                vkm[(c, name)] = float(st) * float(af)
+    t = pd.Series(vkm).unstack()
+    total = t.sum(axis=1)
+    return pd.DataFrame({z: t[[n for n in t.columns if n.endswith("_" + z)]].sum(axis=1) / total for z in SIZES})
+
+
+def rewrite_type_uc(rows: list[list[str]], shares: pd.DataFrame, margin: float = 0.99) -> tuple[list[list[str]], int]:
+    """Scen_UC_TRA's minimum car-km shares by size class (TUC_TRA_Car_<size>, coefficient -share on TCAR, at 2011,
+    2025 and 2050) from the base year's fleet: 0.99 x the 2019 share, as the template took 0.99 x 2010's"""
+    out, n, head = [list(r) for r in rows], 0, None
+    for r in out:
+        if "UC_N" in r:
+            head = r
+            continue
+        if head is None or len(r) <= head.index("UC_N"):
+            continue
+        uc = r[head.index("UC_N")]
+        if not uc.startswith("TUC_TRA_Car_") or uc[-3:] not in SIZES:
+            continue
+        for k, c in enumerate(head):
+            if c in shares.index and len(r) > k and r[k].strip():
+                r[k] = repr(float(-margin * shares.at[c, uc[-3:]]))
+                n += 1
+    return out, n
+
+
 def write_v5(year: int = 2019) -> Path:
     from datapipe.build import vedatable
+    import csv
     b = build(year)
+    rows = list(csv.reader(open(TYPE_UC, newline="", encoding="utf-8")))
+    out, n = rewrite_type_uc(rows, size_shares(b))
+    target = ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_TRA"
+    target.mkdir(parents=True, exist_ok=True)
+    with open(target / TYPE_UC.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    import shutil
+    shutil.copy2(TYPE_UC.parent / "_workbook.json", target / "_workbook.json")
+    print(f"{TYPE_UC.name}: {n} size-class shares from {year}")
     tables, switch = [], []
     for kind, (f, tag) in TABLES.items():
         for nth in (0, 1):

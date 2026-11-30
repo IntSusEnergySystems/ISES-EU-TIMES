@@ -1,0 +1,29 @@
+{
+ "file": "Scen_UC_TRA.xlsx",
+ "sheets": [
+  {
+   "title": "fill data",
+   "csv": "fill_data.csv"
+  },
+  {
+   "title": "Stock",
+   "csv": "Stock.csv"
+  },
+  {
+   "title": "TypeShares",
+   "csv": "TypeShares.csv"
+  },
+  {
+   "title": "TypeUC",
+   "csv": "TypeUC.csv"
+  },
+  {
+   "title": "FuelShares",
+   "csv": "FuelShares.csv"
+  },
+  {
+   "title": "FuelUC",
+   "csv": "FuelUC.csv"
+  }
+ ]
+}
