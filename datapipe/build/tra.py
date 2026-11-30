@@ -1,4 +1,4 @@
-"""VT_EUReg_TRA, road transport (docs/data/phase1.md section 7): the base-year vehicle stocks, mileages, efficiencies,
+"""VT_EUReg_TRA (docs/data/phase1.md section 7): road transport, rail, aviation, navigation and maritime bunkers: the base-year vehicle stocks, mileages, efficiencies,
 occupancies and demands from JRC-IDEES 2023 (TrRoad_act, TrRoad_ene), EU-27; the other countries keep the
 template's values (TRACCS/TREMOVE, 2010).
 
@@ -12,6 +12,12 @@ add up to the 2019 stock, vehicle-km and energy exactly. Plug-in hybrids go with
 0.03 % of road energy in 2019, with them). Battery-electric cars, buses and vans get base-year processes of their own
 (TRA_Car_Bev, TRA_Bus_Bev_Urb, TRA_Lcv_Bev: TRAELC in), which the template did not have. Flexi-fuel and "other" cars,
 gasoline heavy trucks: none in JRC-IDEES (stock 0).
+
+Rail, aviation, inland and coastal navigation and maritime bunkers (TrRail, TrAvia, TrNavi, MBunk): efficiencies
+(billion pkm or tkm per PJ), demands, electric shares of rail (FLO_MARK), navigation's fuel inputs per tkm, bunkers'
+fuel shares, from activity and energy. The template had aviation freight's intra- and extra-EU swapped (its
+"Extra-EU" process carried the intra-EU tonne-km and efficiency): mapped by their names here. Navigation's and
+bunkers' biofuels go with diesel; JRC-IDEES 2023 has no gasoline in navigation.
 
 Units, as the template's: stock in thousand vehicles (capacity), mileage in thousand km per vehicle (AF: activity in
 million vehicle-km), efficiency in million vehicle-km per TJ (EFF), occupancy or load in passenger- or tonne-km per
@@ -192,6 +198,79 @@ def check(year: int = 2010) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _other_modes(year: int, path: Path = SOURCE) -> list:
+    """[(file, tag, nth, key column(s), {key: {country: value}})] for rail, aviation, navigation and bunkers"""
+    d = pd.read_parquet(path, columns=["country", "code", "year", "value"])
+    d = d[(d["year"] == year) & d["code"].notna() & (d["country"].str.len() == 2)]
+    v = dict(zip(d["code"], d["value"]))
+    countries = sorted(d["country"].unique())
+    PJ = KTOE_TJ / 1000
+
+    def g(code):
+        return v.get(code)
+
+    def ratio(num, den):
+        return num / den if num is not None and den else None
+
+    rail_eff, rail_dem, rail_mark = {}, {}, {}
+    avia_eff, avia_dem, nav_in, nav_dem, bunk_ceff, bunk_share, bunk_dem = {}, {}, {}, {}, {}, {}, {}
+    rail = {"TRA_Rai_Frt-Dsl": ("Mtkm", "Freight.Diesel"), "TRA_Rai_Frt-Elc": ("Mtkm", "Freight.Elc"),
+            "TRA_Rai_Pas_Conv-Dsl": ("Mpkm", "Passenger.CPT.Diesel"), "TRA_Rai_Pas_Conv-Elc": ("Mpkm", "Passenger.CPT.Elc"),
+            "TRA_Rai_Pas_Hspd": ("Mpkm", "Passenger.HST"), "TRA_Rai_Pas_Metro": ("Mpkm", "Passenger.MTU")}
+    rail_demand = {"TRai_Frt": ("Mtkm", "Freight"), "TRai_Pas_Conv": ("Mpkm", "Passenger.CPT"),
+                   "TRai_Pas_Hspd": ("Mpkm", "Passenger.HST"), "TRai_Pas_Metro": ("Mpkm", "Passenger.MTU")}
+    avia = {"TRA_Avi_Frt_Extra-EU": ("Mtkm", "Freight", ["ExtraEEAwCHUK"]),
+            "TRA_Avi_Frt_Intra-EU": ("Mtkm", "Freight", ["Domestic", "IntraEEAwCHUK"]),
+            "TRA_Avi_Pas_Dom": ("Mpkm", "Passenger", ["Domestic"]),
+            "TRA_Avi_Pas_Extra-EU": ("Mpkm", "Passenger", ["ExtraEEAwCHUK"]),
+            "TRA_Avi_Pas_Intra-EU": ("Mpkm", "Passenger", ["IntraEEAwCHUK"])}
+    for c in countries:
+        for name, (unit, part) in rail.items():
+            act = g(f"Activity.{unit}.{c}.Tr.Rail.{part}")
+            ene = g(f"FEC.ktoe.{c}.Tr.Rail.{part}")
+            rail_eff.setdefault(name, {})[c] = ratio(act / 1000 if act is not None else None, ene * PJ if ene else None)
+        for com, (unit, part) in rail_demand.items():
+            act = g(f"Activity.{unit}.{c}.Tr.Rail.{part}")
+            rail_dem.setdefault(com, {})[c] = act / 1000 if act is not None else None
+        for name, total, part in (("TRA_Rai_Frt-Elc", "Mtkm.{c}.Tr.Rail.Freight", "Mtkm.{c}.Tr.Rail.Freight.Elc"),
+                                  ("TRA_Rai_Pas_Conv-Elc", "Mpkm.{c}.Tr.Rail.Passenger.CPT",
+                                   "Mpkm.{c}.Tr.Rail.Passenger.CPT.Elc")):
+            rail_mark.setdefault(name, {})[c] = ratio(g("Activity." + part.format(c=c)), g("Activity." + total.format(c=c)))
+        for name, (unit, kind, parts) in avia.items():
+            act = sum(g(f"Activity.{unit}.{c}.Tr.Avia.{kind}.{p}") or 0.0 for p in parts)
+            ene = sum(g(f"FEC.ktoe.{c}.Tr.Avia.{kind}.{p}") or 0.0 for p in parts)
+            avia_eff.setdefault(name, {})[c] = ratio(act / 1000, ene * PJ) if act > 0 else None
+            avia_dem.setdefault("T" + name[4:].replace("Avi_", "Avi_"), {})[c] = act / 1000
+        tkm = g(f"Activity.Mtkm.{c}.Tr.DNavi.Freight")
+        fuels = {f: sum(g(f"FEC.ktoe.{c}.ES.Tr.DNavi.{s}.{f}") or 0.0 for s in ("DCS", "IWW"))
+                 for f in ("Diesel", "RFO_Other", "LiqBio", "NG", "Biogas")}
+        if tkm:
+            nav_in.setdefault("TRAGSLSP95", {})[c] = 0.0
+            nav_in.setdefault("TRADST", {})[c] = (fuels["Diesel"] + fuels["LiqBio"] + fuels["NG"] + fuels["Biogas"]) * PJ / (tkm / 1000)
+            nav_in.setdefault("TRAHFO", {})[c] = fuels["RFO_Other"] * PJ / (tkm / 1000)
+        nav_dem.setdefault("TNav", {})[c] = tkm / 1000 if tkm is not None else None
+        btkm = g(f"Activity.Mtkm.{c}.MBunk.Freight")
+        bf = {f: sum(g(f"FEC.ktoe.{c}.ES.MBunk.{s}.{f}") or 0.0 for s in ("IntraEEA", "ExtraEEA"))
+              for f in ("Diesel", "RFO_Other", "LiqBio", "NG", "Biogas")}
+        total = sum(bf.values())
+        if btkm and total > 0:
+            for com in ("TRADST", "TRAHFO", "TRALH2"):
+                bunk_ceff.setdefault(com, {})[c] = (btkm / 1000) / (total * PJ)
+            bunk_share.setdefault("TRADST", {})[c] = (total - bf["RFO_Other"]) / total
+            bunk_share.setdefault("TRAHFO", {})[c] = bf["RFO_Other"] / total
+        bunk_dem.setdefault("TBunk", {})[c] = btkm / 1000 if btkm is not None else None
+    return [("Rail.csv", "~FI_T: EFF", 0, ["TechName"], rail_eff),
+            ("Rail.csv", "~FI_T: Demand", 0, ["CommName"], rail_dem),
+            ("Rail.csv", "~FI_T: FLO_MARK~LO", 0, ["TechName"], rail_mark),
+            ("Aviation.csv", "~FI_T: EFF", 0, ["TechName"], avia_eff),
+            ("Aviation.csv", "~FI_T: Demand", 0, ["CommName"], avia_dem),
+            ("Navigation.csv", "~FI_T: INPUT", 0, ["Comm-IN"], nav_in),
+            ("Navigation.csv", "~FI_T: Demand", 0, ["CommName"], nav_dem),
+            ("Bunkers.csv", "~FI_T: CEFF", 0, ["Comm-IN"], bunk_ceff),
+            ("Bunkers.csv", "~FI_T", 0, ["Attribute", "Comm-IN"], {("SHARE-I", k): w for k, w in bunk_share.items()}),
+            ("Bunkers.csv", "~FI_T: Demand", 0, ["CommName"], bunk_dem)]
+
+
 def write_v5(year: int = 2019) -> Path:
     from datapipe.build import vedatable
     b = build(year)
@@ -231,6 +310,17 @@ def write_v5(year: int = 2019) -> Path:
                 dem.at[i, c] = repr(float(v))
     tables.append(("~FI_T: Demand", dem))
     switch.append(("000Veh.csv", "~FI_T: Demand", 0))
+    for f, tag, nth, keys, values in _other_modes(year):
+        t = vedatable.read(TEMPLATE / f, tag, nth)
+        for i, r in t.iterrows():
+            key = tuple(str(r[k]).strip().upper() for k in keys)
+            key = key[0] if len(key) == 1 else key
+            vals = {(k.upper() if isinstance(k, str) else tuple(x.upper() for x in k)): w for k, w in values.items()}.get(key)
+            for c, v in (vals or {}).items():
+                if c in t.columns and v is not None:
+                    t.at[i, c] = repr(float(v))
+        tables.append((tag, t))
+        switch.append((f, tag, nth))
     return vedatable.write(TEMPLATE.name, switch, tables)
 
 

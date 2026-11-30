@@ -247,5 +247,13 @@ and its demands too: cars -10 %, buses -29 %, heavy trucks -32 %, light commerci
 vans with 0.07 t per vehicle-km, the template with 0.5). The model's demands are therefore JRC-IDEES's, in its
 definitions, and their projections (C1-C3) start from them.
 
-Not yet updated: rail, aviation, navigation and bunkers (same approach, next), and the non-EU countries.
+Rail, aviation, inland and coastal navigation and maritime bunkers come from the same release (`TrRail`, `TrAvia`,
+`TrNavi`, `MBunk`): efficiencies (billion pkm or tkm per PJ) of diesel and electric freight and conventional trains,
+high-speed trains and metros, the electric shares of rail (FLO_MARK), the five aviation markets (domestic, intra- and
+extra-EEA incl. CH and UK, passengers and freight), navigation's diesel and fuel-oil inputs per tkm, bunkers'
+tkm per PJ and fuel shares, and all their demands. The template had aviation freight's intra- and extra-EU swapped
+(its "Extra-EU" process carried the intra-EU tonne-km and efficiency, in both tables): mapped by name now. JRC-IDEES
+2023 has no gasoline in navigation (the template had some in FI, FR, NO); biofuels go with diesel.
+
+Not yet updated: the non-EU countries (template values, 2010).
 
