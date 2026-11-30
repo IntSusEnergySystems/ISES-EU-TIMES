@@ -17,6 +17,7 @@ rule data:
         expand("data/sources/eurostat/{ds}.parquet", ds=EUROSTAT),
         expand("data/sources/pypsa-wal/{ds}.json", ds=PYPSA_WAL),
         expand("data/sources/worldbank/{ind}.parquet", ind=WORLDBANK),
+        "data/sources/worldbank/cmo_real.parquet",
         expand("data/sources/desnz/{t}.parquet", t=[t.lower().replace(".", "_") for t in DESNZ]),
         expand("data/sources/jrc_idees/{s}.parquet", s=[s.lower() for s in JRC_IDEES]),
 
@@ -52,6 +53,16 @@ rule worldbank:
         years=lambda w: WORLDBANK[w.ind],
     shell:
         "{PY} -m datapipe.worldbank {wildcards.ind} --years {params.years}"
+
+
+ruleorder: worldbank_cmo > worldbank
+
+
+rule worldbank_cmo:
+    output:
+        "data/sources/worldbank/cmo_real.parquet",
+    shell:
+        "{PY} -m datapipe.worldbank_cmo"
 
 
 rule desnz:

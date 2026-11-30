@@ -17,3 +17,4 @@ overlay over `model/veda/` into a full CSV tree for `datapipe/veda/csv2xlsx.py` 
 | VT_EUReg_TRA_V2p0 | `datapipe/build/tra.py` | road transport (Python): stocks, mileages, efficiencies, occupancies by size class, demands (JRC-IDEES 2023, 2019, EU-27); new base-year battery-electric cars, buses, vans; rail, aviation, navigation, bunkers (efficiencies, shares, demands) |
 | SysSettings | `datapipe/build/settings.py` | start year 2019, milestones 2019, 2020, 2023, 2025, 2030 ... 2060 (D1, D10) |
 | SuppXLS/Scen_20_Demand_REF2016 | `datapipe/build/demand.py` | demand projection rescaled to the 2019 base-year demands (interim C1) |
+| SuppXLS/Scen_FuelPrices_REF2016 | `datapipe/build/prices.py` | import/export prices 2019-2025 from the World Bank's real prices (interim G1) |

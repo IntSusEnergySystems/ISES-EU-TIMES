@@ -442,3 +442,32 @@ def test_overlay_values_are_plain_numbers():
     root = Path(__file__).resolve().parents[1] / "model" / "v5"
     bad = [str(f) for f in root.rglob("*.csv") if "np.float" in f.read_text() or "np.int" in f.read_text()]
     assert not bad, bad
+
+
+def test_prices_history_without_arbitrage():
+    """The re-dated price rows (2019, 2020, 2023, 2025 from the World Bank's real prices) keep every export price below
+    its import price, country by country: the base year once took 2010's import prices and later exports, and the
+    v5 smoke test imported and re-exported oil products at a profit."""
+    import csv
+    from datapipe.build import prices
+    if not prices.CMO.exists():
+        pytest.skip("World Bank prices not read (snakemake data)")
+    rows = list(csv.reader(open(prices.SOURCE / "INPUTtoVEDA_importprice_TR.csv", newline="")))
+    out, n = prices.rewrite(rows, prices.index())
+    assert n >= 40
+    head, cost = None, {}
+    for r in out:
+        if "Attribute" in r and "Year" in r:
+            head = r
+            continue
+        if head and len(r) >= len(head):
+            row = dict(zip(head, r))
+            if row.get("Attribute") == "COST" and row.get("Year", "").isdigit():
+                for c, v in row.items():
+                    if len(c) == 2 and c.isupper() and v:
+                        cost[(row["Pset_PN"], int(row["Year"]), c)] = float(v)
+    years = {y for _, y, _ in cost}
+    assert {2019, 2020, 2023, 2025} <= years and not {2010, 2015} & years
+    for (p, y, c), v in cost.items():
+        if p.startswith("EXP") and ("IMP" + p[3:], y, c) in cost:
+            assert v <= cost[("IMP" + p[3:], y, c)] + 1e-9, (p, y, c)

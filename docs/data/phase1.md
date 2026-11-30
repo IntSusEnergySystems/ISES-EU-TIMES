@@ -299,3 +299,15 @@ them with revenues of ~1e11 per period: the fuel prices and the trade and calibr
 and futures), trade and import/export bounds of 2019 (Eurostat), the power sector's 2019 capacities and the
 retirement schedule (Power_from_JRC-IDEES-2015, B3), then the remaining base-year data (B4 stocks).
 
+## 10. Fuel prices from 2019, interim (G1)
+
+`datapipe/worldbank_cmo.py` reads the World Bank's Commodity Markets annual prices (real, constant 2010 US$,
+1960-2025; the workbook's link is taken from the Commodity Markets page; Snakemake rule `worldbank_cmo`).
+`datapipe/build/prices.py` gives Scen_FuelPrices_REF2016's import and export prices (COST of IMP*/EXP*, EUR2010/GJ,
+country factors kept, exports 1 % below imports) the history: the rows of 2010 and 2015 become 2019 and 2023, those of
+2020 and 2025 keep their years, all with the 2015 price times the real price index from 2015 (Brent for crude and
+oil products, European gas for gas and LNG, Australian/South African coal for coal; 2019: oil 1.20, gas 0.69, coal
+1.28; 2023: 1.35, 1.65, 2.17; 2025: 1.11, 1.48, 1.48). 2030-2050 stay the 2016 Reference's (D5's futures and
+trends next); the US$-based index ignores the euro's real exchange rate (to refine). A test checks that no export
+price exceeds its import price.
+

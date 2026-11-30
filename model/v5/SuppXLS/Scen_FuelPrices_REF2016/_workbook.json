@@ -1,0 +1,41 @@
+{
+ "file": "Scen_FuelPrices_REF2016.xlsx",
+ "sheets": [
+  {
+   "title": "common data",
+   "csv": "common_data.csv"
+  },
+  {
+   "title": "REF2016 Prices",
+   "csv": "REF2016_Prices.csv"
+  },
+  {
+   "title": "PRIMESprices SEC 2011",
+   "csv": "PRIMESprices_SEC_2011.csv"
+  },
+  {
+   "title": "Worldprices",
+   "csv": "Worldprices.csv"
+  },
+  {
+   "title": "MaterialPrices",
+   "csv": "MaterialPrices.csv"
+  },
+  {
+   "title": "INPUTtoVEDAMatPrices",
+   "csv": "INPUTtoVEDAMatPrices.csv"
+  },
+  {
+   "title": "INPUTtoVEDA_importprice TR",
+   "csv": "INPUTtoVEDA_importprice_TR.csv"
+  },
+  {
+   "title": "INPUTtoVEDA_miningprice",
+   "csv": "INPUTtoVEDA_miningprice.csv"
+  },
+  {
+   "title": "INPUTtoVEDA_importpriceNT",
+   "csv": "INPUTtoVEDA_importpriceNT.csv"
+  }
+ ]
+}
