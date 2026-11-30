@@ -446,6 +446,9 @@ is stuck). The `JRC_NetZero_v2` result in the dashboard is the run of `$GLOBALSC
 `REMOTE_RUNS=/scratch/ulg/thermlab/squoilin/TIMES/runs_inf2 scripts/prepare_case.sh JRC_NetZero_v2`).
 
 `nic6_env.sh`, `run_times_nic6.sbatch` and `test_demo_nic6.sbatch` are copies of the files in `scripts/` here.
+nic5 (batch partition, Gurobi 12) is a second solve site, set up on 30 Nov 2026 the same way (`scripts/nic5_env.sh`,
+`python TIMES.py setup` on the login node; the DemoS_012 example passes there): `./studio.sh run <scenario> --on nic5`
+(studio.toml `backends.nic5`: the nic6 backend script with nic5's host, environment script and partition).
 Options of `run_times_nic6.sbatch` through the environment: `GRB_EXTRA` (more Gurobi options), `OUTDIR` (result
 folder), `CASES_DIR` (where the corrected cases are), `TIMES_GRB_TINY` (default 1e-12; 0 turns the cleanup off), `TIMES_GRB_INF` (default 9.99e6, 0 turns it off; it makes the data's ±9,999,999 stand-ins infinite, patch `0003`; it applies to row bounds too, so it must stay above every real bound: the largest in JRC-EU-TIMES is the EU CO2 cap of 3.8 million kt).
 The corrected NetZero as used: `OUTDIR=$GLOBALSCRATCH/TIMES/runs_tiny GRB_EXTRA="--solver-option BarHomogeneous=1"

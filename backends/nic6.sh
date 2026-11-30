@@ -2,7 +2,8 @@
 # Backend "nic6": TIMES-OS + Gurobi on the CÉCI cluster nic6, through ssh and Slurm (contract: backends/TEMPLATE.sh).
 # On nic6: $NIC6_ROOT/TIMES-OS (installed with setup), $NIC6_ROOT/nic6_env.sh (modules, TIMESOS, TMPDIR); the studio's
 # run folders go to $NIC6_ROOT/studio/cases/<case>, its runs to $NIC6_ROOT/studio/runs/<run_id>/<case>.
-# To use another Slurm cluster: copy this file, change the sbatch line (partition, memory) and the environment script.
+# Another Slurm cluster uses this script with its own settings in studio.toml (backends.nic5: NIC6_HOST, NIC6_ROOT,
+# NIC6_ENV the environment script, NIC6_MEM_PER_CPU, NIC6_SBATCH extra options such as the partition).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 source "$here/lib.sh"
@@ -22,7 +23,7 @@ case $verb in
     {
       echo '#!/bin/bash'
       echo 'set -eo pipefail'
-      echo "source $ROOT/nic6_env.sh"
+      echo "source $ROOT/${NIC6_ENV:-nic6_env.sh}"
       for kv in ${STUDIO_ENV:-}; do echo "export $kv"; done
       echo 'cd $TIMESOS'
       echo 'echo "run '"$run"' on $(hostname), $SLURM_CPUS_PER_TASK cpus, start $(date)"'
@@ -30,7 +31,7 @@ case $verb in
       echo 'echo "end $(date)"'
     } | ssh "$HOST" "cat > $out/job.sh"
     id=$(ssh "$HOST" "sbatch --parsable --job-name=$run --ntasks=1 --cpus-per-task=$cpus \
-          --mem-per-cpu=${NIC6_MEM_PER_CPU:-1900} --time=${STUDIO_TIME:-0-06:00:00} --output=$out/console.log $out/job.sh")
+          --mem-per-cpu=${NIC6_MEM_PER_CPU:-1900} ${NIC6_SBATCH:-} --time=${STUDIO_TIME:-0-06:00:00} --output=$out/console.log $out/job.sh")
     echo "JOB $id" ;;
   status)
     ssh "$HOST" "bash -s" <<EOF
