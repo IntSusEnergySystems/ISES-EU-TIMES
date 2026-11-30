@@ -87,6 +87,10 @@ or under `timeout`.
   2019 (936 investments); `run_folder.py` bounds their 2019 new capacity at 0 for cases with a moved start year (test).
   Solving with all four fixes (regenerating 22:45, with E85, past investments and the fleet calibration fixes), after: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:19; nic5 job 11453983):
   xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
+- v5 BAU solved (1 Dec 00:00, nic6): 82.85 M, the base year 2019 on dummies (wood, dwellings, biomass, heat-pump and
+  power-calibration UCs): what the published model built in 2011-2016 has no 2019 stock in v5 (phase1.md section
+  22). Gate table: 119 of 556 cells within 5 %. Experiment running: `JRC_BAU_v5_inv` (investment allowed in 2019,
+  nic6 job 133032).
 - Tools for reading each solve: `datapipe.diagnose <case>` (dummies, UC slack, first-period investments, dumped
   energy, costs) and `datapipe.validate <case> --carriers --year 2019` (the gate's table: 78 of 573 cells within 5 %
   on the first, buggy v5 solve).

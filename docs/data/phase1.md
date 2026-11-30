@@ -515,3 +515,29 @@ The 3,246 values of the v5 DD that differ between 2010 and 2019 for the same key
 - minor: new technologies whose SubRES value without a year now sits at 2019 while a scenario gives 2010 and later
   points (second-generation biorefineries BRF2: input 5 at 2019, 6.1 at 2010): only the interpolation before the
   scenario's next point moves, for technologies that start in 2020-2030; green certificates' ACT_COST likewise.
+
+## 22. The third v5 solve: feasible, the base year on dummies
+
+With the E85 floor, the past investments and the fleet calibration fixed, the v5 BAU solves (nic6, 1,397 s):
+82,853,825, of which dummies (discounted) IMPNRGZ 9.7 M, IMPDEMZ 12.7 M, IMPMATZ 0.1 M and UC slack (IMPDUCZ) 14.6 M
+(`docs/data/v5_diagnose.md`). Almost all of it is in 2019 alone:
+
+- dummy energy and demand in 2019: wood (BIOWOO 1,442 PJ, 27 regions), the dwelling stock (R_SDETH 1,370, R_FLAT
+  701, R_DETH 541 thousand dwellings in 8 regions), power from wood, biogas, residential and services biomass,
+  services oil, ambient-heat sources, vans;
+- UC slack in 2019: minimum capacities of air and ground heat pumps (UC_RSD_MINCAP-AHP/GHP_HIGH), the power plants'
+  activity calibration (UC_VARU_ACT_EEPP_*), car and fuel-mix calibrations (TUC_TRA_CAR-GSL...), system adequacy.
+
+Reading: the rule of section 17 (no new technology in the base year) also blocks what the published model built in
+2011-2016 and what existed in 2019 without being in the base-year templates' stocks: the dwellings built since 2010
+(RDW_*-NEW), biomass supply, heat pumps, part of the power sector's calibration. Those are stocks to give as past
+investments from statistics (dwellings by construction year, heat pumps from JRC-IDEES, biomass supply), or base-year
+investments to allow. An experiment runs the same model with investment allowed in 2019 (`JRC_BAU_v5_inv`, past
+investments kept), to see what the model builds in 2019 now that the UC slack has a price.
+
+The gate's table on this solve (`datapipe.validate JRC_BAU_v5 --carriers --year 2019`, `docs/data/v5_gap_2019.csv`):
+119 of 556 (country, sector, carrier) cells above 1 TWh within 5 % (78 of 573 before). EU totals: transport oil 1.00,
+electricity 0.92 (4.5 before: the BEV bug); services electricity 1.01, heat 1.00, gas 0.99, oil 0.97; residential gas
+1.09, oil 1.02, electricity 0.89, biomass 0.68; industry coal 1.06, electricity 0.88, gas 0.66, oil 0.59, heat 2.29,
+bioenergy 0.01. Industry's heat and fuels are partly a definition: the model delivers the autoproducers' CHP heat
+to industry as heat, Eurostat keeps the fuels burnt for heat used on site in industry's final consumption.

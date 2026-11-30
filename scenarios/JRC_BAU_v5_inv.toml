@@ -1,0 +1,7 @@
+description = "Experiment: the v5 BAU with new investment allowed in the base year 2019 (the past investments kept): to compare with JRC_BAU_v5, where every technology with NCAP_START <= 2019 is bounded at 0 in 2019 (docs/data/phase1.md section 22)."
+source = "tmp/v5/JRC_BAU/case_inv"
+
+[solve]
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1"]   # without it the barrier stalled (OTHER_LIMIT, 30 Nov)
+cpus = 40
+time = "0-05:00:00"
