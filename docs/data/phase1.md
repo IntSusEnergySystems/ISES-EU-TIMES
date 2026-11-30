@@ -321,3 +321,17 @@ With the prices, the smoke test (AT, BE, NO) solves to 2,149,437 without the arb
 - the power sector is still 2010's (JRC-IDEES 2015): JRC-IDEES 2023's PowerGen workbooks are now read
   (`data/sources/jrc_idees/powergen.parquet`, 41 sheets) for the B3 builder.
 
+## 11. Power and CHP fleet, design (B3, next)
+
+Scen_Power_from_JRC-IDEES-2015 gives the existing electricity-only (`EEPP_*`) and CHP (`ECHP_*`) plants per country
+and technology (MatchingDictionary: IDEES's coal/lignite IGCC, supercritical, fluidised-bed and steam turbines, gas
+combined cycle, gas turbine, steam turbine, derived and refinery gas, diesel, fuel oil, biomass, wind on/offshore, PV,
+CSP, geothermal, tide and wave; hydro and nuclear elsewhere) as `~TFM_DINS-TS` tables (ELE_VEDA, CHP_VEDA): NCAP_PASTI
+(GW) at 1970, 1980, 1990, 2000 (the pre-2001 stock split in four), 2010, 2015, 2018 (new net capacity of 2001-10,
+2011-15, 2016-18) and CAP_BND FX at 2010, 2015, 2018 (net capacity). JRC-IDEES 2023's PowerGen (read: 2000-2070, by
+technology and size) has the same quantities (`CapNet.MW.<c>.PG.ConvThermal.<ElecOnly|CHP>.<fuel>.<tech>`,
+`CapNewNet...`, `CapOutNet...`, wind and solar as `PG.Wind.Onshore`, `PG.Solar...`), so the builder (`powerplants.py`)
+maps the 2023 codes through the same dictionary and writes, for the EU-27: PASTI at 1970-2000 (stock of 2000), 2010,
+2015, 2019 (new capacity 2016-19) and CAP_BND FX at 2019, 2020, 2023 (history; milestones of D10); CH, IS, NO and the
+Balkans keep ENTSO-E's. Checks: the 2019 capacities against Eurostat `nrg_inf_epc`, CHP vintages within 100 % (C4).
+
