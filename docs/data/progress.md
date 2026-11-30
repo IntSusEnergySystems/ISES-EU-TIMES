@@ -71,8 +71,10 @@ or under `timeout`.
 - Unmet cooling fixed (phase1.md section 13, `datapipe/build/cooling.py`, test): the template gave every dwelling an
   air conditioner and SubRES_30's UPD gave all coolers its 2-7 h availability; now capacity from JRC-IDEES's
   households with cooling, availability from 2019's useful cooling (34-1,700 h; UK, CH, NO, IS from neighbours).
-  Running: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, started 20:02): xl2times on nic5, then the solve on nic5
-  (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1 now in its options).
+- The UC slack (`IMPDUCZ`) was free in v5 as in the published cases: every UC could be violated at no cost (all
+  periods). Priced at 2222 in the v5 settings (phase1.md section 14, test).
+  Running with both: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:12; nic5 job 11453935): xl2times on
+  nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1 now in its options).
 - Next: read that solution (dummies, UC slack), then re-base the 2010-calibrated UCs on 2019 (UC_CO2_CARS, the
   CO2TARGET 2030 UCs, UC_VAR4_IMP, adequacy, refineries, DAC, synthetic fuels), bunkers and materials, the projections
   of D3 and D5, the Python ports of RSD/COM/IND (D11).

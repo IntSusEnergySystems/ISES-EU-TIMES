@@ -3,6 +3,11 @@
 (the xl2times fork reads such lists; TIMES puts the period boundaries halfway between milestones). Written into the
 overlay's copy of SysSettings/TimePeriods.csv.
 
+The UC slack: Veda gives every user constraint a dummy import, IMPDUCZ, whose flows enter the UC with -1/+1; the
+settings price the other dummies (ACTCOST of IMPNRGZ, IMPMATZ 2222, IMPDEMZ 5555) but not this one, so every UC could
+be violated at no cost (README section 4.1: the published cases' `_ucfix` variants add the price in a DD file).
+Interpolation_etc gets the row ACTCOST 2222 for IMPDUCZ, so that the model's own data carry it.
+
     .venv/bin/python -m datapipe.build.settings
 """
 import csv
@@ -17,6 +22,7 @@ TARGET = ROOT / "model" / "v5" / "SysSettings"
 START = 2019
 MILESTONES = [2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060]
 NAME = "msy10_2019"
+UC_SLACK_COST = 2222                     # MEUR per unit of violation, as the energy dummy IMPNRGZ
 
 
 def time_periods(rows: list[list[str]]) -> list[list[str]]:
@@ -43,11 +49,25 @@ def time_periods(rows: list[list[str]]) -> list[list[str]]:
     return rows
 
 
+def dummy_costs(rows: list[list[str]]) -> list[list[str]]:
+    """Interpolation_etc with ACTCOST of IMPDUCZ after the other dummies' rows"""
+    rows = [list(r) for r in rows]
+    if any(len(r) > 5 and r[2] == "ACTCOST" and r[5] == "IMPDUCZ" for r in rows):
+        return rows
+    k = max(i for i, r in enumerate(rows) if len(r) > 5 and r[2] == "ACTCOST")
+    new = [""] * len(rows[k])
+    new[2], new[4], new[5] = "ACTCOST", str(UC_SLACK_COST), "IMPDUCZ"
+    return rows[:k + 1] + [new] + rows[k + 1:]
+
+
 def write_v5() -> Path:
     TARGET.mkdir(parents=True, exist_ok=True)
     rows = list(csv.reader(open(SOURCE / "TimePeriods.csv", newline="", encoding="utf-8")))
     with open(TARGET / "TimePeriods.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(time_periods(rows))
+    rows = list(csv.reader(open(SOURCE / "Interpolation_etc.csv", newline="", encoding="utf-8")))
+    with open(TARGET / "Interpolation_etc.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(dummy_costs(rows))
     if not (TARGET / "_workbook.json").exists():
         shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     return TARGET

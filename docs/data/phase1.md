@@ -395,3 +395,13 @@ so 2019's useful cooling (JRC-IDEES 2023: 3.6 PJ in RO against 0.3 PJ in 2010) d
 It reads only the published template and JRC-IDEES, so it can run again (test
 `test_cooling_capacity_from_cooled_households`: the useful cooling is kept, hours in 20-5,000, the three tables agree).
 The commercial coolers (TechCool-COM) did not leave demand unmet and are unchanged.
+
+## 14. The UC slack's price
+
+The first v5 solution used the UC slack (`IMPDUCZ`) in every period, not only in the start year: like the published
+cases (README section 4.1), the settings price the other dummies (`IMPNRGZ`, `IMPMATZ` 2222, `IMPDEMZ` 5555) but not
+this one, so every user constraint could be violated for free (the car CO2 standard by 75 million units, the 2030 CO2
+targets, refinery limits, heat-pump capacity floors...). The list of "violated" UCs therefore said nothing about which
+ones the 2019 data contradict. `datapipe/build/settings.py` now writes `ACTCOST 2222` for `IMPDUCZ` into the overlay's
+`SysSettings/Interpolation_etc` (test `test_uc_slack_has_a_price`): what the slack still carries at that price is
+what has to be re-based.

@@ -451,6 +451,21 @@ def test_settings_base_year_2019():
     assert "msy10_2060" in rows[i + 1]
 
 
+def test_uc_slack_has_a_price():
+    """Veda's UC slack (IMPDUCZ) had no ACT_COST in the published settings, so every user constraint of the first v5
+    solves was violated for free (CO2 targets, car CO2 standard, refinery limits...): the v5 settings price it as the
+    energy dummy, once."""
+    import csv
+    from datapipe.build import settings
+    rows = list(csv.reader(open(settings.SOURCE / "Interpolation_etc.csv", newline="")))
+    once = settings.dummy_costs(rows)
+    assert settings.dummy_costs(once) == once
+    cost = {r[5]: float(r[4]) for r in once if len(r) > 5 and r[2] == "ACTCOST"}
+    assert cost["IMPDUCZ"] == cost["IMPMATZ"] == 2222 and cost["IMPDEMZ"] == 5555
+    written = list(csv.reader(open(settings.TARGET / "Interpolation_etc.csv", newline="")))
+    assert written == once
+
+
 def test_overlay_values_are_plain_numbers():
     """No cell of the updated model's CSVs holds a numpy repr ("np.float64(0.40)"): TIMES could not read the demand
     projection written that way (the v5 smoke test of 30 Nov 2026 stopped on output.dd)."""
