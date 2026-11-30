@@ -80,6 +80,9 @@ or under `timeout`.
   2019 (936 investments); `run_folder.py` bounds their 2019 new capacity at 0 for cases with a moved start year (test).
   Running with all four fixes: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:47; nic5 job 11453983):
   xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
+- Tools for reading each solve: `datapipe.diagnose <case>` (dummies, UC slack, first-period investments, dumped
+  energy, costs) and `datapipe.validate <case> --carriers --year 2019` (the gate's table: 78 of 573 cells within 5 %
+  on the first, buggy v5 solve).
 - Next: read that solution (dummies, UC slack at its price, where the 2015 corridor binds; the base year's
   aggregates against Eurostat 2019 = the calibration gap), then calibrate the base year and re-base the 2010-calibrated UCs on 2019 (UC_CO2_CARS, the
   CO2TARGET 2030 UCs, UC_VAR4_IMP, adequacy, refineries, DAC, synthetic fuels), bunkers and materials, the projections
