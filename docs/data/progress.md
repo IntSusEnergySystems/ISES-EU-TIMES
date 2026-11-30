@@ -52,7 +52,8 @@ or under `timeout`.
   NetZero 54,844,824 (+4.9e-3, all in the salvage value; see phase0.md). Patch 30 (Pset_CI matched in the row's
   region: the 33 extra industry discount rates, the emission factors on fuels not used there): NetZero regenerated
   (1,543,529 of 1,543,994 values the same, none different; extras down from 2,343 to 953: zero-valued FLO_BND and
-  PRC_RESID, 93 particulate-matter factors, 8 UC slack terms), solve on nic5 (the second solve site, set up today: TIMES-OS + Gurobi 12; job 11449974). BAU regenerated (none
+  PRC_RESID, 93 particulate-matter factors, 8 UC slack terms), solved on nic5 (the second solve site, set up today: TIMES-OS + Gurobi 12) to 54,550,804, but on BAU's 9 periods:
+  run_folder had taken SysSettings' default milestones instead of NetZero's 11 (fixed, test); solving again on nic5. BAU regenerated (none
   different, extras down to 947); its solve stopped sub-optimal (barrier stalled at 0.5 % gap, OTHER_LIMIT),
   rerun on nic5 with BarHomogeneous=1 (job 11449988); units `after-JRC_BAU-p30`, `after-JRC_NetZero-p30` (logs
   `tmp/after_<case>_p30.log`) fetch, solve on nic6 and compare. nic6 runs out of memory on the full regeneration
