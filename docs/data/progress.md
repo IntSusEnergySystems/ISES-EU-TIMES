@@ -53,8 +53,9 @@ or under `timeout`.
   in the salvage value. Cause found: the fork wrote an end-of-life zero for a single stock with a default lifetime of
   30 where none is given (the tertiary fuel techs COM*00 and RSDHET00, 8 x 31 regions): their stock ended in 2040,
   while Veda writes no zero and TIMES keeps it. Patch 31 (fork 5151d9f, test): AT/BE/NO without new differences;
-  full BAU and NetZero regenerating on nic5 (jobs 11450163, 11450164), units `after-<case>-p31` solve on nic5
-  (`SOLVE_ON=nic5`; nic6's queue is hours long) and compare.
+  full regenerations: none different (extras 699 BAU, 705 NetZero). BAU's solve stalled again with the scenario's
+  options (barrier, no crossover: sub-optimal at 0.3 % gap); rerun with BarHomogeneous=1 on nic5 and nic6 (the first to
+  start is kept), NetZero queued on both too.
 - nic5 is a second solve site (TIMES-OS + Gurobi 12, `--on nic5`); NetZero on nic5 reproduced nic6's objective.
 - Phase 1, built so far (`model/v5/`, `docs/data/phase1.md` sections 6-11): base year 2019 and the D10 milestones,
   RSD, COM, IND (LibreOffice recalculation, interim until their Python ports: decision D11), TRA (Python: road, rail,
