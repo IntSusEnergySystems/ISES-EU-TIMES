@@ -349,3 +349,14 @@ has no tag and never reached the model). EU-27 2019 net capacities through the m
 the new capacity of 2001-19 (test). Still from the published model: hydro, nuclear (elsewhere), the retirement switches
 (Retirements: RCAP_BND), CH, IS, NO (ENTSO-E 2018) and the Balkans.
 
+## 12. The full v5 model: first runs
+
+The first 31-region run stopped in TIMES's QA check (vans' zero PRC_ACTFLO in BG, EE, IE: `tra.py` fixed); the second
+was infeasible. Gurobi's feasibility relaxation of its matrix (`datapipe/veda/slurm/diag_feasrelax_v5_nic5.sbatch`,
+total violation 0.52) named one conflict: Iceland's tertiary cooking processes (C_ES-CK-*) with a negative
+PRC_CAPACT (-0.032), so a positive residual capacity allowed a negative activity; the rest was numerical noise
+(1e-5). The tertiary template derives the countries outside JRC-IDEES from 2010 Eurostat totals minus uses computed
+with EU averages, which the 2019 data moved. RSD and COM now write recalculated values for the EU-27 columns only
+(`evaluate.eu_only`); the other countries keep their published values until their sources are in (test). IND is not
+restricted: its non-EU countries' balances are Eurostat's 2019 ones.
+

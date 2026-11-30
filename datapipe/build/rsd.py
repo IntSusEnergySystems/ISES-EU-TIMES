@@ -186,6 +186,7 @@ def write_v5(year: int = 2019) -> Path:
     # (no circular reference: All Stock's scale factors (row 23) read the unscaled dwelling stocks (Dwelling stock
     # rows 122-144, through OFFSET), which the factors then scale in G46:AQ63)
     values, failed = evaluate.recompute(BOOK, overrides(year))
+    values = evaluate.eu_only(BOOK, values)          # the other countries keep their published values
     evaluate.write_sheets(BOOK.name, values)
     print(f"{len(values):,} cells recomputed, {len(failed)} kept as stored")
     return ROOT / "model" / "v5" / BOOK.stem

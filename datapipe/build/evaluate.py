@@ -64,6 +64,36 @@ def table_cells(path: Path) -> dict[str, list[str]]:
     return out
 
 
+NON_EU = {"CH", "IS", "NO", "UK", "AL", "BA", "ME", "MK", "RS", "KS", "TR", "UA"}
+
+
+def table_headers(path: Path) -> dict[tuple[str, str], str]:
+    """(sheet, cell) -> the header of its column in its Veda table (the row below the tag; stored values, as some
+    headers are formulas), for the formula cells of table_cells"""
+    stored = openpyxl.load_workbook(path, data_only=True)
+    formulas = openpyxl.load_workbook(path, data_only=False)
+    out = {}
+    for sheet, cells in table_cells(path).items():
+        ws, wv = formulas[sheet], stored[sheet]
+        tags = sorted((c.row, c.column) for row in ws.iter_rows() for c in row
+                      if isinstance(c.value, str) and c.value.strip().startswith("~"))
+        for cell in cells:
+            col, row = openpyxl.utils.cell.coordinate_from_string(cell)
+            j = openpyxl.utils.column_index_from_string(col)
+            tag_row = max((r for r, _ in tags if r < row), default=None)
+            if tag_row is not None:
+                out[(sheet, cell)] = str(wv.cell(tag_row + 1, j).value or "").strip()
+    return out
+
+
+def eu_only(path: Path, values: dict) -> dict:
+    """the recomputed values of the EU countries' columns only: a template fed with JRC-IDEES (EU-27) also derives the
+    other countries from EU averages, which the new data move (Iceland's tertiary cooking came out with a negative
+    PRC_CAPACT, the full v5 model infeasible); those keep their published values until their own sources are in"""
+    heads = table_headers(path)
+    return {k: v for k, v in values.items() if heads.get(k, "") not in NON_EU}
+
+
 def recalculate(src: Path) -> Path:
     """`src` recalculated by LibreOffice (headless): every formula evaluated on load, saved as .xlsx in WORK/out"""
     xcu = PROFILE / "user" / "registrymodifications.xcu"

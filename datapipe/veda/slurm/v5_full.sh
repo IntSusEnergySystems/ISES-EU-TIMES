@@ -47,4 +47,4 @@ mkdir -p "$OUT/dd"
 rsync -a $H:$REMOTE/v5/$CASE/dd/{output.dd,ts.dd,milestonyr.dd} "$OUT/dd/"
 rm -rf "$OUT/case"
 $PY -m datapipe.veda.run_folder "$OUT/dd" "$REF" "$OUT/case" > /dev/null
-./studio.sh run ${CASE}_v5 --on nic6 2>&1 | tail -1 | cut -c1-160
+./studio.sh run ${CASE}_v5 --on ${SOLVE_ON:-nic5} 2>&1 | tail -1 | cut -c1-160

@@ -1,5 +1,6 @@
 """The data pipeline's own logic (no network, no xl2times run)."""
 import json
+from pathlib import Path
 import shutil
 
 import openpyxl
@@ -506,3 +507,26 @@ def test_powerplants_vintages():
     assert abs(v.loc[("DE", "ElecOnly", "EEPP_naturalgas_CCGT")].sum() - total) < 1e-9
     net = caps.xs(2019, level="year")["CapNet"].groupby(level="process").sum()
     assert 140 < net["EEPP_windON"] < 175 and 90 < net["EEPP_PV"] < 140
+
+
+def test_com_non_eu_columns_kept_and_capacity_factors_positive():
+    """The tertiary template recalculated with JRC-IDEES (EU-27) keeps the other countries' published values (their
+    formulas use EU averages: Iceland's cooking PRC_CAPACT had turned negative and the full v5 model infeasible), and
+    no capacity-to-activity factor of the written overlay is negative."""
+    import csv
+    root = Path(__file__).resolve().parents[1] / "model"
+    rows = {t: list(csv.reader(open(root / t / "VT_EUReg_COM_V2p0" / "TechCook-COM.csv"))) for t in ("veda", "v5")}
+    i = next(k for k, r in enumerate(rows["veda"]) if any("PRC_CAPACT" in x for x in r))
+    head = rows["veda"][i + 1]
+    for c in ("IS", "NO", "CH", "UK"):
+        if c in head:
+            j = head.index(c)
+            for a, b in zip(rows["veda"][i + 2:i + 30], rows["v5"][i + 2:i + 30]):
+                if len(a) > j and a[j]:
+                    assert float(a[j]) == float(b[j]), (c, a[2])
+    for r in rows["v5"][i + 2:i + 30]:
+        for x in r[5:]:
+            try:
+                assert float(x) >= 0, r[2]
+            except ValueError:
+                pass

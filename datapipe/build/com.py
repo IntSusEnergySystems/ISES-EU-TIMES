@@ -127,6 +127,7 @@ def overrides(year: int = 2019) -> dict:
 def write_v5(year: int = 2019) -> Path:
     from datapipe.build import evaluate
     values, failed = evaluate.recompute(BOOK, overrides(year))
+    values = evaluate.eu_only(BOOK, values)          # the other countries keep their published values
     evaluate.write_sheets(BOOK.name, values)
     print(f"{len(values):,} cells recomputed, {len(failed)} kept as stored")
     return ROOT / "model" / "v5" / BOOK.stem
