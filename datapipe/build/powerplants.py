@@ -1,0 +1,147 @@
+"""The existing power and CHP fleet of the updated model (B3, docs/data/phase1.md section 11): Scen_Power_from_JRC-
+IDEES-2015's past investments (NCAP_PASTI, GW, of the EEPP_* electricity-only and ECHP_* CHP processes) from JRC-IDEES
+2023's PowerGen (net capacity and new net capacity, MW, by technology), EU-27; the other countries keep theirs.
+
+As the template: the capacity of 2000 split equally over the vintages 1970, 1980, 1990, 2000, and the new capacity of
+2001-10 at 2010, of 2011-15 at 2015; the last vintage is 2019 (new capacity 2016-19), the base year, instead of 2018.
+Technologies map as in the template's MatchingDictionary (biogas plants, which JRC-IDEES 2023 separates, with the
+natural-gas plants of their turbine type; dedicated waste plants with biomass; internal combustion engines are
+autoproducers, elsewhere in the model). The template's CAP_BND block beside the PASTI table has no tag of its own and
+never reached the model: not written.
+
+    .venv/bin/python -m datapipe.build.powerplants [--write]
+"""
+import argparse
+import csv
+import shutil
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "model" / "veda" / "SuppXLS" / "Scen_Power_from_JRC-IDEES-2015"
+TARGET = ROOT / "model" / "v5" / "SuppXLS" / "Scen_Power_from_JRC-IDEES-2015"
+POWERGEN = ROOT / "data" / "sources" / "jrc_idees" / "powergen.parquet"
+FILES = {"ElecOnly": "ELE_VEDA.csv", "CHP": "CHP_VEDA.csv"}
+VINTAGES = {2010: range(2001, 2011), 2015: range(2011, 2016), 2019: range(2016, 2020)}
+THERMAL = {   # (fuel, technology) -> process suffix (EEPP_ for electricity only, ECHP_ for CHP)
+    ("Coal", "IGCC"): "coal_CCGT", ("Coal", "SCST"): "coal_thermal", ("Coal", "FBC"): "coal_thermal",
+    ("Coal", "ST"): "coal_thermal",
+    ("Lignite", "SCST"): "lignite_thermal", ("Lignite", "FBC"): "lignite_thermal", ("Lignite", "ST"): "lignite_thermal",
+    ("Gas", "GTCC"): "naturalgas_CCGT", ("Gas", "GT"): "naturalgas_OCGT", ("Gas", "ST"): "naturalgas_thermal",
+    ("Biogas", "GT"): "naturalgas_OCGT", ("Biogas", "ST"): "naturalgas_thermal",
+    ("DerivedGas", None): "naturalgas_thermal", ("RefineryGas", None): "naturalgas_thermal",
+    ("Diesel", "GTCC"): "LFO_thermal", ("Diesel", "GT"): "LFO_thermal", ("Diesel", "ST"): "LFO_thermal",
+    ("FuelOil", "SCST"): "HFO_thermal", ("FuelOil", "IGCC"): "HFO_thermal", ("FuelOil", "ST"): "HFO_thermal",
+    ("BiomassWaste", "IGCC"): "biomass_CCGT", ("BiomassWaste", "FBC"): "biomass_thermal",
+    ("BiomassWaste", "ST"): "biomass_thermal", ("Waste", None): "biomass_thermal",
+}
+RENEWABLE = {"Wind.Onshore": "windON", "Wind.Offshore": "windOFF", "SolarPV": "PV", "SolarThermal": "CSP",
+             "Geothermal": "geothermal", "Ocean": "OCE"}
+
+
+def _process(code: str, kind: str) -> str | None:
+    """the template process of a JRC-IDEES 2023 capacity code (technology level, not size classes)"""
+    p = code.split(".")
+    if "Size" in code or len(p) < 5:
+        return None
+    rest = p[4:]                                              # after <kind>.MW.<country>.PG
+    prefix = "EEPP_" if kind == "ElecOnly" else "ECHP_"
+    if rest[0] == "ConvThermal" and len(rest) >= 3 and rest[1] == kind:
+        fuel, tech = rest[2], (rest[3] if len(rest) > 3 else None)
+        if (fuel, tech) in THERMAL:
+            return prefix + THERMAL[(fuel, tech)]
+        if tech is None and (fuel, None) in THERMAL:
+            return prefix + THERMAL[(fuel, None)]
+        return None
+    if kind == "ElecOnly":
+        key = ".".join(rest)
+        if key in RENEWABLE:
+            return prefix + RENEWABLE[key]
+    return None
+
+
+def capacities(path: Path = POWERGEN) -> pd.DataFrame:
+    """(country, kind, process, year) -> net capacity and new net capacity, GW"""
+    d = pd.read_parquet(path, columns=["country", "sheet", "code", "year", "value"])
+    d = d[(d["country"].str.len() == 2) & (d["year"] <= 2023)
+          & d["sheet"].isin([f"{m}_{k}" for m in ("CapNet", "CapNewNet") for k in FILES])]
+    d = d.drop_duplicates(["sheet", "code", "year"])
+    d["kind"] = d["sheet"].str.split("_").str[1]
+    d["measure"] = d["sheet"].str.split("_").str[0]
+    # derived and refinery gas, and dedicated waste, have no technology level: their own code is the leaf
+    d["process"] = [_process(c, k) for c, k in zip(d["code"], d["kind"])]
+    leaf_only = d["code"].str.contains(r"\.(DerivedGas|RefineryGas|Waste)$", regex=True)
+    tech_level = ~d["code"].str.contains(r"\.(DerivedGas|RefineryGas|Waste)\.", regex=True)
+    d = d[d["process"].notna() & (tech_level | leaf_only)]
+    out = d.groupby(["country", "kind", "process", "measure", "year"])["value"].sum() / 1000
+    return out.unstack("measure").fillna(0.0)
+
+
+def pasti(caps: pd.DataFrame) -> pd.DataFrame:
+    """(country, kind, process) x vintage -> NCAP_PASTI, GW"""
+    rows = {}
+    for (c, kind, proc), g in caps.groupby(level=["country", "kind", "process"]):
+        g = g.droplevel(["country", "kind", "process"])
+        r = {}
+        stock = g["CapNet"].get(2000, 0.0)
+        for v in (1970, 1980, 1990, 2000):
+            r[v] = stock / 4
+        for v, years in VINTAGES.items():
+            r[v] = float(g["CapNewNet"].reindex(list(years)).fillna(0.0).sum())
+        rows[(c, kind, proc)] = r
+    return pd.DataFrame.from_dict(rows, orient="index")
+
+
+def rewrite(rows: list[list[str]], kind: str, values: pd.DataFrame) -> tuple[list[list[str]], int]:
+    """the PASTI table of ELE_VEDA / CHP_VEDA with the EU-27 rows written and the 2018 vintage made 2019"""
+    out = [list(r) for r in rows]
+    h = next(i for i, r in enumerate(out) if "PSET_PN" in r and "Attribute" in r)
+    head = out[h]
+    first = head.index("Region")
+    width = next(j for j in range(first, len(head)) if head[j] == "") if "" in head[first:] else len(head)
+    cols = {head[j]: j for j in range(first, width)}
+    head[cols["2018"]] = "2019"
+    cols["2019"] = cols.pop("2018")
+    n = 0
+    for r in out[h + 1:]:
+        if len(r) <= cols["PSET_PN"] or r[cols["Attribute"]] != "PASTI":
+            continue
+        key = (r[cols["Region"]], kind, r[cols["PSET_PN"]])
+        if key not in values.index:
+            continue
+        for v in (1970, 1980, 1990, 2000, 2010, 2015, 2019):
+            x = float(values.at[key, v])
+            r[cols[str(v)]] = repr(x) if x > 0 else ""
+        n += 1
+    return out, n
+
+
+def write_v5() -> Path:
+    values = pasti(capacities())
+    TARGET.mkdir(parents=True, exist_ok=True)
+    for kind, f in FILES.items():
+        rows = list(csv.reader(open(SOURCE / f, newline="", encoding="utf-8")))
+        out, n = rewrite(rows, kind, values)
+        with open(TARGET / f, "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows(out)
+        print(f"{f}: {n} rows")
+    shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
+    return TARGET
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--write", action="store_true")
+    a = p.parse_args(argv)
+    if a.write:
+        print(f"-> {write_v5()}")
+        return
+    caps = capacities()
+    t = caps.xs(2019, level="year")["CapNet"].groupby(level=["kind", "process"]).sum()
+    print("EU-27 net capacity 2019, GW"); print(t.round(1).to_string())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

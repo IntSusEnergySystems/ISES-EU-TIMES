@@ -67,8 +67,7 @@ or under `timeout`.
   v5 smoke test on AT, BE, NO solved (1.13 M); demand projection rescaled to the 2019 levels (`demand.py`,
   interim C1); COM appliance stocks fixed (penetration rates had been read). v5 smoke test solves on the right periods (run file
   milestones fixed); prices from 2019 (`prices.py`, World Bank) removed the oil arbitrage (2.15 M); still demand
-  dummies for a few demands and UC slack on 2030 CO2 targets and UC_VAR4_IMP. Next: power sector 2019 (B3,
-  JRC-IDEES PowerGen read), re-basing 2010-calibrated constraints, the unmet demands one by one. Then B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
+  dummies for a few demands and UC slack on 2030 CO2 targets and UC_VAR4_IMP. Power fleet from JRC-IDEES 2023 PowerGen (`powerplants.py`, B3). Next: re-basing 2010-calibrated constraints, the unmet demands one by one. Then B4 stocks; the base-year switch; then the Python ports of RSD/COM/IND.
 - Local machine: heavy jobs only through `scripts/capped.sh` (systemd-run, MemoryMax 8G, no swap, 2 GB log cap, one at
   a time; verified to OOM-kill at the limit) (the desktop app wedged
   after 8-14 GB jobs on 28-30 Nov; crash investigation of 30 Nov).

@@ -321,7 +321,7 @@ With the prices, the smoke test (AT, BE, NO) solves to 2,149,437 without the arb
 - the power sector is still 2010's (JRC-IDEES 2015): JRC-IDEES 2023's PowerGen workbooks are now read
   (`data/sources/jrc_idees/powergen.parquet`, 41 sheets) for the B3 builder.
 
-## 11. Power and CHP fleet, design (B3, next)
+## 11. Power and CHP fleet (B3)
 
 Scen_Power_from_JRC-IDEES-2015 gives the existing electricity-only (`EEPP_*`) and CHP (`ECHP_*`) plants per country
 and technology (MatchingDictionary: IDEES's coal/lignite IGCC, supercritical, fluidised-bed and steam turbines, gas
@@ -334,4 +334,11 @@ technology and size) has the same quantities (`CapNet.MW.<c>.PG.ConvThermal.<Ele
 maps the 2023 codes through the same dictionary and writes, for the EU-27: PASTI at 1970-2000 (stock of 2000), 2010,
 2015, 2019 (new capacity 2016-19) and CAP_BND FX at 2019, 2020, 2023 (history; milestones of D10); CH, IS, NO and the
 Balkans keep ENTSO-E's. Checks: the 2019 capacities against Eurostat `nrg_inf_epc`, CHP vintages within 100 % (C4).
+
+Built (`datapipe/build/powerplants.py`): only the PASTI tables are written (the template's CAP_BND block beside them
+has no tag and never reached the model). EU-27 2019 net capacities through the mapping: wind onshore 155 GW, offshore
+12, PV 110, CSP 2.3, coal 40 + CHP 37, lignite 39 + CHP 17, gas CCGT 75 + CHP 60, OCGT 7 + CHP 13, gas steam 14 + CHP
+13, biomass 7 + CHP 18, oil 20 + CHP 8. 432 electricity-only and 216 CHP rows; vintages add up to the 2000 stock and
+the new capacity of 2001-19 (test). Still from the published model: hydro, nuclear (elsewhere), the retirement switches
+(Retirements: RCAP_BND), CH, IS, NO (ENTSO-E 2018) and the Balkans.
 

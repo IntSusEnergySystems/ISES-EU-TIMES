@@ -471,3 +471,23 @@ def test_prices_history_without_arbitrage():
     for (p, y, c), v in cost.items():
         if p.startswith("EXP") and ("IMP" + p[3:], y, c) in cost:
             assert v <= cost[("IMP" + p[3:], y, c)] + 1e-9, (p, y, c)
+
+
+def test_powerplants_vintages():
+    """The existing fleet's past investments from JRC-IDEES 2023: every EU-27 EEPP/ECHP row of the template written,
+    the 2018 vintage made 2019, and the vintages adding up to the capacity of 2000 plus the new capacity of 2001-19
+    (EU-27 wind onshore and solar PV of 2019 in the right range)."""
+    import csv
+    from datapipe.build import powerplants
+    if not powerplants.POWERGEN.exists():
+        pytest.skip("JRC-IDEES 2023 PowerGen not read (snakemake data)")
+    caps = powerplants.capacities()
+    v = powerplants.pasti(caps)
+    rows = list(csv.reader(open(powerplants.SOURCE / "ELE_VEDA.csv", newline="")))
+    out, n = powerplants.rewrite(rows, "ElecOnly", v)
+    assert n >= 27 * 14 and any("2019" in r for r in out[:3]) and not any("2018" in r[:12] for r in out[:3])
+    g = caps.xs(("DE", "ElecOnly", "EEPP_naturalgas_CCGT"))
+    total = g["CapNet"].get(2000, 0.0) + g["CapNewNet"].reindex(range(2001, 2020)).fillna(0).sum()
+    assert abs(v.loc[("DE", "ElecOnly", "EEPP_naturalgas_CCGT")].sum() - total) < 1e-9
+    net = caps.xs(2019, level="year")["CapNet"].groupby(level="process").sum()
+    assert 140 < net["EEPP_windON"] < 175 and 90 < net["EEPP_PV"] < 140
