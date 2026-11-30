@@ -541,3 +541,8 @@ electricity 0.92 (4.5 before: the BEV bug); services electricity 1.01, heat 1.00
 1.09, oil 1.02, electricity 0.89, biomass 0.68; industry coal 1.06, electricity 0.88, gas 0.66, oil 0.59, heat 2.29,
 bioenergy 0.01. Industry's heat and fuels are partly a definition: the model delivers the autoproducers' CHP heat
 to industry as heat, Eurostat keeps the fuels burnt for heat used on site in industry's final consumption.
+
+The rule of section 17 is narrowed: only processes with an investment cost (26,057 of 29,407) are bounded in 2019.
+The other 3,350 (biomass supply MINBIO*, feed-in tariffs and subsidies, LOWAF accounting, sinks, storage accounts,
+bio trade) have no stock but an accounting capacity: bounded, they could not run in 2019, which is where the 1,442 PJ
+of dummy wood came from (test updated). Solving: `JRC_BAU_v5-20261201-000302` (nic6), beside the experiment.

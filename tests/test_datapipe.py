@@ -138,7 +138,9 @@ def test_run_folder_no_new_technology_in_the_base_year(tmp_path):
     out, ref = tmp_path / "out", tmp_path / "ref"
     out.mkdir(); ref.mkdir()
     (out / "output.dd").write_text("PARAMETER\nNCAP_START ' '/\n'DE'.'C_LPG01' 2011\n'DE'.'C_NEW' 2025\n"
-                                   "'FR'.'E_PV' 2019\n/;\nNCAP_COST ' '/\n'DE'.'2011'.'C_LPG01'.'EUR10' 1\n/;\n")
+                                   "'FR'.'E_PV' 2019\n'DE'.'MINBIOWOO' 2010\n/;\nNCAP_COST ' '/\n"
+                                   "'DE'.'2011'.'C_LPG01'.'EUR10' 1\n'FR'.'2019'.'E_PV'.'EUR10' 900\n"
+                                   "'DE'.'2025'.'C_NEW'.'EUR10' 1\n/;\n")
     (out / "milestonyr.dd").write_text("SET MILESTONYR / '2019' '2020' /;")
     (ref / "case.run").write_text("$   BATINCLUDE initmty.mod\r\n$BATINCLUDE base.dd\r\n$BATINCLUDE x.dd\r\n"
                                   "SET MILESTONYR /2010,2012/;\r\n")
@@ -147,6 +149,8 @@ def test_run_folder_no_new_technology_in_the_base_year(tmp_path):
     assert run[1:3] == ["$BATINCLUDE output.dd", "$BATINCLUDE base_year.dd"]
     bnd = (d / "base_year.dd").read_text()
     assert "'DE'.'2019'.'C_LPG01'.'UP' 0" in bnd and "'FR'.'2019'.'E_PV'.'UP' 0" in bnd and "C_NEW" not in bnd
+    # a process without an investment cost is no stock (biomass supply): left free, else it cannot run in 2019
+    assert "MINBIOWOO" not in bnd
     # investments fixed before the start year are past investments (TIMES drops bounds before the horizon): the
     # published pumped storage is an investment fixed in 2010
     (out / "output.dd").write_text("PARAMETER\nNCAP_START ' '/\n'DE'.'C_LPG01' 2011\n/;\nNCAP_BND ' '/\n"

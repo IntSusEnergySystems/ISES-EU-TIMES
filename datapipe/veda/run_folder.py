@@ -11,23 +11,30 @@ from pathlib import Path
 
 
 def base_year_bounds(dd: Path, start: int) -> list[str]:
-    """NCAP_BND(r, start, p, UP) = 0 for every process whose NCAP_START is at or before the start year: new
-    technologies (the SubRES ones, START 2011...) come in the period after the base year, as in the published model
-    (base year 2010, START 2011, first periods 2010, 2012). With the base year moved to 2019 they could be built in
-    2019 itself, and were: 936 base-year investments in the first v5 solve, among them 28 %-efficient LPG stoves
-    burning a surplus of refinery LPG. The base year is its stocks (PRC_RESID, NCAP_PASTI to 2019)."""
-    out, inside = [], False
+    """NCAP_BND(r, start, p, UP) = 0 for every technology (a process with an investment cost) whose NCAP_START is at or
+    before the start year: new technologies (the SubRES ones, START 2011...) come in the period after the base year, as
+    in the published model (base year 2010, START 2011, first periods 2010, 2012). With the base year moved to 2019
+    they could be built in 2019 itself, and were: 936 base-year investments in the first v5 solve, among them
+    28 %-efficient LPG stoves burning a surplus of refinery LPG. The base year is its stocks (PRC_RESID, NCAP_PASTI to
+    2019). Processes without an investment cost are left alone: their capacity is no stock but an accounting device
+    (biomass supply MINBIO*, feed-in tariffs, subsidies, storage and sink accounts, LOWAF): bounded, they could not run
+    in 2019, and the third v5 solve imported 1,442 PJ of dummy wood."""
+    start_of, cost, section = {}, set(), None
     with dd.open(errors="replace") as f:
         for line in f:
-            if not inside:
-                inside = line.startswith("NCAP_START")
+            m = re.match(r"^([A-Z_]+) ' '/", line)
+            if m:
+                section = m.group(1)
                 continue
-            if line.startswith("/"):
-                break
-            m = re.match(r"'([^']+)'\.'([^']+)' (\d+)", line)
-            if m and int(m.group(3)) <= start:
-                out.append(f"'{m.group(1)}'.'{start}'.'{m.group(2)}'.'UP' 0")
-    return out
+            if section == "NCAP_START":
+                m = re.match(r"'([^']+)'\.'([^']+)' (\d+)", line)
+                if m:
+                    start_of[(m.group(1), m.group(2))] = int(m.group(3))
+            elif section == "NCAP_COST":
+                m = re.match(r"'([^']+)'\.'[^']+'\.'([^']+)'\.'[^']+' ([-\d.eE+]+)", line)
+                if m and float(m.group(3)) > 0:
+                    cost.add((m.group(1), m.group(2)))
+    return [f"'{r}'.'{start}'.'{p}'.'UP' 0" for (r, p), y in start_of.items() if y <= start and (r, p) in cost]
 
 
 def past_investments(dd: Path, start: int) -> list[str]:
