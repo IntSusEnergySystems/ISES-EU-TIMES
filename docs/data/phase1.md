@@ -898,3 +898,24 @@ now takes patterns, fnmatch; test `test_uc_rebase_wildcards`):
 
 UC1 and the corridor are rebuilt on the tenth solve's base year (`shares.py`, `calibration.py`: 52 floors under the
 2020/2023 statistics). In the next regeneration.
+
+## 39. The eleventh v5 solve; the residential heat forecast dropped
+
+With the share UCs from 2020 and the services' district-heat floors dropped (section 38), the BAU solves to
+38,198,550 (`JRC_BAU_v5-20261201-160452`, nic6): discounted dummies energy 191,681, demand 27,089, materials 4,147;
+UC slack 59,585 (213,824 before), what is left being Ireland's interconnector target, the nuclear life extension
+and 2019 items. Gate table 171 of 558 cells within 5 % (181): households' derived heat 1.10 x Eurostat (1.03), as
+their 2019 mix is no longer held by the share floors and their heat cap starts in 2020; households' oil 1.12 (1.19).
+
+The largest dummy left is residential space heat in Portugal, Estonia, Lithuania and Luxembourg from 2030 (Portugal
+2030: 3.6 units for 1970s detached houses, 3.2 for semi-detached; Estonia's flats 0.9-1.8 a year to 2060). From 2030
+Portugal's space heat is worth the dummy's price (2,222) while its biomass, gas and oil boilers stand idle with cheap
+fuels (residential biomass 16, gas 82): UC_FORECASTHEAT binds them. Scen_ForecastDelHEAT fixes each region's
+residential space-heating fuel use (the heaters' inputs weighted by 1/efficiency, all fuels: oil 1.33, biomass 1.54,
+gas 1.25, electricity 1) at an external forecast of delivered heat in 2030 and 2050 (Portugal 14.9 and 12.0 PJ),
+interpolation option 5, so from 2030. Section 28 dropped it for Sweden, read then as district heat; it is the whole
+residential heating. As an equality it pins the residential heating fuel use of every region in 2030-2060 to a
+forecast made on other demands; the published model never enforced it (its UC slack was free). It is now dropped in
+every region (`uc_rebase.csv`). The run folder applies uc_rebase after xl2times, so the twelfth BAU solve reuses the
+eleventh's DD (`JRC_BAU_v5-20261201-163613`, nic6; 87 values removed), and the NetZero regeneration under way takes
+the rule at its run-folder step.
