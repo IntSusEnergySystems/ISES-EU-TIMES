@@ -100,14 +100,14 @@ or under `timeout`.
 - 1 Dec 13:25: the 2019 dummies of the buildings' energy services traced to the corridor: re-based on the
   previous solve's base year alone, its caps kept each solve's shortfall (Romania's services bio cap 0.21 PJ,
   Eurostat 4.3: idle boilers, dummy heat). Now LO on min(B, Eurostat), UP on max(B, Eurostat) (test;
-  section 35). Regenerating with sections 33-35 (restarted 13:35 with section 36 too, `job-v5-JRC_BAU`: xl2times on nic5, solve on
+  section 35). Regenerating with sections 33-35 (restarted 13:42 with sections 36-37 too, `job-v5-JRC_BAU`: xl2times on nic5, solve on
   nic6; the run folder now stops on a LO above its UP).
 - 1 Dec 13:33: the new nuclear units on their dates (`nuclear.py`, `model/v5/nuclear_plans.csv`, test; section
   36): Olkiluoto 3, Flamanville 3 and Mochovce 3-4 were past capacity in 2019, Temelin 3-4 (cancelled), Hinkley
   Point C and Sizewell C built in 2023. In the regeneration.
-- 1 Dec 13:50: the existing CHP fleet's heat-to-power ratios (NCAP_CHPR, every vintage) and the newest vintage's
+- 1 Dec 13:40: the existing CHP fleet's heat-to-power ratios (NCAP_CHPR, every vintage) and the newest vintage's
   efficiencies from JRC-IDEES 2019 (`powerplants.py`, test; section 37): CHP heat at 2019 electricity 1,279 ->
-  1,074 PJ. Next regeneration.
+  1,074 PJ. In the regeneration.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
