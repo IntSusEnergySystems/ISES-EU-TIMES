@@ -32,6 +32,8 @@ POWERGEN = ROOT / "data" / "sources" / "jrc_idees" / "powergen.parquet"
 FILES = {"ElecOnly": "ELE_VEDA.csv", "CHP": "CHP_VEDA.csv"}
 CHARACT = "Other_charact.csv"
 LOWAF = ROOT / "model" / "veda" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF" / "ELC.csv"
+PHS = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_STORAGE" / "Sheet1.csv"
+PHS_HOURS = 6                      # UC_PHS-STG_DischLimit: cap(P_ESTHYDPS101) - 1/6 cap(ESTHYDPS101) = 0
 VINTAGES = {2010: range(2001, 2011), 2015: range(2011, 2016), 2019: range(2016, 2020)}
 THERMAL = {   # (fuel, technology) -> process suffix (EEPP_ for electricity only, ECHP_ for CHP)
     ("Coal", "IGCC"): "coal_CCGT", ("Coal", "SCST"): "coal_thermal", ("Coal", "FBC"): "coal_thermal",
@@ -147,8 +149,37 @@ def write_v5() -> Path:
         csv.writer(fh).writerows(out)
     shutil.copy2(LOWAF.parent / "_workbook.json", target / "_workbook.json")
     print(f"{LOWAF.name}: {n} low-availability companions with a life of 1")
+    out, n = pumped_storage(list(csv.reader(open(PHS, newline="", encoding="utf-8"))))
+    target = ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_STORAGE"
+    target.mkdir(parents=True, exist_ok=True)
+    with open(target / PHS.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    shutil.copy2(PHS.parent / "_workbook.json", target / "_workbook.json")
+    print(f"{PHS.name}: pumped storage's storage part in {n} regions")
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     return TARGET
+
+
+def pumped_storage(rows: list[list[str]]) -> tuple[list[list[str]], int]:
+    """Scen_UC_STORAGE's pumped storage of 2010 (NCAP_BND FX of the power part P_ESTHYDPS101, from JRC-IDEES) with the
+    matching storage part ESTHYDPS101 (6 x, the coupling UC_PHS-STG_DischLimit): the published model built the storage
+    part in 2010 to meet the coupling; in v5 both investments of 2010 become past capacity (run_folder) and the storage
+    part, without a fixed investment of its own, had none (UC slack in 21 regions in 2019)"""
+    out = [list(r) for r in rows]
+    head = next(r for r in out if "Attribute" in r and "PSET_PN" in r)
+    k = next(i for i, r in enumerate(out) if len(r) > 4 and r[head.index("Attribute")] == "NCAP_BND"
+             and r[head.index("PSET_PN")] == "P_ESTHYDPS101")
+    if any(len(r) > 4 and r[head.index("PSET_PN")] == "ESTHYDPS101" for r in out):
+        return out, 0
+    new = list(out[k])
+    new[head.index("PSET_PN")] = "ESTHYDPS101"
+    n = 0
+    for j, c in enumerate(head):
+        if len(c) == 2 and c.isupper() and j < len(new) and new[j].strip():
+            new[j] = repr(float(new[j]) * PHS_HOURS)
+            n += 1
+    out.insert(k + 1, new)
+    return out, n
 
 
 def lowaf_life(rows: list[list[str]], life: str = "1") -> tuple[list[list[str]], int]:

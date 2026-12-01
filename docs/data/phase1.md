@@ -672,3 +672,9 @@ Reference's forecast from 2030 (Sweden 153.8 PJ, 129.9 in 2050), which Sweden ca
 the district-heat share floors (UC slack 17 PJ in 2030; the floor's marginal 63-71). `uc_rebase.csv` has a `regions`
 column now (empty: all regions), and the forecast is dropped for Sweden only (test `test_uc_rebase_regions_column`).
 In the next regeneration with the LOWAF companions' life (section 26 note).
+
+Pumped storage's coupling (UC_PHS-STG_DischLimit: cap(P_ESTHYDPS101) = 1/6 cap(ESTHYDPS101), FX): the power part is
+fixed in 2010 from JRC-IDEES (Scen_UC_STORAGE), which run_folder makes past capacity (section 19); the storage part
+was built in 2010 by the published model to meet the coupling and, without a fixed investment of its own, had no
+capacity in v5 (UC slack in 21 regions in 2019). `powerplants.py` adds its fixed 2010 investment, 6 x the power part
+(test `test_pumped_storage_has_its_storage_part`); in the regeneration after the next solve.

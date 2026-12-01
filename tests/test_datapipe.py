@@ -903,3 +903,17 @@ def test_uc_rebase_regions_column(tmp_path):
     text = dd.read_text()
     assert len(log) == 1 and "153.8" not in text and "1139.7" in text
     assert run_folder.skip_start_year(dd, [2019, 2020], rules) == ["'AT'.'UC_ADEQ'.'2020'"]
+
+
+def test_pumped_storage_has_its_storage_part():
+    """UC_PHS-STG_DischLimit couples pumped storage's power part (P_ESTHYDPS101, fixed in 2010 from JRC-IDEES) with its
+    storage part (ESTHYDPS101 = 6 x); the published model built the storage part in 2010 for the coupling, v5 makes
+    the 2010 investments past capacity and the storage part had none (slack in 21 regions in 2019). powerplants.py
+    gives it the matching fixed investment."""
+    import csv
+    from datapipe.build import powerplants
+    rows = list(csv.reader(open(powerplants.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_STORAGE" / "Sheet1.csv")))
+    head = next(r for r in rows if "Attribute" in r and "PSET_PN" in r)
+    p = next(r for r in rows if len(r) > 4 and r[head.index("PSET_PN")] == "P_ESTHYDPS101" and r[1] == "NCAP_BND")
+    e = next(r for r in rows if len(r) > 4 and r[head.index("PSET_PN")] == "ESTHYDPS101" and r[1] == "NCAP_BND")
+    assert abs(float(e[head.index("DE")]) - 6 * float(p[head.index("DE")])) < 1e-9 and e[3] == "2010" and e[2] == "FX"

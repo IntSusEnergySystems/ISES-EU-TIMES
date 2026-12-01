@@ -1,0 +1,17 @@
+{
+ "file": "Scen_UC_STORAGE.xlsx",
+ "sheets": [
+  {
+   "title": "UCStorage",
+   "csv": "UCStorage.csv"
+  },
+  {
+   "title": "WinterPeakLimit",
+   "csv": "WinterPeakLimit.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  }
+ ]
+}
