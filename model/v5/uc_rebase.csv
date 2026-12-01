@@ -19,3 +19,5 @@ UCE_BASE-EXP-CALIB-MAX,drop,,as UCE_BASE-IMP-CALIB-MAX
 UCE_BASE-EXP-CALIB-MIN,drop,,as UCE_BASE-IMP-CALIB-MAX
 TUC_TRA_CAR_SMA,skip_start_year,"CH,IS,NO,UK","car size shares of the non-EU countries (their 2010 mix, no JRC-IDEES fleet to re-base on): slack in 2019 only; from 2020"
 TUC_TRA_CAR-GSL,skip_until:2020,"CH,IS,NO,UK","gasoline cars' minimum share in the non-EU countries (their 2010-based path; tra.py re-bases the EU-27 on the 2019 fleet, which these countries lack in JRC-IDEES): slack in 2019-2020; from 2023"
+UC_VARI_CAP_ELECTROL_1,skip_until:2020,,"electrolyser capacity floors (NetZero): binding in 2019 and 2020, when the fleet had essentially no electrolysers (slack 107 units in 7 regions in the first v5 NetZero solve); from 2023"
+UC_VARI_CAP_ELECTROL_2,skip_until:2020,,"electrolyser capacity floors (NetZero): binding in 2019 and 2020, when the fleet had essentially no electrolysers (slack 107 units in 7 regions in the first v5 NetZero solve); from 2023"

@@ -735,3 +735,13 @@ plants' output and with it their heat (about 540 PJ in Germany), which only indu
 absorbed (the 2.5 x Eurostat). Capped at 1.05 x Eurostat, the heat had nowhere to go. powerplants.py now writes those
 availabilities as upper bounds (efficiencies and power-to-heat ratios stay fixed); 2010's capacity factors no longer
 pin 2019's generation (test in `test_powerplants_vintages`).
+
+## 32. The first v5 NetZero
+
+The published JRC_NetZero's scenario list on the v5 model (`scenarios/JRC_NetZero_v5.toml`, same chain) solves:
+44,676,290 (nic5, 3,513 s; not comparable with the published 54.58 M on the 2010 base year); discounted dummies
+energy 0.48 M, demand 0.17 M, materials 0.02 M (the BAU's small 2019 items); UC slack 1.05 M: the electrolyser
+capacity floors in 2019-2020 (UC_VARI_CAP_ELECTROL_1, _2: no electrolysers then; now from 2023, `skip_until:2020`)
+and the services' district-heat floors (RCUC-LO_C_ES-SH-*_HET, 0.98 x the 2019 share in every period, against
+NetZero's electrification in 20 regions; the published model had the same conflict, which v4's correction C3 met by
+dropping 76 of them). The base-year rules hold under NetZero's CO2 caps (`docs/data/v5_netzero_diagnose.md`).
