@@ -868,3 +868,33 @@ CH, IS, NO and the UK keep theirs. At 2019's CHP electricity the template's rati
 that consumption is capped by it. The AFA caps are left as they are: one year's capacity factor extrapolated to every
 period is a calibration device for the base years only, and replacing it needs its own decision. Test
 `test_fleet_heat_ratios_and_efficiencies_from_2019`. In the regeneration after the one running.
+
+## 38. The tenth v5 solve; the share UCs from 2020, the services' district-heat floors dropped
+
+The BAU with sections 33-37 (`JRC_BAU_v5-20261201-144505`, nic6) solves: 38,400,113 (ninth: 39,254,969). The run
+folder's bound check found no floor above a cap. Discounted cost of the dummies: energy 204,464 (576,600 before),
+demand 46,777 (167,152), materials 4,892, UC slack 213,824 (274,566); the geothermal, Malta's bunkers and the light
+commercial vehicles' dummies are gone (sections 34, 35). Left (`docs/data/v5_diagnose.md`): residential space heat
+in 5 regions over the horizon (Estonia, Latvia, Lithuania, Portugal...), the base year's residential cooling (9
+units in 26 regions), small 2019 items (services' space heat, industrial demands in CH, HR, NO, SE, Croatia's
+biomass), and the share UCs' slack. The gate table (`docs/data/v5_gap_2019.csv`): 181 of 557 cells within 5 %
+(147); EU totals by sector and carrier: industry's derived heat 1.03 x Eurostat (2.46), gas 0.87 (0.76), oil 0.78
+(0.69), bioenergy 0.73 (0.40), coal 1.62 (1.40); services 0.98-1.02 for electricity, heat, gas and oil, bioenergy
+0.27; households 0.99-1.06 for electricity, heat, gas and bioenergy, oil 1.19, coal 1.39; transport oil 1.03
+(biofuels are counted in the model's blended oil products; ambient heat is not a model carrier).
+
+The share UCs of Scen_UC_RSD-COM (UC1: district heat and electricity in each building type, floors 0.98 and caps
+1.02 x the last solve's base-year share, caps rising to 1.3 x by 2050) carry most of the slack left. The base year
+is its stocks (no investment in 2019, section 17), so its shares are a result and the floors, re-based on the
+previous solve, miss it in 8-15 regions in 2019. The services' district-heat floors (RCUC-Lo_C_ES-SH-*_HET) also
+bind in later periods in Estonia, Latvia, Romania, Slovenia and Germany (and in 20 regions of NetZero), against the
+district heat now capped by Eurostat. The published model's UC slack was free (section 14), so it never enforced any
+of them where they bound; v4's correction C3 dropped 76 of them in NetZero. Decisions (model/v5/uc_rebase.csv, which
+now takes patterns, fnmatch; test `test_uc_rebase_wildcards`):
+
+- the services' district-heat floors are dropped (their RHS removed, 372 values); the caps stay, so district heat
+  in services can still grow by at most 30 % in share by 2050;
+- every share UC (`RCUC-*`) applies from 2020 (UC_T_EACH from the first period after the base year).
+
+UC1 and the corridor are rebuilt on the tenth solve's base year (`shares.py`, `calibration.py`: 52 floors under the
+2020/2023 statistics). In the next regeneration.

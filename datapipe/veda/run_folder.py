@@ -66,6 +66,14 @@ def past_investments(dd: Path, start: int) -> list[str]:
 UC_REBASE = Path(__file__).resolve().parents[2] / "model" / "v5" / "uc_rebase.csv"
 
 
+def _rule(name: str, rules) -> str | None:
+    """the rule of model/v5/uc_rebase.csv for a UC: its own name, else the first pattern (fnmatch: * and ?) it matches"""
+    import fnmatch
+    if name in rules:
+        return name
+    return next((k for k in rules if any(c in k for c in "*?") and fnmatch.fnmatchcase(name, k)), None)
+
+
 def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
     """Apply model/v5/uc_rebase.csv to the user constraints of a model with a moved start year (their right-hand sides
     UC_RHS* and their coefficients UC_FLO, UC_COMPRD, UC_CAP...); the edits made. Actions: drop_before_start (a value of
@@ -85,7 +93,7 @@ def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
 
     def parse(i, section, line):
         parts = re.findall(r"'([^']*)'", line)
-        uc = next((p.upper() for p in parts if p.upper() in act), None)
+        uc = next((r for r in (_rule(p.upper(), act) for p in parts) if r), None)
         if not uc:
             return None
         if where.get(uc) and not ({p.upper() for p in parts} & where[uc]):
@@ -146,10 +154,10 @@ def skip_start_year(dd: Path, milestones: list[int], rules: Path = UC_REBASE) ->
                 continue
             if inside:
                 parts = re.findall(r"'([^']*)'", line)
-                if len(parts) == 2 and parts[1].upper() in ucs and (not where[parts[1].upper()]
-                                                                     or parts[0].upper() in where[parts[1].upper()]):
-                    regions.append((parts[0], parts[1]))
-    return [f"'{r}'.'{u}'.'{t}'" for r, u in dict.fromkeys(regions) for t in milestones if t > until[u.upper()]]
+                rule = _rule(parts[1].upper(), ucs) if len(parts) == 2 else None
+                if rule and (not where[rule] or parts[0].upper() in where[rule]):
+                    regions.append((parts[0], parts[1], rule))
+    return [f"'{r}'.'{u}'.'{t}'" for r, u, k in dict.fromkeys(regions) for t in milestones if t > until[k]]
 
 
 def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:

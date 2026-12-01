@@ -1122,3 +1122,22 @@ def test_fleet_heat_ratios_and_efficiencies_from_2019():
     head = next(r for r in rows if "Attribute" in r and "PSET_PN" in r)
     r = next(r for r in rows if len(r) > 5 and r[head.index("Attribute")] == "CHPR" and r[head.index("PSET_CI")] == "ELCGAS")
     assert abs(float(r[head.index("DE")]) - v[("CHPR", "ELCGAS", "ECHP*", "DE")]) < 1e-12 and r[head.index("Year")] == "2019"
+
+
+def test_uc_rebase_wildcards(tmp_path):
+    """uc_rebase.csv's names may be patterns (fnmatch): the services' district-heat share floors (RCUC-Lo_C_ES-SH-*_HET,
+    six building types) are dropped, every share UC (RCUC-*) applies from 2020. A UC's own name wins over a pattern,
+    and each function reads only its own actions."""
+    from datapipe.veda import run_folder
+    rules = tmp_path / "rules.csv"
+    rules.write_text("uc,action,regions,reason\nRCUC-LO_C_ES-SH-*_HET,drop,,a\nRCUC-*,skip_start_year,,b\n"
+                     "RCUC-UP_R_ES-SH-FL_HET,skip_until:2023,,c\n")
+    dd = tmp_path / "output.dd"
+    dd.write_text("SET UC_R_EACH\n/\n'AT'.'RCUC-LO_C_ES-SH-OF_HET'\n'AT'.'RCUC-UP_R_ES-SH-FL_HET'\n'AT'.'UC_OTHER'\n/;\n"
+                  "PARAMETER\nUC_RHSRTS ' '/\n'AT'.'RCUC-LO_C_ES-SH-OF_HET'.'2019'.'ANNUAL'.'LO' 0\n"
+                  "'AT'.'RCUC-LO_C_ES-SH-OF_ELC'.'2019'.'ANNUAL'.'LO' 0\n/;\n")
+    each = run_folder.skip_start_year(dd, [2019, 2020, 2030], rules)
+    assert sorted(each) == ["'AT'.'RCUC-LO_C_ES-SH-OF_HET'.'2020'", "'AT'.'RCUC-LO_C_ES-SH-OF_HET'.'2030'",
+                            "'AT'.'RCUC-UP_R_ES-SH-FL_HET'.'2030'"]
+    log = run_folder.rebase_ucs(dd, 2019, rules)
+    assert len(log) == 1 and "OF_HET" in log[0] and "OF_ELC" in dd.read_text() and "OF_HET'.'2019'" not in dd.read_text()
