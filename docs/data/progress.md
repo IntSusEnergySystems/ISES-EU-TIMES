@@ -108,6 +108,8 @@ or under `timeout`.
 - 1 Dec 13:40: the existing CHP fleet's heat-to-power ratios (NCAP_CHPR, every vintage) and the newest vintage's
   efficiencies from JRC-IDEES 2019 (`powerplants.py`, test; section 37): CHP heat at 2019 electricity 1,279 ->
   1,074 PJ. In the regeneration.
+- 1 Dec 14:45: regeneration with sections 33-37 built (xl2times nic5 job 11455984; the run folder's bound check
+  passed: no LO above its UP); solving on nic6: `JRC_BAU_v5-20261201-144505` (job 134164).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
