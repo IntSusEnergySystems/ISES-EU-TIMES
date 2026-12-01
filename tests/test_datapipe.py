@@ -565,6 +565,9 @@ def test_powerplants_vintages():
     rows = list(csv.reader(open(powerplants.SOURCE / powerplants.CHARACT)))
     out, n = powerplants.calibration_year(rows)
     assert n == 30 and not any(len(r) > 5 and r[5] == "2010" for r in out)
+    # the availabilities are upper bounds: fixed at 2010's capacity factors they forced the CHP plants' heat, and the
+    # heat calibration of 2019-2023 made the model infeasible
+    assert not any(len(r) > 5 and r[1] == "AFA" and r[2] == "FX" for r in out)
     assert [r[6:] for r in out] == [r[6:] for r in rows]
 
 

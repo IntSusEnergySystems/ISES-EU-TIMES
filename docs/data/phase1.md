@@ -728,3 +728,10 @@ buys from the public CHP plants (INDHTH00: 374 PJ in Germany's 2019, Eurostat 17
 (nrg_bal_c: H8000, and G3000 with the manufactured gases, by sector; 1.05 x), the 2013-2014 columns emptied: industry's
 heat from 2019 (it is not fixed by any stock), the others from 2020 (the base year is its stocks) - the first piece of
 "2020-2023 calibrated" (test `test_heat_and_gas_calibration_on_2019_2023`). In the next BAU regeneration.
+
+The first BAU regeneration with the heat calibration was infeasible: the existing fleet's availabilities
+(Other_charact, AFA FX by fuel for ECHP* and EEPP*, the 2010 calibration moved to 2019, section 21) fixed the CHP
+plants' output and with it their heat (about 540 PJ in Germany), which only industry's uncapped heat purchases had
+absorbed (the 2.5 x Eurostat). Capped at 1.05 x Eurostat, the heat had nowhere to go. powerplants.py now writes those
+availabilities as upper bounds (efficiencies and power-to-heat ratios stay fixed); 2010's capacity factors no longer
+pin 2019's generation (test in `test_powerplants_vintages`).

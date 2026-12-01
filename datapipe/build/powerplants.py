@@ -242,7 +242,10 @@ def lowaf_life(rows: list[list[str]], life: str = "1") -> tuple[list[list[str]],
 
 
 def calibration_year(rows: list[list[str]], old: str = "2010", new: str = "2019") -> tuple[list[list[str]], int]:
-    """Other_charact with its tables' Year `old` made `new`"""
+    """Other_charact with its tables' Year `old` made `new`, and the availabilities (AFA) upper bounds instead of fixed:
+    fixed at 2010's capacity factors they forced the CHP plants' heat (about 540 PJ in Germany), which only industry's
+    uncapped heat purchases could take (2.5 x Eurostat); with the heat calibration of 2019-2023 the model was
+    infeasible. Efficiencies and power-to-heat ratios stay fixed"""
     out, n, col = [list(r) for r in rows], 0, None
     for r in out:
         if "Attribute" in r and "Year" in r:
@@ -252,6 +255,8 @@ def calibration_year(rows: list[list[str]], old: str = "2010", new: str = "2019"
             col = None
         elif col is not None and len(r) > col and r[col].strip() == old:
             r[col] = new
+            if r[1].strip() == "AFA" and r[2].strip() == "FX":
+                r[2] = "UP"
             n += 1
     return out, n
 
