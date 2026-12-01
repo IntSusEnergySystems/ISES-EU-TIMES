@@ -13,3 +13,9 @@ CO2TARGETESR2030,skip_start_year,,"effort-sharing CO2 path (2010 placeholder, 20
 CO2TARGETETS2030,skip_start_year,,ETS CO2 path: as CO2TARGETESR2030
 CO2TARGETALLSECTORS2030,skip_start_year,,all-sector CO2 path: as CO2TARGETESR2030
 UC_FORECASTHEAT,drop,SE,"delivered district heat fixed to the 2016 Reference projection from 2030 (Sweden 153.8 PJ in 2030, 129.9 in 2050): with 2019's heating mix and the district-heat share floors Sweden cannot meet the equality (UC slack 17 PJ in 2030) and imported 10 PJ a year of dummy space heat for detached houses; the other regions keep it"
+UC_AUCOALWITHOUTCCS,skip_until:2020,,"coal capacity without CCS capped on the 2016 Reference path (2015, 2020, 2025...): the 2019 fleet (JRC-IDEES, which cannot retire early) is above its 2015-2020 values in 10 regions (slack 2019-2020); history and the year after it, the cap applies from 2023"
+UCE_BASE-IMP-CALIB-MAX,drop,,electricity trade calibrated on 2010-2014 statistics and a 2020 point (option 1: nothing after 2020): history the base year replaces; Romania's 2019-2020 imports took slack. A trade calibration on 2019-2023 is a phase-1 item
+UCE_BASE-IMP-CALIB-MIN,drop,,as UCE_BASE-IMP-CALIB-MAX
+UCE_BASE-EXP-CALIB-MAX,drop,,as UCE_BASE-IMP-CALIB-MAX
+UCE_BASE-EXP-CALIB-MIN,drop,,as UCE_BASE-IMP-CALIB-MAX
+TUC_TRA_CAR_SMA,skip_start_year,"CH,IS,NO,UK","car size shares of the non-EU countries (their 2010 mix, no JRC-IDEES fleet to re-base on): slack in 2019 only; from 2020"

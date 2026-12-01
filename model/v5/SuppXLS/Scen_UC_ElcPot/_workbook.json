@@ -1,0 +1,73 @@
+{
+ "file": "Scen_UC_ElcPot.xlsx",
+ "sheets": [
+  {
+   "title": "Notes",
+   "csv": "Notes.csv"
+  },
+  {
+   "title": "Solar_Data",
+   "csv": "Solar_Data.csv"
+  },
+  {
+   "title": "Solar",
+   "csv": "Solar.csv"
+  },
+  {
+   "title": "Solar CSP 30% EFF and 3%",
+   "csv": "Solar_CSP_30_EFF_and_3.csv"
+  },
+  {
+   "title": "Hydro_Data_Eurelectric",
+   "csv": "Hydro_Data_Eurelectric.csv"
+  },
+  {
+   "title": "Hydro",
+   "csv": "Hydro.csv"
+  },
+  {
+   "title": "Wind",
+   "csv": "Wind.csv"
+  },
+  {
+   "title": "ONSHORE SUMMARY + graph",
+   "csv": "ONSHORE_SUMMARY_+_graph.csv"
+  },
+  {
+   "title": "OFFSHORE SUMMARY + graph",
+   "csv": "OFFSHORE_SUMMARY_+_graph.csv"
+  },
+  {
+   "title": "Geoth",
+   "csv": "Geoth.csv"
+  },
+  {
+   "title": "Geothermal Chamorro",
+   "csv": "Geothermal_Chamorro.csv"
+  },
+  {
+   "title": "Sheet3",
+   "csv": "Sheet3.csv"
+  },
+  {
+   "title": "Geoth OLD",
+   "csv": "Geoth_OLD.csv"
+  },
+  {
+   "title": "Ocean",
+   "csv": "Ocean.csv"
+  },
+  {
+   "title": "Ocean OLD",
+   "csv": "Ocean_OLD.csv"
+  },
+  {
+   "title": "Sheet1",
+   "csv": "Sheet1.csv"
+  },
+  {
+   "title": "Countries",
+   "csv": "Countries.csv"
+  }
+ ]
+}

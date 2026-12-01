@@ -765,7 +765,8 @@ def test_uc_rebase_drops_history_points(tmp_path):
     assert len(log) == 3 and "49.9" not in text and "93.3" in text and "'0'.'ANNUAL'.'LO' 1" in text
     assert "UC_OLD" not in text and "UC_KEEP" in text and "'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1" in text
     rows = list(__import__("csv").DictReader(open(run_folder.UC_REBASE)))
-    assert all(r["action"] in ("drop_before_start", "drop", "skip_start_year") and r["reason"] for r in rows)
+    assert all((r["action"] in ("drop_before_start", "drop", "skip_start_year") or r["action"].startswith("skip_until:"))
+               and r["reason"] for r in rows)
     assert all(set(r) == {"uc", "action", "regions", "reason"} for r in rows)
 
 
@@ -917,3 +918,21 @@ def test_pumped_storage_has_its_storage_part():
     p = next(r for r in rows if len(r) > 4 and r[head.index("PSET_PN")] == "P_ESTHYDPS101" and r[1] == "NCAP_BND")
     e = next(r for r in rows if len(r) > 4 and r[head.index("PSET_PN")] == "ESTHYDPS101" and r[1] == "NCAP_BND")
     assert abs(float(e[head.index("DE")]) - 6 * float(p[head.index("DE")])) < 1e-9 and e[3] == "2010" and e[2] == "FX"
+
+
+def test_uc_skip_until_and_hydro_potential(tmp_path):
+    """skip_until:<year> makes a UC apply after that year (the coal cap without CCS, on the 2016 Reference path below
+    the 2019 fleet, which cannot retire early: slack in 2019-2020); the pumped-storage potential is at least the
+    existing capacity (Norway's potential was below its stations: slack in every period)."""
+    import csv
+    from datapipe.veda import run_folder
+    from datapipe.build import powerplants
+    rules = tmp_path / "rules.csv"
+    rules.write_text("uc,action,regions,reason\nUC_COAL,skip_until:2020,,x\n")
+    dd = tmp_path / "output.dd"
+    dd.write_text("SET UC_R_EACH\n/\n'PL'.'UC_COAL'\n/;\n")
+    assert run_folder.skip_start_year(dd, [2019, 2020, 2023, 2025], rules) == ["'PL'.'UC_COAL'.'2023'", "'PL'.'UC_COAL'.'2025'"]
+    rows = list(csv.reader(open(powerplants.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_ElcPot" / "Hydro.csv")))
+    head = next(r for r in rows if "UC_N" in r and "Year" in r)
+    no = [float(r[head.index("NO")]) for r in rows if len(r) > 4 and r[1].startswith("EUHYDPSOUT") and r[head.index("NO")].strip()]
+    assert no and min(no) >= 4.0

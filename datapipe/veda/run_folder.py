@@ -120,15 +120,18 @@ def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
 
 
 def skip_start_year(dd: Path, milestones: list[int], rules: Path = UC_REBASE) -> list[str]:
-    """UC_T_EACH(r, uc, t) for the milestones after the start year, for the UCs of model/v5/uc_rebase.csv with the
-    action skip_start_year, in the regions where they are on (UC_R_EACH): without UC_T_EACH a UC applies to every period;
+    """UC_T_EACH(r, uc, t) for the milestones after the start year (skip_start_year) or after a given year
+    (skip_until:<year>), for the UCs of model/v5/uc_rebase.csv with those actions, in the regions where they are on
+    (UC_R_EACH, UC_R_SUM): without UC_T_EACH a UC applies to every period;
     with it, to those listed. For the forward-looking requirements of the system (adequacy, a minimum share of
     dispatchable generation): the base year's fleet is history, given as stock, and cannot be adapted to them."""
     import csv as _csv
     if not rules.exists():
         return []
-    table = [r for r in _csv.DictReader(open(rules, newline="", encoding="utf-8")) if r["action"] == "skip_start_year"]
+    table = [r for r in _csv.DictReader(open(rules, newline="", encoding="utf-8"))
+             if r["action"] == "skip_start_year" or r["action"].startswith("skip_until:")]
     ucs = {r["uc"].upper() for r in table}
+    until = {r["uc"].upper(): int(r["action"].split(":")[1]) if ":" in r["action"] else milestones[0] for r in table}
     where = {r["uc"].upper(): {g.strip().upper() for g in (r.get("regions") or "").split(",") if g.strip()} for r in table}
     if not ucs:
         return []
@@ -146,7 +149,7 @@ def skip_start_year(dd: Path, milestones: list[int], rules: Path = UC_REBASE) ->
                 if len(parts) == 2 and parts[1].upper() in ucs and (not where[parts[1].upper()]
                                                                      or parts[0].upper() in where[parts[1].upper()]):
                     regions.append((parts[0], parts[1]))
-    return [f"'{r}'.'{u}'.'{t}'" for r, u in dict.fromkeys(regions) for t in milestones[1:]]
+    return [f"'{r}'.'{u}'.'{t}'" for r, u in dict.fromkeys(regions) for t in milestones if t > until[u.upper()]]
 
 
 def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:

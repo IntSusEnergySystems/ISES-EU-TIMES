@@ -33,6 +33,7 @@ FILES = {"ElecOnly": "ELE_VEDA.csv", "CHP": "CHP_VEDA.csv"}
 CHARACT = "Other_charact.csv"
 LOWAF = ROOT / "model" / "veda" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF" / "ELC.csv"
 PHS = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_STORAGE" / "Sheet1.csv"
+HYDRO = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_ElcPot" / "Hydro.csv"
 PHS_HOURS = 6                      # UC_PHS-STG_DischLimit: cap(P_ESTHYDPS101) - 1/6 cap(ESTHYDPS101) = 0
 VINTAGES = {2010: range(2001, 2011), 2015: range(2011, 2016), 2019: range(2016, 2020)}
 THERMAL = {   # (fuel, technology) -> process suffix (EEPP_ for electricity only, ECHP_ for CHP)
@@ -156,6 +157,14 @@ def write_v5() -> Path:
         csv.writer(fh).writerows(out)
     shutil.copy2(PHS.parent / "_workbook.json", target / "_workbook.json")
     print(f"{PHS.name}: pumped storage's storage part in {n} regions")
+    out, n = hydro_potential(list(csv.reader(open(HYDRO, newline="", encoding="utf-8"))),
+                             list(csv.reader(open(PHS, newline="", encoding="utf-8"))))
+    target = ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_ElcPot"
+    target.mkdir(parents=True, exist_ok=True)
+    with open(target / HYDRO.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    shutil.copy2(HYDRO.parent / "_workbook.json", target / "_workbook.json")
+    print(f"{HYDRO.name}: {n} pumped-storage potentials raised to the existing capacity")
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     return TARGET
 
@@ -179,6 +188,38 @@ def pumped_storage(rows: list[list[str]]) -> tuple[list[list[str]], int]:
             new[j] = repr(float(new[j]) * PHS_HOURS)
             n += 1
     out.insert(k + 1, new)
+    return out, n
+
+
+def hydro_potential(rows: list[list[str]], phs: list[list[str]]) -> tuple[list[list[str]], int]:
+    """Scen_UC_ElcPot's pumped-storage potential (AU_ELC_HYPCAP, UP on the power capacity, 2006-2050) at least the
+    existing pumped storage (Scen_UC_STORAGE's 2010 capacity from JRC-IDEES, past capacity in v5): the two sources
+    disagree (Norway's potential below its existing stations; UC slack in 5 regions in every period)"""
+    head_p = next(r for r in phs if "Attribute" in r and "PSET_PN" in r)
+    row_p = next(r for r in phs if len(r) > 4 and r[head_p.index("PSET_PN")] == "P_ESTHYDPS101" and r[1] == "NCAP_BND")
+    existing = {c: float(row_p[j]) for j, c in enumerate(head_p) if len(c) == 2 and c.isupper() and j < len(row_p)
+                and row_p[j].strip()}
+    out, n, head, inside = [list(r) for r in rows], 0, None, False
+    for r in out:
+        if "UC_N" in r and "Year" in r:
+            head = r
+            continue
+        if head is None or len(r) <= head.index("UC_N"):
+            continue
+        name = r[head.index("UC_N")].strip()
+        if name:
+            inside = name == "AU_ELC_HYPCAP"
+        if not inside or not r[head.index("Year")].strip():
+            continue
+        for j, c in enumerate(head):
+            if c in existing and j < len(r) and r[j].strip():
+                try:
+                    v = float(r[j])
+                except ValueError:
+                    continue
+                if v < existing[c]:
+                    r[j] = repr(existing[c])
+                    n += 1
     return out, n
 
 

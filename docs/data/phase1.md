@@ -678,3 +678,20 @@ fixed in 2010 from JRC-IDEES (Scen_UC_STORAGE), which run_folder makes past capa
 was built in 2010 by the published model to meet the coupling and, without a fixed investment of its own, had no
 capacity in v5 (UC slack in 21 regions in 2019). `powerplants.py` adds its fixed 2010 investment, 6 x the power part
 (test `test_pumped_storage_has_its_storage_part`); in the regeneration after the next solve.
+
+## 29. The eighth v5 solve
+
+With the LOWAF companions' life and Sweden's district-heat forecast dropped: 39,717,714 (nic5, 2,265 s; 41.06 M
+before); discounted dummies energy 0.60 M, demand 0.18 M, materials 0.01 M; UC slack 0.64 M; gate table 148 of 557
+cells within 5 %. Changes for the next regeneration:
+
+- the pumped-storage coupling (storage part, section 28 note);
+- `skip_until:<year>`, a fourth action of uc_rebase.csv: the UC applies after that year. The coal capacity without
+  CCS (UC_AUCOALWITHOUTCCS, capped on the 2016 Reference path) is below the 2019 fleet in 10 regions, which cannot
+  retire early (slack 2019-2020): from 2023;
+- the electricity trade calibration (UCE_BASE-IMP/EXP-CALIB-MAX/MIN: 2010-2014 statistics and a 2020 point, nothing
+  after) dropped: history, which a trade calibration on 2019-2023 is to replace (Romania took slack);
+- the non-EU countries' car size shares (no JRC-IDEES fleet to re-base on) from 2020 (`regions` CH, IS, NO, UK);
+- the pumped-storage potential (Scen_UC_ElcPot, AU_ELC_HYPCAP) at least the existing capacity (Scen_UC_STORAGE's,
+  from JRC-IDEES): Norway's potential was below its stations (slack in 5 regions in every period); powerplants.py,
+  33 values (test `test_uc_skip_until_and_hydro_potential`).
