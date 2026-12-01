@@ -140,7 +140,7 @@ or under `timeout`.
   1.00, bio 0.65 (the 2019 blend below the actual), ambient heat 0.31/0.72; gate 176 of 559. Next: the 2019-2023
   biofuel blend from Eurostat, then the IND fuel coefficients.
 - 1 Dec 19:44: the 2019-2023 biofuel blend calibrated on Eurostat (UC_CAL_BIODSL/GSL in a new sheet of
-  Scen_ZATEMP_Calibration, test; section 46). Next regeneration.
+  Scen_ZATEMP_Calibration, test; section 46). Fourteenth BAU regenerating (`job-v5-JRC_BAU`).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
