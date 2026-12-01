@@ -795,3 +795,24 @@ PJ, Germany 14-17, Portugal 7-8, Hungary 6-8, the Netherlands 6-7, Iceland 168-1
 least 1.1 x the largest production of 2019-2023 (25 values raised; higher template values, the 2050 potentials of
 most countries, stay; Iceland's and Italy's 2050 values are raised to their current production). Test
 `test_geothermal_resource_covers_recent_production`. In the regeneration after the one running.
+
+## 35. The corridor anchored on the model and the statistics
+
+Most of the ninth BAU solve's small 2019 dummies are energy services of the existing buildings: services space
+heat in 19 regions (offices 10.8 units, SS 5.5, SL 4.5, HR 4.4, HO 4.2, SR 3.1), residential space and water heat. In
+Romania's offices (3.2 PJ of the 10.9 PJ demand imported), every boiler stock runs at its annual availability
+(AFA 0.15: gas 1.187 GW x 31.536 x 0.15 = 5.616 PJ, its output), except oil (0.498 GW) and biomass (0.182 GW),
+which stand idle; the two would give 3.22 PJ, the dummy. Their fuels are blocked by the calibration corridor: the
+UP bound on COMFINOIL and COMBIO is binding (reduced costs -1,419 and -1,475; diesel is worth 14.9 upstream, services
+oil 1,434). The 2019 band is 0.9-1.1 x the previous solve's base year B (section 15), so a shortfall in one solve
+becomes the next solve's cap; each regeneration moves it by only 10 % + 0.1 PJ. Romania's services bio: B 0.10 PJ,
+Eurostat 4.30, cap 0.21.
+
+`calibration.py` now anchors the LO side on min(B, Eurostat 2019) and the UP side on max(B, Eurostat 2019)
+(`final_energy`, the template's own definitions; the 2030 and 2050 columns use the same reference times the
+template's factors). The base year can settle anywhere between its stock and the statistics without being forced to
+either. Regions without the statistic keep B. 316 values change; the largest are where the model's base year is
+far from Eurostat (UK households' gas floor 1,162 -> 904 PJ, Spain's industrial gas cap 300 -> 438, Belgium's
+household coal floor 74 -> 1.6 PJ: B 82, Eurostat 1.8). The floors under the 2020/2023 statistics (section 33)
+apply on top (53 lowered now, 75 before). Test `test_corridor_anchors_on_model_and_statistics`. In the regeneration
+after the one running.

@@ -33,7 +33,10 @@ anchors it on the model's own base year B (the aggregates' 2019 production in th
 without the dummy imports): the 2015 column becomes 2019 with a band 0.9-1.1 B (room for the base year to move as
 the templates are fixed), the 2030 and 2050 columns the template's factors times B, the UP side + 0.1 PJ; the floors
 of RSD/COM gas and heat scaled down where their path exceeds 0.9 x Eurostat in 2020 or 2023, the years of the annual
-caps (section 33: a floor above a cap on the same COM_BNDPRD made the model infeasible). To be
+caps (section 33: a floor above a cap on the same COM_BNDPRD made the model infeasible). The LO side is anchored on
+min(B, Eurostat 2019) and the UP side on max(B, Eurostat 2019) (section 35): re-based on B alone, the corridor kept
+each solve's base-year shortfall (Romania's services bio capped at 0.21 PJ, Eurostat 4.3, the boilers idle and the
+heat imported as a dummy). To be
 rerun when the base year changes much (it reads a solved case: not in datapipe.build.all). final_energy (Eurostat in
 the old definitions) stays for the comparison.
 
@@ -152,10 +155,12 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
 
 
 def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band: tuple = (0.9, 1.1),
-                         regions: set | None = None) -> tuple[list[list[str]], int]:
+                         regions: set | None = None, stats: pd.Series | None = None) -> tuple[list[list[str]], int]:
     """the sheet anchored on the model's own base year: the first year column becomes `year` with the band `band`
     (LO, UP) around the base-year value B, the later columns the template's factors (row 1) times B; plus 0.1 PJ on
-    the UP side, so that an aggregate the base year does not produce stays possible"""
+    the UP side, so that an aggregate the base year does not produce stays possible. With `stats` (Eurostat by
+    country, sector, group: final_energy) the LO side is anchored on min(B, Eurostat) and the UP side on max(B,
+    Eurostat): a corridor re-based on a solve whose base year fell short of its stock's needs kept that shortfall"""
     out = [list(r) for r in rows]
     n = 0
     for b in blocks(out):
@@ -170,6 +175,9 @@ def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band
                 continue
             v = float(base.get((r[b], r[b + 2].upper()), 0.0))
             lo = r[b + 4] == "LO"
+            e = stats.get((r[b], r[b + 2][:3].upper(), group(r[b + 2]))) if stats is not None else None
+            if e is not None and not pd.isna(e):
+                v = min(v, float(e)) if lo else max(v, float(e))
             for j in (b + 5, b + 6, b + 7):
                 if r[j] in ("", None):
                     continue
@@ -283,7 +291,8 @@ def _read() -> list[list[str]]:
 
 def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
     base = model_base_year(case, year)
-    out, n = rewrite_on_base_year(_read(), base, year, regions=set(base.index.get_level_values("region")))
+    out, n = rewrite_on_base_year(_read(), base, year, regions=set(base.index.get_level_values("region")),
+                                  stats=final_energy(year))
     hg = heat_gas()
     skips = {"HEAT": {"RSD", "COM", "AGR"}, "GAS": {"RSD", "COM", "TRA", "AGR", "IND"}}
     years = {kind: {s: [y for y in CAL_YEARS.values() if y and not (y == year and s in skip)] for s in SECTOR_BAL}

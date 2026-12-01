@@ -1056,3 +1056,26 @@ def test_geothermal_resource_covers_recent_production():
             j = head.index(c)
             assert float(v5[k][j]) >= 1.1 * prod[c] - 1e-9 and float(v5[k][j]) >= float(old[k][j])
     assert float(v5[i + 2][head.index("FR")]) == float(old[i + 2][head.index("FR")])     # 2050: GEOELEC's 1,179 PJ
+
+
+def test_corridor_anchors_on_model_and_statistics():
+    """Re-based on the previous solve's base year B alone, the corridor kept that solve's shortfall: Romania's services
+    bio (B 0.10 PJ, Eurostat 4.30) was capped at 0.21, its boilers stood idle and 3.2 PJ of office heat was a dummy
+    import. The UP side is anchored on max(B, Eurostat), the LO side on min(B, Eurostat); without a statistic, B."""
+    import csv
+    import pandas as pd
+    from datapipe.build import calibration as c
+    rows = list(csv.reader(open(c.SOURCE / c.SHEET)))
+    base = pd.Series({("RO", "COMBIO"): 0.1, ("RO", "COMGAS"): 40.0, ("RO", "COMFINOIL"): 4.0})
+    stats = pd.Series({("RO", "COM", "BIO"): 4.3, ("RO", "COM", "GAS"): 30.0})
+    out, n = c.rewrite_on_base_year(rows, base, 2019, regions={"RO"}, stats=stats)
+    blocks = c.blocks(out)
+
+    def value(com, lim):
+        for b in blocks:
+            for r in out[4:]:
+                if len(r) > b + 7 and r[b] == "RO" and r[b + 2] == com and r[b + 4] == lim and r[b + 3] == "COM_BNDPRD":
+                    return float(r[b + 5])
+    assert abs(value("COMBIO", "UP") - (1.1 * 4.3 + 0.1)) < 1e-9 and abs(value("COMBIO", "LO") - 0.9 * 0.1) < 1e-9
+    assert abs(value("COMGAS", "UP") - (1.1 * 40 + 0.1)) < 1e-9 and abs(value("COMGAS", "LO") - 0.9 * 30) < 1e-9
+    assert abs(value("COMFINOIL", "UP") - (1.1 * 4.0 + 0.1)) < 1e-9

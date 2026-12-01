@@ -97,6 +97,10 @@ or under `timeout`.
   2006/2020); now at least 1.1 x Eurostat's 2019-2023 production (`powerplants.py`, test; section 34). Next
   regeneration. Open: services' district-heat share floors (RCUC-Lo_C) bind in most regions in BAU too and cost
   UC slack from 2019 (the published model's free slack hid them); to decide after the running solve.
+- 1 Dec 14:40: the 2019 dummies of the buildings' energy services traced to the corridor: re-based on the
+  previous solve's base year alone, its caps kept each solve's shortfall (Romania's services bio cap 0.21 PJ,
+  Eurostat 4.3: idle boilers, dummy heat). Now LO on min(B, Eurostat), UP on max(B, Eurostat) (test;
+  section 35). Next regeneration.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
