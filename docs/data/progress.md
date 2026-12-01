@@ -124,6 +124,10 @@ or under `timeout`.
   fuel mix (coal 1.65, oil 0.70), the NetZero result.
 - 1 Dec 18:13: the flats' 2019 cooling dummy fixed: cooler capacity split by the dwelling types' cooling demand
   (`cooling.py`, test; section 41). Next regeneration.
+- Open, 2019 services' heat and cooking dummies (about 15 units; Switzerland, Romania, Belgium): Romania's oil-fired
+  stock needs about 7 PJ against Eurostat's 4.5 (the corridor binds); elsewhere every base-year heater runs at its
+  availability (0.15) and the demand, floor area x Scen_ForecastDelHEAT_Tert's intensities, is a few % above the
+  JRC-IDEES 2019 useful heat that sized the stock: the intensities to rescale on the stock.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
