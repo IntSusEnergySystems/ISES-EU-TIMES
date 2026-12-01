@@ -971,3 +971,12 @@ floors and the services' district-heat floors are gone. Its dummies are the BAU'
 v5_netzero_diagnose.md`) plus 2.3 units of ELCBFT in Norway in 2060. The slack left: Ireland's interconnector target,
 the nuclear life extension, and the industry structure UCs of aluminium and paper (TUC_ISTRUC_ALU-HHE, ALU-ANO, PUP-MEC,
 10-14 regions over the horizon), which the BAU meets; to look at with the industry recalibration.
+
+## 44. The thirteenth v5 solve
+
+With the flats' coolers (section 41) the BAU solves to 37,716,750 (`JRC_BAU_v5-20261201-190914`, nic6): the cooling
+dummy is gone; discounted dummies energy 64,607 (81,456), demand 27,187, materials 4,146, UC slack 61,802; together
+0.42 % of the objective, all in 2019 but for the UC slack of Ireland's interconnector and the nuclear life
+extension. The 2019 dummies left: services' space heat and cooking (Belgium, Croatia, Romania, Switzerland:
+section 41's open item), industrial demands in CH, NO and SE (paper), Croatia's, Cyprus's and Greece's residential
+water heat and cooking, Italy's MISRIR. Gate table 172 of 558 cells within 5 %.

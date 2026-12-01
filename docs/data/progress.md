@@ -133,6 +133,9 @@ or under `timeout`.
   France's gas and oil; the IND template's fuel coefficients by process are 2010-era (not recalculated).
 - 1 Dec 18:23: v5 NetZero (sections 33-39) solved 42.77 M, UC slack 0.12 M (1.05) (section 43). Thirteenth BAU
   (flats' coolers) built (bound check passed), solving on nic6: `JRC_BAU_v5-20261201-190914`.
+- 1 Dec 19:37: thirteenth v5 solve 37.72 M: the cooling dummy gone; dummies and slack 0.42 % of the objective,
+  all in 2019 but two UCs (section 44). Next: the IND template's fuel coefficients on JRC-IDEES 2019 (industry
+  gas/oil/coal by country), the services' 2019 heat intensities.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
