@@ -9,7 +9,9 @@ final_energy, by carrier, distribution steps not counted twice). Eurostat's is t
 products (siec TOTAL), or with --carriers of the product groups of CARRIERS (the phase-1 gate: by sector, fuel and
 country). Transport is FC_TRA_E plus international aviation and maritime bunkers (INTAVI, INTMARB), which the model's
 transport demands include. Industry includes the fuel of its own heat plants and CHP autoproducers in proportion to
-their heat (autoproducer_heat_fuel), as Eurostat counts the fuel for heat used on site. With --carriers, Eurostat's
+their heat (autoproducer_heat_fuel), as Eurostat counts the fuel for heat used on site. The biofuel blended into
+oil products counts as Bioenergy (blended_bio), as in Eurostat, and the buildings' heat pumps' ambient heat as Ambient
+heat (ambient_heat), which the Sankey has no carrier for. With --carriers, Eurostat's
 industry is in the old balances' blast-furnace convention, as the model's (its iron and steel includes the blast
 furnaces, the template being built on it; item B1 of the plan): since the 2019 methodology the furnaces' inputs are
 transformation and energy-sector use, and FC_IND_E alone made the steel countries' industry coal look 2-4 times the
@@ -56,6 +58,43 @@ def autoproducer_heat_fuel(f: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"sector": "Industry", "carrier": g.index, "value": g.values})
 
 
+def blended_bio(f: pd.DataFrame) -> pd.DataFrame:
+    """sector, carrier, value (PJ): the biofuel in the blended fuels each sector burns (the Sankey's "Oil products"),
+    moved to Bioenergy: the blenders' bio input over their output of each blend (their fossil input is in kt, without
+    an energy content), times the sector's use of the blend; the same value negative on Oil products"""
+    b = f[f["p_sector"] == "Fuel blending"]
+    out = b[(b["io"] == "out") & (b["c_carrier"] == "Oil products")].groupby(["process", "commodity"])["pj"].sum()
+    bio = b[(b["io"] == "in") & (b["c_carrier"] == "Bioenergy")].groupby("process")["pj"].sum()
+    rows = []
+    for c, g in out.groupby(level="commodity"):
+        made = g.sum()
+        share = sum(bio.get(p, 0.0) * v / out.xs(p, level="process").sum() for (p, _), v in g.items()) / made if made else 0
+        use = f[(f["io"] == "in") & (f["commodity"] == c) & f["p_sector"].isin(SECTORS)].groupby("p_sector")["pj"].sum()
+        for sector, v in use.items():
+            rows += [(sector, "Bioenergy", v * share), (sector, "Oil products", -v * share)]
+    return pd.DataFrame(rows, columns=["sector", "carrier", "value"])
+
+
+def ambient_heat(f: pd.DataFrame) -> pd.DataFrame:
+    """sector, carrier Ambient heat, value (PJ): what the buildings' electric heaters deliver beyond their electricity
+    (heat pumps, explicit or in an efficiency above 1), as Eurostat counts the heat pumps' ambient heat (RA600) in final
+    consumption; the electricity is shared between heating (space, water) and cooling outputs by output"""
+    g = f[f["p_sector"].isin(["Residential", "Commercial"])]
+    rows = []
+    for (sector, p), x in g.groupby(["p_sector", "process"]):
+        inp = x[x["io"] == "in"]
+        if inp.empty or set(inp["c_carrier"]) != {"Electricity"}:
+            continue
+        outs = x[(x["io"] == "out") & (x["c_carrier"] == "Accounting")]
+        heat = outs[outs["commodity"].str.upper().str.contains("SPHEAT|WATHEAT")]["pj"].sum()
+        total = outs["pj"].sum()
+        if heat > 0 and total > 0:
+            amb = heat - inp["pj"].sum() * heat / total
+            if amb > 0:
+                rows.append((sector, "Ambient heat", amb))
+    return pd.DataFrame(rows, columns=["sector", "carrier", "value"])
+
+
 def model_final_energy(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -> pd.DataFrame:
     """region, year, sector, (carrier,) model_twh: the system Sankey's flows into the end-use sectors
     (dashboard/sankey.py), so that distribution steps (grid electricity -> residential electricity) are not counted
@@ -70,7 +109,8 @@ def model_final_energy(scenario: str, data: Path = ROOT / "data", carriers: bool
     rows = []
     for (region, period), g in flows.groupby(["region", "period"]):
         f = sankey.annotate(g.drop(columns="region"), names)
-        fe = pd.concat([sankey.final_energy(f, all_regions=False), autoproducer_heat_fuel(f)], ignore_index=True)
+        fe = pd.concat([sankey.final_energy(f, all_regions=False), autoproducer_heat_fuel(f), blended_bio(f),
+                        ambient_heat(f)], ignore_index=True)
         keys = ["sector", "carrier"] if carriers else ["sector"]
         for k, v in fe.groupby(keys)["value"].sum().items():
             rows.append((str(region).upper(), int(period), *((k,) if isinstance(k, str) else k), v / PJ_PER_TWH))

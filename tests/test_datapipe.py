@@ -1170,3 +1170,27 @@ def test_gate_industry_in_the_old_blast_furnace_convention():
     assert v.old_carrier("3260") == "Oil products" and v.old_carrier("5541") == "Bioenergy" and v.old_carrier("55432") is None
     old = v.industry_old_convention([2019]).set_index(["region", "carrier"])["eurostat_twh"]
     assert 40 < old[("FR", "Coal")] < 47 and abs(old[("FR", "Natural gas")] - 118.9) < 1
+
+
+def test_gate_counts_blended_biofuel_and_ambient_heat():
+    """The Sankey counts blended fuels as oil products (transport bio 0 against Eurostat's 214 TWh, oil 3 % high) and has
+    no carrier for the heat pumps' ambient heat, which Eurostat counts in final consumption: blended_bio moves each
+    sector's share of the blenders' bio input to Bioenergy, ambient_heat takes the buildings' electric heaters' heat
+    beyond their electricity (shared between heating and cooling outputs)."""
+    import pandas as pd
+    from datapipe import validate as v
+    cols = ["process", "commodity", "io", "c_carrier", "p_sector", "pj"]
+    f = pd.DataFrame([("BLDDSL", "BIOEMHV", "in", "Bioenergy", "Fuel blending", 4.0),
+                      ("BLDDSL", "OILDSTKT", "in", "Other energy", "Fuel blending", 0.0),
+                      ("BLDDSL", "TRADST", "out", "Oil products", "Fuel blending", 100.0),
+                      ("TRUCK", "TRADST", "in", "Oil products", "Transport", 75.0),
+                      ("TRACTOR", "TRADST", "in", "Oil products", "Agriculture", 25.0),
+                      ("HPA", "RSDELC", "in", "Electricity", "Residential", 2.0),
+                      ("HPA", "R_ES-FL-SPHEAT", "out", "Accounting", "Residential", 6.0),
+                      ("HPA", "R_ES-FL-SPCOOL", "out", "Accounting", "Residential", 2.0),
+                      ("GASB", "RSDGAS", "in", "Natural gas", "Residential", 10.0),
+                      ("GASB", "R_ES-FL-SPHEAT", "out", "Accounting", "Residential", 9.0)], columns=cols)
+    b = v.blended_bio(f).set_index(["sector", "carrier"])["value"]
+    assert abs(b[("Transport", "Bioenergy")] - 3.0) < 1e-9 and abs(b[("Agriculture", "Oil products")] + 1.0) < 1e-9
+    a = v.ambient_heat(f)
+    assert len(a) == 1 and abs(a["value"].iloc[0] - (6.0 - 2.0 * 6 / 8)) < 1e-9

@@ -980,3 +980,18 @@ dummy is gone; discounted dummies energy 64,607 (81,456), demand 27,187, materia
 extension. The 2019 dummies left: services' space heat and cooking (Belgium, Croatia, Romania, Switzerland:
 section 41's open item), industrial demands in CH, NO and SE (paper), Croatia's, Cyprus's and Greece's residential
 water heat and cooking, Italy's MISRIR. Gate table 172 of 558 cells within 5 %.
+
+## 45. The gate counts blended biofuel and ambient heat
+
+Two of the gate table's largest gaps were measurement. The Sankey counts the blenders' output (TRADST, TRAGSLSP95)
+as oil products, so transport's bioenergy was 0 against Eurostat's 214 TWh and its oil 3 % high; `validate.blended_bio`
+moves each sector's share of the blenders' bio input (over their output of the blend; their fossil input is in kt,
+without an energy content) to Bioenergy. The Sankey has no carrier for the heat pumps' ambient heat, which Eurostat
+counts in final consumption (RA600: households 77 TWh, services 66); `validate.ambient_heat` takes what the
+buildings' electric heaters deliver beyond their electricity (heat pumps, or an efficiency above 1), the electricity
+shared between heating and cooling outputs. Test `test_gate_counts_blended_biofuel_and_ambient_heat`.
+
+On the thirteenth solve: transport oil 1.00 x Eurostat (1.03), transport bioenergy 0.65 (139 TWh against 214: the
+blend in 2019 is below the actual one; Germany's diesel 2.6 % bio), ambient heat 0.31 in households and 0.72 in
+services (the base year's heat pumps); gate 176 of 559 cells within 5 %. The transport blend is a calibration to do:
+the EU biofuel target UCs apply from 2020 (uc_rebase), so the 2019 blend is the cheapest, not the actual one.
