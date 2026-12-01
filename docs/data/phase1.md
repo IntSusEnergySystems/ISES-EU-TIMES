@@ -1030,3 +1030,23 @@ copy of the race cancelled): UC slack 61,198 (142,376; the biofuel UCs meet thei
 59,748, demand 24,520, materials 3,198; together 0.39 % of the objective. Transport bioenergy 1.02 x Eurostat, oil
 0.99; gate table 180 of 559 cells within 5 %. The UC slack left is Ireland's interconnector target (2030-2060), the
 nuclear life extension (5 regions) and 2019 items (onshore wind's non-decreasing capacity, Nordic paper structure).
+
+## 49. Industry's fuel mix: the gap by subsector, and the plan
+
+`docs/data/v5_industry_gap_2019.csv` compares the fifteenth solve's 2019 fuel use by country, subsector and carrier
+(the subsectors' processes' inputs; the "Industry (general)" processes are the fuel techs, INDGAS00 and the like,
+which only pass the fuels on) with Eurostat's old-convention balance by subsector (B_101805 iron and steel, B_101810
+non-ferrous, B_101815 chemicals, B_101820 non-metallic minerals, B_101840 paper, the other indicators together).
+Electricity matches by subsector (it follows the activity levels, which ind.py updates); the fuels do not, because the
+INPUT coefficients by process and fuel (VDA_FLOP in IIS.csv, IAM_ICL_ICH.csv, ICM_ILM_IGF_IGH_INM.csv, IPP.csv,
+IOI.csv...) are the template's own 2010-era values, which ind.py does not recalculate. France: chemicals gas 36 PJ
+against 120, minerals gas 24 against 70 and oil 5 against 26, other industries oil 9 against 83, paper biomass 0
+against 34; Germany: minerals gas 24 against 105, paper gas 34 against 79, other industries oil 11 against 81. The
+model's heat purchases (INDHTH00) reach the subsectors through steam commodities and show as 0 there.
+
+The plan (a builder after ind.py, in Python, decision D11): for each EU-27 country, subsector and process, the fuel
+coefficients rescaled so that the subsector's 2019 use of coal, gas, oil and bioenergy matches Eurostat's old
+balance: first the subsector's total fuel, then its mix, moving each process's fuel between carriers in proportion
+to the subsector's target mix where the process takes several fuels; process-specific fuels (the blast furnace's
+coke, the steel works' gases, feedstocks) keep theirs. The base for the scaling is the solved model's 2019 use (as
+for the corridor), and the activity levels and electricity are untouched.
