@@ -9,8 +9,12 @@ final_energy, by carrier, distribution steps not counted twice). Eurostat's is t
 products (siec TOTAL), or with --carriers of the product groups of CARRIERS (the phase-1 gate: by sector, fuel and
 country). Transport is FC_TRA_E plus international aviation and maritime bunkers (INTAVI, INTMARB), which the model's
 transport demands include. Industry includes the fuel of its own heat plants and CHP autoproducers in proportion to
-their heat (autoproducer_heat_fuel), as Eurostat counts the fuel for heat used on site. Not aligned yet (item B1 of
-the plan): the blast furnaces.
+their heat (autoproducer_heat_fuel), as Eurostat counts the fuel for heat used on site. With --carriers, Eurostat's
+industry is in the old balances' blast-furnace convention, as the model's (its iron and steel includes the blast
+furnaces, the template being built on it; item B1 of the plan): since the 2019 methodology the furnaces' inputs are
+transformation and energy-sector use, and FC_IND_E alone made the steel countries' industry coal look 2-4 times the
+statistic (France 42 TWh against 10; 44 in the old convention). industry_old_convention takes datapipe.build.ind's
+balance (B_101800, steel gases with Coal as below); ambient heat, which the old codes lack, stays from FC_IND_E.
 Only the countries in both, and only the years in both (the model's periods), are compared.
 """
 import argparse
@@ -73,6 +77,33 @@ def model_final_energy(scenario: str, data: Path = ROOT / "data", carriers: bool
     return pd.DataFrame(rows, columns=["region", "year", *(["sector", "carrier"] if carriers else ["sector"]), "model_twh"])
 
 
+OLD_CARRIER = {"4100": "Natural gas", "5200": "Heat", "6000": "Electricity", "5532": "Solar", "5550": "Geothermal",
+               **{p: "Bioenergy" for p in ("5541", "5542", "55431", "5544", "5546", "5547", "5548", "5549")}}
+
+
+def old_carrier(product: str) -> str | None:
+    """the gate's carrier of an old balance product code (solid fuels and the steel works' gases: Coal)"""
+    if product.startswith("2") or product.startswith("42"):
+        return "Coal"
+    if product.startswith("3"):
+        return "Oil products"
+    return OLD_CARRIER.get(product)
+
+
+def industry_old_convention(years) -> pd.DataFrame:
+    """region, year, sector Industry, carrier, Eurostat TWh in the old blast-furnace convention (ind.balance)"""
+    from datapipe.build.ind import balance
+    rows = []
+    for y in years:
+        b = balance(int(y)).xs("B_101800", level="indic")
+        for (product, geo), v in b.items():
+            c = old_carrier(str(product))
+            if c:
+                rows.append((geo, int(y), "Industry", c, v / TJ_PER_TWH))
+    out = pd.DataFrame(rows, columns=["region", "year", "sector", "carrier", "eurostat_twh"])
+    return out.groupby(["region", "year", "sector", "carrier"], as_index=False)["eurostat_twh"].sum()
+
+
 def compare(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -> pd.DataFrame:
     """One row per region, year and sector (and 'All' for the five together), or per region, year, sector and carrier
     (--carriers): model and Eurostat TWh, ratio."""
@@ -91,6 +122,9 @@ def compare(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -
                           WHERE e.unit = 'TJ' AND e.value IS NOT NULL GROUP BY ALL""").df()
     if carriers:
         keys = ["region", "year", "sector", "carrier"]
+        old = industry_old_convention(sorted(set(model["year"]) & set(stat["year"])))
+        replaced = (stat["sector"] == "Industry") & stat["carrier"].isin(set(old["carrier"]))
+        stat = pd.concat([stat[~replaced], old], ignore_index=True)
         cmp = model.merge(stat, on=keys, how="outer").dropna(subset=["region"])
         cmp = cmp[cmp["region"].isin(set(model["region"]) & set(stat["region"]))
                   & cmp["year"].isin(set(model["year"]) & set(stat["year"]))].fillna({"model_twh": 0.0, "eurostat_twh": 0.0})

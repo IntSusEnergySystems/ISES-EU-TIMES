@@ -1158,3 +1158,15 @@ def test_cooler_capacity_follows_the_dwellings_cooling_demand():
     for t in co.KW:
         assert abs(caps[t] / sum(caps.values()) - s["IT"][t]) < 1e-9
     assert len({rows[r][j] for r in co.AFA_ROWS}) == 1
+
+
+def test_gate_industry_in_the_old_blast_furnace_convention():
+    """The model's iron and steel includes the blast furnaces (the template's old-balance convention); Eurostat's
+    FC_IND_E (2019 methodology) leaves their inputs in transformation, so the steel countries' industry coal looked
+    2-4 x the statistic (France 42 TWh against 10). The gate's industry is now ind.balance's B_101800: France's coal
+    44 TWh; gas and oil as in FC_IND_E (no blast-furnace part)."""
+    from datapipe import validate as v
+    assert v.old_carrier("2121") == "Coal" and v.old_carrier("4220") == "Coal" and v.old_carrier("4100") == "Natural gas"
+    assert v.old_carrier("3260") == "Oil products" and v.old_carrier("5541") == "Bioenergy" and v.old_carrier("55432") is None
+    old = v.industry_old_convention([2019]).set_index(["region", "carrier"])["eurostat_twh"]
+    assert 40 < old[("FR", "Coal")] < 47 and abs(old[("FR", "Natural gas")] - 118.9) < 1

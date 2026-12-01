@@ -941,3 +941,24 @@ flat half a house's cooling: Italy's flats had 53.8 % of the capacity and 59.2 %
 stock by process times All_Stock's cooling input per dwelling, which reproduces the solved model's split exactly);
 the total, and so the availability, are unchanged. Test `test_cooler_capacity_follows_the_dwellings_cooling_demand`.
 In the next regeneration.
+
+## 42. The gate's industry in the old blast-furnace convention
+
+The gate table showed industry's coal at 1.65 x Eurostat, all of it in the steel countries (France 42 TWh against
+10, Poland, the UK, Belgium, Italy, Czechia). The model's iron and steel includes the blast furnaces (coke and
+injected coal into IISBLAFUR00, the furnace gases burnt in finishing and autoproducer plants), as the IND template
+is built on the old balances (datapipe.build.ind.balance), while the gate took FC_IND_E of the 2019 methodology,
+where the furnaces' inputs are transformation (TI_BF_E) and energy-sector use (NRG_BF_E). This was plan item B1,
+listed in validate.py as not aligned. With --carriers the gate's industry is now ind.balance's B_101800 (old
+convention), mapped to the gate's carriers (`old_carrier`: solid fuels and the steel works' gases Coal); ambient heat,
+which the old codes lack, stays from FC_IND_E. Test `test_gate_industry_in_the_old_blast_furnace_convention`.
+
+On the twelfth solve: industry's coal 0.77 x Eurostat (345 TWh against 450; France 42 against 44, Italy 17 against
+17, Germany 69 against 125), gas 0.91, oil 0.70, bioenergy 1.04 (285 TWh in the old codes' products); gate 172 of
+558 cells within 5 %. The real industry gaps are now Germany's coal and France's gas (73 against 119 TWh) and oil (7
+against 33): the IND template's specific consumptions by fuel and process (IIS.csv and the others) are its own
+2010-era values, which ind.py does not recalculate (it updates the balance and the physical outputs); France's steel
+finishing burns 2.31 PJ of coal per Mt of steel. Recalibrating those coefficients on JRC-IDEES 2019 by subsector is
+the next industry step. Open: Eurostat's industry BIOE is larger than the sum of its components in nrg_bal_c (Germany
+211 PJ against 114: solid biofuels 86, renewable waste 23, biogas 3, liquid 3; Finland 226 against 177); the old
+convention uses the components, as the template does.

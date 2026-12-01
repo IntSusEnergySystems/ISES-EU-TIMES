@@ -128,6 +128,9 @@ or under `timeout`.
   stock needs about 7 PJ against Eurostat's 4.5 (the corridor binds); elsewhere every base-year heater runs at its
   availability (0.15) and the demand, floor area x Scen_ForecastDelHEAT_Tert's intensities, is a few % above the
   JRC-IDEES 2019 useful heat that sized the stock: the intensities to rescale on the stock.
+- 1 Dec 18:35: the gate's industry in the old blast-furnace convention (plan B1; validate.py, test; section 42):
+  industry coal 0.77 x Eurostat instead of 1.65 (France 42 against 44). Real industry gaps: Germany's coal,
+  France's gas and oil; the IND template's fuel coefficients by process are 2010-era (not recalculated).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
