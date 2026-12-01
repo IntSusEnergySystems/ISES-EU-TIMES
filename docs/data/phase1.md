@@ -1092,3 +1092,18 @@ topology; 4,526 processes x regions; the existing units, the fuel techs IND... a
 rule). Test `test_base_year_keeps_new_industry_units_out`. Where an existing stock is short of its 2019 demand, the
 dummy will show it. The sixteenth BAU solve reuses the fifteenth's DD with the new run folder
 (`JRC_BAU_v5-20261201-232503` on nic6 and `-232509` on nic5, the first to start kept).
+
+## 52. The sixteenth v5 solve: industry on its existing stocks
+
+With the new industry units out of 2019 (section 51) the BAU solves to 37,864,661 (`JRC_BAU_v5-20261201-232509`,
+nic5). Industry's 2019 fuels follow the existing stocks: gas 0.97 x Eurostat (0.91), oil 1.06 (0.70), bioenergy 0.89
+(1.04), coal 0.76, electricity 0.99, heat 1.01; gate 181 of 554 cells within 5 %. The price is new 2019 dummies where
+an existing stock or a 2010 coefficient falls short (discounted: energy 96,317, materials 28,199, demand 52,965): the
+blast-furnace slag for cement (MISBFS, 11.5 Mt in 24 regions: the existing cement finishing, ICMFINPRO00, takes a
+2010 slag share, 6.4 Mt in Germany against 3.7 Mt of slag from the furnaces, which the new units, with less slag, had
+made up), the minerals' heat (INMHTH, 8 PJ, 9 regions), paper (IPL, IPH) and pulp (MPPPUP), other industries' process
+heat in 5 regions (IOIPRC, 3 PJ). And UC slack in 2019 (115,554): Scen_UC-IND's shares of process heat (INDPRC: gas and
+electricity floors, coal caps by subsector, 2010 values for 2011 on: Germany's other industries gas >= 0.76), which the
+new units had met; the base year's mix being its stocks', they now apply from 2020 (`uc_rebase.csv`, TUC_LO_I*PRC-IND*,
+TUC_UP_I*HET-INDCO). The seventeenth solve reuses the DD with that rule. The 2019 dummies are the next industry items:
+the cement slag share, the minerals' heat and paper's stocks.

@@ -160,6 +160,9 @@ or under `timeout`.
 - 1 Dec 23:25: the existing industry stocks already follow the 2019 balance; the new units (01, 05,
   10...) are now out of 2019 (run_folder, test; section 51). Sixteenth BAU solving (the fifteenth's DD, nic6/nic5
   race).
+- 2 Dec 00:24: sixteenth v5 solve 37.86 M: industry gas 0.97, oil 1.06, bio 0.89 x Eurostat; new 2019
+  dummies (cement slag, minerals' heat, paper) and INDPRC share UCs' slack in 2019: the latter from 2020
+  (uc_rebase; section 52). Seventeenth solving (nic5/nic6 race). Next: cement slag share, minerals' heat, paper.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
