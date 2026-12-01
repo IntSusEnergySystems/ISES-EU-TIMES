@@ -87,6 +87,8 @@ or under `timeout`.
   2019 (936 investments); `run_folder.py` bounds their 2019 new capacity at 0 for cases with a moved start year (test).
   Solving with all four fixes (regenerating 22:45, with E85, past investments and the fleet calibration fixes), after: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:19; nic5 job 11453983):
   xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
+- 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
+  Next: a v5 NetZero (same chain), then the base year's calibration against Eurostat by sector and fuel.
 - 1 Dec 07:30: eighth v5 solve 39.72 M (UC slack 0.64 M, gate 148 of 557 cells). Next regeneration: pumped
   storage's storage part and potential, coal cap from 2023, trade calibration dropped, non-EU car sizes from 2020
   (phase1.md section 29).

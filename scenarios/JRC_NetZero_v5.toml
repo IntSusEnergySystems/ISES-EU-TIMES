@@ -1,0 +1,7 @@
+description = "The updated model, phase 1, with the published JRC_NetZero's scenario list (model/v5 over model/veda, base year 2019; datapipe/veda/slurm/v5_full.sh JRC_NetZero). Work in progress."
+source = "tmp/v5/JRC_NetZero/case"
+
+[solve]
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1"]   # without it the barrier stalled (OTHER_LIMIT, 30 Nov)
+cpus = 40
+time = "0-05:00:00"

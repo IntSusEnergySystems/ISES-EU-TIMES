@@ -698,3 +698,14 @@ cells within 5 %. Changes for the next regeneration:
 - the gasoline cars' minimum share (TUC_TRA_Car-Gsl, LO, 2011-2050) re-based by `tra.py` on the 2019 fleet: the path
   scaled through 0.98 x the 2019 share (Germany 0.47, then 0.29 in 2025 and 0.03 in 2050), the 2011 row becoming 2019
   and the 2015 row emptied; the uc_rebase row for it removed (test `test_gasoline_share_path_from_the_base_year_fleet`).
+
+## 30. The ninth v5 solve
+
+39,254,969 (nic5, 2,220 s; 39.72 M before): discounted dummies energy 0.58 M, demand 0.17 M, materials 0.01 M; UC
+slack 0.27 M; gate table 147 of 557 cells within 5 %. EU totals by sector and carrier: services electricity 1.03,
+gas 0.99, oil 0.98, heat 0.97; residential electricity 0.99, heat 1.01, gas 1.09, oil 1.20, coal 1.39, biomass 0.88;
+transport oil 1.02, electricity 0.96; industry electricity 1.02, coal 1.26, gas 0.67, oil 0.57, heat 2.46, bioenergy
+0.09. Definitions apart (biofuels blended into oil products, ambient heat, industry's autoproducer heat), the gaps
+are now the base year's own calibration (the phase-1 gate), part of it the non-EU countries' 2010 templates. The
+last notable UC slack, the gasoline cars' share in CH, IS, NO and UK (no JRC-IDEES fleet), applies from 2023
+(`skip_until:2020`). Next: a v5 NetZero, to check the base-year rules under its CO2 caps.
