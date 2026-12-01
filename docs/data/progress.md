@@ -93,6 +93,10 @@ or under `timeout`.
   not the cause (surplus heat is dumped). `calibration.py` lowers the floors to at most 0.9 x Eurostat in
   2020/2023 (75 rows); `run_folder.py` now stops a build whose DD has a LO above its UP (2 s, before a solve).
   Tests; phase1.md section 33. Regenerating (`job-v5-JRC_BAU`, xl2times on nic5, solve on nic6).
+- 1 Dec 14:00: geothermal dummies (largest base-year dummy) traced to Scen_UC_ElcPot's AU_ELC_GEOMIN (1 PJ in
+  2006/2020); now at least 1.1 x Eurostat's 2019-2023 production (`powerplants.py`, test; section 34). Next
+  regeneration. Open: services' district-heat share floors (RCUC-Lo_C) bind in most regions in BAU too and cost
+  UC slack from 2019 (the published model's free slack hid them); to decide after the running solve.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

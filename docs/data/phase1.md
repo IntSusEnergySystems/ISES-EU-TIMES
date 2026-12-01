@@ -780,3 +780,18 @@ CAP_BND, NCAP_BND, FLO_BND, FLO_SHAR, COM_BNDPRD, COM_BNDNET, IRE_BND) of output
 milestones, following TIMES's interpolation options. It stops the chain when a LO exceeds its UP, writing
 bound_conflicts.log. On the infeasible case it lists exactly the 32 conflicts, in 2 s; the v5 NetZero case has none.
 Test `test_run_folder_stops_on_a_floor_above_a_cap`.
+
+## 34. Geothermal: the resource cap below the base year's use
+
+The largest dummy import of the ninth BAU solve was geothermal energy (RENGEO 43 and ELCGEO 29 units in Austria,
+France, Hungary and Iceland, 2019-2023). The geothermal resource MINRENGEO1 ran at exactly 1.00 PJ in 2019 and 2020
+in Austria, France and Hungary: Scen_UC_ElcPot's AU_ELC_GEOMIN (UC_RHSRTS UP on MINRENGEO*'s activity) is 1 PJ in
+2006 and 2020 in most regions (Iceland 7 and 19, Germany 13.5 in 2020, Italy 20.8), interpolated to GEOELEC's 2050
+potentials. The base year's district-heating plants need more (France 12.9 PJ, from elc.py's Eurostat heat output by
+fuel), and Eurostat's primary production of geothermal energy (nrg_bal_c, PPRD RA200) in 2019-2023 is France 18-20
+PJ, Germany 14-17, Portugal 7-8, Hungary 6-8, the Netherlands 6-7, Iceland 168-175, Italy 212-226.
+
+`powerplants.py` (`geothermal_potential`) now writes Geoth.csv into the overlay with every AU_ELC_GEOMIN value at
+least 1.1 x the largest production of 2019-2023 (25 values raised; higher template values, the 2050 potentials of
+most countries, stay; Iceland's and Italy's 2050 values are raised to their current production). Test
+`test_geothermal_resource_covers_recent_production`. In the regeneration after the one running.

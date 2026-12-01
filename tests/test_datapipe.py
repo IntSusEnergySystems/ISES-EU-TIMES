@@ -1036,3 +1036,23 @@ def test_run_folder_stops_on_a_floor_above_a_cap(tmp_path):
     (ref / "case.run").write_text("$BATINCLUDE base.dd\nSET MILESTONYR /2019,2020,2023/;\n")
     with pytest.raises(SystemExit, match="1 bounds with LO above UP"):
         run_folder.main(str(out), str(ref), str(tmp_path / "case"))
+
+
+def test_geothermal_resource_covers_recent_production():
+    """Scen_UC_ElcPot caps geothermal (AU_ELC_GEOMIN, MINRENGEO*'s activity) at 1 PJ in 2006 and 2020 in most regions,
+    below what the base year burns (France's district heat: 13 PJ; Eurostat's production 19 PJ): 8 PJ of dummy
+    geothermal in 2019-2020 in France, Austria, Hungary and Iceland. The cap is now at least 1.1 x the largest
+    production of 2019-2023 in every year; higher template values (2050's potentials) stay."""
+    import csv
+    from datapipe.build import powerplants as pp
+    prod = pp.geothermal_production()
+    assert 15 < prod["FR"] < 25 and prod["IS"] > 150
+    v5 = list(csv.reader(open(pp.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_ElcPot" / pp.GEOTH.name, newline="")))
+    old = list(csv.reader(open(pp.GEOTH, newline="")))
+    i = next(k for k, r in enumerate(v5) if "AU_ELC_GEOMIN" in r)
+    head = v5[i - 1]
+    for k in (i, i + 1, i + 2):
+        for c in ("FR", "HU", "AT", "IS"):
+            j = head.index(c)
+            assert float(v5[k][j]) >= 1.1 * prod[c] - 1e-9 and float(v5[k][j]) >= float(old[k][j])
+    assert float(v5[i + 2][head.index("FR")]) == float(old[i + 2][head.index("FR")])     # 2050: GEOELEC's 1,179 PJ

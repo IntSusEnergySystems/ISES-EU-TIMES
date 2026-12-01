@@ -34,6 +34,8 @@ CHARACT = "Other_charact.csv"
 LOWAF = ROOT / "model" / "veda" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF" / "ELC.csv"
 PHS = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_STORAGE" / "Sheet1.csv"
 HYDRO = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_ElcPot" / "Hydro.csv"
+GEOTH = HYDRO.parent / "Geoth.csv"
+EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
 PHS_HOURS = 6                      # UC_PHS-STG_DischLimit: cap(P_ESTHYDPS101) - 1/6 cap(ESTHYDPS101) = 0
 VINTAGES = {2010: range(2001, 2011), 2015: range(2011, 2016), 2019: range(2016, 2020)}
 THERMAL = {   # (fuel, technology) -> process suffix (EEPP_ for electricity only, ECHP_ for CHP)
@@ -165,6 +167,10 @@ def write_v5() -> Path:
         csv.writer(fh).writerows(out)
     shutil.copy2(HYDRO.parent / "_workbook.json", target / "_workbook.json")
     print(f"{HYDRO.name}: {n} pumped-storage potentials raised to the existing capacity")
+    out, n = geothermal_potential(list(csv.reader(open(GEOTH, newline="", encoding="utf-8"))), geothermal_production())
+    with open(target / GEOTH.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    print(f"{GEOTH.name}: {n} geothermal resource caps raised to 2019-2023's production")
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     return TARGET
 
@@ -219,6 +225,34 @@ def hydro_potential(rows: list[list[str]], phs: list[list[str]]) -> tuple[list[l
                     continue
                 if v < existing[c]:
                     r[j] = repr(existing[c])
+                    n += 1
+    return out, n
+
+
+def geothermal_production(years=range(2019, 2024), path: Path = EUROSTAT) -> pd.Series:
+    """country -> the largest primary production of geothermal energy in `years` (Eurostat nrg_bal_c, PPRD RA200, PJ)"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["nrg_bal"] == "PPRD") & (d["siec"] == "RA200") & d["time"].astype(int).isin(list(years))]
+    return d.groupby("geo")["value"].max().dropna() / 1000
+
+
+def geothermal_potential(rows: list[list[str]], production: pd.Series, margin: float = 1.1) -> tuple[list[list[str]], int]:
+    """Scen_UC_ElcPot's geothermal resource (AU_ELC_GEOMIN, UP on MINRENGEO*'s activity: 1 PJ in most regions in 2006
+    and 2020, GEOELEC's potentials in 2050) at least `margin` times 2019-2023's production in every year: France's
+    district heat alone burns 13 PJ of it (Eurostat: 19 PJ produced), and the 1 PJ cap left 8 PJ of dummy geothermal
+    in 2019-2020 in France, Austria, Hungary and Iceland"""
+    out, n = [list(r) for r in rows], 0
+    i = next(k for k, r in enumerate(out) if "AU_ELC_GEOMIN" in r)
+    head = next(out[k] for k in range(i, -1, -1) if "UC_N" in out[k] and "Year" in out[k])
+    for r in out[i:]:
+        if len(r) <= head.index("Year") or not r[head.index("Year")].strip().isdigit() or \
+                r[head.index("UC_N")].strip() not in ("", "AU_ELC_GEOMIN"):
+            break
+        for j, c in enumerate(head):
+            if c in production.index and j < len(r) and r[j].strip():
+                v = margin * float(production[c])
+                if float(r[j]) < v:
+                    r[j] = repr(v)
                     n += 1
     return out, n
 
