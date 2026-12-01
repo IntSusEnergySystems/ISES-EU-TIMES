@@ -919,3 +919,14 @@ forecast made on other demands; the published model never enforced it (its UC sl
 every region (`uc_rebase.csv`). The run folder applies uc_rebase after xl2times, so the twelfth BAU solve reuses the
 eleventh's DD (`JRC_BAU_v5-20261201-163613`, nic6; 87 values removed), and the NetZero regeneration under way takes
 the rule at its run-folder step.
+
+## 40. The twelfth v5 solve: dummies in the base year only
+
+Without UC_FORECASTHEAT (section 39) the BAU solves to 37,732,838 (`JRC_BAU_v5-20261201-163613`, nic6; the nic5 copy
+of the race cancelled): discounted dummies energy 81,456 (191,681), demand 27,187, materials 4,147, UC slack 61,096;
+together 0.46 % of the objective. Every dummy is now in 2019: residential cooling (9 units in 26 regions), services'
+space heat and cooking in a few regions (Belgium, Croatia, Romania, Switzerland...), industrial demands outside the
+EU-27 and Sweden (paper IPL, IPH), Croatia's and Cyprus's residential heat and biomass. The UC slack left is Ireland's
+interconnector target (2030-2060), the nuclear life extension (5 regions) and 2019 items. Gate table: 168 of 558
+cells within 5 % (EU sector totals: buildings' electricity, heat, gas and oil 0.96-1.03 for services, households'
+heat 1.10 and oil 1.16; industry coal 1.65, oil 0.70, bioenergy 0.75; services' bioenergy 0.28).

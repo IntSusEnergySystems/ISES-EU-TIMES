@@ -117,8 +117,11 @@ or under `timeout`.
 - 1 Dec 16:35: eleventh v5 solve 38.20 M (UC slack 0.06 M from 0.21; gate 171 of 558). Residential space-heat
   dummies from 2030 traced to UC_FORECASTHEAT (residential heating fuel use fixed to an external forecast in
   2030/2050), now dropped everywhere (section 39). Twelfth BAU (the eleventh's DD with the new rule) raced on nic6
-  (`JRC_BAU_v5-20261201-163613`, queued) and nic5 (`JRC_BAU_v5-20261201-172215`): the first to start is kept. The v5
-  NetZero with sections 33-39 built (bound check passed) and solving on nic5: `JRC_NetZero_v5-20261201-170258`.
+  (`JRC_BAU_v5-20261201-163613`, kept) and nic5 (cancelled). The v5 NetZero with sections 33-39 built (bound check
+  passed) and solving on nic5: `JRC_NetZero_v5-20261201-170258`.
+- 1 Dec 18:10: twelfth v5 solve 37.73 M: every dummy now in 2019 (energy 0.08 M, demand 0.03, UC slack 0.06; 0.46 %
+  of the objective); gate 168 of 558 (section 40). Next: the 2019 dummies (residential cooling first), industry's
+  fuel mix (coal 1.65, oil 0.70), the NetZero result.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
