@@ -144,7 +144,8 @@ or under `timeout`.
   on nic6: `JRC_BAU_v5-20261201-202553`.
 - 1 Dec 21:00: fourteenth v5 solve 37.80 M: transport bio 1.02, oil 0.99; gate 181 of 559; the Nordic 2019
   diesel shares (HVO) beyond the base-year blending: shares capped (section 47). Next: BAU and NetZero
-  regenerations with sections 41-47.
+  regenerations with sections 41-47: BAU started 21:00 (`job-v5-JRC_BAU`, solve nic6), NetZero to follow when the BAU
+  chain waits on nic5 (`job-v5-JRC_NetZero`, solve nic5).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
