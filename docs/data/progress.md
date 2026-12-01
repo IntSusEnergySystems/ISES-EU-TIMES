@@ -87,6 +87,8 @@ or under `timeout`.
   2019 (936 investments); `run_folder.py` bounds their 2019 new capacity at 0 for cases with a moved start year (test).
   Solving with all four fixes (regenerating 22:45, with E85, past investments and the fleet calibration fixes), after: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:19; nic5 job 11453983):
   xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
+- 1 Dec 03:50: sixth v5 solve 53.10 M (gate table 151 of 558 cells within 5 %). Next regeneration with share UCs on
+  the model's base year, vehicle fuel caps from 2019, old dwelling paths through 2019 (phase1.md section 27).
 - 1 Dec 02:30: fifth v5 solve 55.15 M (68.21 before; gate table 122 of 555 cells within 5 %). Next regeneration
   running (nic5 job 11454637) with: corridor anchored on the model's base year, policy targets from 2020, district-heat
   shares and car size shares from 2019 (phase1.md sections 24-26).

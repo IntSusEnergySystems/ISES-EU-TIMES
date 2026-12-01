@@ -803,20 +803,26 @@ def test_uc_skip_start_year_lists_the_later_periods(tmp_path):
 
 
 def test_district_heat_shares_from_2019():
-    """Scen_UC_RSD-COM's district-heat share UCs pinned the published base year's mix (Germany's offices: 0.18) while
-    the v5 base year has JRC-IDEES 2019's (0.133): the floor was violated in 18 regions in every period. shares.py
-    writes floor 0.98 S, base-year cap 1.02 S and 2050 cap 1.3 S with S from 2019, and moves the tables to 2019."""
+    """Scen_UC_RSD-COM's share UCs (district heat and electricity in space heating, water heating and cooking, by
+    building and dwelling type) pinned the published base year's mix (Germany's offices: district heat 0.18,
+    electricity 0.10) while the v5 base year has JRC-IDEES 2019's (0.133 and 0.060): the floors took UC slack in up to
+    18 regions. shares.py anchors them on the model's base year: the share the UC's processes supply in the last
+    solve's 2019, floor 0.98 S, base-year cap 1.02 S, 2050 cap 1.3 S; the tables move to 2019."""
     import csv
     from datapipe.build import shares
     rows = list(csv.reader(open(shares.V5 / shares.UC1)))
     assert not any("~2015~" in c for r in rows for c in r)
-    s = shares.district_heat_shares(2019)
     head = rows[2]
     lo = next(r for r in rows if len(r) > 3 and r[2] == "RCUC-Lo_C_ES-SH-OF_HET")
-    assert abs(-float(lo[head.index("DE")]) - 0.98 * s.at["DE", "C"]) < 1e-12
+    s = shares.district_heat_shares(2019)                 # JRC-IDEES: the district-heat share agrees with the model's
+    assert abs(-float(lo[head.index("DE")]) - 0.98 * s.at["DE", "C"]) < 0.005
     old = list(csv.reader(open(shares.VEDA / shares.UC1)))
-    elc = [r for r in rows if len(r) > 3 and r[2].endswith("_ELC")]
-    assert elc and all(r in old for r in elc)                          # the electricity floors untouched
+
+    def de(table, name):                                  # each table has its own header (columns shift)
+        k = next(i for i, r in enumerate(table) if "RCUC-Lo_C_ES-SH-OF_ELC" in r and name in r)
+        h = next(table[i] for i in range(k, -1, -1) if "UC_N" in table[i])
+        return -float(table[k][h.index("DE")])
+    assert de(rows, "RCUC-Lo_C_ES-SH-OF_ELC") < de(old, "RCUC-Lo_C_ES-SH-OF_ELC")      # 0.98 x 0.06 against 0.10
 
 
 def test_calibration_corridor_on_the_base_year():
@@ -854,3 +860,16 @@ def test_old_dwelling_stock_path_through_2019():
     assert abs((path[2018] + path[2020]) / 2 - by[("AT", "Rdw_Flat")]) < 1e-6
     old = list(csv.reader(open(dwellings.VEDA / dwellings.PROJ)))
     assert abs(path[2030] / path[2012] - float(old[i + 9][head.index("AT")]) / float(old[i][head.index("AT")])) < 1e-12
+
+
+def test_vehicle_fuel_caps_from_the_base_year_fleet():
+    """Scen_UC_TRA's caps on the CNG and LPG shares of cars, buses and vans were the 2011 shares (Germany's LPG cars
+    0.0098) against the 2019 fleet (Poland's LPG cars 0.16): UC slack in 20 regions. tra.py writes 1.02 x the 2019
+    share (stock x mileage x occupancy) and moves the table to 2019."""
+    import csv
+    from datapipe.build import tra
+    rows = list(csv.reader(open(tra.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_TRA" / "FuelUC.csv")))
+    assert any("~UC_T: UC_COMPRD~UP~2019" in c for r in rows for c in r)
+    head = next(r for r in rows if "UC_N" in r)
+    lpg = next(r for r in rows if len(r) > 6 and r[head.index("UC_N")] == "TUC_TRA_Car-Lpg")
+    assert 0.10 < -float(lpg[head.index("PL")]) / 1.02 < 0.25

@@ -26,6 +26,7 @@ vehicle-km (ACTFLO), demand in billion passenger- or tonne-km.
     .venv/bin/python -m datapipe.build.tra [--year 2019] [--check 2010] [--write]
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -293,6 +294,65 @@ def size_shares(b: dict) -> pd.DataFrame:
     return pd.DataFrame({z: t[[n for n in t.columns if n.endswith("_" + z)]].sum(axis=1) / total for z in SIZES})
 
 
+FUEL_UC = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_TRA" / "FuelUC.csv"
+FUEL_MODE = {"Car": "TRA_Car_", "Bus": "TRA_Bus_", "Lcv": "TRA_Lcv"}
+
+
+def fuel_shares(b: dict) -> pd.DataFrame:
+    """(country, "<mode>-<fuel>") -> the base year's share of the mode's output (stock x mileage x occupancy or load)
+    by the fuel class's vehicles: the measure of Scen_UC_TRA's fuel caps (UC_FLO of the class over UC_COMPRD of the
+    demand)"""
+    out = {}
+    for mode, prefix in FUEL_MODE.items():
+        rows = {}
+        for name, by_c in b["stock"].items():
+            if not name.startswith(prefix):
+                continue
+            fuel = name[len(prefix):].lstrip("_").split("_")[0]
+            for c, st in by_c.items():
+                af = b["af"].get(name, {}).get(c)
+                occ = b["actflo"].get(name, {}).get(c)
+                if st is not None and af is not None and occ is not None:
+                    rows[(c, fuel)] = rows.get((c, fuel), 0.0) + float(st) * float(af) * float(occ)
+        if not rows:
+            continue
+        t = pd.Series(rows).unstack().fillna(0.0)
+        t = t.div(t.sum(axis=1), axis=0)
+        for fuel in t.columns:
+            for c, v in t[fuel].items():
+                out[(c, f"{mode}-{fuel}")] = float(v)
+    s = pd.Series(out)
+    s.index = s.index.set_names(["country", "class"])
+    return s
+
+
+def rewrite_fuel_uc(rows: list[list[str]], shares: pd.Series, margin: float = 1.02) -> tuple[list[list[str]], int]:
+    """Scen_UC_TRA's caps on the CNG and LPG shares of cars, buses and vans (TUC_TRA_<mode>-<fuel>, UP, 2011:
+    coefficient -share on the demand) at margin x the 2019 share; the table's year 2011 becomes 2019"""
+    out, n, head, cap = [list(r) for r in rows], 0, None, False
+    for r in out:
+        for k, cell in enumerate(r):
+            if re.match(r"~UC_T: UC_COMPRD~UP~2011", cell.strip()):
+                r[k] = cell.replace("~2011", "~2019")
+                cap = True
+            elif cell.strip().startswith("~UC_T"):
+                cap = False
+        if "UC_N" in r:
+            head = r
+            continue
+        if not cap or head is None or len(r) <= head.index("UC_N"):
+            continue
+        m = re.match(r"TUC_TRA_(Car|Bus|Lcv)-(\w+)$", r[head.index("UC_N")].strip())
+        if not m:
+            continue
+        cls = f"{m.group(1)}-{m.group(2)}"
+        for k, c in enumerate(head):
+            if (c, cls) in shares.index and len(r) > k and r[k].strip() != "":
+                r[k] = repr(float(-margin * shares[(c, cls)]))
+                n += 1
+    return out, n
+
+
 def rewrite_type_uc(rows: list[list[str]], shares: pd.DataFrame, margin: float = 0.99) -> tuple[list[list[str]], int]:
     """Scen_UC_TRA's minimum car-km shares by size class (TUC_TRA_Car_<size>, coefficient -share on TCAR, at 2011,
     2025 and 2050) from the base year's fleet: 0.99 x the 2019 share, as the template took 0.99 x 2010's"""
@@ -326,6 +386,11 @@ def write_v5(year: int = 2019) -> Path:
     import shutil
     shutil.copy2(TYPE_UC.parent / "_workbook.json", target / "_workbook.json")
     print(f"{TYPE_UC.name}: {n} size-class shares from {year}")
+    rows = list(csv.reader(open(FUEL_UC, newline="", encoding="utf-8")))
+    out, n = rewrite_fuel_uc(rows, fuel_shares(b))
+    with open(target / FUEL_UC.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    print(f"{FUEL_UC.name}: {n} fuel caps from {year}")
     tables, switch = [], []
     for kind, (f, tag) in TABLES.items():
         for nth in (0, 1):

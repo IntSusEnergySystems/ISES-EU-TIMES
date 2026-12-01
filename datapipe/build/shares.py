@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 VEDA, V5 = ROOT / "model" / "veda", ROOT / "model" / "v5"
 UC1 = Path("SuppXLS") / "Scen_UC_RSD-COM" / "UC1.csv"
 NAME = re.compile(r"^RCUC-(Lo|Up)_(C|R)_ES-SH-[A-Z0-9-]+_HET$", re.I)
+ANY = re.compile(r"^RCUC-(Lo|Up)_(C|R)_ES-[A-Z]{2}-[A-Z0-9-]+_(HET|ELC)$", re.I)
 FACTOR = {("Lo", "2015"): 0.98, ("Up", "2015"): 1.02, ("Up", "2050"): 1.3}
 
 
@@ -71,14 +72,77 @@ def rewrite(rows: list[list[str]], shares: pd.DataFrame) -> tuple[list[list[str]
     return out, n
 
 
+def model_shares(rows: list[list[str]], case: str = "JRC_BAU_v5", year: int = 2019,
+                 data: Path = ROOT / "data") -> pd.DataFrame:
+    """(UC name, region) -> the base year's share in a solved case: the output of the UC's commodity (CSET_CN) by the
+    processes that take its input commodity (PSET_CI), over the commodity's whole production without the dummy
+    imports; for every RCUC row of UC1 (district heat and electricity, services and dwellings)"""
+    r = pd.read_parquet(data / case / "results.parquet", columns=["attribute", "commodity", "process", "period",
+                                                                  "region", "value"])
+    for c in ("attribute", "commodity", "process", "period", "region"):
+        r[c] = r[c].astype(str)
+    r = r[(r["period"] == str(year)) & r["attribute"].isin(["VAR_FOut", "VAR_FIn"])]
+    r["region"] = r["region"].str.upper()
+    r["commodity"] = r["commodity"].str.upper()
+    fout = r[(r["attribute"] == "VAR_FOut") & (r["process"] != "IMPNRGZ")]
+    fin = r[r["attribute"] == "VAR_FIn"]
+    out, head = {}, None
+    for row in rows:
+        if "UC_N" in row:
+            head = row
+            continue
+        if head is None or len(row) <= head.index("CSET_CN"):
+            continue
+        name, ci, cn = (row[head.index(k)].strip() for k in ("UC_N", "PSET_CI", "CSET_CN"))
+        if not ANY.match(name) or not ci or not cn:
+            continue
+        users = fin[fin["commodity"] == ci.upper()][["region", "process"]].drop_duplicates()
+        made = fout[fout["commodity"] == cn.upper()]
+        total = made.groupby("region")["value"].sum()
+        part = made.merge(users, on=["region", "process"]).groupby("region")["value"].sum()
+        for g, t in total.items():
+            if t > 0:
+                out[(name.upper(), g)] = float(part.get(g, 0.0)) / t
+    s = pd.Series(out)
+    s.index = s.index.set_names(["uc", "region"])
+    return s
+
+
+def rewrite_on_base_year(rows: list[list[str]], shares: pd.Series) -> tuple[list[list[str]], int]:
+    """every RCUC row of UC1 at the template's factor times the model's base-year share; tables moved to 2019"""
+    out, n, head, tag = [list(r) for r in rows], 0, None, None
+    for r in out:
+        for k, cell in enumerate(r):
+            m = re.match(r"~UC_T: UC_COMPRD~(\d{4})~(LO|UP)", cell.strip(), flags=re.I)
+            if m:
+                tag = (m.group(2).title(), m.group(1))
+                if m.group(1) == "2015":
+                    r[k] = cell.replace("~2015~", "~2019~")
+        if "UC_N" in r:
+            head = r
+            continue
+        if head is None or len(r) <= head.index("UC_N"):
+            continue
+        name = r[head.index("UC_N")].strip()
+        m = ANY.match(name)
+        if not m or tag not in FACTOR or m.group(1).title() != tag[0]:
+            continue
+        for k, c in enumerate(head):
+            if (name.upper(), c) in shares.index and len(r) > k and r[k].strip():
+                r[k] = repr(float(-FACTOR[tag] * shares[(name.upper(), c)]))
+                n += 1
+    return out, n
+
+
 def write_v5(year: int = 2019) -> pd.DataFrame:
-    s = district_heat_shares(year)
-    out, n = rewrite(list(csv.reader(open(VEDA / UC1, newline="", encoding="utf-8"))), s)
+    rows = list(csv.reader(open(VEDA / UC1, newline="", encoding="utf-8")))
+    s = model_shares(rows, year=year)
+    out, n = rewrite_on_base_year(rows, s)
     (V5 / UC1).parent.mkdir(parents=True, exist_ok=True)
     with open(V5 / UC1, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     shutil.copy2(VEDA / UC1.parent / "_workbook.json", V5 / UC1.parent / "_workbook.json")
-    print(f"{UC1.name}: {n} district-heat shares from {year}")
+    print(f"{UC1.name}: {n} shares from the base year {year} of the last solve")
     return s
 
 

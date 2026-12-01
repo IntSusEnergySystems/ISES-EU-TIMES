@@ -641,3 +641,21 @@ Noted, not changed yet: the power plants' low-availability companions (UC_VARU_C
 cap(EEPP_<fuel>) - cap(LOWAF_EEPP_<fuel>) = 0 from 2015) cannot follow the plants' retirements, as the companions
 (no investment cost, life 200) cannot retire: slack of about 58 units over the horizon in BG, DE, HR, HU, which the
 published model's free UC slack hid. A short life for the cost-free LOWAF processes would let their capacity follow.
+
+## 27. The sixth v5 solve; share UCs on the model's base year; vehicle fuel caps from 2019
+
+The sixth v5 solve (corridor on the base year, policy targets from 2020, district heat and car sizes from 2019): 53,100,613
+(nic5, 2,504 s); discounted dummies energy 0.67 M, demand 0.18 M, materials 0.02 M; UC slack 2.5 M; gate table 151 of
+558 cells within 5 % (122 before). The services-oil, district-heat and policy-target slack are gone, the vans' dummy
+down to 9.7. Changes for the next regeneration:
+
+- Share UCs of Scen_UC_RSD-COM: the electricity floors (RCUC-Lo_*_ELC: heating, water heating, cooking, by building
+  and dwelling type) took slack in up to 19 regions; their values are the template's own allocation by building type,
+  which JRC-IDEES does not reproduce (Germany's offices: 0.10 against 0.06 in the v5 base year). `shares.py` now
+  anchors every RCUC row (district heat and electricity) on the model's base year: S is the share of the UC's
+  commodity supplied by the processes that take its input commodity, in the last solve's 2019, without the dummies;
+  floor 0.98 S, base-year cap 1.02 S, 2050 cap 1.3 S. The district-heat shares agree with JRC-IDEES (0.133).
+- Scen_UC_TRA's caps on the CNG and LPG shares of cars, buses and vans (FuelUC, UP, 2011: Germany's LPG cars 0.0098)
+  against the 2019 fleet (Poland's LPG cars 0.16): `tra.py` writes 1.02 x the 2019 share (stock x mileage x occupancy
+  of the fuel class) and moves the table to 2019 (test `test_vehicle_fuel_caps_from_the_base_year_fleet`).
+- The old dwellings' paths (section 26 note) are in this regeneration too.
