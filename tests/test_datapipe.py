@@ -1211,3 +1211,6 @@ def test_biofuel_blend_calibrated_on_eurostat():
     dsl = [r for r in rows if len(r) > 4 and r[2] == "UC_CAL_BIODSL"]
     assert rows[2][5] == "~UC_T: UC_FLO~2019~LO" and dsl[0][head.index("AT")] == "1" and dsl[0][head.index("CH")] == ""
     assert abs(float(dsl[1][head.index("AT")]) + 0.97 * 0.05) < 1e-12 and dsl[0][head.index("UC_RHSRT~0")] == "1"
+    caps = c.capped(pd.DataFrame({2019: [0.25, 0.073], 2023: [0.27, 0.2]},
+                                 index=pd.MultiIndex.from_tuples([("DSL", "SE"), ("GSL", "FR")], names=["blend", "country"])))
+    assert caps.loc[("DSL", "SE"), 2019] == 0.085 and caps.loc[("DSL", "SE"), 2023] == 0.27 and caps.loc[("GSL", "FR"), 2023] == 0.13

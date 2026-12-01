@@ -1009,3 +1009,16 @@ over all transport gas oil including the maritime bunkers' (the model's bunkers 
 R5210P) over transport petrol. Germany 5.2/7.6/7.1 % for diesel in 2019/2020/2023, France 7.4/7.2/7.7 %. The corridor
 is re-based on the thirteenth solve at the same time. Test `test_biofuel_blend_calibrated_on_eurostat`. In the
 next regeneration.
+
+## 47. The fourteenth v5 solve; the biofuel shares capped at what the blending can reach
+
+With the biofuel blend (section 46) the BAU solves to 37,798,355 (`JRC_BAU_v5-20261201-202553`, nic6). The UC came
+through xl2times as written (Germany: +1 on BLDDSL's GREENCERT-FIN, -0.0504 on its TRADST, RHS LO 0 in 2019, 2020,
+2023). Transport: bioenergy 1.02 x Eurostat (0.65), oil 0.99; gate 181 of 559 cells within 5 % (176). Discounted
+dummies energy 59,747, demand 24,515, materials 3,198; UC slack 142,376 (61,802): UC_CAL_BIODSL in Finland, Norway
+and Sweden in 2019 (39 units) and UC_CAL_BIOGSL in Iceland and Norway in 2023. In 2019 the diesel blend is FAME only
+(the HVO and Fischer-Tropsch plants are not in the base year's stock) and tops out at 8.6 % in the three, whose 2019
+diesel had 12-25 % with HVO; the petrol blend stays at E10's 6.7 % (energy) in 2019 and 2020 and reaches 13.6 % in
+2023 (Norway's 2023 statistic: 22.7 %). The calibrated shares are now capped at what the blending can reach
+(`calibration.capped`: diesel 8.5 % in 2019, petrol 6.5 % in 2019-2020 and 13 % in 2023); the higher statistics are
+the Nordic HVO and high blends, a structural item of the supply side. Test extended. In the next regeneration.

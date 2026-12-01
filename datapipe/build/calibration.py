@@ -271,6 +271,10 @@ def reconcile_floors(rows: list[list[str]], values: pd.Series, years: dict, rati
 
 
 BIO_SHEET, BIO_YEARS, BIO_MARGIN = "Biofuel_Calibration.csv", (2019, 2020, 2023), 0.97
+# what the model's blending can reach: in 2019 the diesel blend is FAME only (the HVO and Fischer-Tropsch plants are
+# not in the base year's stock; the fourteenth solve topped at 8.6 % in Finland, Norway and Sweden, whose 2019 diesel
+# had 12-25 % with HVO), the petrol blend stays at E10's 6.7 % (energy) in 2019 and 2020 and reaches 13.6 % in 2023
+BIO_CAP = {("DSL", 2019): 0.085, ("GSL", 2019): 0.065, ("GSL", 2020): 0.065, ("GSL", 2023): 0.13}
 BLENDS = {"DSL": ("BLDDSL", "TRADST", ["R5220B", "R5220P"], ["O4671XR5220B"]),
           "GSL": ("BLDGSLSP95", "TRAGSLSP95", ["R5210B", "R5210P"], ["O4652XR5210B"])}
 
@@ -293,6 +297,16 @@ def biofuel_shares(years=BIO_YEARS, path: Path = EUROSTAT) -> pd.DataFrame:
     s = pd.Series(out)
     s.index = s.index.set_names(["blend", "country", "year"])
     return s.unstack("year")
+
+
+def capped(shares: pd.DataFrame, caps: dict = BIO_CAP) -> pd.DataFrame:
+    """the shares at most what the model's blending can reach (BIO_CAP, by blend and year)"""
+    out = shares.copy()
+    for (blend, y), cap in caps.items():
+        if y in out.columns:
+            rows = out.index.get_level_values("blend") == blend
+            out.loc[rows, y] = out.loc[rows, y].clip(upper=cap)
+    return out
 
 
 def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_MARGIN) -> list[list[str]]:
@@ -355,7 +369,7 @@ def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
         print(f"{sheet}: {n} rows as 2019/2020/2023 bounds from Eurostat")
     regions = sorted(set(base.index.get_level_values("region")))
     with open(TARGET / BIO_SHEET, "w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh).writerows(biofuel_sheet(biofuel_shares(), regions))
+        csv.writer(fh).writerows(biofuel_sheet(capped(biofuel_shares()), regions))
     book = json.loads((TARGET / "_workbook.json").read_text())
     if not any(s["csv"] == BIO_SHEET for s in book["sheets"]):
         book["sheets"].append({"title": "Biofuel Calibration", "csv": BIO_SHEET})
