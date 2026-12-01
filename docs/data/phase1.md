@@ -1050,3 +1050,13 @@ balance: first the subsector's total fuel, then its mix, moving each process's f
 to the subsector's target mix where the process takes several fuels; process-specific fuels (the blast furnace's
 coke, the steel works' gases, feedstocks) keep theirs. The base for the scaling is the solved model's 2019 use (as
 for the corridor), and the activity levels and electricity are untouched.
+
+Where the fuel goes changes the plan. In France most of industry's gas and biomass go through single-fuel
+technologies (process heat and steam by fuel: IOIPRCGAS00/01, IOIPRCBIO00/01, INMPRCBIO01...), not the multi-fuel
+processes with fixed coefficients (steel's, 142 PJ of coal). Their mix is the model's choice among the existing
+units (00, stocks by fuel from the 2010 template scaled with production) and new ones (01). The new ones have no
+investment cost in the template (NCAP_COST 0), so the base-year rule (section 17, NCAP_COST > 0 only) does not keep
+them out of 2019: France's other industries built 1.9 GW of new biomass and 2.1 GW of new gas process heat in 2019 and
+ran them at 50 and 57 PJ, while the existing oil units (1.7 GW) cannot carry the 83 PJ of oil Eurostat reports. So
+the recalibration is of the existing units' stocks by fuel (the 00 processes' STOCK, from Eurostat's 2019 fuel mix by
+subsector), with the 01 units kept out of the base year, and only then of the multi-fuel coefficients.

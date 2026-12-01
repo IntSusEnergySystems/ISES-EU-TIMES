@@ -149,7 +149,9 @@ or under `timeout`.
 - 1 Dec 23:07: fifteenth v5 solve 37.71 M: UC slack 0.06 M again, dummies and slack 0.39 % of the objective;
   gate 180 of 559 (section 48). NetZero solving. Next: the IND fuel coefficients on JRC-IDEES 2019.
 - 1 Dec 23:08: industry's fuel gap mapped by country and subsector (`docs/data/v5_industry_gap_2019.csv`);
-  recalibration plan in section 49 (fuel coefficients rescaled to Eurostat's old balance by subsector).
+  recalibration plan in section 49: industry's single-fuel units carry most gas and biomass; the new ones (01, no
+  investment cost) are built in 2019 and the existing stocks by fuel are 2010's: stocks by fuel from Eurostat 2019
+  first, 01 units out of the base year, then the multi-fuel coefficients.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
