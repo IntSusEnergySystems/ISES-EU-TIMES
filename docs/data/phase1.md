@@ -709,3 +709,11 @@ transport oil 1.02, electricity 0.96; industry electricity 1.02, coal 1.26, gas 
 are now the base year's own calibration (the phase-1 gate), part of it the non-EU countries' 2010 templates. The
 last notable UC slack, the gasoline cars' share in CH, IS, NO and UK (no JRC-IDEES fleet), applies from 2023
 (`skip_until:2020`). Next: a v5 NetZero, to check the base-year rules under its CO2 caps.
+
+The gate's measure, aligned on industry: the model's industrial boilers and CHP autoproducers are "Power and heat"
+processes delivering process heat, so the fuel they burn never reached industry in the comparison (Finland's
+industrial biomass: 0 against 63 TWh); Eurostat counts the fuel for heat used on site in industry's final
+consumption. `validate.autoproducer_heat_fuel` gives industry their fuel in proportion to heat over heat plus
+electricity (test `test_validate_counts_industrial_autoproducer_fuel`). EU industry now: bioenergy 0.40 (0.09
+before), gas 0.76 (0.67), oil 0.69 (0.57), coal 1.40, electricity 1.02; derived heat 2.46 (470 against 191 TWh): the
+IND template's purchased heat, a real gap to look into, as is the biomass (black liquor in pulp and paper).

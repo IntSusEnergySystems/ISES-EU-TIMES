@@ -950,3 +950,21 @@ def test_gasoline_share_path_from_the_base_year_fleet():
     assert set(path) == {"2019", "2015", "2025", "2050"} and path["2015"] == ""
     s = tra.fuel_shares(tra.build(2019))[("DE", "Car-Gas")]
     assert abs(-float(path["2019"]) - 0.98 * s) < 1e-9 and -float(path["2025"]) < -float(path["2019"])
+
+
+def test_validate_counts_industrial_autoproducer_fuel():
+    """Eurostat counts the fuel for heat used on site in industry's final consumption; the model's industrial boilers
+    and CHP autoproducers are "Power and heat" processes delivering process heat, so industry's biomass looked 0 in
+    Finland. validate.autoproducer_heat_fuel gives industry their fuel in proportion to heat over heat + electricity."""
+    import pandas as pd
+    from datapipe import validate
+    f = pd.DataFrame([
+        ("CHPAUTO", "INDBIO", "in", 30.0, "Bioenergy", "Power and heat"),
+        ("CHPAUTO", "IPPHTH", "out", 20.0, "Process heat & services", "Power and heat"),
+        ("CHPAUTO", "INDELC", "out", 5.0, "Electricity", "Power and heat"),
+        ("BOILER", "INDBLQ", "in", 10.0, "Bioenergy", "Power and heat"),
+        ("BOILER", "IPPHTH", "out", 9.0, "Process heat & services", "Power and heat"),
+        ("ECHP_GAS", "ELCGAS", "in", 50.0, "Natural gas", "Power and heat"),
+    ], columns=["process", "commodity", "io", "pj", "c_carrier", "p_sector"])
+    g = validate.autoproducer_heat_fuel(f)
+    assert list(g["carrier"]) == ["Bioenergy"] and abs(g["value"].iloc[0] - (30 * 0.8 + 10)) < 1e-9

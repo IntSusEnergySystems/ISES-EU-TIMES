@@ -8,7 +8,9 @@ The model's final energy of a sector is what the dashboard's system Sankey shows
 final_energy, by carrier, distribution steps not counted twice). Eurostat's is the final consumption (FC_*_E, energy use) of all
 products (siec TOTAL), or with --carriers of the product groups of CARRIERS (the phase-1 gate: by sector, fuel and
 country). Transport is FC_TRA_E plus international aviation and maritime bunkers (INTAVI, INTMARB), which the model's
-transport demands include. Not aligned yet (item B1 of the plan): industry's blast furnaces and own production.
+transport demands include. Industry includes the fuel of its own heat plants and CHP autoproducers in proportion to
+their heat (autoproducer_heat_fuel), as Eurostat counts the fuel for heat used on site. Not aligned yet (item B1 of
+the plan): the blast furnaces.
 Only the countries in both, and only the years in both (the model's periods), are compared.
 """
 import argparse
@@ -30,6 +32,26 @@ TJ_PER_TWH = 3600.0
 PJ_PER_TWH = 3.6
 
 
+def autoproducer_heat_fuel(f: pd.DataFrame) -> pd.DataFrame:
+    """sector Industry, carrier, value (PJ): the fuel of industry's own heat plants and CHP autoproducers ("Power and
+    heat" processes that burn industrial fuels, IND*), in proportion to the heat they make (process heat, the *HTH
+    commodities, which the comparison leaves out as useful energy) over heat and electricity: Eurostat counts the
+    fuel for heat used on site in industry's final consumption (only electricity and sold heat are transformation)"""
+    fin = f[(f["io"] == "in") & (f["p_sector"] == "Power and heat")]
+    plants = set(fin[fin["commodity"].str.upper().str.startswith("IND")]["process"])
+    if not plants:
+        return pd.DataFrame(columns=["sector", "carrier", "value"])
+    out = f[(f["io"] == "out") & f["process"].isin(plants) & f["pj"].notna()]
+    heat = out[out["c_carrier"].isin(["Process heat & services", "Heat"])].groupby("process")["pj"].sum()
+    elc = out[out["c_carrier"] == "Electricity"].groupby("process")["pj"].sum()
+    share = (heat / heat.add(elc, fill_value=0.0)).fillna(0.0)
+    fuel = fin[fin["process"].isin(plants) & fin["pj"].notna()
+               & ~fin["c_carrier"].isin(["Process heat & services", "Heat", "Electricity"])].copy()
+    fuel["value"] = fuel["pj"] * fuel["process"].map(share).fillna(0.0)
+    g = fuel.groupby("c_carrier")["value"].sum()
+    return pd.DataFrame({"sector": "Industry", "carrier": g.index, "value": g.values})
+
+
 def model_final_energy(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -> pd.DataFrame:
     """region, year, sector, (carrier,) model_twh: the system Sankey's flows into the end-use sectors
     (dashboard/sankey.py), so that distribution steps (grid electricity -> residential electricity) are not counted
@@ -43,7 +65,8 @@ def model_final_energy(scenario: str, data: Path = ROOT / "data", carriers: bool
                            FROM read_parquet('{d / "flows.parquet"}') GROUP BY ALL""").df()
     rows = []
     for (region, period), g in flows.groupby(["region", "period"]):
-        fe = sankey.final_energy(sankey.annotate(g.drop(columns="region"), names), all_regions=False)
+        f = sankey.annotate(g.drop(columns="region"), names)
+        fe = pd.concat([sankey.final_energy(f, all_regions=False), autoproducer_heat_fuel(f)], ignore_index=True)
         keys = ["sector", "carrier"] if carriers else ["sector"]
         for k, v in fe.groupby(keys)["value"].sum().items():
             rows.append((str(region).upper(), int(period), *((k,) if isinstance(k, str) else k), v / PJ_PER_TWH))
