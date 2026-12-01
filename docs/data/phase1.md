@@ -640,7 +640,9 @@ against 1,439 thousand in 2020) and could not follow where smaller (UC slack in 
 Noted, not changed yet: the power plants' low-availability companions (UC_VARU_CAP_EEPP_COAL_TH, _LIGNITE_TH...:
 cap(EEPP_<fuel>) - cap(LOWAF_EEPP_<fuel>) = 0 from 2015) cannot follow the plants' retirements, as the companions
 (no investment cost, life 200) cannot retire: slack of about 58 units over the horizon in BG, DE, HR, HU, which the
-published model's free UC slack hid. A short life for the cost-free LOWAF processes would let their capacity follow.
+published model's free UC slack hid. powerplants.py now gives the existing plants' companions (LowAF_EEPP_* in
+SubRES_12) a life of one year, so their capacity is chosen again every period (test
+`test_lowaf_companions_can_follow_the_plants`); in the regeneration after the seventh solve.
 
 ## 27. The sixth v5 solve; share UCs on the model's base year; vehicle fuel caps from 2019
 

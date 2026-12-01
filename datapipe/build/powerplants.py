@@ -31,6 +31,7 @@ TARGET = ROOT / "model" / "v5" / "SuppXLS" / "Scen_Power_from_JRC-IDEES-2015"
 POWERGEN = ROOT / "data" / "sources" / "jrc_idees" / "powergen.parquet"
 FILES = {"ElecOnly": "ELE_VEDA.csv", "CHP": "CHP_VEDA.csv"}
 CHARACT = "Other_charact.csv"
+LOWAF = ROOT / "model" / "veda" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF" / "ELC.csv"
 VINTAGES = {2010: range(2001, 2011), 2015: range(2011, 2016), 2019: range(2016, 2020)}
 THERMAL = {   # (fuel, technology) -> process suffix (EEPP_ for electricity only, ECHP_ for CHP)
     ("Coal", "IGCC"): "coal_CCGT", ("Coal", "SCST"): "coal_thermal", ("Coal", "FBC"): "coal_thermal",
@@ -139,8 +140,33 @@ def write_v5() -> Path:
     with open(TARGET / CHARACT, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     print(f"{CHARACT}: {n} rows to 2019")
+    out, n = lowaf_life(list(csv.reader(open(LOWAF, newline="", encoding="utf-8"))))
+    target = ROOT / "model" / "v5" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF"
+    target.mkdir(parents=True, exist_ok=True)
+    with open(target / LOWAF.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    shutil.copy2(LOWAF.parent / "_workbook.json", target / "_workbook.json")
+    print(f"{LOWAF.name}: {n} low-availability companions with a life of 1")
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     return TARGET
+
+
+def lowaf_life(rows: list[list[str]], life: str = "1") -> tuple[list[list[str]], int]:
+    """SubRES_12's low-availability companions of the existing plants (LowAF_EEPP_*: no investment cost, LIFE 200)
+    with a life of one year: UC_VARU_CAP_EEPP_<fuel> fixes their capacity to the plants', and with 200 years they could
+    not follow the plants' retirements (UC slack in BG, DE, HR, HU over the horizon, which the published model's free
+    slack hid); with one year their capacity is chosen again every period"""
+    out, n, head = [list(r) for r in rows], 0, None
+    for r in out:
+        if "TechName" in r and "LIFE" in r:
+            head = r
+            continue
+        if head is None or len(r) <= head.index("LIFE"):
+            continue
+        if r[head.index("TechName")].strip().upper().startswith("LOWAF_EEPP_") and r[head.index("LIFE")].strip():
+            r[head.index("LIFE")] = life
+            n += 1
+    return out, n
 
 
 def calibration_year(rows: list[list[str]], old: str = "2010", new: str = "2019") -> tuple[list[list[str]], int]:

@@ -873,3 +873,17 @@ def test_vehicle_fuel_caps_from_the_base_year_fleet():
     head = next(r for r in rows if "UC_N" in r)
     lpg = next(r for r in rows if len(r) > 6 and r[head.index("UC_N")] == "TUC_TRA_Car-Lpg")
     assert 0.10 < -float(lpg[head.index("PL")]) / 1.02 < 0.25
+
+
+def test_lowaf_companions_can_follow_the_plants():
+    """UC_VARU_CAP_EEPP_<fuel> fixes the low-availability companions' capacity to the existing plants'; with a life of
+    200 years the companions (no investment cost) could not follow the plants' retirements (UC slack over the horizon
+    in BG, DE, HR, HU). powerplants.py gives them a life of one year."""
+    import csv
+    from datapipe.build import powerplants
+    rows = list(csv.reader(open(powerplants.ROOT / "model" / "v5" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF" / "ELC.csv")))
+    head = next(r for r in rows if "TechName" in r and "LIFE" in r)
+    lives = {r[head.index("TechName")]: r[head.index("LIFE")] for r in rows[rows.index(head) + 1:]
+             if len(r) > head.index("LIFE") and r[head.index("TechName")].upper().startswith("LOWAF_")}
+    assert all(v == "1" for k, v in lives.items() if k.upper().startswith("LOWAF_EEPP_")) and len(lives) > 7
+    assert any(v not in ("", "1") for k, v in lives.items() if not k.upper().startswith("LOWAF_EEPP_"))
