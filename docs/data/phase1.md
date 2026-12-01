@@ -630,3 +630,9 @@ discounted dummies energy 1.1 M, demand 0.6 M, materials 0.08 M, UC slack 3.6 M;
 - Left: geothermal supply (RENGEO, ELCGEO in AT, FR, HU, IS, 2019-2023), small residential and services heat
   dummies, the old dwelling stock's path (UCR_OLDSTOCK-*, CY and EL), coal and lignite plants' capacity UCs,
   pumped-storage discharge, LPG and CNG vehicle shares, Romania's trade calibration, non-EU car size shares.
+
+The old dwellings' demolition path (UCR_OldStock-*, Stock.csv: each existing dwelling type's capacity fixed every
+second year from 2012, from the 2010 stock) is rescaled by `dwellings.py` per region through the 2019 stock at the
+same rate: from the 2010 path, the grown 2019 stock had to be demolished early where larger (Austria's flats: 1,816
+against 1,439 thousand in 2020) and could not follow where smaller (UC slack in Cyprus and Greece from 2020); test
+`test_old_dwelling_stock_path_through_2019`. In the next regeneration.

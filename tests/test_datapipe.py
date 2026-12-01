@@ -838,3 +838,19 @@ def test_calibration_corridor_on_the_base_year():
     assert not any(len(r) > 120 and "Residential" in r[105] and r[11] == "DE" and r[13] == "INDFINSOLID" for r in out)
     written = list(csv.reader(open(c.TARGET / c.SHEET)))
     assert written[3][6] == "2019"
+
+
+def test_old_dwelling_stock_path_through_2019():
+    """UCR_OldStock-* fix each existing dwelling type's capacity on a demolition path from the 2010 stock; the 2019
+    stock (grown) did not lie on it (Austria's flats 1,816 against 1,439 thousand in 2020; slack in Cyprus and
+    Greece). dwellings.py rescales each region's path through the 2019 stock, at the same rate."""
+    import csv
+    from datapipe.build import dwellings
+    by = dwellings.stock(dwellings._read(dwellings.STOCK), by="process")
+    rows = list(csv.reader(open(dwellings.V5 / dwellings.PROJ)))
+    i = next(k for k, r in enumerate(rows) if len(r) > 3 and r[2] == "Rdw_Flat" and r[3] == "2012")
+    head = rows[i - 1]
+    path = {int(r[3]): float(r[head.index("AT")]) for r in rows[i:i + 30] if len(r) > 3 and r[3].isdigit()}
+    assert abs((path[2018] + path[2020]) / 2 - by[("AT", "Rdw_Flat")]) < 1e-6
+    old = list(csv.reader(open(dwellings.VEDA / dwellings.PROJ)))
+    assert abs(path[2030] / path[2012] - float(old[i + 9][head.index("AT")]) / float(old[i][head.index("AT")])) < 1e-12

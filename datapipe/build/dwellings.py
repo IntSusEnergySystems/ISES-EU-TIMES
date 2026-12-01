@@ -14,6 +14,12 @@ stock (NRBLDG-*, NCAP_PASTI at the start year, AF FX 1) is the published 2010 fl
 demand of 2019 was interpolated 4-5 % above it (155 PJ of dummy space heat). Their 2010 point becomes 2019 at the
 same value.
 
+The old stock's demolition path (the UCs UCR_OldStock-DetH, -DetH-70, -Flat, -SDetH in Stock.csv: the capacity of
+each existing dwelling type fixed every second year from 2012, starting from the 2010 stock) is rescaled per region
+so that it passes through the 2019 stock at the same rate: with the 2010 path, the grown 2019 stock had to be
+demolished early where it is larger (Austria's flats: 1,816 against 1,439 thousand in 2020) and could not follow
+where it is smaller (UC slack in Cyprus and Greece from 2020).
+
 Runs after datapipe.build.rsd (reads its Dwelling stock).
 
     .venv/bin/python -m datapipe.build.dwellings [--write]
@@ -39,8 +45,9 @@ def _read(rel: Path) -> list[list[str]]:
     return list(csv.reader(open(V5 / rel if (V5 / rel).exists() else VEDA / rel, newline="", encoding="utf-8")))
 
 
-def stock(rows: list[list[str]]) -> pd.Series:
-    """(country, demand) -> dwellings of the base year (thousand): the PASTI table's vintages summed by type"""
+def stock(rows: list[list[str]], by: str = "demand") -> pd.Series:
+    """(country, demand) -> dwellings of the base year (thousand): the PASTI table's vintages summed by type (by
+    "process": by dwelling process, Rdw_DetH and Rdw_DetH-70 apart)"""
     i = next(k for k, r in enumerate(rows) if any(c.strip() == "~FI_T: PASTI" for c in r))
     head = rows[i + 1]
     j = head.index("TechName")
@@ -53,7 +60,7 @@ def stock(rows: list[list[str]]) -> pd.Series:
             continue
         for c, k in countries.items():
             if len(r) > k and r[k].strip():
-                key = (c, DEMAND[r[j]])
+                key = (c, DEMAND[r[j]] if by == "demand" else r[j])
                 out[key] = out.get(key, 0.0) + float(r[k])
     s = pd.Series(out)
     s.index = s.index.set_names(["country", "demand"])
@@ -80,9 +87,51 @@ def rewrite(rows: list[list[str]], base: pd.Series | None) -> tuple[list[list[st
     return out, n
 
 
+def rescale_old_stock(rows: list[list[str]], by_process: pd.Series, year: int = int(START)) -> tuple[list[list[str]], int]:
+    """the UCR_OldStock tables' paths times stock(year) / path(year), per region (path(year) interpolated between the
+    two rows around it)"""
+    out, n, i = [list(r) for r in rows], 0, 0
+    while i < len(out):
+        r = out[i]
+        if "UC_N" in r and "PSET_PN" in r and "Year" in r:
+            head = r
+            j = i + 1
+            proc = out[j][head.index("PSET_PN")] if j < len(out) else ""
+            body = []
+            while j < len(out) and len(out[j]) > head.index("Year") and out[j][head.index("Year")].strip().isdigit():
+                body.append(out[j])
+                j += 1
+            years = [int(b[head.index("Year")]) for b in body]
+            if proc in DEMAND and body and min(years) < year < max(years):
+                lo = max(k for k, y in enumerate(years) if y <= year)
+                hi = min(k for k, y in enumerate(years) if y >= year)
+                for k, c in enumerate(head):
+                    if (c, proc) not in by_process.index:
+                        continue
+                    try:
+                        a, b = float(body[lo][k]), float(body[hi][k])
+                    except (ValueError, IndexError):
+                        continue
+                    ya, yb = years[lo], years[hi]
+                    at = a if ya == yb else a + (b - a) * (year - ya) / (yb - ya)
+                    if at <= 0:
+                        continue
+                    f = by_process[(c, proc)] / at
+                    for row in body:
+                        if len(row) > k and row[k].strip():
+                            row[k] = repr(float(float(row[k]) * f))
+                    n += 1
+            i = j
+            continue
+        i += 1
+    return out, n
+
+
 def write_v5() -> pd.Series:
     base = stock(_read(STOCK))
     out, n = rewrite(list(csv.reader(open(VEDA / PROJ, newline="", encoding="utf-8"))), base)
+    out, m = rescale_old_stock(out, stock(_read(STOCK), by="process"))
+    print(f"{PROJ.name}: {m} old-stock paths through the {START} stock")
     (V5 / PROJ).parent.mkdir(parents=True, exist_ok=True)
     with open(V5 / PROJ, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
