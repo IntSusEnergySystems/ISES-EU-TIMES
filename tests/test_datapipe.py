@@ -794,9 +794,11 @@ def test_uc_skip_start_year_lists_the_later_periods(tmp_path):
     rules = tmp_path / "rules.csv"
     rules.write_text("uc,action,reason\nUC_ADEQ,skip_start_year,x\nUC_MIN,drop_before_start,y\n")
     dd = tmp_path / "output.dd"
-    dd.write_text("SET UC_R_EACH\n/\n'AT'.'UC_ADEQ'\n'BE'.'UC_ADEQ'\n'AT'.'UC_OTHER'\n/;\n")
+    dd.write_text("SET UC_R_EACH\n/\n'AT'.'UC_ADEQ'\n'BE'.'UC_ADEQ'\n'AT'.'UC_OTHER'\n/;\nSET UC_R_SUM\n/\n'AT'.'UC_ETS'\n/;\n")
+    rules.write_text("uc,action,reason\nUC_ADEQ,skip_start_year,x\nUC_MIN,drop_before_start,y\nUC_ETS,skip_start_year,z\n")
     each = run_folder.skip_start_year(dd, [2019, 2020, 2030], rules)
-    assert sorted(each) == ["'AT'.'UC_ADEQ'.'2020'", "'AT'.'UC_ADEQ'.'2030'", "'BE'.'UC_ADEQ'.'2020'", "'BE'.'UC_ADEQ'.'2030'"]
+    assert sorted(each) == ["'AT'.'UC_ADEQ'.'2020'", "'AT'.'UC_ADEQ'.'2030'", "'AT'.'UC_ETS'.'2020'", "'AT'.'UC_ETS'.'2030'",
+                            "'BE'.'UC_ADEQ'.'2020'", "'BE'.'UC_ADEQ'.'2030'"]
     assert run_folder.rebase_ucs(dd, 2019, rules) == []          # the other actions ignore skip_start_year
 
 
@@ -815,3 +817,24 @@ def test_district_heat_shares_from_2019():
     old = list(csv.reader(open(shares.VEDA / shares.UC1)))
     elc = [r for r in rows if len(r) > 3 and r[2].endswith("_ELC")]
     assert elc and all(r in old for r in elc)                          # the electricity floors untouched
+
+
+def test_calibration_corridor_on_the_base_year():
+    """The calibration corridor (Scen_ZATEMP_Calibration) anchored on the old Eurostat 2015 forced 113 PJ of dummy
+    services oil into Germany's 2019 (interpolated floor 252 PJ against 139 PJ in the base year). Anchored on the
+    model's base year B: 2019 band 0.9-1.1 B, the 2030 and 2050 columns the template's factors times B, UP + 0.1 PJ;
+    the residential coal UP block labelled RSDCOA."""
+    import csv
+    import pandas as pd
+    from datapipe.build import calibration as c
+    rows = list(csv.reader(open(c.SOURCE / c.SHEET)))
+    base = pd.Series({("DE", "TRAFINOIL"): 2700.0, ("DE", "INDFINSOLID"): 300.0, ("DE", "RSDCOA"): 20.0})
+    out, n = c.rewrite_on_base_year(rows, base, 2019, regions={"DE"})
+    assert out[3][6] == "2019" and n > 0
+    tra = next(r for r in out if len(r) > 30 and r[22] == "DE" and r[24] == "TRAFINOIL" and r[26] == "LO")
+    assert float(tra[27]) == 0.9 * 2700 and abs(float(tra[28]) - float(rows[0][28]) * 2700) < 1e-9
+    up = next(r for r in out if len(r) > 30 and r[32] == "DE" and r[34] == "TRAFINOIL" and r[36] == "UP")
+    assert abs(float(up[37]) - (1.1 * 2700 + 0.1)) < 1e-9
+    assert not any(len(r) > 120 and "Residential" in r[105] and r[11] == "DE" and r[13] == "INDFINSOLID" for r in out)
+    written = list(csv.reader(open(c.TARGET / c.SHEET)))
+    assert written[3][6] == "2019"

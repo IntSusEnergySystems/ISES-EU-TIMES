@@ -24,9 +24,16 @@ Regions without Eurostat 2019 data (the western Balkans, not in the 31-region ru
 template's residential solid-fuel UP block was labelled INDFINSOLID (it repeated industry's bound with households'
 values; the DD kept industry's): labelled RSDCOA here.
 
-Not applied yet (no overlay written by the build chain): with the 2019 point on the base year itself, a +-5 % band
-around Eurostat contradicts the v5 base year wherever it is not calibrated to Eurostat by sector and fuel (on the
-first v5 solve 253 of 304 pairs were outside; docs/data/phase1.md section 15). It goes in once the base year is.
+Anchoring on Eurostat 2019 is not what write_v5 does: with a band at the base year, it would contradict the
+base year wherever the templates do not match Eurostat yet (the gate's table: 122 of 555 cells within 5 % on the
+fifth v5 solve), and the old 2015 anchor did so on a different definition (Germany's services oil: 266 PJ in nrg_110a
+2015, 140 in nrg_bal_c 2019; the interpolated 2019 floor of 252 PJ took 113 PJ of dummy oil). The corridor restrains
+the path relative to the base year; matching the base year to statistics is the templates' job. So write_v5
+anchors it on the model's own base year B (the aggregates' 2019 production in the last solve, data/JRC_BAU_v5,
+without the dummy imports): the 2015 column becomes 2019 with a band 0.9-1.1 B (room for the base year to move as
+the templates are fixed), the 2030 and 2050 columns the template's factors times B, the UP side + 0.1 PJ. To be
+rerun when the base year changes much (it reads a solved case: not in datapipe.build.all). final_energy (Eurostat in
+the old definitions) stays for the comparison.
 
     .venv/bin/python -m datapipe.build.calibration [--year 2019] [--write]
 """
@@ -125,6 +132,51 @@ def rewrite(rows: list[list[str]], energy: pd.Series, year: int) -> tuple[list[l
     return out, n
 
 
+def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROOT / "data") -> pd.Series:
+    """(region, commodity) -> the base year's production of the corridor's aggregates in a solved case (VAR_Comprd,
+    PJ), without what the dummy import supplies"""
+    r = pd.read_parquet(data / case / "results.parquet")
+    for c in ("attribute", "commodity", "process", "period", "region"):
+        r[c] = r[c].astype(str)
+    r["region"] = r["region"].str.upper()
+    com = {c.upper() for c in ("INDFINSOLID", "INDFINGAS", "TRAFINOIL", "RSDFINOIL", "COMFINOIL", "RSDGAS", "COMGAS",
+                               "RSDHET", "COMHET", "RSDBIO", "COMBIO", "RSDCOA", "COMCOA")}
+    r = r[(r["period"] == str(year)) & r["commodity"].str.upper().isin(com)]
+    made = r[r["attribute"] == "VAR_Comprd"].groupby(["region", "commodity"])["value"].sum()
+    dummy = r[(r["attribute"] == "VAR_FOut") & (r["process"] == "IMPNRGZ")].groupby(["region", "commodity"])["value"].sum()
+    out = made.sub(dummy, fill_value=0.0).clip(lower=0.0)
+    out.index = pd.MultiIndex.from_tuples([(a, b.upper()) for a, b in out.index], names=["region", "commodity"])
+    return out
+
+
+def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band: tuple = (0.9, 1.1),
+                         regions: set | None = None) -> tuple[list[list[str]], int]:
+    """the sheet anchored on the model's own base year: the first year column becomes `year` with the band `band`
+    (LO, UP) around the base-year value B, the later columns the template's factors (row 1) times B; plus 0.1 PJ on
+    the UP side, so that an aggregate the base year does not produce stays possible"""
+    out = [list(r) for r in rows]
+    n = 0
+    for b in blocks(out):
+        out[3][b + 5] = str(year)
+        for r in out[4:]:
+            if len(r) <= b + 7 or r[b + 3] != "COM_BNDPRD":
+                continue
+            sector = next((s for k, s in SECTOR.items() if k in r[SECTOR_COL]), None)
+            if sector == "RSD" and r[b + 2] == "INDFINSOLID":
+                r[b + 2] = "RSDCOA"
+            if regions is not None and r[b] not in regions:
+                continue
+            v = float(base.get((r[b], r[b + 2].upper()), 0.0))
+            lo = r[b + 4] == "LO"
+            for j in (b + 5, b + 6, b + 7):
+                if r[j] in ("", None):
+                    continue
+                f = (band[0] if lo else band[1]) if j == b + 5 else float(out[0][j])
+                r[j] = repr(f * v + (0.0 if lo else 0.1))
+            n += 1
+    return out, n
+
+
 def template_2015(rows: list[list[str]]) -> pd.Series:
     """the template's own 2015 values (PJ) by (country, sector, group)"""
     out = {}
@@ -145,13 +197,14 @@ def _read() -> list[list[str]]:
     return list(csv.reader(open(SOURCE / SHEET, newline="", encoding="utf-8")))
 
 
-def write_v5(year: int = 2019) -> Path:
-    out, n = rewrite(_read(), final_energy(year), year)
+def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
+    base = model_base_year(case, year)
+    out, n = rewrite_on_base_year(_read(), base, year, regions=set(base.index.get_level_values("region")))
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
-    print(f"{n} bounds rows re-based on {year}")
+    print(f"{n} bounds rows re-based on the base year {year} of {case}")
     return TARGET
 
 

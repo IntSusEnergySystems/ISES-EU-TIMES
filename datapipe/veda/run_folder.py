@@ -130,16 +130,17 @@ def skip_start_year(dd: Path, milestones: list[int], rules: Path = UC_REBASE) ->
     regions, inside = [], False
     with dd.open(errors="replace") as f:
         for line in f:
-            if line.startswith("SET UC_R_EACH"):
+            if line.startswith(("SET UC_R_EACH", "SET UC_R_SUM")):        # regional UCs and those summed over regions
                 inside = True
                 continue
             if inside and line.startswith("/;"):
-                break
+                inside = False
+                continue
             if inside:
                 parts = re.findall(r"'([^']*)'", line)
                 if len(parts) == 2 and parts[1].upper() in ucs:
                     regions.append((parts[0], parts[1]))
-    return [f"'{r}'.'{u}'.'{t}'" for r, u in regions for t in milestones[1:]]
+    return [f"'{r}'.'{u}'.'{t}'" for r, u in dict.fromkeys(regions) for t in milestones[1:]]
 
 
 def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:

@@ -607,3 +607,26 @@ heat's share of the sector's thermal energy service for space heating, EU-27) wi
 `test_district_heat_shares_from_2019`). The electricity floors of the same workbook (RCUC-Lo_*_ELC) use a definition
 that JRC-IDEES does not reproduce directly (Germany's services: 0.10 in the template, 0.05 in JRC-IDEES): unchanged
 until the fourth-solve-after reading shows whether they bind.
+
+## 26. The fifth v5 solve; the corridor on the base year; policy targets from 2020
+
+With the building demands and the first UC re-base the v5 BAU solves to 55,146,394 (nic6; 68.2 M before):
+discounted dummies energy 1.1 M, demand 0.6 M, materials 0.08 M, UC slack 3.6 M; gate table 122 of 555 cells within
+5 %. What it still leans on, and the changes for the next regeneration:
+
+- Services oil (COMFINOIL, 125 PJ of dummy in 10 regions in 2019): the calibration corridor's floor, interpolated
+  between its 2015 and 2030 points (option 1 interpolates without extrapolating), was 252 PJ for Germany against
+  139 PJ in the base year (old Eurostat 2015, 266 PJ, on another definition); the dummy produced the aggregate
+  directly. `calibration.py` now anchors the corridor on the model's own base year (section 15 amended): 2019 band
+  0.9-1.1 B, 2030/2050 the template's factors times B, B from the last solve without the dummies (test
+  `test_calibration_corridor_on_the_base_year`). Rerun it when the base year changes much.
+- Vans (TLCV, dummy in 26 regions): the existing vans ran at zero, their reduced cost 825 per billion vkm (8,700 per
+  billion tkm, above the dummy's 5,555): the EU biofuel target (TUC_EU-BIOFUELTARGET, 9.6 % interpolated into 2019)
+  is binding on the base year's biofuel plants (the 2005-2010 vintages; Belgium makes 288 PJ of ETBE and 174 PJ of
+  ethanol to meet it) and charges every PJ of diesel. Policy targets steer decisions; the base year is history given
+  as stock: the biofuel, renewable and transport-electricity targets and the three 2030 CO2 paths apply from 2020
+  (`skip_start_year`, which now also reads the UCs summed over regions, UC_R_SUM; 2,628 period entries).
+- District heat's share UCs re-based (section 25), car size shares (section 24): in this regeneration.
+- Left: geothermal supply (RENGEO, ELCGEO in AT, FR, HU, IS, 2019-2023), small residential and services heat
+  dummies, the old dwelling stock's path (UCR_OLDSTOCK-*, CY and EL), coal and lignite plants' capacity UCs,
+  pumped-storage discharge, LPG and CNG vehicle shares, Romania's trade calibration, non-EU car size shares.
