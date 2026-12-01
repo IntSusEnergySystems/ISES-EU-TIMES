@@ -766,6 +766,7 @@ def test_uc_rebase_drops_history_points(tmp_path):
     assert "UC_OLD" not in text and "UC_KEEP" in text and "'AT'.'2014'.'UC_MIN'.'ANNUAL'.'UP' 1" in text
     rows = list(__import__("csv").DictReader(open(run_folder.UC_REBASE)))
     assert all(r["action"] in ("drop_before_start", "drop", "skip_start_year") and r["reason"] for r in rows)
+    assert all(set(r) == {"uc", "action", "regions", "reason"} for r in rows)
 
 
 def test_car_size_shares_from_the_base_year_fleet():
@@ -887,3 +888,18 @@ def test_lowaf_companions_can_follow_the_plants():
              if len(r) > head.index("LIFE") and r[head.index("TechName")].upper().startswith("LOWAF_")}
     assert all(v == "1" for k, v in lives.items() if k.upper().startswith("LOWAF_EEPP_")) and len(lives) > 7
     assert any(v not in ("", "1") for k, v in lives.items() if not k.upper().startswith("LOWAF_EEPP_"))
+
+
+def test_uc_rebase_regions_column(tmp_path):
+    """uc_rebase.csv's optional regions limit a rule: Sweden alone could not meet UC_FORECASTHEAT's fixed district
+    heat (2016 Reference) with 2019's heating mix and imported 10 PJ a year of dummy heat; the others keep it."""
+    from datapipe.veda import run_folder
+    rules = tmp_path / "rules.csv"
+    rules.write_text("uc,action,regions,reason\nUC_HEAT,drop,SE,x\nUC_ADEQ,skip_start_year,AT,y\n")
+    dd = tmp_path / "output.dd"
+    dd.write_text("PARAMETER\nUC_RHSRT ' '/\n'SE'.'UC_HEAT'.'2030'.'FX' 153.8\n'DE'.'UC_HEAT'.'2030'.'FX' 1139.7\n/;\n"
+                  "SET UC_R_EACH\n/\n'AT'.'UC_ADEQ'\n'BE'.'UC_ADEQ'\n/;\n")
+    log = run_folder.rebase_ucs(dd, 2019, rules)
+    text = dd.read_text()
+    assert len(log) == 1 and "153.8" not in text and "1139.7" in text
+    assert run_folder.skip_start_year(dd, [2019, 2020], rules) == ["'AT'.'UC_ADEQ'.'2020'"]

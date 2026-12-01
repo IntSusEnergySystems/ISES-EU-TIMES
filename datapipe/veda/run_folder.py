@@ -76,8 +76,9 @@ def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
     import csv as _csv
     if not rules.exists():
         return []
-    act = {r["uc"].upper(): r["action"] for r in _csv.DictReader(open(rules, newline="", encoding="utf-8"))}
-    act = {u: a for u, a in act.items() if a in ("drop_before_start", "drop")}
+    table = list(_csv.DictReader(open(rules, newline="", encoding="utf-8")))
+    act = {r["uc"].upper(): r["action"] for r in table if r["action"] in ("drop_before_start", "drop")}
+    where = {r["uc"].upper(): {g.strip().upper() for g in (r.get("regions") or "").split(",") if g.strip()} for r in table}
     if not act:
         return []
     lines = dd.read_text(errors="replace").split("\n")
@@ -87,6 +88,8 @@ def rebase_ucs(dd: Path, start: int, rules: Path = UC_REBASE) -> list[str]:
         uc = next((p.upper() for p in parts if p.upper() in act), None)
         if not uc:
             return None
+        if where.get(uc) and not ({p.upper() for p in parts} & where[uc]):
+            return None                                # the rule is limited to other regions
         ys = [k for k, p in enumerate(parts) if p.isdigit() and len(p) == 4]
         if not ys:
             return uc, None, None
@@ -124,7 +127,9 @@ def skip_start_year(dd: Path, milestones: list[int], rules: Path = UC_REBASE) ->
     import csv as _csv
     if not rules.exists():
         return []
-    ucs = {r["uc"].upper() for r in _csv.DictReader(open(rules, newline="", encoding="utf-8")) if r["action"] == "skip_start_year"}
+    table = [r for r in _csv.DictReader(open(rules, newline="", encoding="utf-8")) if r["action"] == "skip_start_year"]
+    ucs = {r["uc"].upper() for r in table}
+    where = {r["uc"].upper(): {g.strip().upper() for g in (r.get("regions") or "").split(",") if g.strip()} for r in table}
     if not ucs:
         return []
     regions, inside = [], False
@@ -138,7 +143,8 @@ def skip_start_year(dd: Path, milestones: list[int], rules: Path = UC_REBASE) ->
                 continue
             if inside:
                 parts = re.findall(r"'([^']*)'", line)
-                if len(parts) == 2 and parts[1].upper() in ucs:
+                if len(parts) == 2 and parts[1].upper() in ucs and (not where[parts[1].upper()]
+                                                                     or parts[0].upper() in where[parts[1].upper()]):
                     regions.append((parts[0], parts[1]))
     return [f"'{r}'.'{u}'.'{t}'" for r, u in dict.fromkeys(regions) for t in milestones[1:]]
 

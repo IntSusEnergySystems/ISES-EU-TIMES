@@ -661,3 +661,14 @@ down to 9.7. Changes for the next regeneration:
   against the 2019 fleet (Poland's LPG cars 0.16): `tra.py` writes 1.02 x the 2019 share (stock x mileage x occupancy
   of the fuel class) and moves the table to 2019 (test `test_vehicle_fuel_caps_from_the_base_year_fleet`).
 - The old dwellings' paths (section 26 note) are in this regeneration too.
+
+## 28. The seventh v5 solve
+
+With the share UCs on the model's base year, the vehicle fuel caps from 2019 and the old dwellings' paths through
+2019, the v5 BAU solves to 41,056,833 (nic5, 2,450 s; 53.1 M before): discounted dummies energy 1.0 M, demand 0.19 M,
+materials 0.02 M; UC slack 1.27 M; gate table 148 of 558 cells within 5 %. The largest dummy left is Sweden's
+detached-house space heat (about 10 PJ a year from 2030): UC_FORECASTHEAT fixes delivered district heat to the 2016
+Reference's forecast from 2030 (Sweden 153.8 PJ, 129.9 in 2050), which Sweden cannot meet with 2019's heating mix and
+the district-heat share floors (UC slack 17 PJ in 2030; the floor's marginal 63-71). `uc_rebase.csv` has a `regions`
+column now (empty: all regions), and the forecast is dropped for Sweden only (test `test_uc_rebase_regions_column`).
+In the next regeneration with the LOWAF companions' life (section 26 note).
