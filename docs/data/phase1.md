@@ -1060,3 +1060,11 @@ them out of 2019: France's other industries built 1.9 GW of new biomass and 2.1 
 ran them at 50 and 57 PJ, while the existing oil units (1.7 GW) cannot carry the 83 PJ of oil Eurostat reports. So
 the recalibration is of the existing units' stocks by fuel (the 00 processes' STOCK, from Eurostat's 2019 fuel mix by
 subsector), with the 01 units kept out of the base year, and only then of the multi-fuel coefficients.
+
+## 50. The second v5 NetZero
+
+With sections 41-47 (flats' coolers, biofuel blend) `JRC_NetZero_v5-20261201-215025` (nic5) solves: 42,747,768
+(42,768,261). Discounted dummies energy 60,180 (81,594), demand 26,207, materials 3,429; UC slack 119,313 (121,183):
+Ireland's interconnector target, the nuclear life extension, and the aluminium and paper structure UCs
+(TUC_ISTRUC_ALU-HHE, ALU-ANO, PUP-MEC, PUP-CHE; 8-14 regions), which only NetZero leans on; they go with the industry
+recalibration (section 49).

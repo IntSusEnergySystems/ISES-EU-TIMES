@@ -152,6 +152,8 @@ or under `timeout`.
   recalibration plan in section 49: industry's single-fuel units carry most gas and biomass; the new ones (01, no
   investment cost) are built in 2019 and the existing stocks by fuel are 2010's: stocks by fuel from Eurostat 2019
   first, 01 units out of the base year, then the multi-fuel coefficients.
+- 1 Dec 23:17: second v5 NetZero 42.75 M (energy dummies 0.06 M, UC slack 0.12 M: aluminium and paper
+  structure UCs; section 50). Both cases current with sections 33-47. Next: the industry recalibration.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
