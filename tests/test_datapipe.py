@@ -1141,3 +1141,20 @@ def test_uc_rebase_wildcards(tmp_path):
                             "'AT'.'RCUC-UP_R_ES-SH-FL_HET'.'2030'"]
     log = run_folder.rebase_ucs(dd, 2019, rules)
     assert len(log) == 1 and "OF_HET" in log[0] and "OF_ELC" in dd.read_text() and "OF_HET'.'2019'" not in dd.read_text()
+
+
+def test_cooler_capacity_follows_the_dwellings_cooling_demand():
+    """The coolers' capacity was split among dwelling types by dwellings x kW (2 per flat, 5 per house) while a flat
+    needs half a house's cooling: at the common availability the flats' coolers covered 82-91 % of their demand (9
+    units of dummy cooling a year in 26 regions). Now each type's capacity share is its share of the cooling demand
+    (dwelling stock x cooling per dwelling); the total and the availability are unchanged."""
+    import csv
+    from datapipe.build import cooling as co
+    s = co.demand_shares()
+    assert abs(s["IT"][3] - 0.592) < 0.002 and abs(sum(s["BE"].values()) - 1) < 1e-12
+    rows = list(csv.reader(open(co.V5 / co.TECH, newline="")))
+    j = co._columns(rows[2])["IT"]
+    caps = {t: float(rows[t][j]) for t in co.KW}
+    for t in co.KW:
+        assert abs(caps[t] / sum(caps.values()) - s["IT"][t]) < 1e-9
+    assert len({rows[r][j] for r in co.AFA_ROWS}) == 1

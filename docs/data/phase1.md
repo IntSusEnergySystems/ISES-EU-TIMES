@@ -930,3 +930,14 @@ EU-27 and Sweden (paper IPL, IPH), Croatia's and Cyprus's residential heat and b
 interconnector target (2030-2060), the nuclear life extension (5 regions) and 2019 items. Gate table: 168 of 558
 cells within 5 % (EU sector totals: buildings' electricity, heat, gas and oil 0.96-1.03 for services, households'
 heat 1.10 and oil 1.16; industry coal 1.65, oil 0.70, bioenergy 0.75; services' bioenergy 0.28).
+
+## 41. The flats' coolers
+
+The largest dummy of the twelfth solve is the flats' space cooling in 2019 (9 units in 26 regions, 9-18 % of their
+demand; the houses' cooling has none). `cooling.py` (section 13) split each region's cooler capacity among the
+dwelling types by dwellings x kW (2 per flat, 5 per house) with one availability for all, while All_Stock gives a
+flat half a house's cooling: Italy's flats had 53.8 % of the capacity and 59.2 % of the demand, Belgium's 12.5 and
+15.1 %. The capacity is now split by the types' base-year cooling demand (`demand_shares`: the overlay's dwelling
+stock by process times All_Stock's cooling input per dwelling, which reproduces the solved model's split exactly);
+the total, and so the availability, are unchanged. Test `test_cooler_capacity_follows_the_dwellings_cooling_demand`.
+In the next regeneration.
