@@ -93,14 +93,14 @@ or under `timeout`.
   not the cause (surplus heat is dumped). `calibration.py` lowers the floors to at most 0.9 x Eurostat in
   2020/2023 (75 rows); `run_folder.py` now stops a build whose DD has a LO above its UP (2 s, before a solve).
   Tests; phase1.md section 33. Regenerating (`job-v5-JRC_BAU`, xl2times on nic5, solve on nic6).
-- 1 Dec 14:00: geothermal dummies (largest base-year dummy) traced to Scen_UC_ElcPot's AU_ELC_GEOMIN (1 PJ in
+- 1 Dec 13:20: geothermal dummies (largest base-year dummy) traced to Scen_UC_ElcPot's AU_ELC_GEOMIN (1 PJ in
   2006/2020); now at least 1.1 x Eurostat's 2019-2023 production (`powerplants.py`, test; section 34). Next
   regeneration. Open: services' district-heat share floors (RCUC-Lo_C) bind in most regions in BAU too and cost
   UC slack from 2019 (the published model's free slack hid them); to decide after the running solve.
-- 1 Dec 14:40: the 2019 dummies of the buildings' energy services traced to the corridor: re-based on the
+- 1 Dec 13:25: the 2019 dummies of the buildings' energy services traced to the corridor: re-based on the
   previous solve's base year alone, its caps kept each solve's shortfall (Romania's services bio cap 0.21 PJ,
   Eurostat 4.3: idle boilers, dummy heat). Now LO on min(B, Eurostat), UP on max(B, Eurostat) (test;
-  section 35). Regenerating with sections 33-35 (restarted 14:50, `job-v5-JRC_BAU`: xl2times on nic5, solve on
+  section 35). Regenerating with sections 33-35 (restarted 13:28, `job-v5-JRC_BAU`: xl2times on nic5, solve on
   nic6; the run folder now stops on a LO above its UP).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
