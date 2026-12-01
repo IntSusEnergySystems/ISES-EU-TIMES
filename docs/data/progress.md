@@ -88,7 +88,10 @@ or under `timeout`.
   Solving with all four fixes (regenerating 22:45, with E85, past investments and the fleet calibration fixes), after: `job-v5-JRC_BAU` (log `tmp/v5-JRC_BAU.log`, restarted 20:19; nic5 job 11453983):
   xl2times on nic5, then the solve on nic5 (`scenarios/JRC_BAU_v5.toml`, BarHomogeneous=1).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
-  Next: a v5 NetZero (same chain), then the base year's calibration against Eurostat by sector and fuel.
+  v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
+  (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
+  bought 374 PJ of derived heat in Germany's 2019 against 179): next BAU regeneration once the NetZero chain is done
+  (phase1.md section 31).
 - 1 Dec 07:30: eighth v5 solve 39.72 M (UC slack 0.64 M, gate 148 of 557 cells). Next regeneration: pumped
   storage's storage part and potential, coal cap from 2023, trade calibration dropped, non-EU car sizes from 2020
   (phase1.md section 29).
