@@ -1102,3 +1102,23 @@ def test_new_nuclear_units_on_their_dates():
     assert unit("CZ", "ENCZ_TEMELIN-3")["NCAP_BND~FX"] == "" and unit("CZ", "ENCZ_TEMELIN-3")["START"] == "2100"
     trans = list(csv.reader(open(nu.V5 / nu.TRANS, newline="")))
     assert any(r[3:6] == ["ENFR_FLAMANVILLE-3", "2025", "2024"] for r in trans if len(r) > 5)
+
+
+def test_fleet_heat_ratios_and_efficiencies_from_2019():
+    """Other_charact's power-to-heat ratios (NCAP_CHPR FX, interpolated and extrapolated over every vintage of the
+    existing CHP plants) and efficiencies were 2010 values matching no definition of JRC-IDEES 2023 (median 29 % off
+    for CHPR). They become JRC-IDEES 2019's distributed heat / net electricity and net electricity / fuel input,
+    where the fleet burns at least 1 PJ and the values are plausible (Italy's oil plants at 117 % keep the template's)."""
+    import csv
+    from datapipe.build import powerplants as pp
+    v = pp.charact(2019)
+    assert abs(v[("CHPR", "ELCGAS", "ECHP*", "DE")] - 38415.365092 / 62350.087137) < 1e-6
+    assert ("EFF", "ELCHFO", "EEPP*", "IT") not in v
+    for (attr, f, kind, g), x in v.items():
+        assert (pp.EFF_RANGE[f][0] <= x <= pp.EFF_RANGE[f][1]) if attr == "EFF" else 0.1 <= x <= 5
+        if attr == "CHPR":
+            assert v[("EFF", f, kind, g)] * (1 + x) <= 0.92
+    rows = list(csv.reader(open(pp.TARGET / pp.CHARACT, newline="")))
+    head = next(r for r in rows if "Attribute" in r and "PSET_PN" in r)
+    r = next(r for r in rows if len(r) > 5 and r[head.index("Attribute")] == "CHPR" and r[head.index("PSET_CI")] == "ELCGAS")
+    assert abs(float(r[head.index("DE")]) - v[("CHPR", "ELCGAS", "ECHP*", "DE")]) < 1e-12 and r[head.index("Year")] == "2019"

@@ -846,3 +846,25 @@ loses its fixed investment and starts in 2100 (the template's own way, Olkiluoto
 upper bound only (Dukovany 5, Kozloduy 7, Polish and Italian units...) are left as they are: the model chooses
 them. Paks II and Sizewell C are taken at the later end of the operators' ranges, a BAU convention; a scenario can
 move them. Test `test_new_nuclear_units_on_their_dates`; `nuclear` runs after `powerplants` in `datapipe.build.all`.
+
+## 37. The existing fleet's heat ratios and efficiencies from 2019
+
+Other_charact (Scen_Power_from_JRC-IDEES-2015) calibrates the existing power and CHP plants by input fuel: AFA (upper
+bounds since section 31), EFF FX and CHPR FX, 2010 values moved to 2019 (section 21). How they act in TIMES-OS:
+NCAP_CHPR and NCAP_AFA are interpolated and extrapolated over every vintage (`prep/interpolation.py`), so the single
+2019 value is the heat-to-power ratio of the whole existing CHP fleet; ACT_EFF has SubRES values by vintage
+(1970-2015, e.g. 0.405-0.477 for Germany's gas CCGT CHP), so the 2019 value is the efficiency of the 2016-2019 vintage
+only. Compared with JRC-IDEES 2023 (PowerGen, 2005-2019, gross and net), the template's efficiencies match net
+electricity / fuel input of 2010 best (median deviation 10 %); its ratios match no heat definition (median 29 % off).
+
+`powerplants.py` (`charact`, `recalibrate`) now writes JRC-IDEES 2019's values into Other_charact: EFF = net
+electricity / fuel input by country, fuel and plant type (electricity only, CHP), CHPR = distributed heat / net
+electricity of the CHP plants. Only fleets burning at least 1 PJ count, efficiencies within a range by fuel (gas
+0.25-0.62, hard coal 0.2-0.47, lignite 0.2-0.45, biomass 0.12-0.45, oil 0.2-0.5), ratios within 0.1-5 and CHP total
+efficiency at most 0.92; elsewhere generation and fuel input are attributed inconsistently (Italy's oil plants at
+117 %, Finland's gas at 106 %) and the template's value stays. 195 values (61 + 67 efficiencies, 67 ratios), EU-27;
+CH, IS, NO and the UK keep theirs. At 2019's CHP electricity the template's ratios imply 1,279 PJ of CHP heat, the
+2019 ratios 1,074 PJ (Poland 276 -> 178, France 137 -> 76, Germany 259 -> 240), closer to Eurostat's derived heat now
+that consumption is capped by it. The AFA caps are left as they are: one year's capacity factor extrapolated to every
+period is a calibration device for the base years only, and replacing it needs its own decision. Test
+`test_fleet_heat_ratios_and_efficiencies_from_2019`. In the regeneration after the one running.

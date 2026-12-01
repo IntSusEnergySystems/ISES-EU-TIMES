@@ -142,9 +142,10 @@ def write_v5() -> Path:
         print(f"{f}: {n} rows")
     rows = list(csv.reader(open(SOURCE / CHARACT, newline="", encoding="utf-8")))
     out, n = calibration_year(rows)
+    out, m = recalibrate(out, charact(2019))
     with open(TARGET / CHARACT, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
-    print(f"{CHARACT}: {n} rows to 2019")
+    print(f"{CHARACT}: {n} rows to 2019, {m} efficiencies and power-to-heat ratios from JRC-IDEES 2019")
     out, n = lowaf_life(list(csv.reader(open(LOWAF, newline="", encoding="utf-8"))))
     target = ROOT / "model" / "v5" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF"
     target.mkdir(parents=True, exist_ok=True)
@@ -277,9 +278,8 @@ def lowaf_life(rows: list[list[str]], life: str = "1") -> tuple[list[list[str]],
 
 def calibration_year(rows: list[list[str]], old: str = "2010", new: str = "2019") -> tuple[list[list[str]], int]:
     """Other_charact with its tables' Year `old` made `new`, and the availabilities (AFA) upper bounds instead of fixed:
-    fixed at 2010's capacity factors they forced the CHP plants' heat (about 540 PJ in Germany), which only industry's
-    uncapped heat purchases could take (2.5 x Eurostat); with the heat calibration of 2019-2023 the model was
-    infeasible. Efficiencies and power-to-heat ratios stay fixed"""
+    fixed, 2010's capacity factors pinned every existing plant's output and with it the CHP plants' heat (about 540 PJ
+    in Germany) in every period (docs/data/phase1.md section 31). Efficiencies and power-to-heat ratios stay fixed"""
     out, n, col = [list(r) for r in rows], 0, None
     for r in out:
         if "Attribute" in r and "Year" in r:
@@ -292,6 +292,62 @@ def calibration_year(rows: list[list[str]], old: str = "2010", new: str = "2019"
             if r[1].strip() == "AFA" and r[2].strip() == "FX":
                 r[2] = "UP"
             n += 1
+    return out, n
+
+
+CHARACT_FUEL = {"ELCGAS": ("Gas", "EFNaturalGas"), "ELCCOH": ("Coal", "EFCoal"), "ELCCOL": ("Lignite", "EFLignite"),
+                "ELCWOO": ("BiomassWaste", "EFWood"), "ELCHFO": ("FuelOil", "EFFuelOil"), "ELCDST": ("Diesel", "EFDiesel")}
+EFF_RANGE = {"ELCGAS": (0.25, 0.62), "ELCCOH": (0.2, 0.47), "ELCCOL": (0.2, 0.45), "ELCWOO": (0.12, 0.45),
+             "ELCHFO": (0.2, 0.5), "ELCDST": (0.2, 0.5)}
+MIN_INPUT_KTOE = 23.9                     # 1 PJ: smaller fleets keep the template's values
+
+
+def charact(year: int = 2019, path: Path = POWERGEN) -> dict:
+    """(attribute, fuel, process set, country) -> JRC-IDEES 2023's value of `year` for Other_charact: EFF = net
+    electricity / fuel input (the definition that matches the template's 2010 values best), CHPR = distributed heat /
+    net electricity of the CHP plants; only fleets burning at least 1 PJ, efficiencies within a plausible range by
+    fuel, power-to-heat ratios within 0.1-5 and CHP plants' total efficiency at most 0.92 (otherwise generation and
+    fuel input are attributed inconsistently: Italy's oil plants at 117 %): the template's value stays"""
+    p = pd.read_parquet(path, columns=["sheet", "code", "year", "value"])
+    p = p[p["sheet"].isin(["Thermal_ElecOnly", "Thermal_CHP"]) & (p["year"] == year)]
+    v = dict(zip(p["code"], p["value"]))
+    countries = sorted({c.split(".")[2] for c in v if c.startswith("TrInput.")} - {"EU27"})
+    out = {}
+    for g in countries:
+        for f, (tech, ef) in CHARACT_FUEL.items():
+            for kind, sheet in (("EEPP*", "ElecOnly"), ("ECHP*", "CHP")):
+                fuel = v.get(f"TrInput.ktoe.{g}.PG.ConvThermal.{sheet}.{ef}")
+                net = v.get(f"GenNetElc.GWh.{g}.PG.ConvThermal.{sheet}.{tech}")
+                if not fuel or fuel < MIN_INPUT_KTOE or not net or net <= 0:
+                    continue
+                eff = net * 3.6 / (fuel * 41.868)
+                if not EFF_RANGE[f][0] <= eff <= EFF_RANGE[f][1]:
+                    continue
+                if kind == "ECHP*":
+                    chpr = (v.get(f"GenStm_CHP.GWh.{g}.PG.ConvThermal.CHP.{tech}") or 0.0) / net
+                    if not 0.1 <= chpr <= 5 or eff * (1 + chpr) > 0.92:
+                        continue
+                    out[("CHPR", f, kind, g)] = chpr
+                out[("EFF", f, kind, g)] = eff
+    return out
+
+
+def recalibrate(rows: list[list[str]], values: dict) -> tuple[list[list[str]], int]:
+    """Other_charact's EFF and CHPR rows (TFM_INS by PSET_CI fuel and PSET_PN ECHP*/EEPP*) with `values` where given"""
+    out, n, head = [list(r) for r in rows], 0, None
+    for r in out:
+        if "Attribute" in r and "PSET_PN" in r and "PSET_CI" in r:
+            head = r
+            continue
+        if not any(c.strip() for c in r):
+            head = None
+        if head is None or len(r) <= head.index("PSET_PN"):
+            continue
+        attr, ci, pn = (r[head.index(k)].strip() for k in ("Attribute", "PSET_CI", "PSET_PN"))
+        for j, c in enumerate(head):
+            if (attr, ci, pn, c) in values and j < len(r):
+                r[j] = repr(float(values[(attr, ci, pn, c)]))
+                n += 1
     return out, n
 
 
