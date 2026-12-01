@@ -816,3 +816,33 @@ far from Eurostat (UK households' gas floor 1,162 -> 904 PJ, Spain's industrial 
 household coal floor 74 -> 1.6 PJ: B 82, Eurostat 1.8). The floors under the 2020/2023 statistics (section 33)
 apply on top (53 lowered now, 75 before). Test `test_corridor_anchors_on_model_and_statistics`. In the regeneration
 after the one running.
+
+## 36. The new nuclear units on their dates
+
+SubRES_00_Nuc-EU (last updated in 2013) gives the units then under construction or committed a fixed investment
+(NCAP_BND FX) in a year, with START and END that year; SubRes_00_Nuc-EU_Trans repeats the years among the "plants with
+firm commitment". With the base year 2019, run_folder turned the fixed investments before 2019 into past capacity:
+Olkiluoto 3 (template 2013), Flamanville 3 (2018) and Mochovce 3-4 (2012-2013), 4 GW, generated from 2019 (the ninth
+solve: Olkiluoto 3 46.4 PJ and Flamanville 3 47.3 PJ a year from 2019). Temelin 3-4 (cancelled in 2014) were built
+in 2023-2024, and Hinkley Point C and Sizewell C (6.1 GW) in 2023. Scen_ENUC_PlannedKilled, in both cases, kills
+Belene and Olkiluoto 4 (and Flamanville 3 at 2016, a year the template does not use).
+
+`datapipe/build/nuclear.py` dates the units from `model/v5/nuclear_plans.csv`, one row per unit with the source of
+its date:
+
+| unit | template | v5 | basis |
+|---|---|---|---|
+| Olkiluoto 3 (FI) | 2013 | 2023 | regular operation since April 2023 |
+| Flamanville 3 (FR) | 2018 | 2025 | grid connection December 2024 |
+| Mochovce 3 (SK) | 2012 | 2023 | commercial operation October 2023 |
+| Mochovce 4 (SK) | 2013 | 2025 | start-up expected 2025-2026 |
+| Temelin 3-4 (CZ) | 2023-2024 | cancelled | tender cancelled in 2014 |
+| Paks 5-6 (HU) | 2026, 2031 | 2035 | under construction since 2025, operation in the early-to-mid 2030s |
+| Hinkley Point C 1-2 (UK) | 2023 | 2030 | EDF: first unit 2029-2031 |
+| Sizewell C 1-2 (UK) | 2023 | 2040 | final investment decision July 2025, first power in the late 2030s |
+
+The years are milestones of the v5 periods (an investment at 2025 serves the period 2024-2027). A cancelled unit
+loses its fixed investment and starts in 2100 (the template's own way, Olkiluoto 4). The capacity options with an
+upper bound only (Dukovany 5, Kozloduy 7, Polish and Italian units...) are left as they are: the model chooses
+them. Paks II and Sizewell C are taken at the later end of the operators' ranges, a BAU convention; a scenario can
+move them. Test `test_new_nuclear_units_on_their_dates`; `nuclear` runs after `powerplants` in `datapipe.build.all`.

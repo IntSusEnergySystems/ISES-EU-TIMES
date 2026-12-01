@@ -5,7 +5,7 @@ this rebuilds them all from the sources (data/sources) and the published templat
 
 Order: the settings first; the base-year templates (SUP, ELC, AGR, RSD with its air conditioners, COM, IND, TRA);
 then what reads them or runs after them: the demand projection (rescaled to the base year's demands, which it
-reads from a base-year DD: datapipe/veda/base_v5.sh), prices, the power fleet, and the legacy rule on dead bounds,
+reads from a base-year DD: datapipe/veda/base_v5.sh), prices, the power fleet, the new nuclear units' dates, and the legacy rule on dead bounds,
 which works on top of the other builders' files. RSD, COM and IND recalculate their templates with LibreOffice
 (interim until their Python ports, decision D11): run this under scripts/capped.sh. The calibration corridor's
 re-base (datapipe.build.calibration) is not in the chain yet (docs/data/phase1.md section 15).
@@ -15,7 +15,7 @@ import importlib
 import sys
 import time
 
-ORDER = ["settings", "sup", "elc", "agr", "rsd", "dwellings", "com", "shares", "ind", "tra", "demand", "prices", "powerplants", "legacy"]
+ORDER = ["settings", "sup", "elc", "agr", "rsd", "dwellings", "com", "shares", "ind", "tra", "demand", "prices", "powerplants", "nuclear", "legacy"]
 ARGS = {"settings": []}                       # the others take --write
 
 

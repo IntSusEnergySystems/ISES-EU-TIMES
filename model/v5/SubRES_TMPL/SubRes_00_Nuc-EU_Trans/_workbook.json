@@ -1,0 +1,13 @@
+{
+ "file": "SubRes_00_Nuc-EU_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "NUC",
+   "csv": "NUC.csv"
+  },
+  {
+   "title": "Updates",
+   "csv": "Updates.csv"
+  }
+ ]
+}

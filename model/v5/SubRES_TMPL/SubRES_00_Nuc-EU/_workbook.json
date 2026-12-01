@@ -1,0 +1,645 @@
+{
+ "file": "SubRES_00_Nuc-EU.xlsx",
+ "sheets": [
+  {
+   "title": "Sources",
+   "csv": "Sources.csv"
+  },
+  {
+   "title": "Assumptions",
+   "csv": "Assumptions.csv"
+  },
+  {
+   "title": "Total Overview",
+   "csv": "Total_Overview.csv"
+  },
+  {
+   "title": "ELC_BG",
+   "csv": "ELC_BG.csv"
+  },
+  {
+   "title": "ELC_CZ",
+   "csv": "ELC_CZ.csv"
+  },
+  {
+   "title": "ELC_HU",
+   "csv": "ELC_HU.csv"
+  },
+  {
+   "title": "ELC_RO",
+   "csv": "ELC_RO.csv"
+  },
+  {
+   "title": "ELC_SK",
+   "csv": "ELC_SK.csv"
+  },
+  {
+   "title": "ELC_SI",
+   "csv": "ELC_SI.csv"
+  },
+  {
+   "title": "ELC_BE",
+   "csv": "ELC_BE.csv"
+  },
+  {
+   "title": "ELC_FI",
+   "csv": "ELC_FI.csv"
+  },
+  {
+   "title": "ELC_FR",
+   "csv": "ELC_FR.csv"
+  },
+  {
+   "title": "ELC_DE",
+   "csv": "ELC_DE.csv"
+  },
+  {
+   "title": "ELC_NL",
+   "csv": "ELC_NL.csv"
+  },
+  {
+   "title": "ELC_ES",
+   "csv": "ELC_ES.csv"
+  },
+  {
+   "title": "ELC_SE",
+   "csv": "ELC_SE.csv"
+  },
+  {
+   "title": "ELC_CH",
+   "csv": "ELC_CH.csv"
+  },
+  {
+   "title": "ELC_UK",
+   "csv": "ELC_UK.csv"
+  },
+  {
+   "title": "ELC_IT",
+   "csv": "ELC_IT.csv"
+  },
+  {
+   "title": "ELC_LT",
+   "csv": "ELC_LT.csv"
+  },
+  {
+   "title": "ELC_PL",
+   "csv": "ELC_PL.csv"
+  },
+  {
+   "title": "BG-5",
+   "csv": "BG-5.csv"
+  },
+  {
+   "title": "BG-6",
+   "csv": "BG-6.csv"
+  },
+  {
+   "title": "CZ-4",
+   "csv": "CZ-4.csv"
+  },
+  {
+   "title": "CZ-5",
+   "csv": "CZ-5.csv"
+  },
+  {
+   "title": "CZ-8",
+   "csv": "CZ-8.csv"
+  },
+  {
+   "title": "CZ-9",
+   "csv": "CZ-9.csv"
+  },
+  {
+   "title": "CZ-23",
+   "csv": "CZ-23.csv"
+  },
+  {
+   "title": "CZ-24",
+   "csv": "CZ-24.csv"
+  },
+  {
+   "title": "HU-1",
+   "csv": "HU-1.csv"
+  },
+  {
+   "title": "HU-2",
+   "csv": "HU-2.csv"
+  },
+  {
+   "title": "HU-3",
+   "csv": "HU-3.csv"
+  },
+  {
+   "title": "HU-4",
+   "csv": "HU-4.csv"
+  },
+  {
+   "title": "RO-1",
+   "csv": "RO-1.csv"
+  },
+  {
+   "title": "RO-2",
+   "csv": "RO-2.csv"
+  },
+  {
+   "title": "SK-13",
+   "csv": "SK-13.csv"
+  },
+  {
+   "title": "SK-14",
+   "csv": "SK-14.csv"
+  },
+  {
+   "title": "SK-6",
+   "csv": "SK-6.csv"
+  },
+  {
+   "title": "SK-7",
+   "csv": "SK-7.csv"
+  },
+  {
+   "title": "SI-1",
+   "csv": "SI-1.csv"
+  },
+  {
+   "title": "BE-2",
+   "csv": "BE-2.csv"
+  },
+  {
+   "title": "BE-4",
+   "csv": "BE-4.csv"
+  },
+  {
+   "title": "BE-5",
+   "csv": "BE-5.csv"
+  },
+  {
+   "title": "BE-7",
+   "csv": "BE-7.csv"
+  },
+  {
+   "title": "BE-3",
+   "csv": "BE-3.csv"
+  },
+  {
+   "title": "BE-6",
+   "csv": "BE-6.csv"
+  },
+  {
+   "title": "BE-8",
+   "csv": "BE-8.csv"
+  },
+  {
+   "title": "FI-1",
+   "csv": "FI-1.csv"
+  },
+  {
+   "title": "FI-2",
+   "csv": "FI-2.csv"
+  },
+  {
+   "title": "FI-3",
+   "csv": "FI-3.csv"
+  },
+  {
+   "title": "FI-4",
+   "csv": "FI-4.csv"
+  },
+  {
+   "title": "FR-54",
+   "csv": "FR-54.csv"
+  },
+  {
+   "title": "FR-55",
+   "csv": "FR-55.csv"
+  },
+  {
+   "title": "FR-32",
+   "csv": "FR-32.csv"
+  },
+  {
+   "title": "FR-33",
+   "csv": "FR-33.csv"
+  },
+  {
+   "title": "FR-34",
+   "csv": "FR-34.csv"
+  },
+  {
+   "title": "FR-35",
+   "csv": "FR-35.csv"
+  },
+  {
+   "title": "FR-13",
+   "csv": "FR-13.csv"
+  },
+  {
+   "title": "FR-14",
+   "csv": "FR-14.csv"
+  },
+  {
+   "title": "FR-15",
+   "csv": "FR-15.csv"
+  },
+  {
+   "title": "FR-16",
+   "csv": "FR-16.csv"
+  },
+  {
+   "title": "FR-50",
+   "csv": "FR-50.csv"
+  },
+  {
+   "title": "FR-53",
+   "csv": "FR-53.csv"
+  },
+  {
+   "title": "FR-60",
+   "csv": "FR-60.csv"
+  },
+  {
+   "title": "FR-65",
+   "csv": "FR-65.csv"
+  },
+  {
+   "title": "FR-40",
+   "csv": "FR-40.csv"
+  },
+  {
+   "title": "FR-41",
+   "csv": "FR-41.csv"
+  },
+  {
+   "title": "FR-56",
+   "csv": "FR-56.csv"
+  },
+  {
+   "title": "FR-57",
+   "csv": "FR-57.csv"
+  },
+  {
+   "title": "FR-62",
+   "csv": "FR-62.csv"
+  },
+  {
+   "title": "FR-70",
+   "csv": "FR-70.csv"
+  },
+  {
+   "title": "FR-72",
+   "csv": "FR-72.csv"
+  },
+  {
+   "title": "FR-73",
+   "csv": "FR-73.csv"
+  },
+  {
+   "title": "FR-42",
+   "csv": "FR-42.csv"
+  },
+  {
+   "title": "FR-43",
+   "csv": "FR-43.csv"
+  },
+  {
+   "title": "FR-44",
+   "csv": "FR-44.csv"
+  },
+  {
+   "title": "FR-45",
+   "csv": "FR-45.csv"
+  },
+  {
+   "title": "FR-22",
+   "csv": "FR-22.csv"
+  },
+  {
+   "title": "FR-29",
+   "csv": "FR-29.csv"
+  },
+  {
+   "title": "FR-30",
+   "csv": "FR-30.csv"
+  },
+  {
+   "title": "FR-31",
+   "csv": "FR-31.csv"
+  },
+  {
+   "title": "FR-11",
+   "csv": "FR-11.csv"
+  },
+  {
+   "title": "FR-12",
+   "csv": "FR-12.csv"
+  },
+  {
+   "title": "FR-46",
+   "csv": "FR-46.csv"
+  },
+  {
+   "title": "FR-47",
+   "csv": "FR-47.csv"
+  },
+  {
+   "title": "FR-61",
+   "csv": "FR-61.csv"
+  },
+  {
+   "title": "FR-68",
+   "csv": "FR-68.csv"
+  },
+  {
+   "title": "FR-20",
+   "csv": "FR-20.csv"
+  },
+  {
+   "title": "FR-21",
+   "csv": "FR-21.csv"
+  },
+  {
+   "title": "FR-27",
+   "csv": "FR-27.csv"
+  },
+  {
+   "title": "FR-28",
+   "csv": "FR-28.csv"
+  },
+  {
+   "title": "FR-51",
+   "csv": "FR-51.csv"
+  },
+  {
+   "title": "FR-52",
+   "csv": "FR-52.csv"
+  },
+  {
+   "title": "FR-58",
+   "csv": "FR-58.csv"
+  },
+  {
+   "title": "FR-59",
+   "csv": "FR-59.csv"
+  },
+  {
+   "title": "FR-36",
+   "csv": "FR-36.csv"
+  },
+  {
+   "title": "FR-37",
+   "csv": "FR-37.csv"
+  },
+  {
+   "title": "FR-38",
+   "csv": "FR-38.csv"
+  },
+  {
+   "title": "FR-39",
+   "csv": "FR-39.csv"
+  },
+  {
+   "title": "FR-63",
+   "csv": "FR-63.csv"
+  },
+  {
+   "title": "FR-64",
+   "csv": "FR-64.csv"
+  },
+  {
+   "title": "FR-48",
+   "csv": "FR-48.csv"
+  },
+  {
+   "title": "FR-49",
+   "csv": "FR-49.csv"
+  },
+  {
+   "title": "FR-17",
+   "csv": "FR-17.csv"
+  },
+  {
+   "title": "FR-23",
+   "csv": "FR-23.csv"
+  },
+  {
+   "title": "FR-18",
+   "csv": "FR-18.csv"
+  },
+  {
+   "title": "FR-19",
+   "csv": "FR-19.csv"
+  },
+  {
+   "title": "FR-25",
+   "csv": "FR-25.csv"
+  },
+  {
+   "title": "FR-26",
+   "csv": "FR-26.csv"
+  },
+  {
+   "title": "DE-32",
+   "csv": "DE-32.csv"
+  },
+  {
+   "title": "DE-33",
+   "csv": "DE-33.csv"
+  },
+  {
+   "title": "DE-23",
+   "csv": "DE-23.csv"
+  },
+  {
+   "title": "DE-27",
+   "csv": "DE-27.csv"
+  },
+  {
+   "title": "DE-26",
+   "csv": "DE-26.csv"
+  },
+  {
+   "title": "DE-28",
+   "csv": "DE-28.csv"
+  },
+  {
+   "title": "DE-31",
+   "csv": "DE-31.csv"
+  },
+  {
+   "title": "DE-44",
+   "csv": "DE-44.csv"
+  },
+  {
+   "title": "DE-24",
+   "csv": "DE-24.csv"
+  },
+  {
+   "title": "NL-2",
+   "csv": "NL-2.csv"
+  },
+  {
+   "title": "ES-6",
+   "csv": "ES-6.csv"
+  },
+  {
+   "title": "ES-7",
+   "csv": "ES-7.csv"
+  },
+  {
+   "title": "ES-8",
+   "csv": "ES-8.csv"
+  },
+  {
+   "title": "ES-9",
+   "csv": "ES-9.csv"
+  },
+  {
+   "title": "ES-10",
+   "csv": "ES-10.csv"
+  },
+  {
+   "title": "ES-2",
+   "csv": "ES-2.csv"
+  },
+  {
+   "title": "ES-11",
+   "csv": "ES-11.csv"
+  },
+  {
+   "title": "ES-16",
+   "csv": "ES-16.csv"
+  },
+  {
+   "title": "SE-9",
+   "csv": "SE-9.csv"
+  },
+  {
+   "title": "SE-11",
+   "csv": "SE-11.csv"
+  },
+  {
+   "title": "SE-14",
+   "csv": "SE-14.csv"
+  },
+  {
+   "title": "SE-2",
+   "csv": "SE-2.csv"
+  },
+  {
+   "title": "SE-3",
+   "csv": "SE-3.csv"
+  },
+  {
+   "title": "SE-12",
+   "csv": "SE-12.csv"
+  },
+  {
+   "title": "SE-4",
+   "csv": "SE-4.csv"
+  },
+  {
+   "title": "SE-5",
+   "csv": "SE-5.csv"
+  },
+  {
+   "title": "SE-7",
+   "csv": "SE-7.csv"
+  },
+  {
+   "title": "SE-10",
+   "csv": "SE-10.csv"
+  },
+  {
+   "title": "CH-1",
+   "csv": "CH-1.csv"
+  },
+  {
+   "title": "CH-3",
+   "csv": "CH-3.csv"
+  },
+  {
+   "title": "CH-4",
+   "csv": "CH-4.csv"
+  },
+  {
+   "title": "CH-5",
+   "csv": "CH-5.csv"
+  },
+  {
+   "title": "CH-2",
+   "csv": "CH-2.csv"
+  },
+  {
+   "title": "GB-18A",
+   "csv": "GB-18A.csv"
+  },
+  {
+   "title": "GB-18B",
+   "csv": "GB-18B.csv"
+  },
+  {
+   "title": "GB-19A",
+   "csv": "GB-19A.csv"
+  },
+  {
+   "title": "GB-19B",
+   "csv": "GB-19B.csv"
+  },
+  {
+   "title": "GB-20A",
+   "csv": "GB-20A.csv"
+  },
+  {
+   "title": "GB-20B",
+   "csv": "GB-20B.csv"
+  },
+  {
+   "title": "GB-22A",
+   "csv": "GB-22A.csv"
+  },
+  {
+   "title": "GB-22B",
+   "csv": "GB-22B.csv"
+  },
+  {
+   "title": "GB-16A",
+   "csv": "GB-16A.csv"
+  },
+  {
+   "title": "GB-16B",
+   "csv": "GB-16B.csv"
+  },
+  {
+   "title": "GB-17A",
+   "csv": "GB-17A.csv"
+  },
+  {
+   "title": "GB-17B",
+   "csv": "GB-17B.csv"
+  },
+  {
+   "title": "GB-11A",
+   "csv": "GB-11A.csv"
+  },
+  {
+   "title": "GB-24",
+   "csv": "GB-24.csv"
+  },
+  {
+   "title": "GB-23A",
+   "csv": "GB-23A.csv"
+  },
+  {
+   "title": "GB-23B",
+   "csv": "GB-23B.csv"
+  },
+  {
+   "title": "GB-13A",
+   "csv": "GB-13A.csv"
+  },
+  {
+   "title": "GB-13B",
+   "csv": "GB-13B.csv"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+process,region,year,note
+ENFI_OLKILUOTO-3,FI,2023,"in regular operation since 16 April 2023 (TVO); the template had 2013, a past investment in the v5 base year"
+ENFR_FLAMANVILLE-3,FR,2025,"first grid connection 21 December 2024, full power in 2025 (EDF); template 2018"
+ENSK_MOCHOVCE-3,SK,2023,"grid connection January 2023, commercial operation October 2023 (Slovenske elektrarne); template 2012"
+ENSK_MOCHOVCE-4,SK,2025,"start-up expected 2025-2026 (Slovenske elektrarne); template 2013"
+ENCZ_TEMELIN-3,CZ,,"cancelled: CEZ cancelled the tender for Temelin 3-4 in April 2014; template 2023"
+ENCZ_TEMELIN-4,CZ,,"cancelled with Temelin 3 (2014); template 2024"
+ENHU_PAKS-5,HU,2035,"Paks II under construction (licence 2024, first concrete 2025), operation planned early-to-mid 2030s; template 2026"
+ENHU_PAKS-6,HU,2035,"Paks II second unit, a year or two after the first; template 2031"
+ENUK_HINKLEYPOINT-C1,UK,2030,"EDF (January 2024): first unit between 2029 and 2031; template 2023"
+ENUK_HINKLEYPOINT-C2,UK,2030,"second unit about a year after the first; template 2023"
+ENUK_SIZEWELL-C1,UK,2040,"final investment decision July 2025, first power in the second half of the 2030s; template 2023"
+ENUK_SIZEWELL-C2,UK,2040,"second unit after the first; template 2023"

@@ -1079,3 +1079,26 @@ def test_corridor_anchors_on_model_and_statistics():
     assert abs(value("COMBIO", "UP") - (1.1 * 4.3 + 0.1)) < 1e-9 and abs(value("COMBIO", "LO") - 0.9 * 0.1) < 1e-9
     assert abs(value("COMGAS", "UP") - (1.1 * 40 + 0.1)) < 1e-9 and abs(value("COMGAS", "LO") - 0.9 * 30) < 1e-9
     assert abs(value("COMFINOIL", "UP") - (1.1 * 4.0 + 0.1)) < 1e-9
+
+
+def test_new_nuclear_units_on_their_dates():
+    """SubRES_00_Nuc-EU dated the units under construction in 2013 (Olkiluoto 3 in 2013, Flamanville 3 in 2018,
+    Mochovce 3-4 in 2012-2013): with the base year 2019 they became past capacity and generated from 2019 (Olkiluoto 3
+    46 PJ a year, in operation from 2023); Temelin 3-4, cancelled in 2014, and Hinkley Point C and Sizewell C were
+    built in 2023. The overlay dates them from model/v5/nuclear_plans.csv; a cancelled unit loses its fixed
+    investment and starts in 2100."""
+    import csv
+    from datapipe.build import nuclear as nu
+    dates = nu.plans()
+    assert dates["ENFI_OLKILUOTO-3"] == "2023" and dates["ENCZ_TEMELIN-3"] is None
+    assert all(y is None or int(y) >= 2023 for y in dates.values())
+
+    def unit(country, name):
+        rows = list(csv.reader(open(nu.V5 / nu.STOCK / f"ELC_{country}.csv", newline="")))
+        h = [c.strip() for c in next(r for r in rows if "TechName" in r and "START" in r)]
+        r = next(r for r in rows if len(r) > 5 and r[h.index("TechName")] == name)
+        return {k: r[h.index(k)] for k in ("Year", "START", "END", "NCAP_BND~FX")}
+    assert unit("FI", "ENFI_OLKILUOTO-3") == {"Year": "2023", "START": "2023", "END": "2023", "NCAP_BND~FX": "1.6"}
+    assert unit("CZ", "ENCZ_TEMELIN-3")["NCAP_BND~FX"] == "" and unit("CZ", "ENCZ_TEMELIN-3")["START"] == "2100"
+    trans = list(csv.reader(open(nu.V5 / nu.TRANS, newline="")))
+    assert any(r[3:6] == ["ENFR_FLAMANVILLE-3", "2025", "2024"] for r in trans if len(r) > 5)
