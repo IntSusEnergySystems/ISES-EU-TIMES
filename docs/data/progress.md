@@ -131,6 +131,8 @@ or under `timeout`.
 - 1 Dec 18:19: the gate's industry in the old blast-furnace convention (plan B1; validate.py, test; section 42):
   industry coal 0.77 x Eurostat instead of 1.65 (France 42 against 44). Real industry gaps: Germany's coal,
   France's gas and oil; the IND template's fuel coefficients by process are 2010-era (not recalculated).
+- 1 Dec 18:23: v5 NetZero (sections 33-39) solved 42.77 M, UC slack 0.12 M (1.05) (section 43). Thirteenth BAU
+  (flats' coolers) regenerating (`job-v5-JRC_BAU`, xl2times nic5, solve nic6).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

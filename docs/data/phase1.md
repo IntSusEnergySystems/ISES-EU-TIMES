@@ -962,3 +962,12 @@ finishing burns 2.31 PJ of coal per Mt of steel. Recalibrating those coefficient
 the next industry step. Open: Eurostat's industry BIOE is larger than the sum of its components in nrg_bal_c (Germany
 211 PJ against 114: solid biofuels 86, renewable waste 23, biogas 3, liquid 3; Finland 226 against 177); the old
 convention uses the components, as the template does.
+
+## 43. The v5 NetZero with sections 33-39
+
+`JRC_NetZero_v5-20261201-170258` (nic5) solves: 42,768,261 (the first v5 NetZero, section 32: 44,676,290).
+Discounted dummies energy 81,594, demand 27,692, materials 4,373; UC slack 121,183 (1,046,012): the electrolyser
+floors and the services' district-heat floors are gone. Its dummies are the BAU's 2019 items (`docs/data/
+v5_netzero_diagnose.md`) plus 2.3 units of ELCBFT in Norway in 2060. The slack left: Ireland's interconnector target,
+the nuclear life extension, and the industry structure UCs of aluminium and paper (TUC_ISTRUC_ALU-HHE, ALU-ANO, PUP-MEC,
+10-14 regions over the horizon), which the BAU meets; to look at with the industry recalibration.
