@@ -636,3 +636,8 @@ second year from 2012, from the 2010 stock) is rescaled by `dwellings.py` per re
 same rate: from the 2010 path, the grown 2019 stock had to be demolished early where larger (Austria's flats: 1,816
 against 1,439 thousand in 2020) and could not follow where smaller (UC slack in Cyprus and Greece from 2020); test
 `test_old_dwelling_stock_path_through_2019`. In the next regeneration.
+
+Noted, not changed yet: the power plants' low-availability companions (UC_VARU_CAP_EEPP_COAL_TH, _LIGNITE_TH...:
+cap(EEPP_<fuel>) - cap(LOWAF_EEPP_<fuel>) = 0 from 2015) cannot follow the plants' retirements, as the companions
+(no investment cost, life 200) cannot retire: slack of about 58 units over the horizon in BG, DE, HR, HU, which the
+published model's free UC slack hid. A short life for the cost-free LOWAF processes would let their capacity follow.
