@@ -110,10 +110,10 @@ or under `timeout`.
   1,074 PJ. In the regeneration.
 - 1 Dec 14:45: regeneration with sections 33-37 built (xl2times nic5 job 11455984; the run folder's bound check
   passed: no LO above its UP); solving on nic6: `JRC_BAU_v5-20261201-144505` (job 134164).
-- 1 Dec 15:45: tenth v5 solve 38.40 M (dummies: energy 0.20 M from 0.58, demand 0.05 from 0.17, UC slack 0.21
+- 1 Dec 15:23: tenth v5 solve 38.40 M (dummies: energy 0.20 M from 0.58, demand 0.05 from 0.17, UC slack 0.21
   from 0.27); gate 181 of 557 cells within 5 % (147); industry heat 1.03 x Eurostat (2.46). Share UCs from 2020,
   services' district-heat floors dropped (uc_rebase patterns, test); UC1 and corridor rebuilt on this solve
-  (section 38). Next: BAU regeneration, then the v5 NetZero with everything.
+  (section 38). BAU regenerating (15:25, `job-v5-JRC_BAU`), then the v5 NetZero with everything.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
