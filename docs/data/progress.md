@@ -157,6 +157,9 @@ or under `timeout`.
 - 1 Dec 23:17: industry plan, step order fixed (section 49): existing stocks by subsector and fuel from
   Eurostat/JRC-IDEES 2019, then no industry investment in 2019 (00 units without START and zero-cost 01 units
   invest in 2019 today), then the multi-fuel coefficients.
+- 1 Dec 23:25: the existing industry stocks already follow the 2019 balance; the new units (01, 05,
+  10...) are now out of 2019 (run_folder, test; section 51). Sixteenth BAU solving (the fifteenth's DD, nic6/nic5
+  race).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

@@ -10,6 +10,11 @@ import sys
 from pathlib import Path
 
 
+# the IND template's new units: <subsector><use><fuel> with a vintage other than 00 (01 new, 05 and 10 improved), e.g.
+# IOIPRCGAS01, IPPHIGQUA05; the existing ones end in 00, the fuel techs (INDGAS00...) start with IND
+NEW_INDUSTRY = re.compile(r"^I(IS|AL|CU|NF|AM|CL|CH|CM|LM|GF|GH|NM|OI|PP)[A-Z0-9-]*?(0[1-9]|[1-9][0-9])$", re.I)
+
+
 def base_year_bounds(dd: Path, start: int) -> list[str]:
     """NCAP_BND(r, start, p, UP) = 0 for every technology (a process with an investment cost) whose NCAP_START is at or
     before the start year: new technologies (the SubRES ones, START 2011...) come in the period after the base year, as
@@ -18,15 +23,20 @@ def base_year_bounds(dd: Path, start: int) -> list[str]:
     28 %-efficient LPG stoves burning a surplus of refinery LPG. The base year is its stocks (PRC_RESID, NCAP_PASTI to
     2019). Processes without an investment cost are left alone: their capacity is no stock but an accounting device
     (biomass supply MINBIO*, feed-in tariffs, subsidies, storage and sink accounts, LOWAF): bounded, they could not run
-    in 2019, and the third v5 solve imported 1,442 PJ of dummy wood."""
-    start_of, cost, section = {}, set(), None
+    in 2019, and the third v5 solve imported 1,442 PJ of dummy wood. The IND template's new units (NEW_INDUSTRY) are
+    bounded too, whatever their cost and START: they have no START, and some no investment cost, and the fifteenth
+    solve built 771 units of them in 2019 (France's other industries ran new gas and biomass process heat at 57 and 50
+    PJ beside idle existing oil and gas units sized on the 2019 balance; docs/data/phase1.md section 51)."""
+    start_of, cost, industry, section = {}, set(), set(), None
     with dd.open(errors="replace") as f:
         for line in f:
             m = re.match(r"^([A-Z_]+) ' '/", line)
             if m:
                 section = m.group(1)
                 continue
-            if section == "NCAP_START":
+            if line.strip() == "SET TOP":
+                section = "TOP"
+            elif section == "NCAP_START":
                 m = re.match(r"'([^']+)'\.'([^']+)' (\d+)", line)
                 if m:
                     start_of[(m.group(1), m.group(2))] = int(m.group(3))
@@ -34,7 +44,14 @@ def base_year_bounds(dd: Path, start: int) -> list[str]:
                 m = re.match(r"'([^']+)'\.'[^']+'\.'([^']+)'\.'[^']+' ([-\d.eE+]+)", line)
                 if m and float(m.group(3)) > 0:
                     cost.add((m.group(1), m.group(2)))
-    return [f"'{r}'.'{start}'.'{p}'.'UP' 0" for (r, p), y in start_of.items() if y <= start and (r, p) in cost]
+            elif section == "TOP" and line.startswith("/;"):
+                section = None
+            elif section == "TOP":
+                m = re.match(r"'([^']+)'\.'([^']+)'\.", line)
+                if m and NEW_INDUSTRY.match(m.group(2)):
+                    industry.add((m.group(1), m.group(2)))
+    keys = {(r, p) for (r, p), y in start_of.items() if y <= start and (r, p) in cost} | industry
+    return [f"'{r}'.'{start}'.'{p}'.'UP' 0" for r, p in sorted(keys)]
 
 
 def past_investments(dd: Path, start: int) -> list[str]:

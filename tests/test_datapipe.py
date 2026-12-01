@@ -1214,3 +1214,18 @@ def test_biofuel_blend_calibrated_on_eurostat():
     caps = c.capped(pd.DataFrame({2019: [0.25, 0.073], 2023: [0.27, 0.2]},
                                  index=pd.MultiIndex.from_tuples([("DSL", "SE"), ("GSL", "FR")], names=["blend", "country"])))
     assert caps.loc[("DSL", "SE"), 2019] == 0.085 and caps.loc[("DSL", "SE"), 2023] == 0.27 and caps.loc[("GSL", "FR"), 2023] == 0.13
+
+
+def test_base_year_keeps_new_industry_units_out(tmp_path):
+    """The IND template's new units have no START, and some no investment cost, so the base-year rule (NCAP_START <=
+    start and NCAP_COST > 0) let the fifteenth solve build 771 units of them in 2019 beside idle existing units sized on
+    the 2019 balance. Every new industry unit (vintage other than 00) is now bounded at 0 in the start year; the existing
+    units, the fuel techs (IND...) and the other sectors keep the old rule."""
+    from datapipe.veda import run_folder
+    dd = tmp_path / "output.dd"
+    dd.write_text("PARAMETER\nNCAP_START ' '/\n'FR'.'TECHNEW' 2011\n'FR'.'TECHFREE' 2011\n/;\n"
+                  "PARAMETER\nNCAP_COST ' '/\n'FR'.'2019'.'TECHNEW'.'EUR10' 100\n/;\n"
+                  "SET TOP\n/\n'FR'.'IOIPRCGAS01'.'INDGAS'.'IN'\n'FR'.'IPPHIGQUA05'.'IPPHIG'.'OUT'\n'FR'.'IOIPRCGAS00'.'INDGAS'.'IN'\n"
+                  "'FR'.'INDGAS00'.'INDGAS'.'OUT'\n'FR'.'TECHFREE'.'X'.'OUT'\n/;\nSET TOP_IRE\n/\n'IMPEXP'.'IOIPRC01'.'FR'.'X'.'P'\n/;\n")
+    b = run_folder.base_year_bounds(dd, 2019)
+    assert sorted(b) == ["'FR'.'2019'.'IOIPRCGAS01'.'UP' 0", "'FR'.'2019'.'IPPHIGQUA05'.'UP' 0", "'FR'.'2019'.'TECHNEW'.'UP' 0"]

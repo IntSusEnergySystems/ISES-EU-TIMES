@@ -1078,3 +1078,17 @@ and the services' fuel techs (no cost); and the zero-cost new units (01) above. 
 short base-year stock into a dummy, so it goes with the recalibration of the industry stocks: the existing units'
 stocks by subsector and fuel from Eurostat 2019 (and JRC-IDEES 2019 for the useful-energy split), then NCAP_BND UP 0 in
 2019 for every industry process (00 and 01), then the multi-fuel coefficients.
+
+## 51. The new industry units out of the base year
+
+The IND template's stocks of existing units are already recalculated from the 2019 balance by ind.py (France's other
+industries: process heat from gas 86.8 PJ, light fuel oil 41.5, LPG 9.0, biomass 8.3, coal and coke 4.3: 151.6 PJ,
+the 2019 demand). The fifteenth solve left them partly idle (gas 30.9 of 86.8, the oil units almost unused) and built
+new units instead (gas 56.5, biomass 49.9 PJ). The new units (vintages 01, 05, 10...) have no START, and some no
+investment cost (IOIPRCGAS01, IOIPRCBIO01), so the base-year rule did not reach them: 771 units built in 2019 across
+industry (IOIMCHELC01 442, ICHMCHELC01 133, ICMDRYPRD01 89...). `run_folder.base_year_bounds` now also bounds every
+new industry unit at 0 in the start year (`NEW_INDUSTRY`: I + subsector code + a vintage other than 00, from the
+topology; 4,526 processes x regions; the existing units, the fuel techs IND... and the other sectors keep the old
+rule). Test `test_base_year_keeps_new_industry_units_out`. Where an existing stock is short of its 2019 demand, the
+dummy will show it. The sixteenth BAU solve reuses the fifteenth's DD with the new run folder
+(`JRC_BAU_v5-20261201-232503` on nic6 and `-232509` on nic5, the first to start kept).
