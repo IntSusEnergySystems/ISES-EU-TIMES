@@ -1022,3 +1022,11 @@ diesel had 12-25 % with HVO; the petrol blend stays at E10's 6.7 % (energy) in 2
 2023 (Norway's 2023 statistic: 22.7 %). The calibrated shares are now capped at what the blending can reach
 (`calibration.capped`: diesel 8.5 % in 2019, petrol 6.5 % in 2019-2020 and 13 % in 2023); the higher statistics are
 the Nordic HVO and high blends, a structural item of the supply side. Test extended. In the next regeneration.
+
+## 48. The fifteenth v5 solve
+
+With the biofuel shares capped (section 47) the BAU solves to 37,714,663 (`JRC_BAU_v5-20261201-214620`, nic6; the nic5
+copy of the race cancelled): UC slack 61,198 (142,376; the biofuel UCs meet their caps), discounted dummies energy
+59,748, demand 24,520, materials 3,198; together 0.39 % of the objective. Transport bioenergy 1.02 x Eurostat, oil
+0.99; gate table 180 of 559 cells within 5 %. The UC slack left is Ireland's interconnector target (2030-2060), the
+nuclear life extension (5 regions) and 2019 items (onshore wind's non-decreasing capacity, Nordic paper structure).

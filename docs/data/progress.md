@@ -146,6 +146,8 @@ or under `timeout`.
   diesel shares (HVO) beyond the base-year blending: shares capped (section 47). Next: BAU and NetZero
   regenerations with sections 41-47 built (no bound conflicts), solves queued: BAU `JRC_BAU_v5-20261201-214620`
   (nic6), NetZero `JRC_NetZero_v5-20261201-215025` (nic5).
+- 1 Dec 23:07: fifteenth v5 solve 37.71 M: UC slack 0.06 M again, dummies and slack 0.39 % of the objective;
+  gate 180 of 559 (section 48). NetZero solving. Next: the IND fuel coefficients on JRC-IDEES 2019.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
