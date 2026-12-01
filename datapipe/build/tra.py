@@ -353,6 +353,52 @@ def rewrite_fuel_uc(rows: list[list[str]], shares: pd.Series, margin: float = 1.
     return out, n
 
 
+def rewrite_gasoline_path(rows: list[list[str]], shares: pd.Series, margin: float = 0.98,
+                          year: int = 2019) -> tuple[list[list[str]], int]:
+    """Scen_UC_TRA's minimum share of gasoline cars in car output (TUC_TRA_Car-Gsl, LO, rows 2011, 2015, 2025, 2050:
+    Germany 0.72, 0.72, 0.36, 0.036) re-based on the 2019 fleet: the path is scaled so that its 2019 value (between
+    2015 and 2025) is margin x the 2019 share, the 2011 row becomes 2019 and the 2015 row is emptied. Before, the 2025
+    value bound 2019 above the fleet's share in 8 regions."""
+    out = [list(r) for r in rows]
+    head = next(r for r in out if "UC_N" in r and "Year" in r)
+    i = next(k for k, r in enumerate(out) if len(r) > head.index("UC_N") and r[head.index("UC_N")] == "TUC_TRA_Car-Gsl")
+    body = []
+    for r in out[i:]:
+        if len(r) <= head.index("Year") or not r[head.index("Year")].strip().isdigit():
+            break
+        body.append(r)
+    years = [int(r[head.index("Year")]) for r in body]
+    n = 0
+    for j, c in enumerate(head):
+        if (c, "Car-Gas") not in shares.index:
+            continue
+        try:
+            v = {y: -float(r[j]) for y, r in zip(years, body) if r[j].strip()}
+        except ValueError:
+            continue
+        if 2015 not in v or 2025 not in v:
+            continue
+        at = v[2015] + (v[2025] - v[2015]) * (year - 2015) / 10
+        if at <= 0:
+            continue
+        f = margin * float(shares[(c, "Car-Gas")]) / at
+        for y, r in zip(years, body):
+            if y in v:
+                r[j] = repr(float(-v[y] * f))
+        n += 1
+    for y, r in zip(years, body):
+        if y == 2011:
+            r[head.index("Year")] = str(year)
+            for j, c in enumerate(head):
+                if (c, "Car-Gas") in shares.index and r[j].strip():
+                    r[j] = repr(float(-margin * float(shares[(c, "Car-Gas")])))
+        elif y == 2015:
+            for j, c in enumerate(head):
+                if len(c) == 2 and c.isupper() and j < len(r):
+                    r[j] = ""
+    return out, n
+
+
 def rewrite_type_uc(rows: list[list[str]], shares: pd.DataFrame, margin: float = 0.99) -> tuple[list[list[str]], int]:
     """Scen_UC_TRA's minimum car-km shares by size class (TUC_TRA_Car_<size>, coefficient -share on TCAR, at 2011,
     2025 and 2050) from the base year's fleet: 0.99 x the 2019 share, as the template took 0.99 x 2010's"""
@@ -388,6 +434,8 @@ def write_v5(year: int = 2019) -> Path:
     print(f"{TYPE_UC.name}: {n} size-class shares from {year}")
     rows = list(csv.reader(open(FUEL_UC, newline="", encoding="utf-8")))
     out, n = rewrite_fuel_uc(rows, fuel_shares(b))
+    out, m = rewrite_gasoline_path(out, fuel_shares(b))
+    print(f"{FUEL_UC.name}: gasoline cars' minimum share re-based in {m} countries")
     with open(target / FUEL_UC.name, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     print(f"{FUEL_UC.name}: {n} fuel caps from {year}")

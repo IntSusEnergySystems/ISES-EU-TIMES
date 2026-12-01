@@ -695,3 +695,6 @@ cells within 5 %. Changes for the next regeneration:
 - the pumped-storage potential (Scen_UC_ElcPot, AU_ELC_HYPCAP) at least the existing capacity (Scen_UC_STORAGE's,
   from JRC-IDEES): Norway's potential was below its stations (slack in 5 regions in every period); powerplants.py,
   33 values (test `test_uc_skip_until_and_hydro_potential`).
+- the gasoline cars' minimum share (TUC_TRA_Car-Gsl, LO, 2011-2050) re-based by `tra.py` on the 2019 fleet: the path
+  scaled through 0.98 x the 2019 share (Germany 0.47, then 0.29 in 2025 and 0.03 in 2050), the 2011 row becoming 2019
+  and the 2015 row emptied; the uc_rebase row for it removed (test `test_gasoline_share_path_from_the_base_year_fleet`).

@@ -936,3 +936,17 @@ def test_uc_skip_until_and_hydro_potential(tmp_path):
     head = next(r for r in rows if "UC_N" in r and "Year" in r)
     no = [float(r[head.index("NO")]) for r in rows if len(r) > 4 and r[1].startswith("EUHYDPSOUT") and r[head.index("NO")].strip()]
     assert no and min(no) >= 4.0
+
+
+def test_gasoline_share_path_from_the_base_year_fleet():
+    """TUC_TRA_Car-Gsl's minimum share of gasoline cars (Germany 0.72 in 2011-2015, 0.36 in 2025) bound 2019 above
+    the fleet's share in 8 regions; tra.py scales the path through 0.98 x the 2019 share, the 2011 row becoming 2019."""
+    import csv
+    from datapipe.build import tra
+    rows = list(csv.reader(open(tra.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_TRA" / "FuelUC.csv")))
+    head = next(r for r in rows if "UC_N" in r and "Year" in r)
+    i = next(k for k, r in enumerate(rows) if len(r) > 5 and r[head.index("UC_N")] == "TUC_TRA_Car-Gsl")
+    path = {r[head.index("Year")]: r[head.index("DE")] for r in rows[i:i + 4]}
+    assert set(path) == {"2019", "2015", "2025", "2050"} and path["2015"] == ""
+    s = tra.fuel_shares(tra.build(2019))[("DE", "Car-Gas")]
+    assert abs(-float(path["2019"]) - 0.98 * s) < 1e-9 and -float(path["2025"]) < -float(path["2019"])
