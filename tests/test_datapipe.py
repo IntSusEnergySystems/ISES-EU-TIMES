@@ -1194,3 +1194,20 @@ def test_gate_counts_blended_biofuel_and_ambient_heat():
     assert abs(b[("Transport", "Bioenergy")] - 3.0) < 1e-9 and abs(b[("Agriculture", "Oil products")] + 1.0) < 1e-9
     a = v.ambient_heat(f)
     assert len(a) == 1 and abs(a["value"].iloc[0] - (6.0 - 2.0 * 6 / 8)) < 1e-9
+
+
+def test_biofuel_blend_calibrated_on_eurostat():
+    """The EU biofuel targets apply from 2020 (uc_rebase), so the 2019 blend was the cheapest one: Germany's diesel 2.6 %
+    biodiesel against 5.2 % (Eurostat), transport bio 0.65 x Eurostat. UC_CAL_BIODSL and UC_CAL_BIOGSL (each region,
+    2019, 2020 and 2023 only): the blender's green certificates (its biofuel, PJ) at least 0.97 x Eurostat's share
+    times its output of the blend."""
+    import pandas as pd
+    from datapipe.build import calibration as c
+    s = c.biofuel_shares()
+    assert 0.045 < s.at[("DSL", "DE"), 2019] < 0.06 and 0.06 < s.at[("GSL", "FR"), 2019] < 0.09
+    toy = pd.DataFrame({2019: [0.05, 0.04]}, index=pd.MultiIndex.from_tuples([("DSL", "AT"), ("GSL", "AT")]))
+    rows = c.biofuel_sheet(toy, ["AT", "CH"])
+    head = next(r for r in rows if "UC_N" in r)
+    dsl = [r for r in rows if len(r) > 4 and r[2] == "UC_CAL_BIODSL"]
+    assert rows[2][5] == "~UC_T: UC_FLO~2019~LO" and dsl[0][head.index("AT")] == "1" and dsl[0][head.index("CH")] == ""
+    assert abs(float(dsl[1][head.index("AT")]) + 0.97 * 0.05) < 1e-12 and dsl[0][head.index("UC_RHSRT~0")] == "1"

@@ -995,3 +995,17 @@ On the thirteenth solve: transport oil 1.00 x Eurostat (1.03), transport bioener
 blend in 2019 is below the actual one; Germany's diesel 2.6 % bio), ambient heat 0.31 in households and 0.72 in
 services (the base year's heat pumps); gate 176 of 559 cells within 5 %. The transport blend is a calibration to do:
 the EU biofuel target UCs apply from 2020 (uc_rebase), so the 2019 blend is the cheapest, not the actual one.
+
+## 46. The 2019-2023 biofuel blend from Eurostat
+
+The EU biofuel targets (TUC_EU-BIOFUELTARGET) apply from 2020 (uc_rebase, section 24), so the 2019 blend was the
+cheapest one: Germany's diesel 2.6 % biodiesel against Eurostat's 5.2 %, transport bioenergy 0.65 x Eurostat. The
+blenders BLDDSL (biodiesel into TRADST) and BLDGSLSP95 (ethanol and ETBE into TRAGSLSP95) take their fossil input in
+kt but report their biofuel as green certificates (GREENCERT-FIN, PJ). `calibration.py` (`biofuel_shares`,
+`biofuel_sheet`) writes a new sheet of Scen_ZATEMP_Calibration (in both cases' scenario lists), Biofuel_Calibration:
+UC_CAL_BIODSL and UC_CAL_BIOGSL in each region, certificates - 0.97 x share x blend output >= 0 in 2019, 2020 and
+2023 (RHS option 1: no extrapolation; the targets take over), the share being Eurostat's: biodiesel (R5220B, R5220P)
+over all transport gas oil including the maritime bunkers' (the model's bunkers burn TRADST), bio-gasoline (R5210B,
+R5210P) over transport petrol. Germany 5.2/7.6/7.1 % for diesel in 2019/2020/2023, France 7.4/7.2/7.7 %. The corridor
+is re-based on the thirteenth solve at the same time. Test `test_biofuel_blend_calibrated_on_eurostat`. In the
+next regeneration.

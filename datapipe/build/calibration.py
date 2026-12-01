@@ -44,6 +44,7 @@ the old definitions) stays for the comparison.
 """
 import argparse
 import csv
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -269,6 +270,49 @@ def reconcile_floors(rows: list[list[str]], values: pd.Series, years: dict, rati
     return out, n
 
 
+BIO_SHEET, BIO_YEARS, BIO_MARGIN = "Biofuel_Calibration.csv", (2019, 2020, 2023), 0.97
+BLENDS = {"DSL": ("BLDDSL", "TRADST", ["R5220B", "R5220P"], ["O4671XR5220B"]),
+          "GSL": ("BLDGSLSP95", "TRAGSLSP95", ["R5210B", "R5210P"], ["O4652XR5210B"])}
+
+
+def biofuel_shares(years=BIO_YEARS, path: Path = EUROSTAT) -> pd.DataFrame:
+    """(blend, country) x year: Eurostat's biofuel share of transport's diesel (biodiesel over biodiesel and fossil gas
+    oil, the maritime bunkers' gas oil included: the model's bunkers burn its transport diesel) and petrol"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[d["time"].astype(int).isin(years) & d["nrg_bal"].isin(["FC_TRA_E", "INTMARB"])]
+    v = d.groupby(["nrg_bal", "siec", "geo", "time"])["value"].sum()
+    out = {}
+    for blend, (_, _, bio, fossil) in BLENDS.items():
+        b = sum(v.xs(("FC_TRA_E", s), level=["nrg_bal", "siec"], drop_level=True) for s in bio if ("FC_TRA_E", s) in
+                v.index.droplevel([2, 3]))
+        f = sum(v.xs((n, s), level=["nrg_bal", "siec"]) for s in fossil for n in (("FC_TRA_E", "INTMARB") if blend == "DSL"
+                else ("FC_TRA_E",)) if (n, s) in v.index.droplevel([2, 3]))
+        share = (b / (b + f)).dropna()
+        for (geo, y), s in share.items():
+            out[(blend, geo, int(y))] = float(s)
+    s = pd.Series(out)
+    s.index = s.index.set_names(["blend", "country", "year"])
+    return s.unstack("year")
+
+
+def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_MARGIN) -> list[list[str]]:
+    """Scen_ZATEMP_Calibration's Biofuel_Calibration: for each blend and year of `shares`, UC_CAL_BIO<blend> (each
+    region): the blender's green certificates (its biofuel, PJ) at least `margin` x the share times its output of the
+    blend; RHS 0 in 2019, 2020 and 2023 only (option 1: no extrapolation), the EU targets taking over from 2020"""
+    rows = [["", "", "~UC_SETS: R_E: AllRegions"], []]
+    for y in shares.columns:
+        rows += [["", "", "", "", "", f"~UC_T: UC_FLO~{y}~LO"],
+                 ["", "", "UC_N", "PSET_PN", "CSET_CN", *regions, "UC_RHSRT", "UC_RHSRT~0"]]
+        for blend, (proc, out, _, _) in BLENDS.items():
+            have = [g for g in regions if (blend, g) in shares.index and pd.notna(shares.at[(blend, g), y])]
+            rows.append(["", "", f"UC_CAL_BIO{blend}", proc, "GREENCERT-FIN",
+                         *["1" if g in have else "" for g in regions], "0", "1"])
+            rows.append(["", "", f"UC_CAL_BIO{blend}", proc, out,
+                         *[repr(-margin * float(shares.at[(blend, g), y])) if g in have else "" for g in regions], "", ""])
+        rows.append([])
+    return rows
+
+
 def template_2015(rows: list[list[str]]) -> pd.Series:
     """the template's own 2015 values (PJ) by (country, sector, group)"""
     out = {}
@@ -309,6 +353,14 @@ def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
         with open(TARGET / sheet, "w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerows(out)
         print(f"{sheet}: {n} rows as 2019/2020/2023 bounds from Eurostat")
+    regions = sorted(set(base.index.get_level_values("region")))
+    with open(TARGET / BIO_SHEET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(biofuel_sheet(biofuel_shares(), regions))
+    book = json.loads((TARGET / "_workbook.json").read_text())
+    if not any(s["csv"] == BIO_SHEET for s in book["sheets"]):
+        book["sheets"].append({"title": "Biofuel Calibration", "csv": BIO_SHEET})
+        (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
+    print(f"{BIO_SHEET}: the 2019-2023 biofuel blend from Eurostat")
     return TARGET
 
 
