@@ -729,12 +729,14 @@ buys from the public CHP plants (INDHTH00: 374 PJ in Germany's 2019, Eurostat 17
 heat from 2019 (it is not fixed by any stock), the others from 2020 (the base year is its stocks) - the first piece of
 "2020-2023 calibrated" (test `test_heat_and_gas_calibration_on_2019_2023`). In the next BAU regeneration.
 
-The first BAU regeneration with the heat calibration was infeasible: the existing fleet's availabilities
-(Other_charact, AFA FX by fuel for ECHP* and EEPP*, the 2010 calibration moved to 2019, section 21) fixed the CHP
-plants' output and with it their heat (about 540 PJ in Germany), which only industry's uncapped heat purchases had
-absorbed (the 2.5 x Eurostat). Capped at 1.05 x Eurostat, the heat had nowhere to go. powerplants.py now writes those
-availabilities as upper bounds (efficiencies and power-to-heat ratios stay fixed); 2010's capacity factors no longer
-pin 2019's generation (test in `test_powerplants_vintages`).
+The first BAU regeneration with the heat calibration was infeasible. The first suspect was the existing fleet's
+availabilities (Other_charact, AFA FX by fuel for ECHP* and EEPP*, the 2010 calibration moved to 2019, section 21),
+which fixed the CHP plants' output and with it their heat (about 540 PJ in Germany), so far absorbed by industry's
+uncapped heat purchases (the 2.5 x Eurostat). powerplants.py now writes those availabilities as upper bounds
+(efficiencies and power-to-heat ratios stay fixed); 2010's capacity factors no longer pin 2019's generation (test in
+`test_powerplants_vintages`). This was a correction, but not the cause: derived heat (HETHTH) is an energy carrier
+with TIMES's default balance, production >= consumption, so surplus heat is dumped, and the regeneration with upper
+bounds was infeasible as well. The cause was the gas side of the same calibration (section 33).
 
 ## 32. The first v5 NetZero
 
@@ -745,3 +747,36 @@ capacity floors in 2019-2020 (UC_VARI_CAP_ELECTROL_1, _2: no electrolysers then;
 and the services' district-heat floors (RCUC-LO_C_ES-SH-*_HET, 0.98 x the 2019 share in every period, against
 NetZero's electrification in 20 regions; the published model had the same conflict, which v4's correction C3 met by
 dropping 76 of them). The base-year rules hold under NetZero's CO2 caps (`docs/data/v5_netzero_diagnose.md`).
+
+## 33. The corridor's floors under the 2020-2023 statistics
+
+The BAU regenerations with the heat and gas calibration (section 31) stayed infeasible after the fleet's
+availabilities became upper bounds. Gurobi's feasibility relaxation ended in numerical trouble (status 12, total
+violation 551, no point to read), and a variant without the new heat caps was infeasible too. The DD itself shows
+the cause: 32 bounds with a floor above a cap on the same variable. The calibration corridor (section 15) bounds the
+production of RSDGAS and COMGAS from below by 0.9 x the model's own 2019 value B, interpolated to 0.5 B in 2030
+(option 1), and Gas_Calibration now caps the same COM_BNDPRD at 1.05 x Eurostat in 2020 and 2023. Where the model's
+2019 is above the statistics, or where gas use fell after 2021 (the gas crisis), the interpolated floor is above the
+cap: Finland's services gas in 2023, floor 1.33 PJ against a cap of 0.59; the Netherlands' households, 220 against
+211; Cyprus and Malta, a floor where Eurostat has no services gas. 19 regions, in 2020 and 2023. No dummy can relieve
+a bound on the variable itself.
+
+`calibration.py` (`reconcile_floors`) now scales each corridor floor of RSD/COM gas and heat (RSDGAS, COMGAS,
+RSDHET, COMHET) down, per region, so that its path stays at or below 0.9 x Eurostat in the years of the annual
+calibration (2020 and 2023; the base year is left to its stocks). The whole row is scaled (2019, 2030 and 2050),
+so the floor keeps its shape; the caps and the UP side of the corridor keep their values. 75 floors are lowered
+(17 RSDGAS, 26 COMGAS, 18 RSDHET, 14 COMHET); the district-heat floors go to 0 where Eurostat has no district heat but
+the template's base year has some (Ireland, Spain, Portugal, Cyprus, Luxembourg, Malta). Test
+`test_corridor_floors_under_the_annual_statistics`.
+
+The heat caps alone could not make the model infeasible, for two reasons: surplus heat is dumped, and Heat_Calibration
+writes its cap as FLO_BND per process (TFM_INS on `RSD*`, `COM*` with the description `Fuel Tech*`). That second point
+also makes the households' cap loose: RSDHET00 and RSDHTH01 each get the sector's whole cap, so the sector can buy up
+to twice the statistic. This is still open; a cap on the sector's total (COM_BNDPRD of RSDHET, as for gas) would fix
+it.
+
+To catch this class of error before a solve, `run_folder.py` (`bound_conflicts`) now reads the bounds (ACT_BND,
+CAP_BND, NCAP_BND, FLO_BND, FLO_SHAR, COM_BNDPRD, COM_BNDNET, IRE_BND) of output.dd and base_year.dd at the run's
+milestones, following TIMES's interpolation options. It stops the chain when a LO exceeds its UP, writing
+bound_conflicts.log. On the infeasible case it lists exactly the 32 conflicts, in 2 s; the v5 NetZero case has none.
+Test `test_run_folder_stops_on_a_floor_above_a_cap`.

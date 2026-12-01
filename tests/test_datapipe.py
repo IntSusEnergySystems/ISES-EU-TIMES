@@ -989,3 +989,50 @@ def test_heat_and_gas_calibration_on_2019_2023():
     assert abs(float(ind[head.index("2019")]) - 1.05 * v[("DE", "IND", "HEAT", 2019)]) < 1e-9
     assert rsd[head.index("2019")] == "" and float(rsd[head.index("2023")]) > 0
     assert head[8:13] == ["2019", "2020", "2023", "", ""]
+
+
+def test_corridor_floors_under_the_annual_statistics():
+    """The corridor's floors come from the model's own 2019 (0.9 B, then 0.5 B in 2030); Gas_Calibration caps the
+    same aggregates (COM_BNDPRD UP, 1.05 x Eurostat) in 2020 and 2023, after the gas crisis: Finland's services gas
+    had a 2023 floor of 1.33 PJ under a cap of 0.59, and the BAU was infeasible in 19 regions. The floors are scaled
+    down per region so that their path stays at or below 0.9 x Eurostat in those years; the caps and the other
+    rows keep their values."""
+    import pandas as pd
+    from datapipe.build import calibration as c
+    rows = [[""] * 10 for _ in range(3)] + [["Region", "Timeslice", "CSET_CN", "Attribute", "LimType", "2019", "2030", "2050", "0", ""]]
+    rows += [["FI", "ANNUAL", "COMGAS", "COM_BNDPRD", "LO", "10.0", "5.0", "", "1", ""],
+             ["FI", "ANNUAL", "COMGAS", "COM_BNDPRD", "UP", "12.0", "20.0", "", "5", ""],
+             ["DE", "ANNUAL", "COMGAS", "COM_BNDPRD", "LO", "10.0", "5.0", "", "1", ""],
+             ["FI", "ANNUAL", "INDFINGAS", "COM_BNDPRD", "LO", "10.0", "5.0", "", "1", ""]]
+    v = pd.Series({("FI", "COM", "GAS", 2020): 9.0, ("FI", "COM", "GAS", 2023): 5.0, ("DE", "COM", "GAS", 2023): 50.0})
+    out, n = c.reconcile_floors(rows, v, {"GAS": {"COM": [2020, 2023]}})
+    lo2023 = 10.0 + (5.0 - 10.0) * 4 / 11
+    k = 0.9 * 5.0 / lo2023
+    assert n == 1 and abs(float(out[4][5]) - 10.0 * k) < 1e-9 and abs(float(out[4][6]) - 5.0 * k) < 1e-9
+    assert out[5] == rows[5] and out[6] == rows[6] and out[7] == rows[7]
+    v0 = pd.Series({("FI", "COM", "GAS", 2023): 0.0})
+    assert float(c.reconcile_floors(rows, v0, {"GAS": {"COM": [2023]}})[0][4][5]) == 0.0
+
+
+def test_run_folder_stops_on_a_floor_above_a_cap(tmp_path):
+    """A floor above a cap on the same variable is infeasible whatever the dummies (the corridor's gas floors above
+    the 2020/2023 caps cost a 70-minute solve and a 70-minute feasibility relaxation): the run folder lists them,
+    with TIMES's interpolation options (1: between the given years; 5: and forward), and stops before a solve."""
+    import pytest
+    from datapipe.veda import run_folder
+    dd = tmp_path / "output.dd"
+    dd.write_text("PARAMETER\nCOM_BNDPRD ' '/\n'FI'.'0'.'COMGAS'.'ANNUAL'.'LO' 1\n'FI'.'2019'.'COMGAS'.'ANNUAL'.'LO' 10\n"
+                  "'FI'.'2030'.'COMGAS'.'ANNUAL'.'LO' 5\n'FI'.'2020'.'COMGAS'.'ANNUAL'.'UP' 8\n"
+                  "'DE'.'2019'.'COMGAS'.'ANNUAL'.'LO' 10\n'DE'.'2030'.'COMGAS'.'ANNUAL'.'LO' 5\n"
+                  "'DE'.'2020'.'COMGAS'.'ANNUAL'.'UP' 8\n/;\nPARAMETER\nNCAP_BND ' '/\n'AT'.'2020'.'P'.'LO' 3\n/;\n")
+    by = tmp_path / "base_year.dd"
+    by.write_text("PARAMETER\nNCAP_BND ' '/\n'AT'.'2020'.'P'.'UP' 0\n/;\n")
+    bad = run_folder.bound_conflicts([dd, by], [2019, 2020, 2023])
+    assert bad == ["COM_BNDPRD FI.2020.'COMGAS'.'ANNUAL' LO 9.54545 > UP 8", "NCAP_BND AT.2020.'P' LO 3 > UP 0"]
+    assert run_folder.bound_conflicts([dd], [2019, 2023]) == []
+    out, ref = tmp_path / "out", tmp_path / "ref"
+    out.mkdir(); ref.mkdir()
+    (out / "output.dd").write_text(dd.read_text())
+    (ref / "case.run").write_text("$BATINCLUDE base.dd\nSET MILESTONYR /2019,2020,2023/;\n")
+    with pytest.raises(SystemExit, match="1 bounds with LO above UP"):
+        run_folder.main(str(out), str(ref), str(tmp_path / "case"))

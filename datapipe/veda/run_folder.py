@@ -171,6 +171,61 @@ def drop_foreign_period_ends(dd: Path, milestones: list[str]) -> int:
     return len(keys)
 
 
+BOUNDS = ("ACT_BND", "CAP_BND", "NCAP_BND", "FLO_BND", "FLO_SHAR", "COM_BNDPRD", "COM_BNDNET", "IRE_BND")
+
+
+def _bound_at(points: dict, option: int, t: int) -> float | None:
+    """a bound's value at milestone t: given there, or by TIMES's interpolation options (1-5: interpolated between
+    the given years; 3 and 5 extrapolated forward, 3 and 4 backward); otherwise none"""
+    if t in points:
+        return points[t]
+    ys = sorted(points)
+    if not ys or not 1 <= option <= 5:
+        return None
+    lo, hi = [y for y in ys if y < t], [y for y in ys if y > t]
+    if lo and hi:
+        a, b = lo[-1], hi[0]
+        return points[a] + (points[b] - points[a]) * (t - a) / (b - a)
+    if lo and option in (3, 5):
+        return points[lo[-1]]
+    if hi and option in (3, 4):
+        return points[hi[0]]
+    return None
+
+
+def bound_conflicts(dds: list[Path], milestones: list[int]) -> list[str]:
+    """The bounds whose LO exceeds their UP at a milestone (the same variable: infeasible whatever the dummies),
+    read from the DD files in order (a later value overrides); e.g. the calibration corridor's gas floors above
+    Eurostat's 2020 and 2023 caps (docs/data/phase1.md section 33)."""
+    series = {}
+    for dd in dds:
+        section = None
+        for line in dd.read_text(errors="replace").splitlines():
+            m = re.match(r"^([A-Z_]+) ' '/", line)
+            if m:
+                section = m.group(1) if m.group(1) in BOUNDS else None
+                continue
+            if section is None or line.startswith("/"):
+                section = None
+                continue
+            m = re.match(r"^'([^']*)'\.'([^']*)'\.(.*)\.'(LO|UP)'\s+(\S+)", line)
+            if m:
+                region, year, rest, lim, v = m.groups()
+                s = series.setdefault((section, region, rest), {}).setdefault(lim, {})
+                s[int(year)] = float(v)
+    out = []
+    for (section, region, rest), lims in series.items():
+        if "LO" not in lims or "UP" not in lims:
+            continue
+        lo, up = lims["LO"], lims["UP"]
+        olo, oup = int(lo.pop(0, 0)), int(up.pop(0, 0))
+        for t in milestones:
+            a, b = _bound_at(lo, olo, t), _bound_at(up, oup, t)
+            if a is not None and b is not None and a > b + 1e-6 * max(1.0, abs(b)):
+                out.append(f"{section} {region}.{t}.{rest} LO {a:.6g} > UP {b:.6g}")
+    return out
+
+
 def main(out: str, ref: str, dst: str) -> Path:
     out_p, ref_p, d = Path(out), Path(ref), Path(dst)
     d.mkdir(parents=True, exist_ok=True)
@@ -225,6 +280,13 @@ def main(out: str, ref: str, dst: str) -> Path:
     run_ms = re.search(r"(?im)^\s*SET\s+MILESTONYR\s*/([^/]*)/", body)
     if run_ms and "output.dd" in dds and drop_foreign_period_ends(d / "output.dd", re.findall(r"\d{4}", run_ms.group(1))):
         dds.append("(E of other periods emptied)")
+    if run_ms and "output.dd" in dds:
+        bad = bound_conflicts([d / "output.dd"] + ([d / "base_year.dd"] if (d / "base_year.dd").exists() else []),
+                              [int(y) for y in re.findall(r"\d{4}", run_ms.group(1))])
+        if bad:
+            (d / "bound_conflicts.log").write_text("\n".join(bad) + "\n")
+            raise SystemExit(f"{d}: {len(bad)} bounds with LO above UP, the model would be infeasible "
+                             f"(bound_conflicts.log): {bad[0]}")
     body = re.sub(r"(\$SET RUN_NAME ')[^']*(')", lambda m: m.group(1) + name + m.group(2), body)
     with (d / f"{name}.run").open("w", newline="") as f:
         f.write(body)

@@ -31,7 +31,9 @@ fifth v5 solve), and the old 2015 anchor did so on a different definition (Germa
 the path relative to the base year; matching the base year to statistics is the templates' job. So write_v5
 anchors it on the model's own base year B (the aggregates' 2019 production in the last solve, data/JRC_BAU_v5,
 without the dummy imports): the 2015 column becomes 2019 with a band 0.9-1.1 B (room for the base year to move as
-the templates are fixed), the 2030 and 2050 columns the template's factors times B, the UP side + 0.1 PJ. To be
+the templates are fixed), the 2030 and 2050 columns the template's factors times B, the UP side + 0.1 PJ; the floors
+of RSD/COM gas and heat scaled down where their path exceeds 0.9 x Eurostat in 2020 or 2023, the years of the annual
+caps (section 33: a floor above a cap on the same COM_BNDPRD made the model infeasible). To be
 rerun when the base year changes much (it reads a solved case: not in datapipe.build.all). final_energy (Eurostat in
 the old definitions) stays for the comparison.
 
@@ -222,6 +224,43 @@ def rewrite_annual(rows: list[list[str]], values: pd.Series, kind: str, skip_bas
     return out, n
 
 
+FLOOR_STAT = {"RSDGAS": ("RSD", "GAS"), "COMGAS": ("COM", "GAS"), "RSDHET": ("RSD", "HEAT"), "COMHET": ("COM", "HEAT")}
+
+
+def _path(points: list[tuple[int, float]], t: int) -> float | None:
+    """a corridor bound at year t: its value there, or interpolated between the year columns around it"""
+    for (a, va), (b, vb) in zip(points, points[1:]):
+        if a <= t <= b:
+            return va + (vb - va) * (t - a) / (b - a)
+    return next((v for y, v in points if y == t), None)
+
+
+def reconcile_floors(rows: list[list[str]], values: pd.Series, years: dict, ratio: float = 0.9) -> tuple[list[list[str]], int]:
+    """the corridor's floors (COM_BNDPRD LO of RSD/COM gas and heat) scaled down, per region, so that their path stays
+    at or below `ratio` times Eurostat in the years of the annual calibration (`years`: kind -> sector -> years),
+    whose caps are 1.05 times Eurostat on the same aggregates: a floor from the model's own base year above the
+    statistics of 2020 or 2023 (the gas crisis) made the model infeasible"""
+    out, n = [list(r) for r in rows], 0
+    for b in blocks(out):
+        cols = [(j, int(out[3][j])) for j in (b + 5, b + 6, b + 7) if out[3][j].strip().isdigit()]
+        for r in out[4:]:
+            if len(r) <= b + 7 or r[b + 3] != "COM_BNDPRD" or r[b + 4] != "LO" or r[b + 2] not in FLOOR_STAT:
+                continue
+            sector, kind = FLOOR_STAT[r[b + 2]]
+            points = [(y, float(r[j])) for j, y in cols if r[j].strip()]
+            k = 1.0
+            for t in years.get(kind, {}).get(sector, ()):
+                lo, v = _path(points, t), values.get((r[b], sector, kind, t))
+                if lo and lo > 0 and v is not None:
+                    k = min(k, ratio * float(v) / lo)
+            if k < 1.0:
+                for j, _ in cols:
+                    if r[j].strip():
+                        r[j] = repr(float(r[j]) * max(k, 0.0))
+                n += 1
+    return out, n
+
+
 def template_2015(rows: list[list[str]]) -> pd.Series:
     """the template's own 2015 values (PJ) by (country, sector, group)"""
     out = {}
@@ -245,13 +284,17 @@ def _read() -> list[list[str]]:
 def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
     base = model_base_year(case, year)
     out, n = rewrite_on_base_year(_read(), base, year, regions=set(base.index.get_level_values("region")))
+    hg = heat_gas()
+    skips = {"HEAT": {"RSD", "COM", "AGR"}, "GAS": {"RSD", "COM", "TRA", "AGR", "IND"}}
+    years = {kind: {s: [y for y in CAL_YEARS.values() if y and not (y == year and s in skip)] for s in SECTOR_BAL}
+             for kind, skip in skips.items()}
+    out, m = reconcile_floors(out, hg, years)
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
-    print(f"{n} bounds rows re-based on the base year {year} of {case}")
-    hg = heat_gas()
-    for sheet, kind, skip in ((HEAT_SHEET, "HEAT", {"RSD", "COM", "AGR"}), (GAS_SHEET, "GAS", {"RSD", "COM", "TRA", "AGR", "IND"})):
+    print(f"{n} bounds rows re-based on the base year {year} of {case}; {m} floors lowered under the 2020/2023 statistics")
+    for sheet, kind, skip in ((HEAT_SHEET, "HEAT", skips["HEAT"]), (GAS_SHEET, "GAS", skips["GAS"])):
         rows = list(csv.reader(open(SOURCE / sheet, newline="", encoding="utf-8")))
         out, n = rewrite_annual(rows, hg, kind, skip)
         with open(TARGET / sheet, "w", newline="", encoding="utf-8") as fh:
