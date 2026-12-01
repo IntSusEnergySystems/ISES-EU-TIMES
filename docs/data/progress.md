@@ -91,8 +91,9 @@ or under `timeout`.
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
   bought 374 PJ of derived heat in Germany's 2019 against 179). That BAU regeneration was infeasible: the fleet's
-  2010 availabilities, fixed, forced the CHP heat; now upper bounds. Regenerating (nic5 job 11455531); NetZero v5
-  solving (nic5 job 11455304) (phase1.md section 31).
+  2010 availabilities, fixed, forced the CHP heat; now upper bounds. Regenerating (nic5 job 11455531) (phase1.md
+  section 31). The first v5 NetZero solves: 44.68 M (UC slack 1.05 M: electrolyser floors, now from 2023; services'
+  district-heat floors; section 32).
 - 1 Dec 07:30: eighth v5 solve 39.72 M (UC slack 0.64 M, gate 148 of 557 cells). Next regeneration: pumped
   storage's storage part and potential, coal cap from 2023, trade calibration dropped, non-EU car sizes from 2020
   (phase1.md section 29).
