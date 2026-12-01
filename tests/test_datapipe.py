@@ -985,4 +985,4 @@ def test_heat_and_gas_calibration_on_2019_2023():
     v = c.heat_gas()
     assert abs(float(ind[head.index("2019")]) - 1.05 * v[("DE", "IND", "HEAT", 2019)]) < 1e-9
     assert rsd[head.index("2019")] == "" and float(rsd[head.index("2023")]) > 0
-    assert "2010" not in head
+    assert head[8:13] == ["2019", "2020", "2023", "", ""]
