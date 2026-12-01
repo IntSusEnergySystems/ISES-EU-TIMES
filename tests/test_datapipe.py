@@ -968,3 +968,21 @@ def test_validate_counts_industrial_autoproducer_fuel():
     ], columns=["process", "commodity", "io", "pj", "c_carrier", "p_sector"])
     g = validate.autoproducer_heat_fuel(f)
     assert list(g["carrier"]) == ["Bioenergy"] and abs(g["value"].iloc[0] - (30 * 0.8 + 10)) < 1e-9
+
+
+def test_heat_and_gas_calibration_on_2019_2023():
+    """Scen_ZATEMP_Calibration's annual bounds (Heat_Calibration: derived heat into each sector's fuel techs, FLO_BND
+    UP; Gas_Calibration: residential, services and transport gas, COM_BNDPRD UP; 1.05 x Eurostat 2010-2014) were before
+    v5's horizon: industry bought 374 PJ of derived heat in Germany's 2019 against 179 in Eurostat. They become 2019,
+    2020 and 2023 bounds from Eurostat (2019 for industry's heat only, the rest from 2020)."""
+    import csv
+    from datapipe.build import calibration as c
+    rows = list(csv.reader(open(c.TARGET / c.HEAT_SHEET)))
+    i = next(k for k, r in enumerate(rows) if "Region" in r and "2019" in r)
+    head = rows[i]
+    ind = next(r for r in rows[i + 1:] if len(r) > 5 and r[1] == "DE" and r[head.index("PSET_PN")] == "IND*")
+    rsd = next(r for r in rows[i + 1:] if len(r) > 5 and r[1] == "DE" and r[head.index("PSET_PN")] == "RSD*")
+    v = c.heat_gas()
+    assert abs(float(ind[head.index("2019")]) - 1.05 * v[("DE", "IND", "HEAT", 2019)]) < 1e-9
+    assert rsd[head.index("2019")] == "" and float(rsd[head.index("2023")]) > 0
+    assert "2010" not in head

@@ -717,3 +717,14 @@ consumption. `validate.autoproducer_heat_fuel` gives industry their fuel in prop
 electricity (test `test_validate_counts_industrial_autoproducer_fuel`). EU industry now: bioenergy 0.40 (0.09
 before), gas 0.76 (0.67), oil 0.69 (0.57), coal 1.40, electricity 1.02; derived heat 2.46 (470 against 191 TWh): the
 IND template's purchased heat, a real gap to look into, as is the biomass (black liquor in pulp and paper).
+
+## 31. Calibrating 2019-2023: heat and gas
+
+The industry's purchased heat (470 TWh against Eurostat's 191) has a cause: Scen_ZATEMP_Calibration's annual bounds
+(Heat_Calibration: derived heat into each sector's fuel techs, FLO_BND UP; Gas_Calibration: residential, services and
+transport gas, COM_BNDPRD UP; 1.05 x Eurostat in 2010-2014) are before v5's horizon, so nothing capped what industry
+buys from the public CHP plants (INDHTH00: 374 PJ in Germany's 2019, Eurostat 179); its fuels went missing in turn
+(gas 0.76, biomass 0.40 of Eurostat). `calibration.py` now writes them as bounds of 2019, 2020 and 2023 from Eurostat
+(nrg_bal_c: H8000, and G3000 with the manufactured gases, by sector; 1.05 x), the 2013-2014 columns emptied: industry's
+heat from 2019 (it is not fixed by any stock), the others from 2020 (the base year is its stocks) - the first piece of
+"2020-2023 calibrated" (test `test_heat_and_gas_calibration_on_2019_2023`). In the next BAU regeneration.

@@ -177,6 +177,51 @@ def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band
     return out, n
 
 
+HEAT_SHEET, GAS_SHEET = "Heat_Calibration.csv", "Gas_Calibration.csv"
+CAL_YEARS = {"2010": 2019, "2011": 2020, "2012": 2023, "2013": None, "2014": None}
+SECTOR_BAL = {"IND": "FC_IND_E", "RSD": "FC_OTH_HH_E", "COM": "FC_OTH_CP_E", "AGR": "FC_OTH_AF_E", "TRA": "FC_TRA_E"}
+
+
+def heat_gas(years=(2019, 2020, 2023), path: Path = EUROSTAT) -> pd.Series:
+    """PJ by (country, sector, HEAT|GAS, year): Eurostat's final consumption of derived heat (H8000) and of gas
+    (natural gas and manufactured gases, the old balances' "Gas") by sector"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[d["time"].astype(int).isin(years) & d["nrg_bal"].isin(SECTOR_BAL.values())
+          & d["siec"].isin(["H8000", "G3000", "C0350-0370"])]
+    inv = {v: k for k, v in SECTOR_BAL.items()}
+    d = d.assign(sector=d["nrg_bal"].map(inv), kind=d["siec"].map(lambda x: "HEAT" if x == "H8000" else "GAS"),
+                 year=d["time"].astype(int))
+    return d.groupby(["geo", "sector", "kind", "year"])["value"].sum(min_count=1).dropna() / 1000
+
+
+def rewrite_annual(rows: list[list[str]], values: pd.Series, kind: str, skip_base: set) -> tuple[list[list[str]], int]:
+    """the 2010-2014 calibration bounds (1.05 x Eurostat, Heat_ or Gas_Calibration) as 2019, 2020 and 2023 bounds
+    from Eurostat (2013 and 2014 emptied); the base year 2019 only for the sectors not in `skip_base`"""
+    out = [list(r) for r in rows]
+    i = next(k for k, r in enumerate(out) if "Region" in r and "2010" in r)
+    head = out[i]
+    cols = {y: head.index(y) for y in CAL_YEARS}
+    factor = 1.05
+    for y, j in cols.items():
+        head[j] = str(CAL_YEARS[y]) if CAL_YEARS[y] else ""
+    n = 0
+    for r in out[i + 1:]:
+        if len(r) <= max(cols.values()) or not r[head.index("Region")].strip():
+            continue
+        g = r[head.index("Region")]
+        com = r[head.index("CSET_CN")]
+        sector = (r[head.index("PSET_PN")][:3] if kind == "HEAT" else com[:3]).upper()
+        for y, j in cols.items():
+            yy = CAL_YEARS[y]
+            if yy is None or (yy == 2019 and sector in skip_base):
+                r[j] = ""
+                continue
+            v = values.get((g, sector, kind, yy))
+            r[j] = repr(float(factor * v)) if v is not None else ""
+        n += 1
+    return out, n
+
+
 def template_2015(rows: list[list[str]]) -> pd.Series:
     """the template's own 2015 values (PJ) by (country, sector, group)"""
     out = {}
@@ -205,6 +250,13 @@ def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
         csv.writer(fh).writerows(out)
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     print(f"{n} bounds rows re-based on the base year {year} of {case}")
+    hg = heat_gas()
+    for sheet, kind, skip in ((HEAT_SHEET, "HEAT", {"RSD", "COM", "AGR"}), (GAS_SHEET, "GAS", {"RSD", "COM", "TRA", "AGR", "IND"})):
+        rows = list(csv.reader(open(SOURCE / sheet, newline="", encoding="utf-8")))
+        out, n = rewrite_annual(rows, hg, kind, skip)
+        with open(TARGET / sheet, "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows(out)
+        print(f"{sheet}: {n} rows as 2019/2020/2023 bounds from Eurostat")
     return TARGET
 
 
