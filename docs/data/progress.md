@@ -154,6 +154,9 @@ or under `timeout`.
   first, 01 units out of the base year, then the multi-fuel coefficients.
 - 1 Dec 23:17: second v5 NetZero 42.75 M (energy dummies 0.06 M, UC slack 0.12 M: aluminium and paper
   structure UCs; section 50). Both cases current with sections 33-47. Next: the industry recalibration.
+- 1 Dec 23:17: industry plan, step order fixed (section 49): existing stocks by subsector and fuel from
+  Eurostat/JRC-IDEES 2019, then no industry investment in 2019 (00 units without START and zero-cost 01 units
+  invest in 2019 today), then the multi-fuel coefficients.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

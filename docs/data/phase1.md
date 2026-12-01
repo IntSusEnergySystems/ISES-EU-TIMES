@@ -1068,3 +1068,13 @@ With sections 41-47 (flats' coolers, biofuel blend) `JRC_NetZero_v5-20261201-215
 Ireland's interconnector target, the nuclear life extension, and the aluminium and paper structure UCs
 (TUC_ISTRUC_ALU-HHE, ALU-ANO, PUP-MEC, PUP-CHE; 8-14 regions), which only NetZero leans on; they go with the industry
 recalibration (section 49).
+
+The fifteenth solve's 2019 investments show the base-year rule's other gap. It bounds NCAP_BND UP 0 in 2019 for
+processes with NCAP_START <= 2019 and NCAP_COST > 0 (section 17, narrowed after the biomass supply); processes without
+a START, the existing technologies (00) among them, can still invest in 2019 when their stock falls short: other
+industries' electric machine drives (IOIMCHELC, 442 units in 21 regions), chemicals' (ICHMCHELC, 133), cement's
+drying and finishing (ICMDRYPRD, ICMFINPRO), the steel finishing (IISFINPRO), besides the trade and storage links
+and the services' fuel techs (no cost); and the zero-cost new units (01) above. Blocking them all would turn every
+short base-year stock into a dummy, so it goes with the recalibration of the industry stocks: the existing units'
+stocks by subsector and fuel from Eurostat 2019 (and JRC-IDEES 2019 for the useful-energy split), then NCAP_BND UP 0 in
+2019 for every industry process (00 and 01), then the multi-fuel coefficients.
