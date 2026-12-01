@@ -798,3 +798,20 @@ def test_uc_skip_start_year_lists_the_later_periods(tmp_path):
     each = run_folder.skip_start_year(dd, [2019, 2020, 2030], rules)
     assert sorted(each) == ["'AT'.'UC_ADEQ'.'2020'", "'AT'.'UC_ADEQ'.'2030'", "'BE'.'UC_ADEQ'.'2020'", "'BE'.'UC_ADEQ'.'2030'"]
     assert run_folder.rebase_ucs(dd, 2019, rules) == []          # the other actions ignore skip_start_year
+
+
+def test_district_heat_shares_from_2019():
+    """Scen_UC_RSD-COM's district-heat share UCs pinned the published base year's mix (Germany's offices: 0.18) while
+    the v5 base year has JRC-IDEES 2019's (0.133): the floor was violated in 18 regions in every period. shares.py
+    writes floor 0.98 S, base-year cap 1.02 S and 2050 cap 1.3 S with S from 2019, and moves the tables to 2019."""
+    import csv
+    from datapipe.build import shares
+    rows = list(csv.reader(open(shares.V5 / shares.UC1)))
+    assert not any("~2015~" in c for r in rows for c in r)
+    s = shares.district_heat_shares(2019)
+    head = rows[2]
+    lo = next(r for r in rows if len(r) > 3 and r[2] == "RCUC-Lo_C_ES-SH-OF_HET")
+    assert abs(-float(lo[head.index("DE")]) - 0.98 * s.at["DE", "C"]) < 1e-12
+    old = list(csv.reader(open(shares.VEDA / shares.UC1)))
+    elc = [r for r in rows if len(r) > 3 and r[2].endswith("_ELC")]
+    assert elc and all(r in old for r in elc)                          # the electricity floors untouched

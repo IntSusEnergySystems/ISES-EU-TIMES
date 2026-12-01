@@ -593,3 +593,17 @@ periods (UC_T_EACH, without 2019) in the regions where it is on; without UC_T_EA
 the forward-looking requirements of the power system, which bound the historical fleet of 2019 (given as stock, not
 adaptable): system adequacy (UC_VARI_CAP_SYSTEMADEQUACY, 113 units of slack in 19 regions) and the minimum share of
 dispatchable generation (UC_VARI_MINDISP, 132 in 5 regions); test `test_uc_skip_start_year_lists_the_later_periods`.
+
+## 25. District heat's share of space heating, from 2019
+
+Scen_UC_RSD-COM (UC1) pins the base-year heating mix with share UCs: district heat's useful space heat in each
+service-building type (RCUC-Lo/Up_C_ES-SH-<type>_HET) and dwelling type (RCUC-Lo_R_ES-SH-<type>_HET) is at least,
+and in 2015 at most, the base-year share S, and at most 1.3 S in 2050. S was the published template's own base-year
+share (Germany's offices 0.18), which neither JRC-IDEES 2015 (0.104) nor the v5 base year (JRC-IDEES 2019 through
+com.py: 0.133) matches: the floors took UC slack in 18 regions in every period (the v4 correction C3 had dropped some
+for the same reason). `datapipe/build/shares.py` (in `build.all` after com) writes S from JRC-IDEES 2019 (district
+heat's share of the sector's thermal energy service for space heating, EU-27) with the template's structure, floor
+0.98 S, base-year cap 1.02 S, 2050 cap 1.3 S, and moves the tables from 2015 to 2019 (test
+`test_district_heat_shares_from_2019`). The electricity floors of the same workbook (RCUC-Lo_*_ELC) use a definition
+that JRC-IDEES does not reproduce directly (Germany's services: 0.10 in the template, 0.05 in JRC-IDEES): unchanged
+until the fourth-solve-after reading shows whether they bind.

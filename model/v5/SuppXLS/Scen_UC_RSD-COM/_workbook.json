@@ -1,0 +1,37 @@
+{
+ "file": "Scen_UC_RSD-COM.xlsx",
+ "sheets": [
+  {
+   "title": "fill data",
+   "csv": "fill_data.csv"
+  },
+  {
+   "title": "Stock",
+   "csv": "Stock.csv"
+  },
+  {
+   "title": "AF",
+   "csv": "AF.csv"
+  },
+  {
+   "title": "Stock-AF",
+   "csv": "Stock-AF.csv"
+  },
+  {
+   "title": "Shares",
+   "csv": "Shares.csv"
+  },
+  {
+   "title": "UC1",
+   "csv": "UC1.csv"
+  },
+  {
+   "title": "UC unit boilers",
+   "csv": "UC_unit_boilers.csv"
+  },
+  {
+   "title": "COP_HP",
+   "csv": "COP_HP.csv"
+  }
+ ]
+}
