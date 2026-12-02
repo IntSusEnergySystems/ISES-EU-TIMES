@@ -1146,3 +1146,12 @@ With sections 33-54 (the new industry units out of 2019, Scen_UC-IND from 2020, 
 section 55 to come), demand 15,081; UC slack 125,503: as the BAU's, plus the aluminium and paper structure UCs
 (TUC_ISTRUC_ALU-HHE, PUP-MEC) over the horizon and the gas turbines' capacity link (UC_VARU_CAP_EEPP_NATGAS_OCGT) in
 2019.
+
+The published cases leaned on their free UC slack far more (data/JRC_BAU and data/JRC_NetZero, IMPDUCZ): 227 UCs with
+slack in the BAU and 245 in NetZero, among them the direct air capture's capacity link (UC_VARU_CAP_SNK_DAC: 17.5
+million units in NetZero, 0.6 million in the BAU), the CCU and electrolyser links, the EU and 15 % interconnection
+targets, and every industry structure UC (cement's dry process, steel's scrap, pulp's chemical and mechanical shares,
+aluminium's Héroult, anode and recycling shares). In v5 the slack has a price (section 14), and the structure UCs
+left in NetZero (0.13 M discounted, 0.3 % of the objective) are kept as the template states them: dropping them would
+widen NetZero's options beyond the published scenario's definition, though not beyond what its solution did. A
+scenario variant can drop them through uc_rebase.
