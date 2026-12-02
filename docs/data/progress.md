@@ -174,6 +174,8 @@ or under `timeout`.
 - 2 Dec 02:58: third v5 NetZero 42.79 M (UC slack 0.13 M: aluminium and paper structure UCs; section 56).
   The published cases violated 227 (BAU) and 245 (NetZero) UCs through their free slack, the structure UCs among
   them; v5 keeps them priced (section 56).
+- 2 Dec 21:03: nineteenth v5 solve 37.73 M: the slag dummy gone; dummies and slack 0.44 %, all in 2019 but
+  two UCs; gate 186 of 557 (section 57). Next: Iceland's ELCLOW, the services' 2019 heat, pulp and paper.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

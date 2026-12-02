@@ -1155,3 +1155,13 @@ aluminium's Héroult, anode and recycling shares). In v5 the slack has a price (
 left in NetZero (0.13 M discounted, 0.3 % of the objective) are kept as the template states them: dropping them would
 widen NetZero's options beyond the published scenario's definition, though not beyond what its solution did. A
 scenario variant can drop them through uc_rebase.
+
+## 57. The nineteenth v5 solve
+
+With the cement's zero slag as empty cells (section 55) the BAU solves to 37,732,751 (`JRC_BAU_v5-20261202-035209`,
+nic6; the nic5 copy of the race cancelled): the slag dummy is gone; discounted dummies energy 81,030, materials 8,262
+(19,720; pulp, MPPPUP, left), demand 12,370; UC slack 63,121; together 0.44 % of the objective, all in 2019 but for
+Ireland's interconnector target and the nuclear life extension. Industry: gas 0.95 x Eurostat, oil 1.03, coal 0.77,
+bioenergy 1.20; gate 186 of 557 cells within 5 %. The 2019 dummies left: Iceland's low-voltage electricity (ELCLOW, 5.1
+PJ), the services' space heat and cooking (Belgium, Croatia, Romania, Switzerland; section 41's open item), Croatia's
+and Cyprus's residential heat, pulp (MPPPUP) and paper (IPH).
