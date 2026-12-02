@@ -171,6 +171,7 @@ or under `timeout`.
 - 2 Dec 02:42: eighteenth v5 solve 37.75 M (slag dummy halved: 6.3 Mt; gate 187 of 557); the zero slag
   shares were dropped by xl2times (0 values), now empty cells and no default (section 55). NetZero solving (nic6);
   nineteenth BAU regenerating since 02:52 (`job-v5-JRC_BAU`, solve nic5).
+- 2 Dec 02:58: third v5 NetZero 42.79 M (UC slack 0.13 M: aluminium and paper structure UCs; section 56).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

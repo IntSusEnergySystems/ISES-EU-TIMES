@@ -1138,3 +1138,11 @@ halved (6.3 Mt, 16 regions), not gone: the countries without furnaces got their 
 columns, xl2times drops a 0, and the row's 2010 default (0.233) applied in 2019 (Greece: VDA_FLOP 2010 MISBFS 0.233,
 2019 MCMCLK 1.0, no 2019 slag). `cement.py` now writes every country explicitly, leaves the cell empty where there is
 no slag, and clears the slag row's 2010 default; rerun on ind.py's sheet (test updated). In the next regeneration.
+
+## 56. The third v5 NetZero
+
+With sections 33-54 (the new industry units out of 2019, Scen_UC-IND from 2020, the cement's slag) the NetZero solves to
+42,786,936 (`JRC_NetZero_v5-20261202-021348`, nic6). Discounted dummies energy 80,218, materials 20,509 (the slag,
+section 55 to come), demand 15,081; UC slack 125,503: as the BAU's, plus the aluminium and paper structure UCs
+(TUC_ISTRUC_ALU-HHE, PUP-MEC) over the horizon and the gas turbines' capacity link (UC_VARU_CAP_EEPP_NATGAS_OCGT) in
+2019.
