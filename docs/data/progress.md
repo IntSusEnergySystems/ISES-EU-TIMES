@@ -178,7 +178,8 @@ or under `timeout`.
   two UCs; gate 186 of 557 (section 57). Next: Iceland's ELCLOW, the services' 2019 heat, pulp and paper.
 - 2 Dec 21:10: Iceland's ELCLOW dummy is a 2019 power shortage (dams 1.16 GW, template 2010); every
   region's hydro was the template's 2010 stock: EU-27 from JRC-IDEES 2019, Iceland from Eurostat (`powerplants.py`,
-  test; section 58). Twentieth BAU regenerating (`job-v5-JRC_BAU`, solve nic6), NetZero (sections 33-58) to follow (nic5).
+  test; section 58). Twentieth BAU and fourth NetZero (sections 33-58) built, no bound conflicts; NetZero solving on
+  nic5 (`JRC_NetZero_v5-20261202-215349`), BAU raced on nic6/nic5.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
