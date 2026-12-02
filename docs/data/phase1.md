@@ -1181,3 +1181,14 @@ JRC-IDEES 2023's 2019 net capacity, reservoirs for the dams and run-of-river for
 2.98 -> 3.71 GW, France 12.6 -> 11.3 and 5.3 -> 8.5, Finland 3.0 -> 1.4 and 0 -> 1.9); Iceland's dams on Eurostat's
 2019 hydro generation at their annual availability in the model (0.7776): 1.976 GW. CH, NO and the UK keep the
 template's. The availabilities are unchanged. Test `test_existing_hydro_from_2019_capacity`. In the next regeneration.
+
+## 59. The twentieth v5 solve; the hydro potentials
+
+With the existing hydro on its 2019 capacity (section 58) the BAU solves to 37,954,133 (`JRC_BAU_v5-20261202-215412`,
+nic5; the nic6 copy of the race cancelled). Iceland's power dummy is gone; 2019 hydro generation is 1,736 PJ against
+Eurostat's 1,680 (by country median 1.06 x); gate 190 of 557 cells within 5 %, the best so far. Discounted dummies
+energy 64,352, materials 8,266, demand 12,210. But the UC slack rose to 327,128: Scen_UC_ElcPot's capacity potentials
+of run-of-river (AU_ELC_HYRCAP, 73.5 units in 15 regions over the horizon) and large dams (AU_ELC_HYLCAP_LC: Belgium,
+Slovakia), which count the existing capacity with the new and were the template's, now below the 2019 stocks (France's
+run-of-river 8.5 GW). As for pumped storage (section 29), `powerplants.hydro_potential_existing` raises them to at
+least the 2019 capacity in every year (75 values). Test extended. In the next regeneration.

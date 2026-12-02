@@ -168,6 +168,8 @@ def write_v5() -> Path:
     print(f"{PHS.name}: pumped storage's storage part in {n} regions")
     out, n = hydro_potential(list(csv.reader(open(HYDRO, newline="", encoding="utf-8"))),
                              list(csv.reader(open(PHS, newline="", encoding="utf-8"))))
+    out, m = hydro_potential_existing(out, hydro_capacity())
+    print(f"{HYDRO.name}: {m} dam and run-of-river potentials raised to the 2019 capacity")
     target = ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_ElcPot"
     target.mkdir(parents=True, exist_ok=True)
     with open(target / HYDRO.name, "w", newline="", encoding="utf-8") as fh:
@@ -300,6 +302,38 @@ def geothermal_potential(rows: list[list[str]], production: pd.Series, margin: f
                 v = margin * float(production[c])
                 if float(r[j]) < v:
                     r[j] = repr(v)
+                    n += 1
+    return out, n
+
+
+POTENTIAL_OF = {"AU_ELC_HYLCAP_LC": "EUHYDDAM00", "AU_ELC_HYRCAP": "EUHYDRUN00"}   # large dams, run-of-river
+
+
+def hydro_potential_existing(rows: list[list[str]], caps: dict) -> tuple[list[list[str]], int]:
+    """Scen_UC_ElcPot's capacity potentials of large dams (AU_ELC_HYLCAP_LC, existing and new dams) and run-of-river
+    (AU_ELC_HYRCAP) at least the existing capacity of 2019 (`caps`, hydro_capacity) in every year: with the stocks
+    on JRC-IDEES 2019 (France's run-of-river 8.5 GW) the template's potentials were below them in 15 regions, UC
+    slack over the horizon"""
+    out, n, head, block = [list(r) for r in rows], 0, None, None
+    for r in out:
+        if "UC_N" in r and "Year" in r:
+            head = r
+            continue
+        if head is None or len(r) <= head.index("UC_N"):
+            continue
+        name = r[head.index("UC_N")].strip()
+        if name:
+            block = POTENTIAL_OF.get(name)
+        if block is None or not r[head.index("Year")].strip():
+            continue
+        for j, c in enumerate(head):
+            if (block, c) in caps and j < len(r) and r[j].strip():
+                try:
+                    v = float(r[j])
+                except ValueError:
+                    continue
+                if v < caps[(block, c)]:
+                    r[j] = repr(float(caps[(block, c)]))
                     n += 1
     return out, n
 

@@ -1267,3 +1267,8 @@ def test_existing_hydro_from_2019_capacity():
     dam = [r for r in rows if len(r) > 5 and r[head.index("Attribute")] == "STOCK" and r[head.index("Pset_PN")] == "EUHYDDAM00"]
     assert len(dam) == 10 and all(abs(float(r[head.index("DE")]) - 0.412) < 0.001 for r in dam)
     assert all(r[head.index("NO")] == "21.23316" for r in dam)                     # no JRC-IDEES: kept
+    # the potentials of large dams and run-of-river (UC_CAP, existing and new) at least the 2019 capacity
+    pot = list(csv.reader(open(pp.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_ElcPot" / pp.HYDRO.name, newline="")))
+    h = next(r for r in pot if "UC_N" in r and "Year" in r)
+    i = next(k for k, r in enumerate(pot) if "AU_ELC_HYRCAP" in r)
+    assert float(pot[i][h.index("FR")]) >= c[("EUHYDRUN00", "FR")] - 1e-9
