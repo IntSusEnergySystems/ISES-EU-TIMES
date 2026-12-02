@@ -1192,3 +1192,11 @@ of run-of-river (AU_ELC_HYRCAP, 73.5 units in 15 regions over the horizon) and l
 Slovakia), which count the existing capacity with the new and were the template's, now below the 2019 stocks (France's
 run-of-river 8.5 GW). As for pumped storage (section 29), `powerplants.hydro_potential_existing` raises them to at
 least the 2019 capacity in every year (75 values). Test extended. In the next regeneration.
+
+## 60. The fourth v5 NetZero
+
+With sections 33-58 the NetZero solves to 42,986,976 (`JRC_NetZero_v5-20261202-215349`, nic5): discounted dummies
+energy 66,652 (80,218), materials 8,907 (20,509: the slag gone), demand 14,534; UC slack 386,798, of which the
+run-of-river potential below the 2019 stocks (AU_ELC_HYRCAP, 73.5 units in 15 regions) that section 59 raises; the
+rest as before (Ireland's interconnector, the nuclear life extension, the aluminium and paper structure UCs). The next
+NetZero regeneration takes section 59.
