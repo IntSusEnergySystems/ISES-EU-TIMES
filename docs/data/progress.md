@@ -187,6 +187,9 @@ or under `timeout`.
   (`JRC_NetZero_v5-20261202-235034`), BAU raced on nic6/nic5.
 - 3 Dec 00:50: twenty-first v5 solve 37.69 M: UC slack 0.06 M, dummies and slack 0.40 %; gate 188 of 557
   (section 61). NetZero solving. Next: the services' 2019 heat intensities, pulp and paper, Croatia and Cyprus.
+- 3 Dec 00:53: the services' 2019 heat dummies traced to the floor-area demand above the recalculated
+  building stock (new floor area built in 2019); 2019 demand now on the stock (`dwellings.py`, test; section 62).
+  Next regeneration.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

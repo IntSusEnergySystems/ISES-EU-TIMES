@@ -10,9 +10,11 @@ import (2.6 million dwellings in 8 regions, 12 M of the objective). Here the 201
 (every vintage is alive: LIFE 200, AF FX 1); 2050 and 2060 are kept, so the growth path runs from the 2019 stock.
 
 The service buildings likewise (ServBldg_Projection: COM_PROJ of NR_HoRest, NR_Offic... in 2010 and 2060): their
-stock (NRBLDG-*, NCAP_PASTI at the start year, AF FX 1) is the published 2010 floor area, now in 2019, while the
-demand of 2019 was interpolated 4-5 % above it (155 PJ of dummy space heat). Their 2010 point becomes 2019 at the
-same value.
+stock (NRBLDG-*, NCAP_PASTI at the start year, AF FX 1) was the published 2010 floor area, now in 2019, while the
+demand of 2019 was interpolated 4-5 % above it (155 PJ of dummy space heat). Their 2010 point becomes 2019, at the
+overlay's stock (VT_EUReg_COM's Building_stock, which datapipe.build.com recalculates): at the published value it was
+above the recalculated stock in some countries (Belgium's offices 86.9 against 83.8), the difference was built new
+in 2019 and its heat imported as a dummy, the base year's heaters being stocks (docs/data/phase1.md section 62).
 
 The old stock's demolition path (the UCs UCR_OldStock-DetH, -DetH-70, -Flat, -SDetH in Stock.csv: the capacity of
 each existing dwelling type fixed every second year from 2012, starting from the 2010 stock) is rescaled per region
@@ -36,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 VEDA, V5 = ROOT / "model" / "veda", ROOT / "model" / "v5"
 STOCK = Path("VT_EUReg_RSD_V2p0") / "Dwelling_stock.csv"
 PROJ = Path("SuppXLS") / "Scen_NewHouses_and_retrofits" / "Stock.csv"
+BUILDINGS = Path("VT_EUReg_COM_V2p0") / "Building_stock.csv"
 SERV = Path("SuppXLS") / "Scen_NewHouses_and_retrofits" / "ServBldg_Projection.csv"
 DEMAND = {"Rdw_Flat": "R_Flat", "Rdw_DetH": "R_DetH", "Rdw_DetH-70": "R_DetH", "Rdw_SDetH": "R_SDetH"}
 START, OLD = "2019", "2010"
@@ -62,6 +65,27 @@ def stock(rows: list[list[str]], by: str = "demand") -> pd.Series:
             if len(r) > k and r[k].strip():
                 key = (c, DEMAND[r[j]] if by == "demand" else r[j])
                 out[key] = out.get(key, 0.0) + float(r[k])
+    s = pd.Series(out)
+    s.index = s.index.set_names(["country", "demand"])
+    return s
+
+
+def service_stock(rows: list[list[str]]) -> pd.Series:
+    """(country, demand) -> the service buildings' stock of the base year (Building_stock's NCAP_PASTI of NRbldg-*,
+    by its output NR_*)"""
+    i = next(k for k, r in enumerate(rows) if any(c.strip() == "~FI_T: NCAP_PASTI" for c in r))
+    head = rows[i + 1]
+    j, o = head.index("TechName"), head.index("Comm-OUT")
+    countries = {c: k for k, c in enumerate(head) if len(c) == 2 and c.isupper()}
+    out = {}
+    for r in rows[i + 2:]:
+        if len(r) <= o or not r[j].startswith("NRbldg"):
+            if len(r) > j and not any(c.strip() for c in r[j:j + 3]):
+                break
+            continue
+        for c, k in countries.items():
+            if len(r) > k and r[k].strip():
+                out[(c, r[o])] = float(r[k])
     s = pd.Series(out)
     s.index = s.index.set_names(["country", "demand"])
     return s
@@ -137,7 +161,7 @@ def write_v5() -> pd.Series:
         csv.writer(fh).writerows(out)
     shutil.copy2(VEDA / PROJ.parent / "_workbook.json", V5 / PROJ.parent / "_workbook.json")
     print(f"{PROJ.name}: {n} COM_PROJ rows from {OLD} to {START}")
-    out, n = rewrite(list(csv.reader(open(VEDA / SERV, newline="", encoding="utf-8"))), None)
+    out, n = rewrite(list(csv.reader(open(VEDA / SERV, newline="", encoding="utf-8"))), service_stock(_read(BUILDINGS)))
     with open(V5 / SERV, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     print(f"{SERV.name}: {n} COM_PROJ rows from {OLD} to {START}")

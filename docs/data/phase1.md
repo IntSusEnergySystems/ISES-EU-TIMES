@@ -1208,3 +1208,15 @@ nic5; the nic6 copy cancelled): UC slack 64,363 (327,128), discounted dummies en
 12,210; together 0.40 % of the objective, all in 2019 but for Ireland's interconnector target and the nuclear life
 extension. Gate table 188 of 557 cells within 5 %. The 2019 dummies left are the services' space heat and cooking
 (Belgium, Croatia, Romania, Switzerland), Croatia's and Cyprus's residential heat, pulp (MPPPUP) and paper (IPH).
+
+## 62. The service buildings' 2019 floor area on the recalculated stock
+
+The services' 2019 space heat and cooking dummies (Belgium, Croatia, Romania, Switzerland) are not the heat
+intensities: the model uses VT_EUReg_COM's (Building_stock, com.py's 2019 values; Scen_ForecastDelHEAT_Tert's own do
+not reach the DD), and the offices' heaters cover the intensity times the floor-area stock exactly (Belgium 83.82 x
+0.3484 = 29.2 PJ). The floor-area demand is higher: ServBldg_Projection's 2019 point is the published 2010 floor area
+(section 23), which com.py's recalculated stock (Building_stock's NCAP_PASTI) no longer equals in every country
+(Belgium's offices 86.95 against 83.82). The difference was built new in 2019 (3.1 units in Belgium) and its heat,
+the base year's heaters being stocks, imported as a dummy. `dwellings.py` (`service_stock`) now writes the 2019 point
+at the overlay's stock (the 2060 point kept); about 40 values change, by a few percent. Tests
+`test_service_floor_area_demand_on_the_recalculated_stock` (and the older one adapted). In the next regeneration.

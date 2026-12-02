@@ -743,7 +743,8 @@ def test_building_demands_start_from_the_base_year_stock():
     assert float(row[head.index("BE")]) == base[("BE", "R_SDetH")]
     serv = list(csv.reader(open(dwellings.V5 / dwellings.SERV)))
     old = list(csv.reader(open(dwellings.VEDA / dwellings.SERV)))
-    assert [r[5:] for r in serv] == [r[5:] for r in old]                 # the values kept, the year moved
+    # the 2060 points kept; 2019 at the recalculated stock (test_service_floor_area_demand_on_the_recalculated_stock)
+    assert [r[5:] for r in serv if len(r) > 3 and r[3] == "2060"] == [r[5:] for r in old if len(r) > 3 and r[3] == "2060"]
     assert sum(r[3] == "2019" for r in serv) == 6 and not any(r[3] == "2010" for r in serv)
 
 
@@ -1272,3 +1273,17 @@ def test_existing_hydro_from_2019_capacity():
     h = next(r for r in pot if "UC_N" in r and "Year" in r)
     i = next(k for k, r in enumerate(pot) if "AU_ELC_HYRCAP" in r)
     assert float(pot[i][h.index("FR")]) >= c[("EUHYDRUN00", "FR")] - 1e-9
+
+
+def test_service_floor_area_demand_on_the_recalculated_stock():
+    """ServBldg_Projection's 2019 floor-area demand (COM_PROJ of NR_*) kept the published 2010 value while com.py
+    recalculates the buildings' stock (Building_stock's NCAP_PASTI): Belgium's offices 86.9 against 83.8, the
+    difference built new in 2019 and its space heat a dummy import (the base year's heaters are stocks). The 2019
+    demand is now the overlay's stock."""
+    import csv
+    from datapipe.build import dwellings as dw
+    s = dw.service_stock(dw._read(dw.BUILDINGS))
+    rows = list(csv.reader(open(dw.V5 / dw.SERV, newline="")))
+    head = next(r for r in rows if "Attribute" in r and "CSET_CN" in r and "Year" in r)
+    off = next(r for r in rows if len(r) > 5 and r[head.index("CSET_CN")] == "NR_Offic" and r[head.index("Year")] == "2019")
+    assert abs(float(off[head.index("BE")]) - s[("BE", "NR_Offic")]) < 1e-9 and abs(s[("BE", "NR_Offic")] - 83.82) < 0.01
