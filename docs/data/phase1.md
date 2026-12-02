@@ -1165,3 +1165,19 @@ Ireland's interconnector target and the nuclear life extension. Industry: gas 0.
 bioenergy 1.20; gate 186 of 557 cells within 5 %. The 2019 dummies left: Iceland's low-voltage electricity (ELCLOW, 5.1
 PJ), the services' space heat and cooking (Belgium, Croatia, Romania, Switzerland; section 41's open item), Croatia's
 and Cyprus's residential heat, pulp (MPPPUP) and paper (IPH).
+
+## 58. The existing hydro on its 2019 capacity
+
+The nineteenth solve's largest dummy is Iceland's low-voltage electricity (ELCLOW, 5.1 PJ in 2019): Iceland is short
+of power in 2019 (marginal value up to 23,581, 41 in 2020), the dummy landing on the cheapest commodity. Its existing
+dams (EUHYDDAM00) are 1.163 GW and ran at their availability (28.5 PJ) against Eurostat's 48.5 PJ of hydro power in
+2019; from 2020 new capacity fills the gap. The stocks come from BY_Trans' HYDRO_CAP_ACTBND, which holds every
+region's dams and run-of-river at the template's 2010 capacity to 2100 (no overlay so far; powerplants.py updated
+the thermal fleet only). 2019 hydro generation in the model ran 0.4-1.8 x Eurostat by country (the UK 0.4, Iceland
+0.6, Germany 0.7; Portugal, Poland and Bulgaria 1.7-1.8, 2019 being dry in some).
+
+`powerplants.py` (`hydro_capacity`, `hydro_stock`) now writes the stocks into an overlay of that sheet: EU-27 from
+JRC-IDEES 2023's 2019 net capacity, reservoirs for the dams and run-of-river for EUHYDRUN00 (Germany 1.17 -> 0.41 and
+2.98 -> 3.71 GW, France 12.6 -> 11.3 and 5.3 -> 8.5, Finland 3.0 -> 1.4 and 0 -> 1.9); Iceland's dams on Eurostat's
+2019 hydro generation at their annual availability in the model (0.7776): 1.976 GW. CH, NO and the UK keep the
+template's. The availabilities are unchanged. Test `test_existing_hydro_from_2019_capacity`. In the next regeneration.

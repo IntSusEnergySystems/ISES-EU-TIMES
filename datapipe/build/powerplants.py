@@ -35,6 +35,12 @@ LOWAF = ROOT / "model" / "veda" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF" /
 PHS = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_STORAGE" / "Sheet1.csv"
 HYDRO = ROOT / "model" / "veda" / "SuppXLS" / "Scen_UC_ElcPot" / "Hydro.csv"
 GEOTH = HYDRO.parent / "Geoth.csv"
+HYDRO_STOCK = ROOT / "model" / "veda" / "BY_Trans" / "HYDRO_CAP_ACTBND.csv"
+HYDRO_TYPES = {"EUHYDDAM00": "Lake", "EUHYDRUN00": "RoR"}      # the existing dams and run-of-river, JRC-IDEES's types
+# Iceland (no JRC-IDEES): its dams on Eurostat's 2019 hydro generation at their annual availability in the model
+# (seasonal NCAP_AF 0.98 and 0.66 over the timeslices; the nineteenth solve ran them at it in 2019, short of power)
+ICELAND_DAM_AF = 0.7776
+PJ_PER_GW_YEAR = 31.536
 EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
 PHS_HOURS = 6                      # UC_PHS-STG_DischLimit: cap(P_ESTHYDPS101) - 1/6 cap(ESTHYDPS101) = 0
 VINTAGES = {2010: range(2001, 2011), 2015: range(2011, 2016), 2019: range(2016, 2020)}
@@ -172,6 +178,13 @@ def write_v5() -> Path:
     with open(target / GEOTH.name, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     print(f"{GEOTH.name}: {n} geothermal resource caps raised to 2019-2023's production")
+    out, n = hydro_stock(list(csv.reader(open(HYDRO_STOCK, newline="", encoding="utf-8"))), hydro_capacity())
+    target = ROOT / "model" / "v5" / "BY_Trans"
+    target.mkdir(parents=True, exist_ok=True)
+    with open(target / HYDRO_STOCK.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    shutil.copy2(HYDRO_STOCK.parent / "_workbook.json", target / "_workbook.json")
+    print(f"{HYDRO_STOCK.name}: {n} existing hydro stocks from JRC-IDEES 2019 (Iceland from Eurostat)")
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     return TARGET
 
@@ -226,6 +239,39 @@ def hydro_potential(rows: list[list[str]], phs: list[list[str]]) -> tuple[list[l
                     continue
                 if v < existing[c]:
                     r[j] = repr(existing[c])
+                    n += 1
+    return out, n
+
+
+def hydro_capacity(year: int = 2019, path: Path = POWERGEN) -> dict:
+    """(process, country) -> GW of existing hydro in `year`: JRC-IDEES 2023's net capacity of reservoirs (dams) and
+    run-of-river, EU-27; Iceland's dams from Eurostat's hydro generation (nrg_bal_c GEP RA100) at ICELAND_DAM_AF"""
+    p = pd.read_parquet(path, columns=["code", "year", "value"])
+    v = dict(zip(*p[p["year"] == year][["code", "value"]].T.values))
+    out = {}
+    for proc, kind in HYDRO_TYPES.items():
+        for code, mw in v.items():
+            parts = code.split(".")
+            if len(parts) == 6 and parts[0] == "CapNet" and parts[4] == "Hydro" and parts[5] == kind and parts[2] != "EU27":
+                out[(proc, parts[2])] = float(mw) / 1000
+    d = pd.read_parquet(EUROSTAT, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    e = d[(d["nrg_bal"] == "GEP") & (d["siec"] == "RA100") & (d["geo"] == "IS") & (d["time"].astype(int) == year)]["value"]
+    if len(e):
+        out[("EUHYDDAM00", "IS")] = float(e.sum()) / 1000 / (PJ_PER_GW_YEAR * ICELAND_DAM_AF)
+    return out
+
+
+def hydro_stock(rows: list[list[str]], caps: dict) -> tuple[list[list[str]], int]:
+    """BY_Trans' HYDRO_CAP_ACTBND: the existing dams' and run-of-river's STOCK (every year, the template's 2010
+    capacity held to 2100) at `caps`; the other regions keep theirs"""
+    out, n = [list(r) for r in rows], 0
+    head = next(r for r in out if "Pset_PN" in r and "Attribute" in r)
+    h = [c.strip() for c in head]
+    for r in out:
+        if len(r) > h.index("Pset_PN") and r[h.index("Attribute")].strip() == "STOCK" and r[h.index("Pset_PN")] in HYDRO_TYPES:
+            for j, c in enumerate(h):
+                if (r[h.index("Pset_PN")], c) in caps and j < len(r):
+                    r[j] = repr(float(caps[(r[h.index("Pset_PN")], c)]))
                     n += 1
     return out, n
 

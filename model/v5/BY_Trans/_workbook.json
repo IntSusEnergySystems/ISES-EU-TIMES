@@ -1,0 +1,65 @@
+{
+ "file": "BY_Trans.xlsx",
+ "sheets": [
+  {
+   "title": "TimeSlices",
+   "csv": "TimeSlices.csv"
+  },
+  {
+   "title": "Data Rules",
+   "csv": "Data_Rules.csv"
+  },
+  {
+   "title": "Trans-EFF and Cost",
+   "csv": "Trans-EFF_and_Cost.csv"
+  },
+  {
+   "title": "Voltage Grids",
+   "csv": "Voltage_Grids.csv"
+  },
+  {
+   "title": "SolWin-AF",
+   "csv": "SolWin-AF.csv"
+  },
+  {
+   "title": "PV Eurostat 2015 data",
+   "csv": "PV_Eurostat_2015_data.csv"
+  },
+  {
+   "title": "JRC WindDatabase",
+   "csv": "JRC_WindDatabase.csv"
+  },
+  {
+   "title": "SHAPE definition",
+   "csv": "SHAPE_definition.csv"
+  },
+  {
+   "title": "HYDRO_CAP_ACTBND",
+   "csv": "HYDRO_CAP_ACTBND.csv"
+  },
+  {
+   "title": "HYD-PHS_Data_comparison",
+   "csv": "HYD-PHS_Data_comparison.csv"
+  },
+  {
+   "title": "HYD-PHS_OldData_TIMES_EU",
+   "csv": "HYD-PHS_OldData_TIMES_EU.csv"
+  },
+  {
+   "title": "HYD-EUROSTAT",
+   "csv": "HYD-EUROSTAT.csv"
+  },
+  {
+   "title": "HYDap-EUROSTAT",
+   "csv": "HYDap-EUROSTAT.csv"
+  },
+  {
+   "title": "PHS-EUROSTAT",
+   "csv": "PHS-EUROSTAT.csv"
+  },
+  {
+   "title": "PHSap-EUROSTAT",
+   "csv": "PHSap-EUROSTAT.csv"
+  }
+ ]
+}

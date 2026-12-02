@@ -1250,3 +1250,20 @@ def test_cement_slag_within_the_furnaces_supply():
     # no slag: an empty cell and no 2010 default (xl2times drops a 0, which let the default 0.233 through)
     assert ce._value(slag, head, "EL") is None and ce._value(clk, head, "EL") == 1.0
     assert ce.rewrite(icm, supply)[1] == {}                                                    # idempotent
+
+
+def test_existing_hydro_from_2019_capacity():
+    """BY_Trans' HYDRO_CAP_ACTBND held every region's existing dams and run-of-river at the template's 2010 capacity to
+    2100 (Germany's dams 1.17 GW, run-of-river 2.98; JRC-IDEES 2019: 0.41 and 3.71), and Iceland's dams (1.16 GW)
+    could not produce its 2019 hydro power (48.5 PJ): short of electricity, the model imported 5.1 PJ of dummy
+    low-voltage power. EU-27 from JRC-IDEES 2019 net capacity, Iceland on Eurostat's generation."""
+    import csv
+    from datapipe.build import powerplants as pp
+    c = pp.hydro_capacity()
+    assert abs(c[("EUHYDDAM00", "DE")] - 0.412) < 0.001 and abs(c[("EUHYDRUN00", "DE")] - 3.714) < 0.001
+    assert abs(c[("EUHYDDAM00", "IS")] * pp.PJ_PER_GW_YEAR * pp.ICELAND_DAM_AF - 48.461) < 0.01
+    rows = list(csv.reader(open(pp.ROOT / "model" / "v5" / "BY_Trans" / pp.HYDRO_STOCK.name, newline="")))
+    head = next(r for r in rows if "Pset_PN" in r)
+    dam = [r for r in rows if len(r) > 5 and r[head.index("Attribute")] == "STOCK" and r[head.index("Pset_PN")] == "EUHYDDAM00"]
+    assert len(dam) == 10 and all(abs(float(r[head.index("DE")]) - 0.412) < 0.001 for r in dam)
+    assert all(r[head.index("NO")] == "21.23316" for r in dam)                     # no JRC-IDEES: kept
