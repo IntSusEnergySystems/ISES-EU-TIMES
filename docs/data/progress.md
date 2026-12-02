@@ -166,7 +166,8 @@ or under `timeout`.
 - 2 Dec 01:25: seventeenth v5 solve 37.75 M: UC slack 0.06 M, dummies and slack 0.49 %; industry gas 0.95,
   oil 1.01, bio 1.20; gate 187 of 555 (section 53). Next: the 2019 cement slag and minerals' heat dummies.
 - 2 Dec 01:27: the existing cement's slag share capped by the furnaces' slag (`cement.py`, test; section
-  54). Eighteenth BAU regenerating (`job-v5-JRC_BAU`, solve nic5), NetZero (sections 33-54) to follow (solve nic6).
+  54). Eighteenth BAU and NetZero (sections 33-54) built, no bound conflicts; NetZero solving on nic6
+  (`JRC_NetZero_v5-20261202-021348`), BAU raced on nic5/nic6.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
