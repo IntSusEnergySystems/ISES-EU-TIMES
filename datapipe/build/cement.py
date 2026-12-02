@@ -1,0 +1,104 @@
+"""The existing cement's blast-furnace slag within the base year's slag supply (docs/data/phase1.md section 54).
+
+VT_EUReg_IND's finished cement (ICMFINPRO00, ICM_ILM_IGF_IGH_INM) takes clinker (MCMCLK) and granulated blast-furnace
+slag (MISBFS) in fixed proportions: a default for all regions in the column "2010" (0.767 clinker, 0.233 slag) and
+some countries' own (Germany 0.772 and 0.228). The slag comes only from the country's blast furnaces and ferrochrome
+furnaces (IIS: IISBLAFUR00 0.25 t per t, IISFECRFR00 1.2 t per t); there is no trade in it. Once the new industry units
+were out of the base year (section 51), the existing cement needed 11.5 Mt more slag in 2019 than the furnaces give:
+Germany 6.4 Mt against 3.7, and 23 % slag in Greece, Portugal, Ireland, Denmark, Cyprus..., which have no blast furnace.
+Here each country's slag share is at most 0.98 x its furnaces' slag over its cement production (the stocks of the
+overlay's IIS and ICM sheets, which datapipe.build.ind writes), the rest of the share going to clinker, whose kilns
+(ICMDRYPRD00, sized on the cement output) have the room. Runs after datapipe.build.ind.
+
+    .venv/bin/python -m datapipe.build.cement [--write]
+"""
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+V5 = ROOT / "model" / "v5" / "VT_EUReg_IND_V2p0"
+IIS, ICM = V5 / "IIS.csv", V5 / "ICM_ILM_IGF_IGH_INM.csv"
+FURNACES = ("IISBLAFUR00", "IISFECRFR00")
+MARGIN = 0.98
+
+
+def _table(rows: list[list[str]]) -> tuple[list[str], dict]:
+    """the ~FI_T table's header and (TechName, Attribute, CommName) -> row"""
+    i = next(k for k, r in enumerate(rows) if len(r) > 5 and r[2] == "TechName")
+    return rows[i], {(r[2], r[3], r[4]): r for r in rows[i + 1:] if len(r) > 5 and r[2]}
+
+
+def _value(row: list[str], head: list[str], c: str) -> float | None:
+    """a country's value, else the row's default (the column "2010")"""
+    for j in (head.index(c), head.index("2010")):
+        if j < len(row) and row[j].strip():
+            return float(row[j])
+    return None
+
+
+def countries(head: list[str]) -> list[str]:
+    return [c for c in head if len(c) == 2 and c.isupper()]
+
+
+def slag_supply(iis: list[list[str]]) -> dict:
+    """country -> Mt of slag from its blast furnaces and ferrochrome furnaces at their 2019 stock"""
+    head, t = _table(iis)
+    out = {}
+    for c in countries(head):
+        s = 0.0
+        for p in FURNACES:
+            stock, yld = _value(t[(p, "STOCK", "-")], head, c), _value(t[(p, "OUTPUT", "MISBFS")], head, c)
+            s += (stock or 0.0) * (yld or 0.0)
+        out[c] = s
+    return out
+
+
+def rewrite(icm: list[list[str]], supply: dict, margin: float = MARGIN) -> tuple[list[list[str]], dict]:
+    """ICMFINPRO00's slag share capped at margin x supply / production, the rest to clinker; country -> (slag share
+    before, after)"""
+    out = [list(r) for r in icm]
+    head, t = _table(out)
+    clk, slag, stock = (t[("ICMFINPRO00", a, c)] for a, c in (("INPUT", "MCMCLK"), ("INPUT", "MISBFS"), ("STOCK", "-")))
+    changed = {}
+    for c in countries(head):
+        prod, s, k = _value(stock, head, c), _value(slag, head, c), _value(clk, head, c)
+        if not prod or s is None or k is None or c not in supply:
+            continue
+        cap = margin * supply[c] / prod
+        if s > cap:
+            j = head.index(c)
+            for row in (slag, clk):
+                while len(row) <= j:
+                    row.append("")
+            slag[j], clk[j] = repr(float(cap)), repr(float(k + s - cap))
+            changed[c] = (s, cap)
+    return out, changed
+
+
+def write_v5() -> dict:
+    iis = list(csv.reader(open(IIS, newline="", encoding="utf-8")))
+    icm = list(csv.reader(open(ICM, newline="", encoding="utf-8")))
+    out, changed = rewrite(icm, slag_supply(iis))
+    with open(ICM, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    print(f"{ICM.name}: the existing cement's slag share capped by the furnaces' slag in {len(changed)} countries")
+    return changed
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--write", action="store_true")
+    a = p.parse_args(argv)
+    if a.write:
+        changed = write_v5()
+    else:
+        changed = rewrite(list(csv.reader(open(ICM, newline="", encoding="utf-8"))),
+                          slag_supply(list(csv.reader(open(IIS, newline="", encoding="utf-8")))))[1]
+    for c, (s, n) in sorted(changed.items()):
+        print(f"{c}: slag {s:.3f} -> {n:.3f}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

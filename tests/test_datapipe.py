@@ -1229,3 +1229,22 @@ def test_base_year_keeps_new_industry_units_out(tmp_path):
                   "'FR'.'INDGAS00'.'INDGAS'.'OUT'\n'FR'.'TECHFREE'.'X'.'OUT'\n/;\nSET TOP_IRE\n/\n'IMPEXP'.'IOIPRC01'.'FR'.'X'.'P'\n/;\n")
     b = run_folder.base_year_bounds(dd, 2019)
     assert sorted(b) == ["'FR'.'2019'.'IOIPRCGAS01'.'UP' 0", "'FR'.'2019'.'IPPHIGQUA05'.'UP' 0", "'FR'.'2019'.'TECHNEW'.'UP' 0"]
+
+
+def test_cement_slag_within_the_furnaces_supply():
+    """The existing cement (ICMFINPRO00) takes blast-furnace slag in a fixed share (2010 default 0.233; Germany 0.228)
+    and the slag comes only from the country's blast and ferrochrome furnaces (0.25 and 1.2 t per t): 11.5 Mt of dummy
+    slag in 2019 once the new units were out of the base year. The share is capped at 0.98 x the furnaces' slag over the
+    cement production, the rest going to clinker; countries without furnaces take none."""
+    import csv
+    from datapipe.build import cement as ce
+    iis = list(csv.reader(open(ce.IIS, newline="")))
+    supply = ce.slag_supply(iis)
+    assert abs(supply["DE"] - (12.66 * 0.25 + 0.436 * 1.2)) < 0.05 and supply["EL"] == 0
+    icm = list(csv.reader(open(ce.ICM, newline="")))
+    head, t = ce._table(icm)
+    slag, clk = t[("ICMFINPRO00", "INPUT", "MISBFS")], t[("ICMFINPRO00", "INPUT", "MCMCLK")]
+    prod = ce._value(t[("ICMFINPRO00", "STOCK", "-")], head, "DE")
+    assert abs(ce._value(slag, head, "DE") - 0.98 * supply["DE"] / prod) < 1e-9
+    assert abs(ce._value(slag, head, "DE") + ce._value(clk, head, "DE") - (0.228286157791442 + 0.771713842208558)) < 1e-9
+    assert ce._value(slag, head, "EL") == 0.0 and ce.rewrite(icm, supply)[1] == {}            # idempotent

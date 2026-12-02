@@ -1114,3 +1114,17 @@ With Scen_UC-IND's process-heat shares from 2020 (section 52) the BAU solves to 
 nic5): UC slack 63,205 (115,554), discounted dummies energy 80,758, materials 29,028, demand 12,291 (52,965: the paper
 demands now met); together 0.49 % of the objective. Industry: gas 0.95 x Eurostat, oil 1.01, coal 0.77, bioenergy 1.20
 (the floors on gas no longer hold the 2019 mix); gate table 187 of 555 cells within 5 % (181), the best so far.
+
+## 54. The existing cement's slag within the furnaces' supply
+
+The largest dummy of the seventeenth solve is blast-furnace slag (MISBFS, 11.5 Mt in 24 regions, 2019). The existing
+finished cement (ICMFINPRO00) takes clinker and slag in fixed proportions: a 2010 default for all regions (column
+"2010": 0.767 clinker, 0.233 slag) and some countries' own (Germany 0.772 and 0.228). Slag comes only from the
+country's blast furnaces (0.25 t per t) and ferrochrome furnaces (1.2 t per t), and is not traded: Germany's cement
+needed 6.4 Mt against 3.7 from its furnaces, and Greece, Portugal, Ireland, Denmark, Cyprus, Bulgaria, Croatia and
+others, which have no blast furnace, took the default 23 % slag. The new cement units (less slag) had covered it
+before section 51. `datapipe/build/cement.py` (after ind, in `datapipe.build.all`) caps each country's slag share at
+0.98 x its furnaces' slag over its cement production (the overlay's IIS and ICM stocks), the rest going to clinker,
+whose kilns (ICMDRYPRD00, sized on the cement output) have the room: Germany 0.228 -> 0.129, the Netherlands 0.517 ->
+0.348, Sweden 0.490 -> 0.264, 0 without furnaces; 28 countries. Test `test_cement_slag_within_the_furnaces_supply`.
+In the next regeneration.
