@@ -1200,3 +1200,11 @@ energy 66,652 (80,218), materials 8,907 (20,509: the slag gone), demand 14,534; 
 run-of-river potential below the 2019 stocks (AU_ELC_HYRCAP, 73.5 units in 15 regions) that section 59 raises; the
 rest as before (Ireland's interconnector, the nuclear life extension, the aluminium and paper structure UCs). The next
 NetZero regeneration takes section 59.
+
+## 61. The twenty-first v5 solve
+
+With the hydro potentials at the 2019 capacity (section 59) the BAU solves to 37,691,370 (`JRC_BAU_v5-20261202-235209`,
+nic5; the nic6 copy cancelled): UC slack 64,363 (327,128), discounted dummies energy 64,354, materials 8,266, demand
+12,210; together 0.40 % of the objective, all in 2019 but for Ireland's interconnector target and the nuclear life
+extension. Gate table 188 of 557 cells within 5 %. The 2019 dummies left are the services' space heat and cooking
+(Belgium, Croatia, Romania, Switzerland), Croatia's and Cyprus's residential heat, pulp (MPPPUP) and paper (IPH).

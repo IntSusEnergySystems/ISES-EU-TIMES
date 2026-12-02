@@ -185,6 +185,8 @@ or under `timeout`.
 - 2 Dec 23:08: fourth v5 NetZero 42.99 M (slag gone; run-of-river potential slack, fixed by section 59; section
   60). Twenty-first BAU and fifth NetZero (sections 33-59) built, no bound conflicts; NetZero solving on nic5
   (`JRC_NetZero_v5-20261202-235034`), BAU raced on nic6/nic5.
+- 3 Dec 00:50: twenty-first v5 solve 37.69 M: UC slack 0.06 M, dummies and slack 0.40 %; gate 188 of 557
+  (section 61). NetZero solving. Next: the services' 2019 heat intensities, pulp and paper, Croatia and Cyprus.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
