@@ -1107,3 +1107,10 @@ electricity floors, coal caps by subsector, 2010 values for 2011 on: Germany's o
 new units had met; the base year's mix being its stocks', they now apply from 2020 (`uc_rebase.csv`, TUC_LO_I*PRC-IND*,
 TUC_UP_I*HET-INDCO). The seventeenth solve reuses the DD with that rule. The 2019 dummies are the next industry items:
 the cement slag share, the minerals' heat and paper's stocks.
+
+## 53. The seventeenth v5 solve
+
+With Scen_UC-IND's process-heat shares from 2020 (section 52) the BAU solves to 37,754,526 (`JRC_BAU_v5-20261202-002425`,
+nic5): UC slack 63,205 (115,554), discounted dummies energy 80,758, materials 29,028, demand 12,291 (52,965: the paper
+demands now met); together 0.49 % of the objective. Industry: gas 0.95 x Eurostat, oil 1.01, coal 0.77, bioenergy 1.20
+(the floors on gas no longer hold the 2019 mix); gate table 187 of 555 cells within 5 % (181), the best so far.
