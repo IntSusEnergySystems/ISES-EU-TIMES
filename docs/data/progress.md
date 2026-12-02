@@ -181,7 +181,7 @@ or under `timeout`.
   test; section 58). Twentieth BAU and fourth NetZero (sections 33-58) built, no bound conflicts; NetZero solving on
   nic5 (`JRC_NetZero_v5-20261202-215349`), BAU raced on nic6/nic5.
 - 2 Dec 22:53: twentieth v5 solve 37.95 M: Iceland's dummy gone, gate 190 of 557; the dam and run-of-river
-  potentials below the 2019 stocks (UC slack 0.33 M), raised (section 59). Next regeneration after the NetZero.
+  potentials below the 2019 stocks (UC slack 0.33 M), raised (section 59). Twenty-first BAU regenerating (nic6).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
