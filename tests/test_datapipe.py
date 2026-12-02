@@ -1247,4 +1247,6 @@ def test_cement_slag_within_the_furnaces_supply():
     prod = ce._value(t[("ICMFINPRO00", "STOCK", "-")], head, "DE")
     assert abs(ce._value(slag, head, "DE") - 0.98 * supply["DE"] / prod) < 1e-9
     assert abs(ce._value(slag, head, "DE") + ce._value(clk, head, "DE") - (0.228286157791442 + 0.771713842208558)) < 1e-9
-    assert ce._value(slag, head, "EL") == 0.0 and ce.rewrite(icm, supply)[1] == {}            # idempotent
+    # no slag: an empty cell and no 2010 default (xl2times drops a 0, which let the default 0.233 through)
+    assert ce._value(slag, head, "EL") is None and ce._value(clk, head, "EL") == 1.0
+    assert ce.rewrite(icm, supply)[1] == {}                                                    # idempotent

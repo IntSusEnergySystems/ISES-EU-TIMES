@@ -168,6 +168,8 @@ or under `timeout`.
 - 2 Dec 01:27: the existing cement's slag share capped by the furnaces' slag (`cement.py`, test; section
   54). Eighteenth BAU and NetZero (sections 33-54) built, no bound conflicts; NetZero solving on nic6
   (`JRC_NetZero_v5-20261202-021348`), BAU raced on nic5/nic6.
+- 2 Dec 02:42: eighteenth v5 solve 37.75 M (slag dummy halved: 6.3 Mt; gate 187 of 557); the zero slag
+  shares were dropped by xl2times (0 values), now empty cells and no default (section 55). NetZero solving.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

@@ -8,7 +8,9 @@ were out of the base year (section 51), the existing cement needed 11.5 Mt more 
 Germany 6.4 Mt against 3.7, and 23 % slag in Greece, Portugal, Ireland, Denmark, Cyprus..., which have no blast furnace.
 Here each country's slag share is at most 0.98 x its furnaces' slag over its cement production (the stocks of the
 overlay's IIS and ICM sheets, which datapipe.build.ind writes), the rest of the share going to clinker, whose kilns
-(ICMDRYPRD00, sized on the cement output) have the room. Runs after datapipe.build.ind.
+(ICMDRYPRD00, sized on the cement output) have the room. Every country gets explicit values and the slag row loses
+its 2010 default: xl2times drops a 0, and the default 0.233 then applied in 2019 to the countries without furnaces.
+Runs after datapipe.build.ind.
 
     .venv/bin/python -m datapipe.build.cement [--write]
 """
@@ -66,14 +68,18 @@ def rewrite(icm: list[list[str]], supply: dict, margin: float = MARGIN) -> tuple
         prod, s, k = _value(stock, head, c), _value(slag, head, c), _value(clk, head, c)
         if not prod or s is None or k is None or c not in supply:
             continue
-        cap = margin * supply[c] / prod
-        if s > cap:
-            j = head.index(c)
-            for row in (slag, clk):
-                while len(row) <= j:
-                    row.append("")
-            slag[j], clk[j] = repr(float(cap)), repr(float(k + s - cap))
-            changed[c] = (s, cap)
+        new = min(s, margin * supply[c] / prod)
+        j = head.index(c)
+        for row in (slag, clk):
+            while len(row) <= j:
+                row.append("")
+        # every country explicit, and no slag left empty: xl2times drops a 0, which let the 2010 default through
+        slag[j], clk[j] = (repr(float(new)) if new > 0 else ""), repr(float(k + s - new))
+        if new < s:
+            changed[c] = (s, new)
+    d = head.index("2010")
+    if d < len(slag):
+        slag[d] = ""
     return out, changed
 
 

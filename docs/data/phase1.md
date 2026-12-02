@@ -1128,3 +1128,13 @@ before section 51. `datapipe/build/cement.py` (after ind, in `datapipe.build.all
 whose kilns (ICMDRYPRD00, sized on the cement output) have the room: Germany 0.228 -> 0.129, the Netherlands 0.517 ->
 0.348, Sweden 0.490 -> 0.264, 0 without furnaces; 28 countries. Test `test_cement_slag_within_the_furnaces_supply`.
 In the next regeneration.
+
+## 55. The eighteenth v5 solve; the cement's zero slag
+
+With the cement's slag capped (section 54) the BAU solves to 37,745,735 (`JRC_BAU_v5-20261202-021416`, nic6; the nic5
+copy of the race cancelled): discounted dummies energy 80,523, materials 19,720 (29,028), demand 12,368; UC slack
+63,627; gate 187 of 557 cells within 5 % (industry gas 0.95, oil 1.03, coal 0.77, bioenergy 1.20). The slag dummy
+halved (6.3 Mt, 16 regions), not gone: the countries without furnaces got their slag share as "0.0" in their own
+columns, xl2times drops a 0, and the row's 2010 default (0.233) applied in 2019 (Greece: VDA_FLOP 2010 MISBFS 0.233,
+2019 MCMCLK 1.0, no 2019 slag). `cement.py` now writes every country explicitly, leaves the cell empty where there is
+no slag, and clears the slag row's 2010 default; rerun on ind.py's sheet (test updated). In the next regeneration.
