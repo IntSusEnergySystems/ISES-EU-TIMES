@@ -1,0 +1,7 @@
+description = "Experiment: industry's gas and solids UP on Eurostat 2019 alone (phase1.md section 78)"
+base = "JRC_BAU_v5_fast"
+overrides = ["scenarios/JRC_BAU_v5_fast_ind/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

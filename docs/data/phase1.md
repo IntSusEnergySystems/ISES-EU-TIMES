@@ -1500,3 +1500,16 @@ other heaters' heat, at the template's availability and activity-flow factor. 10
 fuels (mostly solar), seven countries' heat pumps; rerunning changes nothing. Tests
 `test_water_heaters_and_cookers_with_headroom`, `test_heat_pumps_seeded_where_jrc_idees_has_them`. In the twenty-ninth
 regeneration, with section 76's availabilities.
+
+## 78. Industry's corridor on Eurostat alone: rejected
+
+Romania's industry burns 1.16 x Eurostat's gas and 1.37 x its coal (electricity 1.19, which the corridor does not
+bound), and its imports take the new cap's slack: its corridor's UP side is 1.1 x max(the previous solve, Eurostat),
+so an excess stays (gas: 130.9 PJ allowed against Eurostat's 97). Experiment `JRC_BAU_v5_fast_ind` (the
+`UP_ON_STATS` option for INDFINGAS and INDFINSOLID: 38 bounds of 2019 lowered to 1.1 x Eurostat, Germany's solid fuels
+487 -> 390 PJ), on the twenty-eighth fast case: 2019 dummies 19.8 -> 24.8 PJ (the materials' three times: Italy
+4.4), industry's gate cells within 5 % 51 -> 52 of 139, Romania's import slack unchanged (8.8). The industry's
+processes cannot switch fuel freely: a fuel's cap becomes a material's shortage. Not adopted; industry's calibration
+is in its coefficients (the IND template's port, decision D11). The comparison shows the larger gap: Germany's
+industry coal at half of Eurostat's (62.5 TWh against 125.3, in the gate's old blast-furnace convention), its
+bioenergy at 1.7 x.
