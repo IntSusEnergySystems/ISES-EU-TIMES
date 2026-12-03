@@ -19,7 +19,7 @@ PY=$ROOT/.venv/bin/python
 REF=$ROOT/TIMES-OS-models/JRC-EU-TIMES/$CASE
 heavy() {      # <name> <shell command>: under scripts/capped.sh, waiting while the slot is taken (3) or memory short (4)
     local n=$1 rc; shift
-    until "$ROOT/scripts/capped.sh" --wait --mem 6G --hours 1 "$n" bash -c "$*"; do
+    until "$ROOT/scripts/capped.sh" --wait --mem "${HEAVY_MEM:-6G}" --hours 1 "$n" bash -c "$*"; do
         rc=$?; [ $rc -eq 3 ] || [ $rc -eq 4 ] || { echo "$CASE v5: $n failed ($rc)"; exit $rc; }; sleep 120
     done
 }
