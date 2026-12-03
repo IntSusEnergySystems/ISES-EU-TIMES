@@ -1086,6 +1086,9 @@ def test_corridor_anchors_on_model_and_statistics():
     out, n = c.rewrite_on_base_year(rows, base2, 2019, regions={"RO"}, stats=stats2)
     assert abs(value("RSDBIO", "UP") - (1.1 * 270 + 0.1)) < 1e-9 and abs(value("RSDBIO", "LO") - 0.9 * 270) < 1e-9
     assert abs(value("RSDGAS", "UP") - (1.1 * 30 + 0.1)) < 1e-9 and abs(value("RSDGAS", "LO") - 0.9 * 20) < 1e-9
+    base3 = pd.Series({("RO", "RSDGAS"): 40.0})                       # the other household fuels keep max(B, Eurostat)
+    out, n = c.rewrite_on_base_year(rows, base3, 2019, regions={"RO"}, stats=stats2)
+    assert abs(value("RSDGAS", "UP") - (1.1 * 40 + 0.1)) < 1e-9
 
 
 def test_new_nuclear_units_on_their_dates():

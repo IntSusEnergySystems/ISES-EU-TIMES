@@ -202,6 +202,8 @@ or under `timeout`.
   (the UK's gas 1.29), industry coal (Germany), pulp and paper.
 - 3 Dec 02:56: households' bioenergy excess traced to the heaters' headroom and the corridor's max anchor;
   the households' UP side now on Eurostat (test; section 66). Twenty-third BAU regenerating.
+- 3 Dec 04:38: twenty-third v5 solve 38.05 M: households' bio 1.05 but 2019 dummies 0.41 M (cooking, water
+  heating: the oil cap; the UK): only RSDBIO on Eurostat now (section 67). Twenty-fourth BAU regenerating.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

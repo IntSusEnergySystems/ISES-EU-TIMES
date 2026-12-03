@@ -1262,3 +1262,14 @@ RSDBIO cap 449 PJ). For the households (`calibration.UP_ON_STATS`) the UP side i
 Germany 289); the LO side and the other sectors keep min/max (the services' heaters are sized exactly, where the max
 anchor avoids dummies). The corridor is re-based on the twenty-second solve at the same time. Test extended. In the
 next regeneration.
+
+## 67. The twenty-third v5 solve: only the households' biomass on Eurostat
+
+With every household fuel capped at 1.1 x Eurostat (section 66) the BAU solves to 38,050,102 (`JRC_BAU_v5-20261203-
+033701`, nic5): households' bioenergy 1.05 x Eurostat (1.26), electricity 1.00, gas 1.05, oil 1.10; but the energy
+dummies rose to 410,826 (56,743): water heating and cooking in 11-18 regions and space heat in Cyprus, Croatia,
+Portugal and Sweden, all in 2019. The caps on RSDBIO and RSDFINOIL bound in most regions (France's duals -1,463 and
+-1,224): the cooking and water heating stocks cannot switch fuel (the LPG for cooking is under RSDFINOIL), and the
+UK's household demand is above the statistic (88 units of dummies). Only the biomass, the cheap fuel that distorted
+the mix, keeps its UP side on Eurostat (`UP_ON_STATS = {"RSDBIO"}`); the other household fuels are back on max(B,
+Eurostat). Corridor re-based on the twenty-third solve; test extended. Gate on this solve: 189 of 544 cells.
