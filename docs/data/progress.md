@@ -191,6 +191,10 @@ or under `timeout`.
   building stock (new floor area built in 2019); 2019 demand now on the stock (`dwellings.py`, test; section 62).
   Twenty-second BAU regenerating (`job-v5-JRC_BAU`, solve nic6).
 - 3 Dec 01:11: fifth v5 NetZero 42.72 M, UC slack 0.12 M (section 63).
+- 3 Dec 01:11: open, the 2019 pulp and paper dummies (materials and demand, ~0.05 % of the objective): the
+  IPP sheet's existing pulp mills short of the paper machines' pulp (Austria 2.16 Mt against 3.63; chemical pulp
+  0.36) and the high-quality paper stock short of its 2019 demand (CH 0.22 against 1.0, NO, BE): a stock
+  calibration of IPP on the 2019 demands, after datapipe.build.demand.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
