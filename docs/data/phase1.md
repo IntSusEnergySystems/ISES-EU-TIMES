@@ -1643,3 +1643,21 @@ without devices there (`seed`'s `seeds`: space heat keeps to heat pumps): the UK
 x0.16, cookers x0.72, its biomass water heaters 12.75 PJ; Norway's cookers x0.18, its oil, gas and LPG water heaters to
 the tiny availability. Rerunning changes nothing (a seed is recorded only where a device took it). Test
 `test_water_heaters_and_cookers_outside_jrc_idees_both_ways`. In the thirty-third regeneration.
+
+## 89. One per cent of headroom; the dwellings' water-heating and cooking rows
+
+The thirty-second full solve (`JRC_BAU_v5-20261203-201536`): 37,342,267, the lowest yet; 2019 dummies 9.0 PJ; gate 199
+of 545. The thirty-third fast case (section 88): the UK's household electricity only 0.84 x (86.7 TWh against 104):
+electric space heating 18.9 PJ against Eurostat's 59.2, electric water heating none against 16.3. Across the
+households, gas, bioenergy and district heat sit at 1.05-1.10 x Eurostat and electricity low (Poland 0.68, Estonia
+0.76, Lithuania 0.77, Hungary 0.78, the UK 0.84; 10 of 27 cells within 5 %): every country's heaters must give exactly
+its useful heat (the demand times the weather adjustment over JRC-IDEES's useful heat: 1.000 everywhere), so a 5 %
+headroom on every fuel let the cheap ones run at their most and the dear one give 5 % of the total up. `heaters.py`'s
+HEADROOM is now 1.01, for space heat, water heating and cooking, both ways in every country (their demands equal the
+useful energy in the EU-27 too): 211 space-heating, 161 water-heating and 103 cooking fuels rescaled.
+
+The UK's and Norway's water heating and cooking came out 17-25 % below their target: `outside.py` mapped All_Stock's
+rows to the dwelling stock by commodity, and the detached houses' two processes (Rdw_DetH, Rdw_DetH-70) both take
+R_ES-DH-WatHeat and -Cook, so each row took both stocks. It now maps by the dwelling process (TechName): the UK's water
+heating x1.20, cooking x1.18, Norway's x1.33 and x1.23 to their targets. Tests adapted. In the thirty-fourth
+regeneration (the thirty-third's full solve, superseded, cancelled).

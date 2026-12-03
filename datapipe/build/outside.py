@@ -144,7 +144,11 @@ def _inputs(rows: list[list[str]]) -> tuple[list[str], list[tuple[int, str, str,
             continue
         for use, tail in DEMAND.items():
             if r[1].endswith("-" + tail):
-                out.append((i, use, r[1][len("R_ES-"):-len(tail) - 1], r[2].strip()))
+                # the dwelling process's own type (Rdw_DetH-70 takes R_ES-DH-WatHeat): mapped by commodity, the
+                # detached houses' two rows each took both stocks, and the water heating and cooking were counted
+                # twice there (the UK's and Norway's set 17-25 % low; section 89)
+                dw = DWELLING.get(r[0].strip(), r[1][len("R_ES-"):-len(tail) - 1])
+                out.append((i, use, dw, r[2].strip()))
     return rows[hi], out
 
 
@@ -154,7 +158,7 @@ def demand(rows: list[list[str]], c: str) -> dict:
     stock, out = _stock(c), {}
     for i, use, dw, year in idx:
         for (d, y), n in stock.items():
-            if (d == dw or (dw == "DH" and d == "DH-70" and use != "SH")) and (year == y or not year):
+            if d == dw and (year == y or not year):
                 try:
                     out[use] = out.get(use, 0.0) + n * float(rows[i][head.index(c)])
                 except ValueError:

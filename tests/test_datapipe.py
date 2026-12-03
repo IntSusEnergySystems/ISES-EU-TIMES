@@ -1329,7 +1329,7 @@ def test_household_heaters_on_their_useful_heat():
     # up as well: France's heat pumps could give 42 PJ against JRC-IDEES's 154 (81 PJ of space heat short)
     hp = sum(float(stock[p][hs.index("FR")]) * float(row[ha.index("FR")]) * float(actflo[p][hf.index("FR")] or 1)
              for p, row in afa.items() if h.SYSTEM[h.HEATER.match(p).group(2)] == "AdvElc" and row[ha.index("FR")].strip())
-    assert abs(hp - 1.05 * heat[("FR", "AdvElc")]) < 1e-3 * hp
+    assert abs(hp - h.HEADROOM * heat[("FR", "AdvElc")]) < 1e-3 * hp
     assert h.scale(rows, heat)[1] == {}
 
 
@@ -1472,7 +1472,7 @@ def test_water_heaters_and_cookers_with_headroom():
         for c, s in (("IT", "Gas"), ("CY", "Solar") if use == "WH" else ("CY", "Elc")):
             most = sum(num(stock.get(p), hs, c) * num(row, ha, c) * (num(fac.get(p), hf, c) or 1.0)
                        for p, row in afa.items() if system[regex.match(p).group(2)] == s)
-            assert most >= H.HEADROOM_BY.get(s, 1.05) * heat[(c, s)] - 1e-6, (use, c, s)   # solar: 1.0
+            assert most >= H.HEADROOM_BY.get(s, H.HEADROOM) * heat[(c, s)] - 1e-6, (use, c, s)   # solar: 1.0
         assert all(num(row, ha, c) <= 1.0 for row in afa.values() for c in ("IT", "CY", "EL"))
         assert H.scale(rows, heat, regex=regex, system=system, factor=factor, down=down)[1] == {}   # a fixed point
 
@@ -1493,7 +1493,7 @@ def test_heat_pumps_seeded_where_jrc_idees_has_them():
     for c in ("CY", "EL", "SI", "HR"):
         most = sum(num(stock.get(p), hs, c) * num(r, ha, c) * (num(fl.get(p), hf, c) or 1.0)
                    for p, r in afa.items() if H.SYSTEM[H.HEATER.match(p).group(2)] == "AdvElc")
-        assert most == pytest.approx(1.05 * heat[(c, "AdvElc")], rel=1e-6), c
+        assert most == pytest.approx(H.HEADROOM * heat[(c, "AdvElc")], rel=1e-6), c
     assert H.seed(rows, heat)[1] == {}                                           # rerunning seeds nothing
     # at least the device's median availability: Malta's own (0.005-0.02) needed more heat pumps than the template
     # lets its dwellings have (UC_RSD_HPCAP-SD_MAX 22.8 thousand; the twenty-ninth fast solve: 66 units of slack)
@@ -1559,7 +1559,7 @@ def test_water_heaters_and_cookers_outside_jrc_idees_both_ways():
     import csv
     from datapipe.build import heaters as H
     for name, use, regex, system, factor, down in H.END_USES[1:]:
-        assert set(down) == {"UK", "NO"}
+        assert down is True                                   # both ways everywhere since section 89
         rows = list(csv.reader(open(H.SHEET.parent / name, newline="", encoding="utf-8")))
         t = H._tables(rows, regex)
         (hs, st), (ha, af), (hf, fc) = t["Stock"], t["NCAP_AFA"], t[factor]

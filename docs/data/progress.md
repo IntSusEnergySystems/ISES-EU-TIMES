@@ -218,6 +218,10 @@ or under `timeout`.
   electricity 0.82 (the heaters' headroom lets the dear fuel give way; section 87). Thirty-second full solve on nic5.
 - 3 Dec 20:27: the UK's and Norway's water heaters and cookers scaled both ways, missing fuels seeded (the UK's
   biomass water heaters; section 88). Thirty-third regeneration after the thirty-second full solve.
+- 3 Dec 21:22: thirty-second v5 solve 37.34 M (lowest), 2019 dummies 9.0 PJ, gate 199. The households' electricity low
+  across countries (the heaters' 5 % headroom let the cheap fuels take it): headroom 1 %, both ways everywhere;
+  the UK's and Norway's water heating and cooking rows mapped by dwelling process (section 89). Thirty-fourth
+  regeneration running.
 - 3 Dec 19:33: the UK's and Norway's appliances on Eurostat, the appliance projection from the base year's demands
   (Switzerland's 2020 jump gone; section 86). Thirty-second regeneration (sections 85-86) next.
 - 3 Dec 19:29: thirty-first case's fast solve: the UK's household gas 293 TWh (279), but 26 PJ of its space heat short:

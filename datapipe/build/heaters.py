@@ -24,7 +24,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SHEET = ROOT / "model" / "v5" / "VT_EUReg_RSD_V2p0" / "TechHeat-RES.csv"
-HEADROOM, TINY, KTOE_PJ = 1.05, 1e-6, 0.041868
+# 1 % of headroom: the heaters must give exactly their useful energy (the households' demand times the weather
+# adjustment equals JRC-IDEES's useful heat in every country), and with 5 % the cheap fuels ran at their most and the
+# dear one, electricity, gave the 5 % of the total up (Poland's households' electricity 0.68 x Eurostat, the UK's 0.84;
+# 10 of 27 cells within 5 %; section 89)
+HEADROOM, TINY, KTOE_PJ = 1.01, 1e-6, 0.041868
 # no headroom for solar: free to run, its water heaters ran at their most, 1.05 x the useful heat, above Eurostat
 # (Germany's households' solar 8.97 TWh against 8.11 in the twenty-ninth solve; section 81)
 HEADROOM_BY = {"Solar": 1.0}
@@ -43,9 +47,11 @@ CK_SYSTEM = {"BIO": "Biomass", "COA": "Solids", "GAS": "Gas", "LPG": "LPG", "ELC
 # (water heating and cooking both ways in the UK and Norway, whose devices are the template's: the UK's electric water
 # heaters could give 2.9 x their useful heat, Norway's cookers 5.8 x; section 88)
 OUTSIDE = ("UK", "NO")
+# (all both ways since section 89: the water heaters' and cookers' template headroom, up to 1.1 x, let the dear fuel give
+# way as well, and their demand equals the useful energy in every EU-27 country)
 END_USES = [("TechHeat-RES.csv", "SH", HEATER, SYSTEM, "PRC_ACTFLO", True),
-            ("TechWaterHeat-RES.csv", "WH", WATER, WH_SYSTEM, "PRC_CAPACT", OUTSIDE),
-            ("TechCook-RES.csv", "CO", COOKER, CK_SYSTEM, "PRC_CAPACT", OUTSIDE)]
+            ("TechWaterHeat-RES.csv", "WH", WATER, WH_SYSTEM, "PRC_CAPACT", True),
+            ("TechCook-RES.csv", "CO", COOKER, CK_SYSTEM, "PRC_CAPACT", True)]
 
 
 def useful(year: int = 2019, use: str = "SH") -> dict:
