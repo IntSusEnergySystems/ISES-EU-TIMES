@@ -1300,3 +1300,14 @@ but 166 units of 2019 space heat were dummies in 11 regions (energy dummies 421,
 fuel's useful heat: France's heat pumps (AdvElc) can give 42 PJ against JRC-IDEES's 154, which the other fuels'
 headroom used to cover. `heaters.py` now scales each fuel both ways, to 1.05 x its useful heat (availabilities at most
 1; iterated until none moves, so that a rerun changes nothing). Test extended. In the next regeneration.
+
+## 70. The twenty-sixth v5 solve
+
+With the heaters scaled both ways (section 69) the BAU solves to 37,810,316 (`JRC_BAU_v5-20261203-085817`, nic5):
+energy dummies 164,519 (421,892), the households' ambient heat 0.86 x Eurostat (0.31: the heat pumps now run), and
+their mix near the statistics (electricity 1.01, district heat 1.03, bioenergy 1.05, gas 1.07, oil 1.10); gate 194 of
+545 cells within 5 %. The 2019 dummies left in the households are where a corridor cap still binds: the biomass cap of
+section 67 (Cyprus, Greece, Norway, Sweden: Sweden's space heat 22 units short) and the oil cap, re-based on the
+capped solves (Finland, Norway, Portugal, the UK's cooking 15.6). With the heaters on their useful heat the biomass cap
+is redundant: `UP_ON_STATS` is empty again (the option stays, test adapted), and the corridor is re-based on this solve
+(the oil caps widen by 10 % with each re-base on a capped solve). In the next regeneration.

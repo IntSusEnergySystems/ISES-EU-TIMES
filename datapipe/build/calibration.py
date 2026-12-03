@@ -155,7 +155,8 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
     return out
 
 
-UP_ON_STATS = {"RSDBIO"}   # aggregates whose UP side is anchored on Eurostat alone (the households' cheap biomass)
+UP_ON_STATS: set = set()   # aggregates whose UP side is anchored on Eurostat alone: none since the households'
+                           # heaters are on their useful heat (heaters.py; section 70), which RSDBIO's cap did by hand
 
 
 def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band: tuple = (0.9, 1.1),
