@@ -1714,3 +1714,10 @@ country's system efficiency to JRC-IDEES's useful over final energy by a factor 
 162 water-heating and 84 cooking systems. The UK's and Norway's useful energy was derived at their own efficiencies
 (section 82) and stays. Rerunning changes nothing. Test `test_household_device_efficiencies_on_jrc_idees`. In the
 thirty-seventh regeneration.
+
+The thirty-sixth full solve (`JRC_BAU_v5-20261204-000835`, section 91's appliances): 37,422,877; the gate's 2019
+table 254 of 544 cells within 5 %, the best yet (237 on the thirty-fourth). By sector: households 82 of 140 (65),
+their absolute gap 145 TWh (183); services 71 of 113 (120 TWh); transport 40 of 78 (163); industry 52 of 139 (501);
+agriculture 9 of 56 (83). 2019 dummies 9.8 PJ, later periods below 0.4 PJ. UC slack: Romania's import cap
+(UCE_CAL-IMP-MAX, 11.3, 2019-2023), Ireland's interconnection target (5.7, from 2030), the nuclear life extensions
+(3.8).
