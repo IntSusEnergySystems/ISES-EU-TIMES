@@ -1618,3 +1618,7 @@ projection from the base year's own demands (TechELC-RES's DEMAND table, `applia
 DD of an older build, whose values had made Switzerland's 2020 demands 1.22 x its 2019 ones and Norway's and Iceland's
 0.83 x (no other model region differed by more than 5 %); the projection changed for those four countries' appliances
 only. Test `test_appliances_outside_jrc_idees_and_their_projection`. In the thirty-second regeneration, with section 85.
+
+The thirty-first full solve (`JRC_BAU_v5-20261203-191917`, nic5): 37,387,223, the lowest so far; 2019 dummies 35.2 PJ
+(the UK's space heat, 26 of them, fixed by section 85); gate 197 of 545; the households' absolute gap 261 TWh (325 on
+the twenty-eighth), industry's 509, services' 120, transport's 163, agriculture's 83.
