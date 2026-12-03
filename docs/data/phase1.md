@@ -1452,6 +1452,11 @@ LOWAF_PEAK_HIGHAF and LOWAF_PEAK_LOWAF, the latter 6.67 per unit), whose utilisa
 island without links (LOWAF_BASE_LOWAF from the dummy, 0.5 PJ). Next: how the method's utilisation chain should act
 in the base years (it applies from 2015, after the published base year).
 
+The twenty-eighth full solve (`JRC_BAU_v5-20261203-144304`, nic5): 37,437,661 (twenty-seventh: 37,766,727); 2019
+dummies 20.0 PJ (the fast case: 19.8), the later periods none to speak of; the gate's 2019 table 203 of 545 cells
+within 5 %, the best so far (193). UC slack: Romania's new import cap (11.3, 2019-2023), Ireland's 15 % interconnection
+target from 2030 (UC_INTERCONN_INV_MS_15PCT, 5.7), nuclear life extensions (3.8), the wind capacity UCs.
+
 ## 76. The existing fleet's availability on 2019 capacity factors; pulp
 
 Cyprus's power was short in every timeslice although its oil plants ran on cheap fuel: they ran exactly at their
