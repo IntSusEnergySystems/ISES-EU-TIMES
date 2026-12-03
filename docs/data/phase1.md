@@ -1573,3 +1573,14 @@ their devices are on their fuels' useful energy like the EU-27's (Norway's resis
 x0.07; the UK's resistive heaters x0.59, its LPG heaters, none in Eurostat, to the tiny availability). Switzerland and
 Iceland are not in nrg_d_hhq (SFOE's end-use analysis for Switzerland: later). Test
 `test_households_outside_jrc_idees_on_eurostat_end_uses`. In the thirtieth regeneration, with sections 79 and 81.
+
+## 83. Germany's industry coal: the blast furnaces' coefficients (for the IND port)
+
+The largest industry gap of the gate, Germany's coal (63 TWh against 125 in the gate's old blast-furnace convention,
+`ind.balance`): the model makes JRC-IDEES's 39.6 Mt of steel (IIS: 39.63), but its blast furnaces (IISBLAFUR00) take
+31.7 TWh of coal and 25.5 of coke, 57 in all, about half of what the old convention counts (coke beyond the furnace
+gas's equivalent, injected coal and the furnaces' own use moved back into iron and steel). The template's furnace
+coefficients per tonne come from its own 2010 formulas, not from the 2019 balance the gate compares with. For the IND
+port (decision D11): each process's input coefficients from JRC-IDEES 2023's energy by process (ISI_fec: sinter and
+pellets, blast/basic oxygen furnace, furnaces and rolling, finishing) and the balance's blast-furnace inputs, so that
+the base year's industry burns the balance's fuels; checked against `validate --carriers` per country.
