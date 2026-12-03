@@ -1,0 +1,7 @@
+description = "Experiment: the winter-peak shares of JRC_BAU_v5_fast_peak and the residual-load surplus absorption (UC_VARI_CurStorTr) relaxed in 2019-2020 (phase1.md section 74)"
+base = "JRC_BAU_v5_fast"
+overrides = ["scenarios/JRC_BAU_v5_fast_trade/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

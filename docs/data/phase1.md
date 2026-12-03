@@ -1390,3 +1390,25 @@ largest 2019-2023 production in 2010, 2020 and a 2023 row (roundwood takes the d
 all), from which it returns to the scenario's 23 PJ by 2030; the potentials from 2030 are the scenario's. Test
 `test_wood_potential_where_no_wood_is_traded`. Croatia's missing trade links (wood and the other bio commodities) stay
 an open structural item for the scenarios. In the twenty-eighth regeneration.
+
+## 74. Electricity trade: the residual-load equations block it (open)
+
+Switzerland's services kept 12.8 PJ of space heat and cooking from the dummy in the fast solve, and its electricity in
+the winter day was worth 6,722 (Germany 13, France 11, Italy 24): its links to Austria, Germany, France and Italy (the
+grid scenario's GI-* lines, 2.4-5.6 GW each) carried nothing in the winter day. Not only Switzerland's: the 23 grid
+lines carry 14 PJ in the winter day of 2019 (twenty-sixth solve) against 289 in the published 2010 solve and 165 in the
+early `JRC_BAU_v5_inv`; over the year 169 PJ in 2019 and 275 in 2020 against 1,665-2,053 published in 2016-2025.
+
+The cause is the residual-load method of Scen_SepDb-ZIET_VAR (with _NoStor in the BAU run): from 2015 it counts
+imports like wind and solar (UC_VAR4_IMP: an accounting process ELE_VAR_4IMP equals each region's imports, timeslice by
+timeslice; UC_VAR1_USE: useful + excess = renewables + imports; UC_VAR2_EXC_*: the excess at least a regression's
+share of renewables + imports minus demand net of the existing nuclear), and the excess must be absorbed by
+curtailment, storage or conversion (UC_VARI_CurStorTr, LO 0, in every timeslice but the winter peak: hence the
+winter-peak trade that remained). The published cases never enforced it (their UC slack was free); the phase-0
+corrected cases (priced slack) kept 2010-2020 trade only through the electricity trade calibration (UCE_BASE-IMP/EXP-
+CALIB, 2010-2014 statistics and a 2020 point; 1,300-1,700 PJ), and theirs collapsed after 2020 (629 in 2025, 92 in
+2050). v5 dropped that calibration with the 2010 base year (section 24); its 2019-2023 replacement was an open item.
+
+Experiment `JRC_BAU_v5_fast_trade` (the winter-peak overrides of section 72 and UC_VARI_CurStorTr relaxed in 2019-2020)
+is solving. To decide: the trade calibration on Eurostat 2019-2023 (E7000 imports and exports by country) and how the
+residual-load equations treat imports in the base years.
