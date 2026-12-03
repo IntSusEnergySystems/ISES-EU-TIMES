@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 3 Dec 14:07: twenty-seventh v5 solve 37.77 M (26th: 37.81), gate 193 of 545; its 2019 against the fast case on the same
+  DD: dummies 72.5 vs 71.6 PJ, 435 of 514 gate cells within 1 %, 466 within 5 % (phase1.md section 71). Twenty-
+  eighth regenerating (xl2times nic5 job 11467576); the fast loop follows it automatically.
 - 3 Dec 10:10: twenty-sixth v5 solve 37.81 M: energy dummies 0.16 M, households' mix near Eurostat, ambient
   heat 0.86; the biomass cap dropped (heaters do it), corridor on this solve (section 70). Twenty-seventh BAU next.
 - 3 Dec 14:03: electricity trade was blocked by the residual-load method once its slack was priced (imports counted

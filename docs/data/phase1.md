@@ -1344,6 +1344,12 @@ base year is now cheaper, in three steps, from the cheapest:
    to be aggregated, and the base year's dummies depend on them. The studio rebuilds a derived case when its base's
    run folder or its overrides are newer than it (`studio.scenarios.stale`, test), so the fast case follows each
    regeneration.
+   Fidelity, on the same DD (the twenty-seventh case: full solve `JRC_BAU_v5-20261203-115218`, 37,766,727, against
+   the fast one): 2019 dummies 72.5 PJ full, 71.6 fast, the same commodities, shifted among Sweden, Norway and
+   Finland (one winter peak, shared through trade); of the 514 cells of the 2019 gate table above 1 TWh, 435 within
+   1 % of the full solve and 466 within 5 % (gate: 193 cells within 5 % of Eurostat full, 188 fast); the larger
+   differences are industry's (France's heat, Austria's and Denmark's biomass, Slovakia's oil), where the later
+   periods weigh on the process choice.
 3. **A fix tried without regenerating**: a scenario derived from the fast case (`studio new <name> JRC_BAU_v5_fast`)
    with parameter overrides (zz_overrides.dd, after every other DD file): an availability, a bound, a UC's right-hand
    side, a stock. A fix that works is then made in the templates or `datapipe/build`, and the next regeneration and
