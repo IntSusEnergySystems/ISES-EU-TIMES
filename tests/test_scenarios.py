@@ -59,3 +59,19 @@ def test_bad_overrides_are_refused(studio_tmp):
         scenarios.new("bad name!", "DemoS_012")
     with pytest.raises(SystemExit):
         scenarios.new("Demo_x", "no_such_base")
+
+
+def test_derived_case_rebuilt_when_its_inputs_change(studio_tmp):
+    """a derived run folder is rebuilt when its overrides or its base's run folder are newer than it: the base-year
+    debugging case JRC_BAU_v5_fast must follow each regeneration of JRC_BAU_v5 (docs/data/phase1.md section 71)"""
+    import os
+    scenarios.new("Demo_st", "DemoS_012", "test")
+    s = scenarios.load("Demo_st")
+    run = scenarios._run_file(scenarios.build(s, quiet=True))
+    t0 = run.stat().st_mtime
+    assert scenarios.build(s, quiet=True) and run.stat().st_mtime == t0          # nothing changed: kept
+    ov = studio_tmp["scenarios"] / "Demo_st" / "overrides.csv"
+    ov.write_text("parameter,indices,value,unit,comment\nNCAP_BND,REG1.2030.ELCTNUC.UP,2,,\n")
+    os.utime(ov, (t0 + 10, t0 + 10))
+    d = scenarios.build(s, quiet=True)
+    assert "'REG1'.2030.'ELCTNUC'.'UP' 2.0" in (d / "zz_overrides.dd").read_text()

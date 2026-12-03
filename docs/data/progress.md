@@ -32,6 +32,10 @@ Done when both regenerated cases solve to their published objective within solve
 
 ## How a full check runs
 
+0. Base-year fixes first, fast (phase1.md section 71): `./studio.sh check JRC_BAU_v5_fast --only C02,C03` (seconds),
+   then `datapipe/veda/fast_debug.sh [scenario] [backend]` in the background (the v5 case cut to 2019-2020: solve,
+   fetch, diagnose, the gate's 2019 table); a fix is tried as overrides on a scenario derived from
+   JRC_BAU_v5_fast before it goes into the templates, and fixes are batched into one regeneration and full solve.
 1. Fork changes: `xl2times/` (branch `ises-eu-times`), a regression test per failure (`xl2times/tests`), commit,
    `git push origin ises-eu-times`, then `rsync -a --delete --exclude .git --exclude __pycache__ xl2times/
    nic5:/scratch/ulg/thermlab/squoilin/TIMES/xl2times/`.

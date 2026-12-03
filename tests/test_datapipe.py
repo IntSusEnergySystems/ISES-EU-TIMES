@@ -1331,3 +1331,32 @@ def test_household_heaters_on_their_useful_heat():
              for p, row in afa.items() if h.SYSTEM[h.HEATER.match(p).group(2)] == "AdvElc" and row[ha.index("FR")].strip())
     assert abs(hp - 1.05 * heat[("FR", "AdvElc")]) < 1e-3 * hp
     assert h.scale(rows, heat)[1] == {}
+
+
+def test_fast_case_cuts_periods(tmp_path):
+    """the base-year debugging case (datapipe/veda/fast_case.py, docs/data/phase1.md section 71): the run file's
+    milestones cut, the UC periods of the dropped years removed, a (region, UC) left without a period dropped (TIMES
+    would give it every period: the first fast solve's coal and car-share slack), the other DD files linked"""
+    from datapipe.veda import fast_case
+    case = tmp_path / "case"
+    case.mkdir()
+    (case / "case.run").write_text("$BATINCLUDE base_year.dd\n\nSET MILESTONYR /2019,2020,2023,2025,2030/;\n$SET RUN_NAME 'case'\n")
+    (case / "ts.dd").write_text("SET ALL_TS\n/\n'ANNUAL'\n/;\n")
+    (case / "output.dd").write_text("PARAMETER\nUC_RHSRT ' '/\n'AT'.'UC1'.'2019'.'UP' 5\n'AT'.'UC3'.'2030'.'LO' 1\n"
+                                    "'BE'.'UC3'.'2030'.'LO' 2\n/;\nCOM_PROJ ' '/\n'AT'.'2030'.'DEM' 1\n/;\n")
+    (case / "base_year.dd").write_text("SET UC_T_EACH\n/\n'AT'.'UC1'.'2019'\n'AT'.'UC1'.'2030'\n'AT'.'UC2'.'2020'\n"
+                                       "'AT'.'UC3'.'2023'\n'AT'.'UC3'.'2030'\n/;\n"
+                                       "PARAMETER\nNCAP_BND ' '/\n'AT'.'2030'.'P'.'UP' 0\n/;\n")
+    d = fast_case.make(case, tmp_path / "fast", [2019, 2020])
+    assert "SET MILESTONYR /2019,2020/;" in (d / "case.run").read_text()
+    by = (d / "base_year.dd").read_text()
+    assert "'AT'.'UC1'.'2019'" in by and "'AT'.'UC2'.'2020'" in by and "'UC1'.'2030'" not in by and "UC3" not in by
+    assert "'AT'.'2030'.'P'.'UP' 0" in by                     # parameters of later years stay (interpolation)
+    out = (d / "output.dd").read_text()
+    assert "'AT'.'UC1'.'2019'.'UP' 5" in out and "'AT'.'UC3'" not in out
+    assert "'BE'.'UC3'.'2030'.'LO' 2" in out                  # BE gives UC3 no period: TIMES's default, as in the full case
+    assert "'AT'.'2030'.'DEM' 1" in out and not (d / "output.dd").is_symlink()
+    assert (d / "ts.dd").is_symlink()
+    assert (d / "fast_case.log").read_text().splitlines()[1:] == ["AT,UC3"]
+    with pytest.raises(ValueError):
+        fast_case.cut_run("no milestones here", [2019])

@@ -136,7 +136,8 @@ def c02_demand_without_producer(D: Data) -> Check:
 def c03_base_year_stock(D: Data) -> Check:
     B = D.base
     c = Check("C03", f"Base-year ({B}) demand above what the existing stock can deliver", "warning",
-              "In the base year new capacity cannot be built yet, so the existing stock (PRC_RESID, NCAP_PASTI) times "
+              "In the base year new capacity cannot be built yet (NCAP_START after it, or NCAP_BND UP 0 in it as v5's "
+              "run folders set), so the existing stock (PRC_RESID, NCAP_PASTI) times "
               "its availability must cover the demand (COM_PROJ) and the services that the fixed-use stocks consume "
               "(buildings: NCAP_AF FX, times their input per unit, VDA_FLOP). When it does not, the gap is met by a "
               "dummy import: in v3, 20 of the 44 units of dummy imports of BAU (e.g. Italian flat air conditioners "
@@ -150,7 +151,9 @@ def c03_base_year_stock(D: Data) -> Check:
         cons AS (SELECT DISTINCT d1 R, d2 P, d3 C FROM s WHERE set = 'TOP' AND d4 = 'IN'),
         actunit AS (SELECT DISTINCT d1 R, d2 P, d3 C FROM s WHERE set = 'PRC_ACTUNT'),
         newtech AS (SELECT DISTINCT d1 R, d3 P FROM p WHERE param = 'NCAP_COST' AND d2 SIMILAR TO '[0-9]{{4}}' AND d2::INT > 1900),
-        startlate AS (SELECT DISTINCT d1 R, d2 P FROM p WHERE param = 'NCAP_START' AND value > {B}),
+        startlate AS (SELECT DISTINCT d1 R, d2 P FROM p WHERE param = 'NCAP_START' AND value > {B}
+                      UNION SELECT DISTINCT d1, d3 FROM p WHERE param = 'NCAP_BND' AND d2 = '{B}' AND d4 IN ('UP', 'FX')
+                      AND value <= 0),
         firstcost AS (SELECT d1 R, d3 P, min(d2::INT) y FROM p WHERE param = 'NCAP_COST' AND d2 SIMILAR TO '[0-9]{{4}}'
                       AND d2::INT > 1900 GROUP BY ALL),
         info AS (SELECT prod.R, prod.C, prod.P, stock.cap, coalesce(capact.ca, 1) ca, least(coalesce(af.af, 1), 1) af,

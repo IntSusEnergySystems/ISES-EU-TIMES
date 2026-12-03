@@ -1311,3 +1311,44 @@ section 67 (Cyprus, Greece, Norway, Sweden: Sweden's space heat 22 units short) 
 capped solves (Finland, Norway, Portugal, the UK's cooking 15.6). With the heaters on their useful heat the biomass cap
 is redundant: `UP_ON_STATS` is empty again (the option stays, test adapted), and the corridor is re-based on this solve
 (the oil caps widen by 10 % with each re-base on a capped solve). In the next regeneration.
+
+## 71. A fast debugging loop for the base year
+
+Twenty-six v5 solves, each a regeneration (xl2times on nic5, ~40 min and its queue) and a full solve (31 regions, ten
+periods to 2060: 40-60 min and its queue), most of them for a fix in the base year: a stock short of its demand, a
+floor above a cap, a corridor bound that binds. Every fix showed its side effect one full turn later. The loop for the
+base year is now cheaper, in three steps, from the cheapest:
+
+1. **`studio check`** (seconds, no solve): C02 (a demand nothing produces), C03 (2019 demand above the existing stock
+   times its availability). C03 counted a technology as a way out when its NCAP_START allowed it in 2019; v5 forbids
+   new capacity in the base year with NCAP_BND(r, 2019, p, UP) = 0 (run_folder's base_year_bounds, section 22), so
+   C03 now counts that bound too (test `test_c03_base_year_investment_bound`). On the twenty-seventh case it flags 20
+   (region, demand) pairs, 1.9 PJ short (cooking in Italy and Croatia, water heating in Cyprus and Greece); all 20 had
+   a dummy in the twenty-sixth solve, but they are 2 of its 95 PJ of 2019 dummies. The rest are limited by their inputs
+   (the corridor's fuel caps, the heaters' fuel shares), which only a solve sees: the check is a filter, not the test.
+2. **The fast case** (`JRC_BAU_v5_fast`, `JRC_NetZero_v5_fast`): the v5 case cut to the periods 2019 and 2020 by
+   `datapipe/veda/fast_case.py` (the run file's SET MILESTONYR cut, the UC periods of the later years dropped, the
+   other DD files linked unchanged). On the twenty-seventh BAU case it is 0.70 M rows and 0.93 M columns against 6.45 M
+   and 8.80 M; the job took 3 min 56 s on 16 cores and 30 GB (the twenty-sixth full solve: 57 min 20 s on 40 cores and
+   152 GB, of which the barrier 2,213 s against 49 s), and the small job was through nic6's queue in 8 minutes.
+   The first fast solve had two UC slacks that the full solve does not: the gasoline cars' share (CH, IS, NO, UK: 51)
+   and coal without CCS (29). The run folder starts both in 2023 (`model/v5/uc_rebase.csv`); cut to 2019-2020 they
+   had no period left, and TIMES (TIMES-OS too, prep/userconstraints.py) gives a UC without a period in the horizon
+   every period. The cut now drops a (region, UC) left without a period (its UC_RHSR* rows: 32 pairs, 175 rows of
+   output.dd, listed in the case's fast_case.log); otherwise the 2019-2020 UC slack is the full solve's, UC by UC.
+   The base year's capacity is its stock (no investment in 2019),
+   so its dispatch, dummies and corridor slack are the full model's, up to what the later periods would change
+   through foresight (little in 2019: no investment, the 2019 corridor the same). What binds only after 2020 (the 2030
+   targets, the policy UCs, the investments) is out of its sight: a full solve stays the measure of a change and the
+   gate. Lower temporal resolution was not used: the timeslice data (availability, load curves, storage) would have
+   to be aggregated, and the base year's dummies depend on them. The studio rebuilds a derived case when its base's
+   run folder or its overrides are newer than it (`studio.scenarios.stale`, test), so the fast case follows each
+   regeneration.
+3. **A fix tried without regenerating**: a scenario derived from the fast case (`studio new <name> JRC_BAU_v5_fast`)
+   with parameter overrides (zz_overrides.dd, after every other DD file): an availability, a bound, a UC's right-hand
+   side, a stock. A fix that works is then made in the templates or `datapipe/build`, and the next regeneration and
+   full solve is a milestone with a batch of fixes instead of one per fix.
+
+`datapipe/veda/fast_debug.sh [scenario] [backend]` runs the loop (check, solve, fetch under capped.sh,
+`datapipe.diagnose`, the gate's 2019 table) in one command. Tests `test_fast_case_cuts_periods`,
+`test_derived_case_rebuilt_when_its_inputs_change`.

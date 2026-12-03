@@ -188,6 +188,14 @@ def write_overrides(case_dir: Path, rows: list[dict]) -> Path:
     return out
 
 
+def stale(s: Scenario, base_dir: Path) -> bool:
+    """a derived run folder older than a file of its base's run folder, or than its overrides and extra DD files: the
+    base was rebuilt (a regenerated v5 case under JRC_BAU_v5_fast) or the scenario's inputs edited since"""
+    built = _run_file(s.case_dir()).stat().st_mtime
+    inputs = [f for f in base_dir.iterdir() if f.is_file()] + [config.ROOT / x for x in s.overrides + s.extra_dd]
+    return any(f.exists() and f.stat().st_mtime > built for f in inputs)
+
+
 def build(s: Scenario, force: bool = False, quiet: bool = False) -> Path:
     """build the run folder of a scenario (and of its bases, if needed)"""
     say = (lambda *a: None) if quiet else print
@@ -199,7 +207,7 @@ def build(s: Scenario, force: bool = False, quiet: bool = False) -> Path:
     base = load(s.base)
     base_dir = build(base, quiet=quiet)
     d = s.case_dir()
-    if d.exists() and not force and s.built():
+    if d.exists() and not force and s.built() and not stale(s, base_dir):
         return d
     if d.exists():
         shutil.rmtree(d)
