@@ -40,9 +40,12 @@ WH_SYSTEM = {"BIO": "Biomass", "COA": "Solids", "GAS": "Gas", "HET": "DistrHeat"
 CK_SYSTEM = {"BIO": "Biomass", "COA": "Solids", "GAS": "Gas", "LPG": "LPG", "ELC": "Elc"}
 # (sheet, JRC-IDEES end use, devices, fuel -> system, the table that turns stock x availability into output)
 # (space heat both ways: its headroom let the cheap biomass take the mix, section 68; the others up only, to close gaps)
+# (water heating and cooking both ways in the UK and Norway, whose devices are the template's: the UK's electric water
+# heaters could give 2.9 x their useful heat, Norway's cookers 5.8 x; section 88)
+OUTSIDE = ("UK", "NO")
 END_USES = [("TechHeat-RES.csv", "SH", HEATER, SYSTEM, "PRC_ACTFLO", True),
-            ("TechWaterHeat-RES.csv", "WH", WATER, WH_SYSTEM, "PRC_CAPACT", False),
-            ("TechCook-RES.csv", "CO", COOKER, CK_SYSTEM, "PRC_CAPACT", False)]
+            ("TechWaterHeat-RES.csv", "WH", WATER, WH_SYSTEM, "PRC_CAPACT", OUTSIDE),
+            ("TechCook-RES.csv", "CO", COOKER, CK_SYSTEM, "PRC_CAPACT", OUTSIDE)]
 
 
 def useful(year: int = 2019, use: str = "SH") -> dict:
@@ -80,7 +83,7 @@ def _tables(rows: list[list[str]], regex: re.Pattern = HEATER) -> dict:
 
 
 def scale(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: re.Pattern = HEATER,
-          system: dict = SYSTEM, factor: str = "PRC_ACTFLO", down: bool = True) -> tuple[list[list[str]], dict]:
+          system: dict = SYSTEM, factor: str = "PRC_ACTFLO", down=True) -> tuple[list[list[str]], dict]:
     """the heaters' NCAP_AFA scaled so that each fuel's most heat is `headroom` x its useful heat (an availability at
     most 1; above it, the stock takes the rest: cooking's availabilities are all 1, France's heat pumps were short at
     1); (country, system) -> factor applied"""
@@ -111,7 +114,10 @@ def _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, 
                 most[s] = most.get(s, 0.0) + cap * a * (f or 1.0)
         for s, m in most.items():
             k = (HEADROOM_BY.get(s, headroom) if headroom == HEADROOM else headroom) * heat.get((c, s), 0.0) / m
-            if abs(k - 1) > 1e-9 and (down or k > 1):
+            # `down`: True, False, or the countries scaled both ways (water heating and cooking: those outside
+            # JRC-IDEES, whose devices are the template's; section 88)
+            both = down if isinstance(down, bool) else c in down
+            if abs(k - 1) > 1e-9 and (both or k > 1):
                 changed = False
                 for p, row in afa.items():
                     v = num(row, ha, c)
@@ -135,7 +141,7 @@ SEED = {"AdvElc": "ELC-HPA"}            # a system JRC-IDEES has and the templat
 
 
 def seed(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: re.Pattern = HEATER, system: dict = SYSTEM,
-         factor: str = "PRC_ACTFLO", least: float = 0.05) -> tuple[list[list[str]], dict]:
+         factor: str = "PRC_ACTFLO", least: float = 0.05, seeds: dict | None = None) -> tuple[list[list[str]], dict]:
     """a stock for the systems of SEED that give JRC-IDEES useful heat (at least `least` PJ) in a country where the
     template has none: Greece's heat pumps 4.4 PJ, Slovenia's 2.5, Croatia's 1.0, Cyprus's 0.75, Romania's, Malta's,
     Luxembourg's (section 77): `headroom` x the useful heat, spread over the dwelling types as the country's other
@@ -147,7 +153,8 @@ def seed(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: r
         and row[head.index(c)].strip() else 0.0
     seeded = {}
     for (c, s), useful_pj in sorted(heat.items()):
-        if s not in SEED or useful_pj < least or c not in hs:
+        seeds_ = SEED if seeds is None else seeds
+        if s not in seeds_ or useful_pj < least or c not in hs:
             continue
         out_by = {}                                    # (dwelling, system) -> most heat
         for p, row in afa.items():
@@ -163,7 +170,7 @@ def seed(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: r
         if total <= 0:
             continue
         for d, w in weight.items():
-            p = next((q for q in afa if regex.match(q).group(1) == d and regex.match(q).group(2) == SEED[s]), None)
+            p = next((q for q in afa if regex.match(q).group(1) == d and regex.match(q).group(2) == seeds_[s]), None)
             if p is None or stock.get(p) is None:
                 continue
             # at least the device's median availability where it has a stock: Malta's, 0.005-0.02, would have
@@ -176,7 +183,7 @@ def seed(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: r
                 continue
             afa[p][ha.index(c)] = repr(a)
             stock[p][hs.index(c)] = repr(headroom * useful_pj * w / total / (a * k))
-        seeded[(c, s)] = headroom * useful_pj
+            seeded[(c, s)] = headroom * useful_pj          # only where a device took it (no geothermal water heaters)
     return out, seeded
 
 
@@ -186,7 +193,9 @@ def write_v5(year: int = 2019) -> dict:
     for name, use, regex, system, factor, down in END_USES:
         sheet = SHEET.parent / name
         rows = list(csv.reader(open(sheet, newline="", encoding="utf-8")))
-        rows, seeded = seed(rows, useful(year, use), regex=regex, system=system, factor=factor)
+        # space heat: heat pumps only; water heating and cooking: any fuel (the UK's biomass water heaters, 12 PJ)
+        seeds = None if use == "SH" else {s: k for k, s in reversed(list(system.items()))}
+        rows, seeded = seed(rows, useful(year, use), regex=regex, system=system, factor=factor, seeds=seeds)
         if seeded:
             print(f"{name}: a stock seeded for " + ", ".join(f"{c} {s} {v:.2f} PJ" for (c, s), v in seeded.items()))
         out, f = scale(rows, useful(year, use), regex=regex, system=system, factor=factor, down=down)

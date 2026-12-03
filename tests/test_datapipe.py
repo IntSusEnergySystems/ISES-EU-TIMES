@@ -1549,3 +1549,29 @@ def test_appliances_outside_jrc_idees_and_their_projection():
     for c in ("CH", "NO", "IS", "UK", "DE"):
         p20 = next(float(r[hp.index(c)]) for r in pr if len(r) > 4 and r[3] == "2020" and r[4] == "RLIG")
         assert p20 / app[(c, "RLIG")] == pytest.approx(1.0, abs=0.02), c
+
+
+def test_water_heaters_and_cookers_outside_jrc_idees_both_ways():
+    """the UK's and Norway's water heaters and cookers are the template's: the UK's electric water heaters could give
+    2.9 x their useful heat, Norway's cookers 5.8 x, so the cheap fuels' headroom left the UK's household electricity at
+    0.82 x Eurostat; they are now scaled both ways, and a fuel without devices seeded (the UK's biomass water heaters,
+    12 PJ) (datapipe/build/heaters.py, section 88)"""
+    import csv
+    from datapipe.build import heaters as H
+    for name, use, regex, system, factor, down in H.END_USES[1:]:
+        assert set(down) == {"UK", "NO"}
+        rows = list(csv.reader(open(H.SHEET.parent / name, newline="", encoding="utf-8")))
+        t = H._tables(rows, regex)
+        (hs, st), (ha, af), (hf, fc) = t["Stock"], t["NCAP_AFA"], t[factor]
+        num = lambda row, head, c: float(row[head.index(c)]) if row is not None and c in head and \
+            len(row) > head.index(c) and row[head.index(c)].strip() else 0.0
+        u = H.useful(2019, use)
+        for c in ("UK", "NO"):
+            for s in {system[k] for k in system}:
+                most = sum(num(st.get(p), hs, c) * num(r, ha, c) * (num(fc.get(p), hf, c) or 1.0)
+                           for p, r in af.items() if system[regex.match(p).group(2)] == s)
+                want = H.HEADROOM_BY.get(s, H.HEADROOM) * u.get((c, s), 0.0)
+                if want > 0.05:
+                    assert most == pytest.approx(want, rel=1e-3), (use, c, s)
+                elif most > 0.01:
+                    assert most < 0.01 * sum(u.get((c, x), 0.0) for x in system.values()) + 0.05, (use, c, s)

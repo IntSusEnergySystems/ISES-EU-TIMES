@@ -1631,3 +1631,15 @@ carrier (electricity 0.95, bioenergy 1.02, ambient heat 0.98); the UK's gas 1.05
 against 104) and bioenergy 0.79: each fuel's heaters can give up to 1.05 x its useful heat, so the cheap fuels run at
 their most and the dear one gives the 5 % up, and the corridor's LO side, 0.9 x min(the previous solve, Eurostat),
 follows the shortfall from solve to solve.
+
+## 88. The UK's and Norway's water heaters and cookers both ways
+
+The UK's household electricity at 0.82 x Eurostat (section 87): its space heaters have 5 % of headroom, but its water
+heaters and cookers, the template's (section 77 scaled them up only, for the EU-27's JRC-IDEES-calibrated stocks),
+could give 2.9 x (electric water heaters) and 1.4-1.5 x (cookers) their useful energy, and it had no biomass water
+heaters for Eurostat's 12 PJ; Norway's cookers 5.8 x. Gas took the headroom. `heaters.py` now scales water heating and
+cooking both ways in the UK and Norway (END_USES: `down` is the countries scaled both ways) and seeds any fuel
+without devices there (`seed`'s `seeds`: space heat keeps to heat pumps): the UK's electric water heaters x0.37, solar
+x0.16, cookers x0.72, its biomass water heaters 12.75 PJ; Norway's cookers x0.18, its oil, gas and LPG water heaters to
+the tiny availability. Rerunning changes nothing (a seed is recorded only where a device took it). Test
+`test_water_heaters_and_cookers_outside_jrc_idees_both_ways`. In the thirty-third regeneration.
