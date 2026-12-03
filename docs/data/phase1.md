@@ -1227,3 +1227,12 @@ With sections 33-59 the NetZero solves to 42,724,213 (`JRC_NetZero_v5-20261202-2
 potential's slack is gone, UC slack 124,035 (386,798): Ireland's interconnector, the nuclear life extension, the
 aluminium and paper structure UCs (section 56) and the gas turbines' capacity link in 2019; discounted dummies energy
 66,652, materials 8,907, demand 14,534 (the BAU's 2019 items).
+
+## 64. The twenty-second v5 solve
+
+With the service buildings' 2019 floor area on the recalculated stock (section 62) the BAU solves to 37,683,551
+(`JRC_BAU_v5-20261203-015211`, nic5; the nic6 copy cancelled): Belgium's services dummies are gone; discounted dummies
+energy 56,743 (64,354), materials 8,266, demand 12,210; UC slack 64,348; together 0.38 % of the objective. Gate table
+189 of 557 cells within 5 %. The 2019 dummies left: the services' space heat and cooking in Switzerland (template
+data), Croatia and Romania (Romania's oil-fired heaters need more oil than Eurostat's, section 35), Cyprus's and
+Croatia's residential heat, pulp and paper (progress.md's open item).
