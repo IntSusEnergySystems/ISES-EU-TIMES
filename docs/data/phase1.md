@@ -1557,3 +1557,19 @@ households' electricity (its seeded heat pumps), Latvia's and Portugal's gas, by
 Solar is free to run: with 5 % headroom its water heaters ran at their most, 1.05 x the useful heat. `heaters.py`
 gives solar no headroom (HEADROOM_BY: 1.0; the water-heating sheet rebuilt from before section 77's scaling). Test
 adapted.
+
+## 82. The UK's and Norway's households on Eurostat's end uses
+
+Section 80: the UK's and Norway's households keep the template's 2010 inputs. `datapipe/build/outside.py` (after rsd,
+before heaters in `datapipe.build.all`) takes Eurostat's household end uses (nrg_d_hhq 2019: space heating, water
+heating, cooking by fuel) to useful energy at the model's own device efficiencies of the country (gas boilers 0.9,
+oil 0.8, biomass 0.7, resistive 1.0, heat pumps the mean of air 2.5 and ground 3.0, with their electricity inferred
+from the ambient heat Eurostat reports: RA600 / (COP - 1)); at the model's efficiencies the devices then burn
+Eurostat's fuel. It scales the per-dwelling inputs (All_Stock INPUT: R_ES-*-SpHeat-I by construction period,
+-WatHeat, -Cook) so that the dwelling stock times them gives that useful energy: the UK's space heat x1.067 (818 -> 874
+PJ), water heating x0.81, cooking x0.57; Norway's space heat x2.10 (56 -> 118), water heating x0.70, cooking x0.14
+(18 -> 2.5: 0.7 TWh of electricity in Eurostat). `heaters.useful` takes the same estimate for these two countries, so
+their devices are on their fuels' useful energy like the EU-27's (Norway's resistive heaters x3.6, its oil heaters
+x0.07; the UK's resistive heaters x0.59, its LPG heaters, none in Eurostat, to the tiny availability). Switzerland and
+Iceland are not in nrg_d_hhq (SFOE's end-use analysis for Switzerland: later). Test
+`test_households_outside_jrc_idees_on_eurostat_end_uses`. In the thirtieth regeneration, with sections 79 and 81.

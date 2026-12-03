@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 3 Dec 17:36: the UK's and Norway's households on Eurostat's end uses (`outside.py`, section 82): Norway's space heat
+  56 -> 118 PJ, its cooking 18 -> 2.5, the UK's water heating and cooking down; their devices calibrated like the
+  EU-27's. Thirtieth regeneration next (sections 79, 81, 82).
 - 3 Dec 17:29: twenty-ninth v5 solve 37.63 M (Malta's heat-pump slack, fixed), 2019 dummies 11.3 PJ, gate 199 of 545;
   solar water heaters without headroom (section 81). Next: the UK's and Norway's household demands on Eurostat's
   end uses (section 80; the stock x per-dwelling input is 2 x the model's demand, to understand first).

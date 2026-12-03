@@ -46,9 +46,14 @@ END_USES = [("TechHeat-RES.csv", "SH", HEATER, SYSTEM, "PRC_ACTFLO", True),
 
 
 def useful(year: int = 2019, use: str = "SH") -> dict:
-    """(country, JRC-IDEES system) -> PJ of useful energy (TES) of the households' end use (SH, WH, CO)"""
+    """(country, JRC-IDEES system) -> PJ of useful energy (TES) of the households' end use (SH, WH, CO); the UK and
+    Norway, outside JRC-IDEES, from Eurostat's end uses (datapipe.build.outside, section 82)"""
+    from datapipe.build import outside
     from datapipe.build.rsd import index_2023
-    return {(c, s): v * KTOE_PJ for (k, c, u, s), v in index_2023(year).items() if k == "TES" and u == use and s}
+    out = {(c, s): v * KTOE_PJ for (k, c, u, s), v in index_2023(year).items() if k == "TES" and u == use and s}
+    have = {c for c, _ in out}
+    out.update({k: v for k, v in outside.useful(year, use).items() if k[0] not in have})
+    return out
 
 
 def useful_heat(year: int = 2019) -> dict:

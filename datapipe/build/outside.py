@@ -1,0 +1,187 @@
+"""The households of the UK and Norway on Eurostat's end uses (docs/data/phase1.md section 82).
+
+JRC-IDEES 2023 covers the EU-27 only: `rsd.py` leaves the UK, Norway, Switzerland and Iceland with the template's 2010
+inputs, and `heaters.py` cannot calibrate their devices. Eurostat's household end uses (nrg_d_hhq: final energy of
+space heating, water heating and cooking by fuel) cover the UK and Norway. Converted to useful energy with the model's
+own device efficiencies of the country (TechHeat-RES, TechWaterHeat-RES, TechCook-RES: EFF; so that the devices then
+burn Eurostat's fuel), their 2019 space heat is about 870 PJ in the UK (the model's demand: 894) and 118 in Norway
+(the model's: 56; its electricity 0.90 x Eurostat's, its space heat partly a dummy). The heat pumps' electricity is
+inferred from the ambient heat Eurostat reports (RA600 / (COP - 1)), the rest of the electricity is resistive.
+
+- `useful(year, use)`: (country, system) -> PJ of useful energy, the form of JRC-IDEES's (heaters.useful takes it for
+  these countries: their devices on their fuels' useful energy, as the EU-27's);
+- `scale_demand`: the dwellings' per-dwelling inputs (All_Stock INPUT, VDA_FLOP of R_ES-*-SpHeat-I, -WatHeat, -Cook)
+  of these countries scaled so that the dwelling stock (Dwelling_stock's PASTI) times them gives that useful energy.
+Runs after datapipe.build.rsd, before heaters; rerunning changes nothing.
+
+    .venv/bin/python -m datapipe.build.outside [--write]
+"""
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+RSD = ROOT / "model" / "v5" / "VT_EUReg_RSD_V2p0"
+EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_d_hhq.parquet"
+COUNTRIES = ("UK", "NO")
+BALANCE = {"SH": "FC_OTH_HH_E_SH", "WH": "FC_OTH_HH_E_WH", "CO": "FC_OTH_HH_E_CK"}
+SIEC = {"Gas": ("G3000",), "LPG": ("O4630",), "Biomass": ("R5110-5150_W6000RI",), "Solids": ("SFF_P1000_S2000",),
+        "DistrHeat": ("H8000",), "Solar": ("RA410",), "Geo": ("RA200",)}
+SHEET = {"SH": "TechHeat-RES.csv", "WH": "TechWaterHeat-RES.csv", "CO": "TechCook-RES.csv"}
+DEMAND = {"SH": "SpHeat-I", "WH": "WatHeat", "CO": "Cook"}
+PERIOD = {"< 1945": "1940", "1945-1969": "1957", "1970-1979": "1975", "1980-1989": "1985", "1990-1999": "1995",
+          "2000-2008": "2004"}
+DWELLING = {"Rdw_Flat": "FL", "Rdw_DetH": "DH", "Rdw_DetH-70": "DH-70", "Rdw_SDetH": "SD"}
+
+
+def final(year: int = 2019, path: Path = EUROSTAT) -> pd.DataFrame:
+    """(country, use) x siec -> PJ of final energy"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[d["geo"].isin(COUNTRIES) & (d["time"].astype(str) == str(year)) & d["nrg_bal"].isin(BALANCE.values())]
+    d = d.assign(use=d["nrg_bal"].map({v: k for k, v in BALANCE.items()}))
+    return d.pivot_table(index=["geo", "use"], columns="siec", values="value", aggfunc="sum").fillna(0.0) / 1000
+
+
+def efficiencies(use: str) -> dict:
+    """(country, system) -> the mean efficiency of the country's devices of the system (the sheet's EFF table)"""
+    from datapipe.build import heaters as H
+    name, _, regex, system, _, _ = next(e for e in H.END_USES if e[1] == use)
+    rows = list(csv.reader(open(RSD / name, newline="", encoding="utf-8")))
+    he, eff = H._tables(rows, regex)["EFF"]
+    out = {}
+    for c in COUNTRIES:
+        if c not in he:
+            continue
+        for p, r in eff.items():
+            s = system[regex.match(p).group(2)]
+            try:
+                out.setdefault((c, s), []).append(float(r[he.index(c)]))
+            except (ValueError, IndexError):
+                pass
+    return {k: sum(v) / len(v) for k, v in out.items() if v}
+
+
+def useful(year: int = 2019, use: str = "SH") -> dict:
+    """(country, system) -> PJ of useful energy of the end use, from Eurostat's final energy and the model's
+    efficiencies"""
+    f, eff = final(year), efficiencies(use)
+    out = {}
+    for c in COUNTRIES:
+        if (c, use) not in f.index:
+            continue
+        row = f.loc[(c, use)]
+        get = lambda k: float(row.get(k, 0.0))
+        for s, codes in SIEC.items():
+            v = sum(get(k) for k in codes)
+            if v > 0 and (c, s) in eff:
+                out[(c, s)] = v * (1.0 if s in ("Solar", "Geo") else eff[(c, s)])
+        oil = get("O4000") - get("O4630")
+        if oil > 0 and (c, "Oil") in eff:
+            out[(c, "Oil")] = oil * eff[(c, "Oil")]
+        elc = get("E7000")
+        if use == "SH":
+            cop = eff.get((c, "AdvElc"), 2.5)
+            hp = min(elc, get("RA600") / max(cop - 1.0, 0.1))
+            if hp > 0:
+                out[(c, "AdvElc")] = hp * cop
+            if elc - hp > 0:
+                out[(c, "ConvElc")] = (elc - hp) * eff.get((c, "ConvElc"), 1.0)
+        elif elc > 0:
+            out[(c, "Elc")] = elc * eff.get((c, "Elc"), 1.0)
+    return out
+
+
+def _stock(c: str) -> dict:
+    """(dwelling code, period year) -> thousand dwellings: Dwelling_stock's first PASTI table"""
+    rows = list(csv.reader(open(RSD / "Dwelling_stock.csv", newline="", encoding="utf-8")))
+    hi = next(i for i, r in enumerate(rows) if "TechName" in r and c in r)
+    head, out = rows[hi], {}
+    for r in rows[hi + 1:]:
+        if len(r) <= head.index(c) or r[3] not in DWELLING or r[2] not in PERIOD:
+            if out and not any(x.strip() for x in r[:4]):
+                break
+            continue
+        try:
+            out[(DWELLING[r[3]], PERIOD[r[2]])] = out.get((DWELLING[r[3]], PERIOD[r[2]]), 0.0) + float(r[head.index(c)])
+        except ValueError:
+            pass
+    return out
+
+
+def _inputs(rows: list[list[str]]) -> tuple[list[str], list[tuple[int, str, str, str]]]:
+    """All_Stock's INPUT table: its header and (row index, use, dwelling code, period year or '') of its rows"""
+    hi = next(i for i, r in enumerate(rows) if "TechName" in r and "UK" in r)
+    out = []
+    for i, r in enumerate(rows[hi + 1:], start=hi + 1):
+        if len(r) < 3 or r[0].startswith("\\I") or not r[1].startswith("R_ES-"):
+            continue
+        for use, tail in DEMAND.items():
+            if r[1].endswith("-" + tail):
+                out.append((i, use, r[1][len("R_ES-"):-len(tail) - 1], r[2].strip()))
+    return rows[hi], out
+
+
+def demand(rows: list[list[str]], c: str) -> dict:
+    """use -> PJ of 2019 demand: the stock times the per-dwelling inputs"""
+    head, idx = _inputs(rows)
+    stock, out = _stock(c), {}
+    for i, use, dw, year in idx:
+        for (d, y), n in stock.items():
+            if (d == dw or (dw == "DH" and d == "DH-70" and use != "SH")) and (year == y or not year):
+                try:
+                    out[use] = out.get(use, 0.0) + n * float(rows[i][head.index(c)])
+                except ValueError:
+                    pass
+    return out
+
+
+def scale_demand(rows: list[list[str]], target: dict) -> tuple[list[list[str]], dict]:
+    """All_Stock with the per-dwelling inputs of (country, use) in `target` scaled to it; (country, use) -> factor"""
+    out = [list(r) for r in rows]
+    head, idx = _inputs(out)
+    factors = {}
+    for c in COUNTRIES:
+        now = demand(out, c)
+        for use in DEMAND:
+            t = target.get((c, use))
+            if not t or not now.get(use):
+                continue
+            k = t / now[use]
+            if abs(k - 1) > 1e-9:
+                for i, u, _, _ in idx:
+                    if u == use and out[i][head.index(c)].strip():
+                        out[i][head.index(c)] = repr(float(out[i][head.index(c)]) * k)
+                factors[(c, use)] = k
+    return out, factors
+
+
+def write_v5(year: int = 2019) -> dict:
+    target = {(c, use): sum(v for (cc, _), v in useful(year, use).items() if cc == c) for c in COUNTRIES for use in DEMAND}
+    path = RSD / "All_Stock.csv"
+    out, factors = scale_demand(list(csv.reader(open(path, newline="", encoding="utf-8"))), target)
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    print("All_Stock.csv: the UK's and Norway's per-dwelling inputs on Eurostat's end uses: "
+          + ", ".join(f"{c} {u} x{k:.3f}" for (c, u), k in factors.items()))
+    return factors
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args(argv)
+    if a.write:
+        write_v5()
+        return
+    rows = list(csv.reader(open(RSD / "All_Stock.csv", newline="", encoding="utf-8")))
+    for c in COUNTRIES:
+        for use in DEMAND:
+            u = {s: round(v, 1) for (cc, s), v in useful(2019, use).items() if cc == c}
+            print(c, use, "model", round(demand(rows, c).get(use, 0), 1), "Eurostat useful", round(sum(u.values()), 1), u)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

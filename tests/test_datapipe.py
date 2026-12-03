@@ -1506,3 +1506,25 @@ def test_heat_pumps_seeded_where_jrc_idees_has_them():
             tb["Stock"][1][p][tb["Stock"][0].index("CY")] = "0"
     seeded = H.seed(blank, heat)[1]
     assert set(k for k in seeded if k[0] == "CY") == {("CY", "AdvElc")}
+
+
+def test_households_outside_jrc_idees_on_eurostat_end_uses():
+    """the UK's and Norway's households kept the template's 2010 inputs (JRC-IDEES covers the EU-27): Norway's space
+    heat demand 56 PJ against about 118 from Eurostat's end uses (nrg_d_hhq) at the model's efficiencies, its cooking 18
+    against 2.5; the per-dwelling inputs and the devices now on them (datapipe/build/outside.py, section 82)"""
+    import csv
+    from datapipe.build import heaters as H, outside as O
+    f = O.final()
+    assert f.loc[("UK", "SH"), "G3000"] == pytest.approx(755.1, abs=0.1)
+    u = O.useful(2019, "SH")
+    assert u[("UK", "Gas")] == pytest.approx(755.1 * 0.9, rel=1e-3)                  # the model's gas boilers: 0.9
+    cop = O.efficiencies("SH")[("NO", "AdvElc")]                                      # air 2.5 and ground 3.0: 2.75
+    assert u[("NO", "AdvElc")] == pytest.approx(f.loc[("NO", "SH"), "RA600"] * cop / (cop - 1), rel=1e-6)
+    rows = list(csv.reader(open(O.RSD / "All_Stock.csv", newline="", encoding="utf-8")))
+    for c in O.COUNTRIES:
+        d = O.demand(rows, c)
+        for use in O.DEMAND:
+            target = sum(v for (cc, _), v in O.useful(2019, use).items() if cc == c)
+            assert d[use] == pytest.approx(target, rel=1e-6), (c, use)
+    assert O.scale_demand(rows, {(c, use): O.demand(rows, c)[use] for c in O.COUNTRIES for use in O.DEMAND})[1] == {}
+    assert ("UK", "Gas") in H.useful(2019, "SH") and ("DE", "Gas") in H.useful(2019, "SH")
