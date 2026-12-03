@@ -1678,3 +1678,15 @@ cooking group the two detached types, whose R_ES-DH-WatHeat and -Cook the DH dev
 only the systems that have devices (JRC-IDEES's "TotalCirculation", the pumps, and geothermal water heating where
 there is no device made the two steps fight). Converged to 0.01 %; rerunning changes nothing. Test
 `test_household_devices_fitted_to_fuels_and_dwelling_groups`. In the thirty-fifth regeneration.
+
+## 91. Every country's appliances on JRC-IDEES
+
+With the heaters on their useful heat, the households' electricity stayed low in Poland (0.79), Lithuania, Hungary
+and Romania: their heating, water heating and cooking took JRC-IDEES's electricity, but their lighting and
+appliances took 0.70-0.82 x JRC-IDEES 2023's (TechELC-RES's 2019 demands times their input per unit: Hungary 0.70,
+Lithuania 0.72, Slovakia 0.78, Poland 0.79) while France's and Latvia's took 1.21 x. `outside.py` (section 86) now does
+every country, appliance by appliance: each 2019 demand and its stock scaled so that its electricity is JRC-IDEES's
+(FEC.ktoe.<c>.Res.HH.Appl.<XX>: lighting RLIG, refrigeration RREF, washing machines RCWA, dishwashers RDWA, dryers
+RCDR, and TV, IT and the other appliances ROEL), the UK's and Norway's Eurostat's total at the template's split; 162
+appliances rescaled, the projection re-anchored (`demand.py`, section 86). Test adapted. In the thirty-sixth
+regeneration.

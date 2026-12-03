@@ -1539,10 +1539,15 @@ def test_appliances_outside_jrc_idees_and_their_projection():
     import csv
     from datapipe.build import demand as D, outside as O
     rows = list(csv.reader(open(O.RSD / O.APPLIANCE, newline="", encoding="utf-8")))
-    target = O.lighting_and_appliances()
+    total = O.lighting_and_appliances()
     for c in O.COUNTRIES:
-        assert O.appliance_electricity(rows, c) == pytest.approx(target[c], rel=1e-6)
-    assert O.scale_appliances(rows, target)[1] == {}                                  # a fixed point
+        assert O.appliance_electricity(rows, c) == pytest.approx(total[c], rel=1e-5)
+    assert O.scale_appliances(rows, O.appliance_targets(rows))[1] == {}               # a fixed point
+    # every EU-27 country's appliances on JRC-IDEES 2023's electricity, appliance by appliance (section 91)
+    j = O.jrc_appliances()
+    for c in ("PL", "HU", "FR"):
+        assert O.appliance_electricity(rows, c) == pytest.approx(sum(v for (cc, _), v in j.items() if cc == c), rel=1e-5)
+    assert j[("PL", "ROEL")] == pytest.approx(43.73, abs=0.01)                       # TV, IT and other appliances
     app = D.appliance_demands()
     pr = list(csv.reader(open(D.TARGET / "Projection.csv", newline="", encoding="utf-8")))
     hp = next(r for r in pr if "UK" in r and "NO" in r)

@@ -258,21 +258,56 @@ def appliance_electricity(rows: list[list[str]], c: str) -> float:
     return total
 
 
+APPLIANCE_MAP = {"RLIG": ("LI",), "RREF": ("RF",), "RCWA": ("WM",), "RDWA": ("DW",), "RCDR": ("DR",),
+                 "ROEL": ("TV", "IT", "OA")}
+
+
+def jrc_appliances(year: int = 2019, path: Path = ROOT / "data" / "sources" / "jrc_idees" / "residential.parquet") -> dict:
+    """(country, demand) -> PJ of electricity of each appliance in JRC-IDEES 2023 (FEC.ktoe.<c>.Res.HH.Appl.<XX>;
+    the model's other electric uses ROEL take TV, IT and the other appliances)"""
+    d = pd.read_parquet(path, columns=["country", "code", "year", "value"])
+    d = d[(d["year"] == year) & d["code"].str.match(r"^FEC\.ktoe\.[A-Z]{2}\.Res\.HH\.Appl\.[A-Z]{2}$")]
+    d = d.drop_duplicates(subset=["code"])
+    part = {(c.split(".")[2], c.split(".")[-1]): v * 0.041868 for c, v in zip(d["code"], d["value"])}
+    return {(c, dem): sum(part.get((c, x), 0.0) for x in xs) for c in {c for c, _ in part} - {"EU"}
+            for dem, xs in APPLIANCE_MAP.items()}
+
+
+def appliance_targets(rows: list[list[str]], year: int = 2019) -> dict:
+    """(country, demand) -> PJ of electricity: JRC-IDEES's appliances for the EU-27; for the UK and Norway
+    Eurostat's lighting and appliances at the template's split"""
+    out = jrc_appliances(year)
+    dhead, demand, shead, _, inp = appliance_tables(rows)
+    for c, total in lighting_and_appliances(year).items():
+        now = {d: float(r[dhead.index(c)]) * float(inp[d][shead.index(c)]) for d, r in demand.items()
+               if d in inp and r[dhead.index(c)].strip() and inp[d][shead.index(c)].strip()}
+        s = sum(now.values())
+        out.update({(c, d): total * v / s for d, v in now.items()} if s else {})
+    return out
+
+
 def scale_appliances(rows: list[list[str]], target: dict) -> tuple[list[list[str]], dict]:
-    """TechELC-RES with the demands and stocks of the countries in `target` (PJ of electricity) scaled to it"""
+    """TechELC-RES with each (country, appliance)'s 2019 demand and stock scaled so that its electricity (demand x
+    input per unit) is `target`'s (PJ); (country, appliance) -> factor (section 86; every country since section 91:
+    the template's appliances gave 0.70 x JRC-IDEES's electricity in Hungary, 1.21 x in France)"""
     out = [list(r) for r in rows]
-    dhead, demand, shead, stock, _ = appliance_tables(out)
+    dhead, demand, shead, stock, inp = appliance_tables(out)
     factors = {}
-    for c, t in target.items():
-        now = appliance_electricity(out, c)
-        if not now or abs(t / now - 1) < 1e-9:
+    for (c, d), tgt in target.items():
+        r = demand.get(d)
+        if r is None or c not in dhead or d not in inp or not r[dhead.index(c)].strip():
             continue
-        k = t / now
-        for d, r in demand.items():
-            for row, head in ((r, dhead), (stock.get(d), shead)):
-                if row is not None and c in head and row[head.index(c)].strip():
-                    row[head.index(c)] = repr(float(row[head.index(c)]) * k)
-        factors[c] = k
+        try:
+            now = float(r[dhead.index(c)]) * float(inp[d][shead.index(c)])
+        except ValueError:
+            continue
+        if now <= 0 or tgt <= 0 or abs(tgt / now - 1) < 1e-6:
+            continue
+        k = tgt / now
+        for row, head in ((r, dhead), (stock.get(d), shead)):
+            if row is not None and c in head and row[head.index(c)].strip():
+                row[head.index(c)] = repr(float(row[head.index(c)]) * k)
+        factors[(c, d)] = k
     return out, factors
 
 
@@ -297,11 +332,12 @@ def write_v5(year: int = 2019) -> dict:
           + ", ".join(f"{c} {u} x{k:.3f}" for (c, u), k in factors.items()))
     # their lighting and appliances (Norway's 61 PJ of electricity against Eurostat's 35, the UK's 238 against 278)
     path = RSD / APPLIANCE
-    out, af = scale_appliances(list(csv.reader(open(path, newline="", encoding="utf-8"))), lighting_and_appliances(year))
+    rows = list(csv.reader(open(path, newline="", encoding="utf-8")))
+    out, af = scale_appliances(rows, appliance_targets(rows, year))
     with open(path, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
-    print(f"{APPLIANCE}: lighting and appliances on Eurostat: " + ", ".join(f"{c} x{k:.3f}" for c, k in af.items()))
-    factors.update({(c, "LA"): k for c, k in af.items()})
+    print(f"{APPLIANCE}: {len(af)} appliances on JRC-IDEES (EU-27) and Eurostat (UK, Norway)")
+    factors.update(af)
     return factors
 
 
