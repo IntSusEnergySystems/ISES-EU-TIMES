@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 00:47: the trade with the countries outside the model on Eurostat's partner flows (Romania's 2019 imports
+  31.7 PJ from the 2010s' projections, Eurostat 7.5; 7 new partner processes; Russia and Belarus 0 from 2025;
+  section 93, test). In the thirty-eighth regeneration, after the thirty-seventh's fast case.
 - 4 Dec 00:40: thirty-sixth v5 solve 37.42 M, gate 254 of 544 (best; 237), households 82 of 140 within 5 % (65),
   their gap 145 TWh (183); 2019 dummies 9.8 PJ; UC slack: Romania's import cap 11.3, Ireland's interconnection 5.7.
   Thirty-seventh regeneration (section 92) on nic5, its fast case next.

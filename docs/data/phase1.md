@@ -1721,3 +1721,30 @@ their absolute gap 145 TWh (183); services 71 of 113 (120 TWh); transport 40 of 
 agriculture 9 of 56 (83). 2019 dummies 9.8 PJ, later periods below 0.4 PJ. UC slack: Romania's import cap
 (UCE_CAL-IMP-MAX, 11.3, 2019-2023), Ireland's interconnection target (5.7, from 2030), the nuclear life extensions
 (3.8).
+
+## 93. The trade with the countries outside the model on Eurostat
+
+The thirty-sixth full solve's largest UC slack was Romania's import bound (UCE_CAL-IMP-MAX, section 74: 8.4 PJ in
+2019): its imports from outside the model are fixed (ACT_BND FX), and they alone were near the bound. SubRes_41
+(Russia, Belarus, Ukraine, Moldova, Turkey, Tunisia, Algeria, Morocco) and SubRes_42 (Albania, Bosnia, North
+Macedonia, Serbia) fix each region's yearly imports and exports: the Balkans' 2010 and 2015 statistics, the others'
+projections made in the 2010s for 2020-2030. With the start year 2019 the base years took those projections:
+Romania imported 31.7 PJ in 2019 from Moldova (14.0), Turkey (10.6, no line) and Ukraine (6.8), against Eurostat's
+7.5 PJ from Serbia (5.7) and Ukraine (1.8); Italy imported 23.7 PJ from Tunisia from 2020 (no line yet); Finland
+27.3 PJ from Russia in 2019 but nothing from 2022; Italy's cable to Montenegro (15.1 PJ in 2023) and Morocco's
+exports to Spain had no process.
+
+`extratrade.py` (after `trade.py`) sets every region's flow with each partner to Eurostat's (nrg_ti_eh imports and
+nrg_te_eh exports by partner, E7000, GWh -> PJ; both added to `config.yaml`) in 2019, 2020 and 2023, and 2025 to
+2024's; a flow Eurostat does not have is 0. A partner with 0.1 TWh in one of those years and no process gets one
+(in SubRes_41, its ~FI_T, ~FI_Process and availability): imports from Montenegro and Morocco, exports to Turkey,
+Moldova, Montenegro, Andorra and Liechtenstein, and Ukraine's processes in Hungary, Poland, Romania and Slovakia
+(204 bounds, 7 new processes). Russia and Belarus are 0 from 2025: Finland stopped importing in 2022, and the Baltic
+states left the Russian grid in February 2025. The projections after 2025 stay (Scen_BAU-General makes them upper
+bounds from 2030); the new processes hold 2025's value (the sheet's interpolation option 5). The rewrite reads the
+published sheets only, so rerunning gives the same files. Test `test_extra_eu_trade_on_eurostat`. In the
+thirty-eighth regeneration.
+
+Open: the projections from 2030 (Romania 27 PJ from Moldova and 13 PJ from Turkey, Spain 24 PJ from Algeria, Poland
+29 PJ from Ukraine) are the published scenario's; they should be reviewed against ENTSO-E's TYNDP when the
+scenarios are updated (phase 2).

@@ -1629,3 +1629,31 @@ def test_household_device_efficiencies_on_jrc_idees():
         e = [float(r[he.index("PT")]) * (float(fl[p][hf.index("PT")]) if fl.get(p) is not None and fl[p][hf.index("PT")].strip() else 1)
              for p, r in eff.items() if system[regex.match(p).group(2)] == s and r[he.index("PT")].strip()]
         assert sum(e) / len(e) == pytest.approx(heat[("PT", s)] / fec[("PT", s)], rel=1e-3), use
+
+
+def test_extra_eu_trade_on_eurostat():
+    """the trade with the countries outside the model was fixed at the 2010s' projections: Romania imported 31.7 PJ
+    from Moldova, Turkey and Ukraine in 2019 (Eurostat 7.5 PJ, from Serbia and Ukraine), its trade bound took 11.3 PJ
+    of slack; now Eurostat's partner flows in 2019-2023 (2025: 2024's), new processes where a partner had none,
+    Russia and Belarus 0 from 2025 (datapipe/build/extratrade.py, docs/data/phase1.md section 93)"""
+    from datapipe.build import extratrade as X
+    f = X.flows()
+    assert f.at[("IMP", "RO", "RS"), 2019] == pytest.approx(5.65, abs=0.01)
+    assert ("IMP", "RO", "TR") not in f.index or f.at[("IMP", "RO", "TR"), 2019] == 0
+    assert f.at[("IMP", "FI", "RU"), 2019] == pytest.approx(27.34, abs=0.01) and f.at[("IMP", "FI", "RU"), 2025] == 0
+    need = X.needed(f)
+    assert {"IT"} <= need["IMPELC-ME"] and {"HU", "PL", "RO", "SK"} <= need["EXPELC-UA"]
+    ava = X.availability(X._read(X.AVA[X.EXTRA]))
+    assert ava["IMPELC-MD"] == {"RO"} and "IMPELC-ME" not in ava
+    rows, n = X.with_bounds(X._read(X.BOUNDS[X.EXTRA]), f, {**ava, "IMPELC-ME": {"IT"}})
+    h, c0, end = X._table(rows, "~TFM_DINS")
+    head = rows[h]
+    val = lambda p, y, g: next(r[head.index(g)] for r in rows[h + 1:end] if r[c0 + 4] == p and r[c0 + 3] == str(y))
+    assert float(val("IMPELC-MD", 2019, "RO")) == 0 and float(val("IMPELC-TR", 2019, "RO")) == 0
+    assert float(val("IMPELC-ME", 2023, "IT")) == pytest.approx(15.11, abs=0.01)
+    assert float(val("IMPELC-RU", 2030, "FI")) == 0                                # Russia's projection cut
+    assert float(val("IMPELC-MD", 2030, "RO")) == pytest.approx(27.0)             # the other projections kept
+    assert sum(1 for r in rows[h + 1:end] if r[c0 + 4] == "IMPELC-MD" and r[c0 + 3] == "2020") == 1
+    sup = X.with_processes(X._read(X.SUP), ["IMPELC-ME", "EXPELC-TR"])
+    assert [",".join(r[1:5]) for r in sup if "IMPELC-ME" in r][0] == "IMPELC-ME,Electricity import from Montenegro,,ELCHIG"
+    assert any(r[1:4] == ["EXP", "EXPELC-TR", "Electricity export to Turkey"] for r in sup)

@@ -6,6 +6,8 @@ eurostat:                 # dataset: arguments of datapipe.eurostat (the model's
   nrg_bal_peh: "--unit GWH --years 2010-2024"       # electricity and heat production by plant type (B3)
   nrg_inf_epc: ""                                   # electrical capacity by plant type (B3)
   nrg_d_hhq: "--unit TJ"                            # households by end use (B4)
+  nrg_ti_eh: "--unit GWH --filter siec=E7000"     # electricity imports by partner (section 93)
+  nrg_te_eh: "--unit GWH --filter siec=E7000"     # electricity exports by partner (section 93)
   nrg_chdd_a: ""                                    # heating and cooling degree days (C2, D8)
   demo_pjan: "--filter sex=T --filter age=TOTAL"    # population (C1)
   proj_23np: "--filter sex=T --filter age=TOTAL"    # population projections EUROPOP2023 (C1)
