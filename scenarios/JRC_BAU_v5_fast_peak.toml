@@ -1,0 +1,7 @@
+description = "Experiment: the Nordic space heat's winter-peak share from the country sheets (phase1.md section 72)"
+base = "JRC_BAU_v5_fast"
+overrides = ["scenarios/JRC_BAU_v5_fast_peak/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

@@ -1352,3 +1352,41 @@ base year is now cheaper, in three steps, from the cheapest:
 `datapipe/veda/fast_debug.sh [scenario] [backend]` runs the loop (check, solve, fetch under capped.sh,
 `datapipe.diagnose`, the gate's 2019 table) in one command. Tests `test_fast_case_cuts_periods`,
 `test_derived_case_rebuilt_when_its_inputs_change`.
+
+## 72. Space heat's winter peak: the country sheets' share where no peak calibrated it
+
+The first use of the fast loop (section 71) read the base year's largest dummies: households' space heat in Sweden
+(15.6 PJ), Norway (10.6) and Finland (4.8). Their heaters were not the limit (Sweden's resistive heaters gave 28 of
+the 54 PJ they could): electricity in the winter-peak timeslice was, at a marginal value of about 20,000 against 2.4
+in the other eleven (Norway, Finland the same). Sweden's model load in that slice (WP: 110 hours, 1.26 % of the year)
+is 35 GW of households, services and industry, against a real 2019 peak of about 26 GW; every plant and link ran at
+its limit. Each heater follows its demand's profile (COM_FR), and space heat puts 8.37 % of its year in WP, in every
+country: 6.7 times the average. Scen_DEMAND_Com-FR's country sheets compute 3.4 % for Sweden's households (3.9 % for
+its services) from the monthly degree-days; the table the model reads (N_VEDA_INPUT) replaces every country's WP
+share by 8.37 % and takes the difference from the winter day (WD). The value was fitted to the year-2000 peaks of the
+18 countries with one in Peak.csv; the other 12 (Cyprus, Denmark, Estonia, Finland, Ireland, Iceland, Lithuania,
+Latvia, Malta, Norway, Sweden, the UK) have no observed peak and inherited it. The published 2010 solve had the same
+scarcity, hidden at a winter-peak value of 2,202 (just under the dummy price), its heaters free to change fuel; with
+the heaters on their 2019 fuel mix (sections 68-69) it shows.
+
+Experiment on the fast case (`JRC_BAU_v5_fast_peak`, 60 overrides: the sheets' WD and WP for Sweden, Finland and
+Norway): 2019 dummies 71.6 -> 43.6 PJ, Sweden's and Finland's space heat none, Norway's 3.2; winter-peak values
+91-967. `datapipe/build/loadcurve.py` (after demand in `datapipe.build.all`) gives the 12 countries without an
+observed peak their own sheet's WD and WP shares for the households' and the services' space heat
+(model/v5/SuppXLS/Scen_DEMAND_Com-FR/N_VEDA_INPUT.csv); the 18 calibrated countries and the other ten timeslices are
+unchanged, and the winter total WD + WP is checked to be the same. Test
+`test_space_heat_winter_peak_from_the_country_sheets`. In the twenty-eighth regeneration.
+
+## 73. Croatia's wood
+
+Croatia's households burned 0.64 x Eurostat's biomass in the fast solve, with 9.6 PJ of space heat from the dummy;
+its wood had a marginal value of 1,424 (5-10 elsewhere). The BAU and NetZero cases take the biomass potentials of
+Scen_BIOPOT_BIOM16_ForestBAU: Croatia's ten wood categories give 24 PJ in 2019-2020 (roundwood 10.2), against the
+62 PJ of solid biofuels it produced in 2019 (Eurostat PPRD; 54 used at home). The other regions short of their own
+wood buy it through the wood trade links (Finland 268 PJ in the fast solve, Austria 93), but Croatia sits among the
+non-model Balkan columns of that matrix (ScenTrade__Trade_Links, BI), with no link, as does Iceland (which uses none).
+`datapipe/build/biomass.py` (after sup) raises the wood potential of the regions outside the wood trade to 1.1 x their
+largest 2019-2023 production in 2010, 2020 and a 2023 row (roundwood takes the difference: Croatia +52.9 PJ, 76.9 in
+all), from which it returns to the scenario's 23 PJ by 2030; the potentials from 2030 are the scenario's. Test
+`test_wood_potential_where_no_wood_is_traded`. Croatia's missing trade links (wood and the other bio commodities) stay
+an open structural item for the scenarios. In the twenty-eighth regeneration.

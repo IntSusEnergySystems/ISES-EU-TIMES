@@ -1360,3 +1360,51 @@ def test_fast_case_cuts_periods(tmp_path):
     assert (d / "fast_case.log").read_text().splitlines()[1:] == ["AT,UC3"]
     with pytest.raises(ValueError):
         fast_case.cut_run("no milestones here", [2019])
+
+
+def test_space_heat_winter_peak_from_the_country_sheets():
+    """the uniform 8.37 % winter-peak share of space heat was fitted to the observed peaks of 18 countries; the 12
+    without one (Sweden, Finland, Norway...) get their own sheet's share back (datapipe/build/loadcurve.py,
+    docs/data/phase1.md section 72): the fast 2019 solve imported 31 PJ of Nordic space heat as dummies otherwise"""
+    from datapipe.build import loadcurve as L
+    missing = L.without_observed_peak()
+    assert {"SE", "FI", "NO", "DK", "UK"} <= set(missing) and "DE" not in missing and "AT" not in missing
+    rows = L._rows(L.SOURCE / L.TABLE)
+    out, changed = L.restore(rows, {"SE": L.sheet_shares("SE")})
+    head = out[2]
+    assert changed == ["SE res", "SE com"]
+    se = L.sheet_shares("SE")
+    assert se["res"]["WP"] == pytest.approx(0.0338, abs=1e-4) and se["com"]["WP"] == pytest.approx(0.0387, abs=1e-4)
+    for c in ("SE", "DE"):                                    # every heat profile still sums to one
+        j = head.index(c)
+        for start in (3, 87):
+            assert sum(float(out[i][j]) for i in range(start, start + 12)) == pytest.approx(1.0, abs=1e-9)
+    assert float(out[5][head.index("SE")]) == pytest.approx(se["res"]["WP"])            # households, WP
+    assert float(out[5][head.index("DE")]) == pytest.approx(0.08371385083713867)        # calibrated: kept
+    bad = {"SE": {"res": {**se["res"], "WD": se["res"]["WD"] + 0.01}}}
+    with pytest.raises(ValueError):
+        L.restore(rows, bad)
+
+
+def test_wood_potential_where_no_wood_is_traded():
+    """Croatia (and Iceland) have no wood trade link; Croatia's own potential, 24 PJ, was far below its 62 PJ of 2019
+    production and the fast solve ran out of wood (datapipe/build/biomass.py, docs/data/phase1.md section 73)"""
+    import csv
+    from datapipe.build import biomass as B
+    assert B.untraded() == {"HR", "IS"}
+    rows = list(csv.reader(open(B.SOURCE, newline="", encoding="utf-8")))
+    out, added = B.floor(rows, {"HR": 70.0, "AT": 1.0})
+    head = out[2]
+    hr = head.index("HR")
+    total = lambda year: sum(B._num(r[hr]) for r in out[3:] if len(r) > 6 and r[4] == "ACT_BND"
+                             and r[6].strip().upper() in B.WOOD and r[5] == year)
+    assert set(added) == {"HR"} and added["HR"] == pytest.approx(77.0 - 24.016, abs=0.01)
+    assert total("2010") == pytest.approx(77.0) and total("2020") == pytest.approx(77.0)
+    assert total("2030") == pytest.approx(23.10, abs=0.01)                       # the scenario's from 2030
+    row23 = next(r for r in out if len(r) > 6 and r[5] == "2023")
+    assert row23[6] == "MINBIOWOO" and row23[head.index("AT")] == ""             # only the raised regions
+    others = sum(B._num(a[hr]) + 0.3 * (B._num(b[hr]) - B._num(a[hr])) for a in out[3:] for b in out[3:]
+                 if len(a) > 6 and len(b) > 6 and a[4] == b[4] == "ACT_BND" and a[6] == b[6] and a[5] == "2020"
+                 and b[5] == "2030" and a[6].strip().upper() in B.WOOD - {"MINBIOWOO"})
+    assert B._num(row23[hr]) + others == pytest.approx(77.0)                    # with the others interpolated
+    assert B.floor(out, {"HR": 70.0})[1] == {}                                   # rerunning adds nothing

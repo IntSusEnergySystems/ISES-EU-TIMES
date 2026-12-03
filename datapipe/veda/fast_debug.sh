@@ -7,13 +7,21 @@
 #
 # 1. `studio check` C02, C03 (seconds, under scripts/capped.sh): demands nothing produces, base-year stocks short of their demand;
 # 2. `studio run` on the backend (the case is rebuilt first when the v5 case or the overrides are newer), waited for;
-# 3. `studio fetch` under scripts/capped.sh, then datapipe.diagnose (tmp/<scenario>_diagnose.md) and the gate's
+# 3. `studio fetch` under scripts/capped.sh (both wait for the heavy-job slot: a regeneration holds it), then datapipe.diagnose (tmp/<scenario>_diagnose.md) and the gate's
 #    2019 table (tmp/<scenario>_gate_2019.csv).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 S=${1:-JRC_BAU_v5_fast}
 ON=${2:-nic6}
-scripts/capped.sh --wait --mem 6G --hours 1 "check-$S" ./studio.sh check "$S" --only C02,C03 || true
+capped() {      # scripts/capped.sh --wait, waiting while another heavy job holds the slot (3) or memory is short (4)
+    local rc
+    while :; do
+        scripts/capped.sh --wait --mem 6G --hours 1 "$@" && return 0 || rc=$?
+        [ "$rc" -eq 3 ] || [ "$rc" -eq 4 ] || return "$rc"
+        sleep 120
+    done
+}
+capped "check-$S" ./studio.sh check "$S" --only C02,C03 || true
 tail -n 30 "tmp/check-$S.log" || true
 R=$(./studio.sh run "$S" --on "$ON" | awk '/ started on /{print $1; exit}')
 [ -n "$R" ] || { echo "$(date +%H:%M) $S was not submitted"; exit 1; }
@@ -24,7 +32,7 @@ while :; do
 done
 ./studio.sh status "$R"
 [ "$st" = DONE ] || { echo "$(date +%H:%M) run $R ended $st"; exit 1; }
-scripts/capped.sh --wait --mem 6G --hours 1 "fetch-$S" ./studio.sh fetch "$R"
+capped "fetch-$S" ./studio.sh fetch "$R"
 .venv/bin/python -m datapipe.diagnose "$S" --md "tmp/${S}_diagnose.md"
 .venv/bin/python -m datapipe.validate "$S" --carriers --year 2019 --out "tmp/${S}_gate_2019.csv" | tail -25
 echo "$(date +%H:%M) $R read: tmp/${S}_diagnose.md, tmp/${S}_gate_2019.csv"

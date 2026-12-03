@@ -214,6 +214,12 @@ or under `timeout`.
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
 - 3 Dec 10:10: twenty-sixth v5 solve 37.81 M: energy dummies 0.16 M, households' mix near Eurostat, ambient
   heat 0.86; the biomass cap dropped (heaters do it), corridor on this solve (section 70). Twenty-seventh BAU next.
+- 3 Dec 13:37: fast debugging loop built and verified (section 71: the v5 case cut to 2019-2020, 4 min on 16 cores
+  against 57 min on 40; UC slack the full solve's). First reading: the Nordic space-heat dummies are the
+  winter peak's 8.37 % share inherited by the 12 countries without an observed peak (section 72, `loadcurve.py`;
+  fast experiment 71.6 -> 43.6 PJ of dummies), Croatia's are its wood, outside the wood trade (section 73,
+  `biomass.py`). Twenty-seventh BAU solving on nic6 (job 137565, its case frozen in tmp/v5/JRC_BAU/case_s27);
+  twenty-eighth regenerating with both fixes (`job-v5-JRC_BAU`). Next: the fast case on it; CH's services.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry
