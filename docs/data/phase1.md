@@ -1661,3 +1661,20 @@ rows to the dwelling stock by commodity, and the detached houses' two processes 
 R_ES-DH-WatHeat and -Cook, so each row took both stocks. It now maps by the dwelling process (TechName): the UK's water
 heating x1.20, cooking x1.18, Norway's x1.33 and x1.23 to their targets. Tests adapted. In the thirty-fourth
 regeneration (the thirty-third's full solve, superseded, cancelled).
+
+## 90. The thirty-fourth regeneration (one per cent of headroom); devices fitted to the dwelling groups too
+
+The thirty-fourth fast solve (`JRC_BAU_v5_fast-20261203-220618`, section 89): the gate's 2019 cells 196 -> 229 (fast),
+the households' 29 -> 63 of 140; the UK's household electricity 1.00 x Eurostat, Norway's 1.01, Italy's 1.01 (still
+low: Poland 0.79, Lithuania 0.79, Hungary 0.81, Romania 0.83). But the 2019 dummies 8.6 -> 12.5 PJ: Poland's detached
+houses' space heat 1.6, Italy's and Croatia's cooking, Greece's water heating: the devices are scaled by fuel, the
+same factor over the dwelling groups, and where their spread over the groups is not the demand's, a group went short
+once the headroom was 1 %.
+
+`heaters.scale` now also fits each dwelling group (iterative proportional fitting, `_scale_types`): each fuel's devices
+to 1.01 x its useful energy and each group's to its share of that total by its need, `outside.type_need`: the dwelling
+stock times the per-dwelling inputs, for space heat divided by the group's weather adjustment; water heating and
+cooking group the two detached types, whose R_ES-DH-WatHeat and -Cook the DH devices serve. The groups' total counts
+only the systems that have devices (JRC-IDEES's "TotalCirculation", the pumps, and geothermal water heating where
+there is no device made the two steps fight). Converged to 0.01 %; rerunning changes nothing. Test
+`test_household_devices_fitted_to_fuels_and_dwelling_groups`. In the thirty-fifth regeneration.

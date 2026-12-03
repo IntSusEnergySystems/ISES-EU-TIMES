@@ -89,7 +89,7 @@ def _tables(rows: list[list[str]], regex: re.Pattern = HEATER) -> dict:
 
 
 def scale(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: re.Pattern = HEATER,
-          system: dict = SYSTEM, factor: str = "PRC_ACTFLO", down=True) -> tuple[list[list[str]], dict]:
+          system: dict = SYSTEM, factor: str = "PRC_ACTFLO", down=True, types: dict | None = None) -> tuple[list[list[str]], dict]:
     """the heaters' NCAP_AFA scaled so that each fuel's most heat is `headroom` x its useful heat (an availability at
     most 1; above it, the stock takes the rest: cooking's availabilities are all 1, France's heat pumps were short at
     1); (country, system) -> factor applied"""
@@ -100,12 +100,59 @@ def scale(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: 
     num = lambda row, head, c: float(row[head.index(c)]) if row is not None and c in head and len(row) > head.index(c) \
         and row[head.index(c)].strip() else None
     factors = {}
-    for _ in range(30):                                  # until no availability moves (some stop at 1)
+    for _ in range(300):                                 # until no availability moves (some stop at 1)
         moved = _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors, regex, system,
                             down)
+        if types:
+            moved = _scale_types(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors, regex,
+                                 system, types) or moved
         if not moved:
             break
     return out, factors
+
+
+def _scale_types(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors, regex, system, types) -> bool:
+    """each dwelling group's devices to their share of the fuels' total (iterative proportional fitting with
+    _scale_once: each fuel's devices on its useful energy, each group's on the heat its dwellings need; with one
+    per cent of headroom the groups whose devices were spread unlike their demand went short: Poland's detached houses'
+    space heat, Italy's flats' cooking; section 90)"""
+    moved = False
+    for c in countries:
+        need = {g: v for (cc, g), v in types.items() if cc == c and v > 0}
+        if not need:
+            continue
+        total = sum(need.values())
+        most, present = {}, set()
+        for p, row in afa.items():
+            g = regex.match(p).group(1)
+            cap, a, f = num(stock.get(p), hs, c), num(row, ha, c), num(actflo.get(p), hf, c)
+            if cap and a and a > TINY:
+                most[g] = most.get(g, 0.0) + cap * a * (f or 1.0)
+                present.add(system[regex.match(p).group(2)])
+        # only the systems that have devices: JRC-IDEES's "TotalCirculation" (pumps), or geothermal water heating
+        # where no device exists, are useful energy no fuel step can deliver, and the two steps fought over it
+        rows_target = sum(HEADROOM_BY.get(s, headroom) * v for (cc, s), v in heat.items() if cc == c and s in present)
+        for g, m in most.items():
+            if g not in need or m <= 0:
+                continue
+            k = rows_target * need[g] / total / m
+            if abs(k - 1) <= 1e-4:
+                continue
+            for p, row in afa.items():
+                if regex.match(p).group(1) != g:
+                    continue
+                v = num(row, ha, c)
+                if v and v > TINY:
+                    st = stock.get(p)
+                    cap = num(st, hs, c)
+                    if v * k > 1.0 + 1e-12 and cap:
+                        st[hs.index(c)] = repr(cap * v * k)
+                        row[ha.index(c)] = repr(1.0)
+                    else:
+                        row[ha.index(c)] = repr(max(v * k, TINY))
+                    moved = True
+            factors[(c, "group " + g)] = factors.get((c, "group " + g), 1.0) * k
+    return moved
 
 
 def _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors, regex=HEATER,
@@ -123,7 +170,7 @@ def _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, 
             # `down`: True, False, or the countries scaled both ways (water heating and cooking: those outside
             # JRC-IDEES, whose devices are the template's; section 88)
             both = down if isinstance(down, bool) else c in down
-            if abs(k - 1) > 1e-9 and (both or k > 1):
+            if abs(k - 1) > 1e-4 and (both or k > 1):
                 changed = False
                 for p, row in afa.items():
                     v = num(row, ha, c)
@@ -204,7 +251,11 @@ def write_v5(year: int = 2019) -> dict:
         rows, seeded = seed(rows, useful(year, use), regex=regex, system=system, factor=factor, seeds=seeds)
         if seeded:
             print(f"{name}: a stock seeded for " + ", ".join(f"{c} {s} {v:.2f} PJ" for (c, s), v in seeded.items()))
-        out, f = scale(rows, useful(year, use), regex=regex, system=system, factor=factor, down=down)
+        from datapipe.build import outside
+        stock_rows = list(csv.reader(open(SHEET.parent / "All_Stock.csv", newline="", encoding="utf-8")))
+        heat = useful(year, use)
+        types = {(c, g): v for c in sorted({c for c, _ in heat}) for g, v in outside.type_need(stock_rows, c, use).items()}
+        out, f = scale(rows, heat, regex=regex, system=system, factor=factor, down=down, types=types)
         with open(sheet, "w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerows(out)
         print(f"{name}: {len(f)} fuels' devices scaled to {HEADROOM} x their {year} useful energy ({use})")

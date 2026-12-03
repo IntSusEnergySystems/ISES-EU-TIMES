@@ -166,6 +166,42 @@ def demand(rows: list[list[str]], c: str) -> dict:
     return out
 
 
+def adjustment_by_type(c: str) -> dict:
+    """the country's weather adjustment of space heat by dwelling type (Adj_FL-SpHeat... -> {'FL': ...})"""
+    rows = list(csv.reader(open(RSD / "TechHeat-RES.csv", newline="", encoding="utf-8")))
+    head, out = None, {}
+    for r in rows:
+        if "TechName" in r:
+            head = r
+        elif head is not None and len(r) > 2 and r[2].startswith("Adj_") and c in head:
+            try:
+                out[r[2][len("Adj_"):].split("-SpHeat")[0]] = float(r[head.index(c)])
+            except (ValueError, IndexError):
+                pass
+    return out
+
+
+def type_need(rows: list[list[str]], c: str, use: str) -> dict:
+    """the heat the country's devices of each dwelling group must give in 2019 (PJ): the stock times the per-dwelling
+    inputs, for space heat divided by the group's weather adjustment; water heating and cooking group the two
+    detached types (Rdw_DetH-70 takes R_ES-DH-WatHeat and -Cook, served by the DH devices) (section 90)"""
+    head, idx = _inputs(rows)
+    stock = _stock(c)
+    adj = adjustment_by_type(c) if use == "SH" else {}
+    out = {}
+    for i, u, dw, year in idx:
+        if u != use:
+            continue
+        group = dw if use == "SH" else ("DH" if dw in ("DH", "DH-70") else dw)
+        for (d, y), n in stock.items():
+            if d == dw and (year == y or not year):
+                try:
+                    out[group] = out.get(group, 0.0) + n * float(rows[i][head.index(c)]) / adj.get(group, 1.0)
+                except (ValueError, ZeroDivisionError):
+                    pass
+    return out
+
+
 def scale_demand(rows: list[list[str]], target: dict) -> tuple[list[list[str]], dict]:
     """All_Stock with the per-dwelling inputs of (country, use) in `target` scaled to it; (country, use) -> factor"""
     out = [list(r) for r in rows]

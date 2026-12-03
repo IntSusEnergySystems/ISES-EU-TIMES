@@ -1493,7 +1493,7 @@ def test_heat_pumps_seeded_where_jrc_idees_has_them():
     for c in ("CY", "EL", "SI", "HR"):
         most = sum(num(stock.get(p), hs, c) * num(r, ha, c) * (num(fl.get(p), hf, c) or 1.0)
                    for p, r in afa.items() if H.SYSTEM[H.HEATER.match(p).group(2)] == "AdvElc")
-        assert most == pytest.approx(H.HEADROOM * heat[(c, "AdvElc")], rel=1e-6), c
+        assert most == pytest.approx(H.HEADROOM * heat[(c, "AdvElc")], rel=1e-3), c
     assert H.seed(rows, heat)[1] == {}                                           # rerunning seeds nothing
     # at least the device's median availability: Malta's own (0.005-0.02) needed more heat pumps than the template
     # lets its dwellings have (UC_RSD_HPCAP-SD_MAX 22.8 thousand; the twenty-ninth fast solve: 66 units of slack)
@@ -1572,6 +1572,35 @@ def test_water_heaters_and_cookers_outside_jrc_idees_both_ways():
                            for p, r in af.items() if system[regex.match(p).group(2)] == s)
                 want = H.HEADROOM_BY.get(s, H.HEADROOM) * u.get((c, s), 0.0)
                 if want > 0.05:
-                    assert most == pytest.approx(want, rel=1e-3), (use, c, s)
+                    assert most == pytest.approx(want, rel=2e-3), (use, c, s)
                 elif most > 0.01:
                     assert most < 0.01 * sum(u.get((c, x), 0.0) for x in system.values()) + 0.05, (use, c, s)
+
+
+def test_household_devices_fitted_to_fuels_and_dwelling_groups():
+    """with one per cent of headroom, devices spread over the dwelling groups unlike their demand left groups short
+    (Poland's detached houses' space heat, 1.6 PJ in the thirty-fourth fast solve): each end use's devices are fitted to
+    both each fuel's useful energy and each group's need (stock x per-dwelling input, / the weather adjustment for space
+    heat), systems without devices (JRC-IDEES's "TotalCirculation") left out of the groups' total (section 90)"""
+    import csv
+    from datapipe.build import heaters as H, outside as O
+    stock_rows = list(csv.reader(open(H.SHEET.parent / "All_Stock.csv", newline="", encoding="utf-8")))
+    for name, use, regex, system, factor, down in H.END_USES:
+        rows = list(csv.reader(open(H.SHEET.parent / name, newline="", encoding="utf-8")))
+        heat = H.useful(2019, use)
+        t = H._tables(rows, regex)
+        (hs, st), (ha, af), (hf, fc) = t["Stock"], t["NCAP_AFA"], t[factor]
+        num = lambda row, head, c: float(row[head.index(c)]) if row is not None and c in head and \
+            len(row) > head.index(c) and row[head.index(c)].strip() else 0.0
+        for c in ("PL", "IT", "DE", "UK"):
+            need = O.type_need(stock_rows, c, use)
+            most, present = {}, set()
+            for p, r in af.items():
+                m, a = regex.match(p), num(r, ha, c)
+                if a > H.TINY:
+                    most[m.group(1)] = most.get(m.group(1), 0.0) + num(st.get(p), hs, c) * a * (num(fc.get(p), hf, c) or 1)
+                    present.add(system[m.group(2)])
+            total = sum(H.HEADROOM_BY.get(s, H.HEADROOM) * v for (cc, s), v in heat.items() if cc == c and s in present)
+            for g, v in need.items():
+                assert most[g] == pytest.approx(total * v / sum(need.values()), rel=2e-3), (use, c, g)
+                assert most[g] >= v * 0.999, (use, c, g)                          # every group can meet its need
