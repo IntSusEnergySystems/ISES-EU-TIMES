@@ -1525,7 +1525,8 @@ def test_households_outside_jrc_idees_on_eurostat_end_uses():
     for c in O.COUNTRIES:
         d = O.demand(rows, c)
         for use in O.DEMAND:
-            target = sum(v for (cc, _), v in O.useful(2019, use).items() if cc == c)
+            target = sum(v for (cc, _), v in O.useful(2019, use).items() if cc == c) * (O.adjustment(c) if use == "SH" else 1)
             assert d[use] == pytest.approx(target, rel=1e-6), (c, use)
+    assert O.adjustment("UK") == pytest.approx(0.915284, abs=1e-5) and O.adjustment("NO") == 1.0
     assert O.scale_demand(rows, {(c, use): O.demand(rows, c)[use] for c in O.COUNTRIES for use in O.DEMAND})[1] == {}
     assert ("UK", "Gas") in H.useful(2019, "SH") and ("DE", "Gas") in H.useful(2019, "SH")

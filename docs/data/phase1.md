@@ -1595,3 +1595,16 @@ a space heater's heat is its activity times PRC_ACTFLO (the UK's gas boilers: EF
 `outside.efficiencies` had taken EFF alone, so the useful heat it put in the demand was too high. It now multiplies
 by the activity-to-heat factor: the UK's space heat 874 -> 671 PJ, Norway's 118 -> 103, their heaters recalibrated
 (the UK's gas x0.755). Test adapted. In the thirty-first regeneration.
+
+## 85. The thirty-first regeneration: the UK's space heat and the weather adjustment; appliances next
+
+The fast 2019 solve of the thirty-first case (`JRC_BAU_v5_fast-20261203-192150`): the UK's households' gas 293 TWh
+against Eurostat's 279 (357 before), but its electricity 0.83 x and bioenergy 0.81 x, and 26 PJ of its space heat
+from the dummy, every dwelling type's heaters at their most. Between the heaters' heat (R_ES-*-SpHeat) and the demand
+(R_ES-*-SpHeat-I) the weather adjustment Adj_*-SpHeat (TechHeat-RES's second EFF table: the year's degree days
+against the normal's; the UK's 2019 0.915, Germany's 1.077, Norway's 1.0) takes its share: the demand is the heat
+times it, so a demand set at Eurostat's useful heat was 9 % above what the UK's heaters, at 1.05 x that heat, could
+meet. `outside.adjustment` reads it and the space-heat target is the useful heat times it (the UK's 671 -> 614 PJ).
+Test extended. Norway's electricity stays 1.11 x: its lighting and appliances (RLIG, ROEL, RREF, RCDR, RCWA, RDWA)
+take 61 PJ against Eurostat's 35 (nrg_d_hhq FC_OTH_HH_E_LE), the UK's 238 against 278: the appliances' base-year
+demands and stocks of these two countries on Eurostat next.

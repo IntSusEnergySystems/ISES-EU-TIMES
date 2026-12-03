@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 3 Dec 19:29: thirty-first case's fast solve: the UK's household gas 293 TWh (279), but 26 PJ of its space heat short:
+  the weather adjustment (0.915 in 2019) now in `outside.py`'s target (section 85). Next: the UK's and Norway's
+  appliances on Eurostat (Norway's 61 PJ against 35). Thirty-first full solve on nic5.
 - 3 Dec 18:34: thirtieth case's fast solve: gate 196, the UK's electricity and bioenergy on Eurostat, but its space
   heat partly a dummy and its gas 1.25 x: the space heaters' efficiency is EFF x ACTFLO (0.68 for the UK's gas),
   fixed in `outside.py` (section 84). Thirty-first regeneration running.

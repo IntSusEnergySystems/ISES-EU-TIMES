@@ -69,6 +69,22 @@ def efficiencies(use: str) -> dict:
     return {k: sum(v) / len(v) for k, v in out.items() if v}
 
 
+def adjustment(c: str) -> float:
+    """the country's weather adjustment of space heat (TechHeat-RES's Adj_*-SpHeat EFF: the demand R_ES-*-SpHeat-I is
+    the heaters' heat times it; the UK's 2019 0.915): the mean over the dwelling types, 1 where none is given"""
+    rows = list(csv.reader(open(RSD / "TechHeat-RES.csv", newline="", encoding="utf-8")))
+    head, vals = None, []
+    for r in rows:
+        if "TechName" in r:
+            head = r
+        elif head is not None and len(r) > 2 and r[2].startswith("Adj_") and c in head:
+            try:
+                vals.append(float(r[head.index(c)]))
+            except (ValueError, IndexError):
+                pass
+    return sum(vals) / len(vals) if vals else 1.0
+
+
 def useful(year: int = 2019, use: str = "SH") -> dict:
     """(country, system) -> PJ of useful energy of the end use, from Eurostat's final energy and the model's
     efficiencies"""
@@ -164,7 +180,10 @@ def scale_demand(rows: list[list[str]], target: dict) -> tuple[list[list[str]], 
 
 
 def write_v5(year: int = 2019) -> dict:
-    target = {(c, use): sum(v for (cc, _), v in useful(year, use).items() if cc == c) for c in COUNTRIES for use in DEMAND}
+    # the demand is the heaters' useful heat times the weather adjustment (space heat): at the adjustment's 0.915 the
+    # UK's heaters, at 1.05 x Eurostat's useful heat, fell 26 PJ short of a demand set at the useful heat (section 85)
+    target = {(c, use): sum(v for (cc, _), v in useful(year, use).items() if cc == c) * (adjustment(c) if use == "SH" else 1.0)
+              for c in COUNTRIES for use in DEMAND}
     path = RSD / "All_Stock.csv"
     out, factors = scale_demand(list(csv.reader(open(path, newline="", encoding="utf-8"))), target)
     with open(path, "w", newline="", encoding="utf-8") as fh:
