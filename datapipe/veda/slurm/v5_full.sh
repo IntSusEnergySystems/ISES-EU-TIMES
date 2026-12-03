@@ -3,6 +3,9 @@
 # xl2times fork on nic5 (~76 GB: too much for this machine), the DD fetched back, the run folder built (the generated
 # milestones in the run file) and the solve submitted on nic6 with the studio (scenarios/<case>_v5.toml).
 #   datapipe/veda/slurm/v5_full.sh <case>          e.g. JRC_BAU; run it detached (systemd-run --user ...): ~1 h
+# Its heavy local steps (the workbooks, the run folder) run under scripts/capped.sh (waiting for the heavy-job
+# slot); the script itself only waits on nic5, so it is not run under capped.sh: the slot stays free meanwhile
+# for the fast loop's checks and fetches (docs/data/phase1.md section 71).
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 ROOT=$PWD
@@ -14,11 +17,16 @@ H=nic5
 export TMPDIR=$ROOT/tmp
 PY=$ROOT/.venv/bin/python
 REF=$ROOT/TIMES-OS-models/JRC-EU-TIMES/$CASE
+heavy() {      # <name> <shell command>: under scripts/capped.sh, waiting while the slot is taken (3) or memory short (4)
+    local n=$1 rc; shift
+    until "$ROOT/scripts/capped.sh" --wait --mem 6G --hours 1 "$n" bash -c "$*"; do
+        rc=$?; [ $rc -eq 3 ] || [ $rc -eq 4 ] || { echo "$CASE v5: $n failed ($rc)"; exit $rc; }; sleep 120
+    done
+}
 mkdir -p "$OUT"
-$PY -c "from pathlib import Path; from datapipe.build.vedatable import assemble; assemble(Path('$OUT/csv'))"
-rm -rf "$OUT/xlsx"
-$PY -m datapipe.veda.csv2xlsx "$OUT/csv" "$OUT/xlsx" > /dev/null
-$PY -m datapipe.veda.case_files "$(ls "$REF"/*.run | head -1)" "$OUT/xlsx" | sed "s#$OUT/xlsx#$REMOTE/v5/$CASE/xlsx#" > "$OUT/books_remote.txt"
+heavy "v5-books-$CASE" "$PY -c \"from pathlib import Path; from datapipe.build.vedatable import assemble; assemble(Path('$OUT/csv'))\" \
+    && rm -rf '$OUT/xlsx' && $PY -m datapipe.veda.csv2xlsx '$OUT/csv' '$OUT/xlsx' > /dev/null \
+    && $PY -m datapipe.veda.case_files '$(ls "$REF"/*.run | head -1)' '$OUT/xlsx' | sed 's#$OUT/xlsx#$REMOTE/v5/$CASE/xlsx#' > '$OUT/books_remote.txt'"
 ssh $H "mkdir -p $REMOTE/v5/$CASE $REMOTE/tmp"
 rsync -a --delete "$OUT/xlsx/" $H:$REMOTE/v5/$CASE/xlsx/
 rsync -a "$OUT/books_remote.txt" $H:$REMOTE/v5/$CASE/books.txt
@@ -46,5 +54,5 @@ ssh $H "grep -q SUCCESS $REMOTE/v5/$CASE/xl2times.log" || { echo "$CASE v5: job 
 mkdir -p "$OUT/dd"
 rsync -a $H:$REMOTE/v5/$CASE/dd/{output.dd,ts.dd,milestonyr.dd} "$OUT/dd/"
 rm -rf "$OUT/case"
-$PY -m datapipe.veda.run_folder "$OUT/dd" "$REF" "$OUT/case" > /dev/null
+heavy "v5-case-$CASE" "$PY -m datapipe.veda.run_folder '$OUT/dd' '$REF' '$OUT/case' > /dev/null"
 ./studio.sh run ${CASE}_v5 --on ${SOLVE_ON:-nic5} 2>&1 | tail -1 | cut -c1-160

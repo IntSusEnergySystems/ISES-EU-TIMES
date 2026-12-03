@@ -214,6 +214,11 @@ or under `timeout`.
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
 - 3 Dec 10:10: twenty-sixth v5 solve 37.81 M: energy dummies 0.16 M, households' mix near Eurostat, ambient
   heat 0.86; the biomass cap dropped (heaters do it), corridor on this solve (section 70). Twenty-seventh BAU next.
+- 3 Dec 14:03: electricity trade was blocked by the residual-load method once its slack was priced (imports counted
+  as variable supply; 169 PJ of grid flows in 2019 against 1,465 PJ of Eurostat imports): UC_VAR4_IMP dropped and
+  the trade calibrated on Eurostat 2019-2023 (`trade.py`; section 74; fast experiment: Switzerland's dummies gone,
+  2019 dummies 43.6 -> 28.1 PJ). Twenty-eighth BAU regenerating with sections 72-74 (`regen-v5-JRC_BAU`, light
+  unit; heavy steps capped). Twenty-seventh solving on nic6 (fidelity check of the fast case on the same DD).
 - 3 Dec 13:37: fast debugging loop built and verified (section 71: the v5 case cut to 2019-2020, 4 min on 16 cores
   against 57 min on 40; UC slack the full solve's). First reading: the Nordic space-heat dummies are the
   winter peak's 8.37 % share inherited by the 12 countries without an observed peak (section 72, `loadcurve.py`;

@@ -1391,7 +1391,7 @@ all), from which it returns to the scenario's 23 PJ by 2030; the potentials from
 `test_wood_potential_where_no_wood_is_traded`. Croatia's missing trade links (wood and the other bio commodities) stay
 an open structural item for the scenarios. In the twenty-eighth regeneration.
 
-## 74. Electricity trade: the residual-load equations block it (open)
+## 74. Electricity trade: the residual-load equations blocked it
 
 Switzerland's services kept 12.8 PJ of space heat and cooking from the dummy in the fast solve, and its electricity in
 the winter day was worth 6,722 (Germany 13, France 11, Italy 24): its links to Austria, Germany, France and Italy (the
@@ -1409,6 +1409,21 @@ corrected cases (priced slack) kept 2010-2020 trade only through the electricity
 CALIB, 2010-2014 statistics and a 2020 point; 1,300-1,700 PJ), and theirs collapsed after 2020 (629 in 2025, 92 in
 2050). v5 dropped that calibration with the 2010 base year (section 24); its 2019-2023 replacement was an open item.
 
-Experiment `JRC_BAU_v5_fast_trade` (the winter-peak overrides of section 72 and UC_VARI_CurStorTr relaxed in 2019-2020)
-is solving. To decide: the trade calibration on Eurostat 2019-2023 (E7000 imports and exports by country) and how the
-residual-load equations treat imports in the base years.
+Experiment `JRC_BAU_v5_fast_trade` (the winter-peak overrides of section 72 and UC_VARI_CurStorTr relaxed in
+2019-2020; fast case, nic5): the grid lines carry 1,394 PJ in 2019 (244 with the method), Switzerland's dummies go
+(13.6 PJ -> 0) and its winter-day power value from 6,722 to normal; the 2019 dummies 43.6 -> 28.1 PJ (Croatia's 10 its
+wood, section 73). The EU's imports add up to Eurostat's (1,465 PJ against 1,463) but not country by country (Norway
+exports 3.3 x and imports nothing, Belgium imports 2.8 x).
+
+Fixes, in the twenty-eighth regeneration:
+- `model/v5/uc_rebase.csv` drops UC_VAR4_IMP: the imports leave the residual-load method (ELE_VAR_4IMP, free, stays
+  at zero); the domestic wind and solar surplus is still to be absorbed. Closer to the published behaviour than the
+  priced method, under which the trade collapsed in every period (the phase-0 corrected cases from 2025).
+- `datapipe/build/trade.py` (after loadcurve) rewrites Scen_ZATEMP_Calibration's ELC_Trade_calib on Eurostat 2019,
+  2020 and 2023 (E7000 IMP/EXP): UCE_CAL-IMP/EXP-MIN/MAX bound each country's yearly imports and exports to 0.85-1.15 x
+  the year's flow (+0.5 PJ), on the same links as the original (TB*, GI*, IMPELC-*/EXPELC-*; ELCHIG, GN1),
+  interpolation option 1 (nothing after 2023). Switzerland has no Eurostat balance and no bound, as before. The four
+  UCE_BASE-* rows of uc_rebase.csv go with the sheet they dropped. Test `test_electricity_trade_calibrated_on_2019_2023`.
+- `datapipe/veda/slurm/v5_full.sh` runs its heavy local steps (the workbooks, the run folder) under scripts/capped.sh
+  and is itself started as a light unit: the heavy-job slot is free while it waits on nic5 (the fast loop's checks and
+  fetches waited behind it).

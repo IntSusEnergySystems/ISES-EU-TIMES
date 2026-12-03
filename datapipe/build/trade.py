@@ -1,0 +1,86 @@
+"""Electricity trade calibrated on 2019-2023 (docs/data/phase1.md section 74).
+
+Scen_ZATEMP_Calibration's ELC_Trade_calib bounded each country's yearly electricity imports and exports (UC_IRE on the
+links TB*, GI* and the external IMPELC-*/EXPELC-*, commodities ELCHIG and GN1) by 0.95-1.05 x its 2010-2014
+statistics, with a 2020 point; v5 dropped those UCs with the 2010 base year (model/v5/uc_rebase.csv). The sheet is
+rewritten here on Eurostat's 2019, 2020 and 2023 imports and exports of electricity (nrg_bal_c IMP/EXP E7000, TJ ->
+PJ): UCE_CAL-IMP-MIN/-MAX and UCE_CAL-EXP-MIN/-MAX, LO `LOW` x and UP `HIGH` x the year's flow (+ `PLUS` PJ, for
+the small flows), interpolation option 1 (no value after 2023: the scenarios trade freely). Switzerland has no
+Eurostat balance and keeps no bound, as in the original sheet.
+
+    .venv/bin/python -m datapipe.build.trade [--write]
+"""
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+SHEET = Path("SuppXLS") / "Scen_ZATEMP_Calibration" / "ELC_Trade_calib.csv"
+TARGET = ROOT / "model" / "v5" / SHEET
+EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
+REGIONS = "AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK UK".split()
+YEARS, LOW, HIGH, PLUS = (2019, 2020, 2023), 0.85, 1.15, 0.5
+UCS = {"IMP": ("UC_IRE-I", "TB*,GI*,IMPELC-*"), "EXP": ("UC_IRE-E", "TB*,GI*,EXPELC-*")}
+
+
+def flows(years=YEARS, path: Path = EUROSTAT) -> pd.DataFrame:
+    """(country, IMP|EXP) x year -> PJ of electricity traded"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["siec"] == "E7000") & d["nrg_bal"].isin(list(UCS)) & d["time"].astype(int).isin(list(years))]
+    t = d.pivot_table(index=["geo", "nrg_bal"], columns="time", values="value") / 1000
+    t.columns = [int(c) for c in t.columns]
+    return t
+
+
+def sheet(f: pd.DataFrame, regions=REGIONS) -> list[list[str]]:
+    """the ELC_Trade_calib sheet: the original's layout (a definition row, an option row, a row per year)"""
+    cols = [g for g in regions if g in f.index.get_level_values(0)]
+    head = ["UC_N", "PSET_Set", "PSET_PN", "Pset_CO", "Attribute", "CSET_CN", "Year", str(YEARS[0]), "AllRegions", *cols]
+    blank = lambda: [""] * len(head)
+    rows = [["~UC_Sets: R_E: AllRegions"], []]
+    for lim, kind, k in (("LO", "MIN", LOW), ("UP", "MAX", HIGH)):
+        rows += [["", "", "", "", "", "", f"~UC_T: UC_RHSRT~{lim}"], head]
+        for side, (attr, procs) in UCS.items():
+            r = blank()
+            r[:8] = [f"UCE_CAL-{side}-{kind}", "IRE", procs, "", attr, "ELCHIG,GN1", "", "1"]
+            rows.append(r)
+            r = blank()
+            r[6], r[8] = "0", "1"
+            rows.append(r)
+            for y in YEARS:
+                r = blank()
+                r[6] = str(y)
+                for j, g in enumerate(cols, start=9):
+                    v = f.at[(g, side), y] if (g, side) in f.index and y in f.columns else float("nan")
+                    if pd.notna(v):
+                        r[j] = repr(round(float(k * v + (PLUS if lim == "UP" else 0.0)), 6))
+                rows.append(r)
+        rows.append([])
+    return rows
+
+
+def write_v5() -> Path:
+    rows = sheet(flows())
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    with open(TARGET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(rows)
+    print(f"{TARGET.relative_to(ROOT)}: electricity trade bounded on {', '.join(map(str, YEARS))} "
+          f"({LOW}-{HIGH} x Eurostat)")
+    return TARGET
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args(argv)
+    if a.write:
+        write_v5()
+    else:
+        print(flows().round(1).to_string())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1408,3 +1408,28 @@ def test_wood_potential_where_no_wood_is_traded():
                  and b[5] == "2030" and a[6].strip().upper() in B.WOOD - {"MINBIOWOO"})
     assert B._num(row23[hr]) + others == pytest.approx(77.0)                    # with the others interpolated
     assert B.floor(out, {"HR": 70.0})[1] == {}                                   # rerunning adds nothing
+
+
+def test_electricity_trade_calibrated_on_2019_2023():
+    """the trade calibration of the 2010 base year (2010-2014 statistics) dropped, each country's imports and exports
+    bounded on Eurostat 2019, 2020 and 2023 (datapipe/build/trade.py), the imports out of the residual-load method
+    (model/v5/uc_rebase.csv UC_VAR4_IMP): priced, it had blocked the trade (docs/data/phase1.md section 74)"""
+    import csv
+    from datapipe.build import trade as T
+    f = T.flows()
+    assert f.at[("DE", "EXP"), 2019] == pytest.approx(262.1, abs=0.1) and ("CH", "IMP") not in f.index
+    rows = T.sheet(f)
+    head = rows[3]
+    assert head[:9] == ["UC_N", "PSET_Set", "PSET_PN", "Pset_CO", "Attribute", "CSET_CN", "Year", "2019", "AllRegions"]
+    assert "CH" not in head and "DE" in head
+    names = [r[0] for r in rows if r and r[0].startswith("UCE_CAL")]
+    assert names == ["UCE_CAL-IMP-MIN", "UCE_CAL-EXP-MIN", "UCE_CAL-IMP-MAX", "UCE_CAL-EXP-MAX"]
+    lo = next(i for i, r in enumerate(rows) if r and r[0] == "UCE_CAL-IMP-MIN")
+    assert rows[lo][4] == "UC_IRE-I" and rows[lo][7] == "1" and rows[lo + 1][6:9] == ["0", "", "1"]   # option 1
+    de = head.index("DE")
+    assert [r[6] for r in rows[lo + 2:lo + 5]] == ["2019", "2020", "2023"]
+    assert float(rows[lo + 2][de]) == pytest.approx(T.LOW * f.at[("DE", "IMP"), 2019])
+    up = next(i for i, r in enumerate(rows) if r and r[0] == "UCE_CAL-EXP-MAX")
+    assert float(rows[up + 2][de]) == pytest.approx(T.HIGH * f.at[("DE", "EXP"), 2019] + T.PLUS)
+    rules = {r["uc"]: r["action"] for r in csv.DictReader(open(T.ROOT / "model" / "v5" / "uc_rebase.csv", encoding="utf-8"))}
+    assert rules["UC_VAR4_IMP"] == "drop" and not any(k.startswith("UCE_BASE") for k in rules)
