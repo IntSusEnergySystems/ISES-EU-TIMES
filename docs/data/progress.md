@@ -190,6 +190,7 @@ or under `timeout`.
 - 3 Dec 00:53: the services' 2019 heat dummies traced to the floor-area demand above the recalculated
   building stock (new floor area built in 2019); 2019 demand now on the stock (`dwellings.py`, test; section 62).
   Twenty-second BAU regenerating (`job-v5-JRC_BAU`, solve nic6).
+- 3 Dec 01:11: fifth v5 NetZero 42.72 M, UC slack 0.12 M (section 63).
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

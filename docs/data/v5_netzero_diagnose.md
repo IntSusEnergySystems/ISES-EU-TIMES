@@ -1,6 +1,6 @@
 # JRC_NetZero_v5: what the solution leans on
 
-Objective 42,986,976; discounted cost of the dummies: IMPNRGZ 66,652, IMPMATZ 8,907, IMPDEMZ 14,534, IMPDUCZ 386,798
+Objective 42,724,213; discounted cost of the dummies: IMPNRGZ 66,652, IMPMATZ 8,907, IMPDEMZ 14,534, IMPDUCZ 124,035
 
 ## Dummy imports
 
@@ -36,14 +36,12 @@ Objective 42,986,976; discounted cost of the dummies: IMPNRGZ 66,652, IMPMATZ 8,
 
 | uc                            | side   |   total | regions     | periods             |
 |:------------------------------|:-------|--------:|:------------|:--------------------|
-| AU_ELC_HYRCAP                 | -      |    73.5 | BG..SI (15) | 2019..2060 (10)     |
 | UC_INTERCONN_INV_MS_15PCT     | +      |    12.4 | IE          | 2030..2060 (6)      |
 | AU_NUC_CAPLIFEEXT             | -      |     5.2 | BG..SK (7)  | 2019..2060 (10)     |
 | TUC_ISTRUC_ALU-HHE            | +      |     5.2 | BG..SE (10) | 2019..2060 (10)     |
 | TUC_ISTRUC_PUP-MEC            | +      |     3.7 | AT..UK (14) | 2019,2050,2060      |
 | UC_VARU_CAP_EEPP_NATGAS_OCGT  | +      |     3.4 | DE..RO (6)  | 2019                |
 | UC_NONDECRWINONCAP            | -      |     3.1 | AT..SE (16) | 2019                |
-| AU_ELC_HYLCAP_LC              | -      |     2.7 | BE,SK       | 2019..2060 (10)     |
 | TUC_MINSHAREOFCENELCININDELC  | +      |     2.7 | CH,LT       | 2019,2020           |
 | TUC_ISTRUC_ALU-ANO            | +      |     2.4 | BG..UK (8)  | 2030..2060 (6)      |
 | AU_ELC_WONCAP_H               | -      |     1.2 | BE..LU (7)  | 2020,2023,2025,2030 |
@@ -61,6 +59,8 @@ Objective 42,986,976; discounted cost of the dummies: IMPNRGZ 66,652, IMPMATZ 8,
 | TUC_TRA_LCV-LPG               | -      |     0.1 | UK          | 2019                |
 | UC_VARI_UTILISATION_PEAK      | +      |     0.1 | HR          | 2019                |
 | AU_ELC_HYLCAP_SC              | -      |     0.1 | NL          | 2050,2060           |
+| TUC_TRA_CAR_SMA               | +      |     0.1 | MT,RO       | 2019                |
+| UC_NONDECRSOLCAP              | -      |     0.0 | AT..NL (6)  | 2019                |
 
 ## New capacity in the first period (2019)
 
@@ -72,7 +72,7 @@ Objective 42,986,976; discounted cost of the dummies: IMPNRGZ 66,652, IMPMATZ 8,
 | LOWAF_EEPP |           6 |      311.1 | AT..UK (27) |
 | NRBLDG-SHO |           2 |        2.2 | BE          |
 | EVTRANS_H- |           2 |       35.1 | EE..SI (11) |
-| AGRGAS00   |           1 |       45.8 | AT..UK (17) |
+| AGRGAS00   |           1 |       45.0 | AT..UK (17) |
 | BRF1_TRANS |           1 |       31.6 | FR          |
 | COMBIO00   |           1 |       45.6 | AT..UK (23) |
 | COMOIL00   |           1 |      127.3 | CH,DE,NL    |
@@ -85,7 +85,7 @@ Objective 42,986,976; discounted cost of the dummies: IMPNRGZ 66,652, IMPMATZ 8,
 | COMGAS00   |           1 |        0.2 | MT,NO       |
 | EVTRANS_M- |           1 |       55.2 | CH..SI (10) |
 | ELE_CONS   |           1 |      595.5 | AT..UK (31) |
-| ELCGAS00   |           1 |       92.5 | CZ..UK (14) |
+| ELCGAS00   |           1 |       94.1 | CZ..UK (14) |
 | ELCSOLCUR  |           1 |       53.8 | AT..SI (25) |
 | NGASTOR-LU |           1 |        1.0 | LU          |
 | IISFINPRO0 |           1 |       24.2 | AT..UK (24) |
@@ -100,21 +100,21 @@ Objective 42,986,976; discounted cost of the dummies: IMPNRGZ 66,652, IMPMATZ 8,
 | IOI             | 3,509.7 | AT..UK (31) |
 | ICH             | 1,824.4 | AT..UK (27) |
 | AGR_AGR_FOR_FIS | 1,157.6 | AT..UK (30) |
-| RSDCOA          |   713.3 | BG..RO (7)  |
-| ELCGAS          |   611.5 | NO          |
-| AGRGAS          |   610.2 | NO          |
+| RSDCOA          |   713.9 | BG..RO (7)  |
+| ELCGAS          |   634.1 | NO          |
+| AGRGAS          |   604.3 | NO          |
 | INM             |   598.2 | AT..UK (29) |
-| ELCCOL          |   433.4 | AT..SI (9)  |
-| SUPCOA          |   372.0 | CZ..UK (12) |
+| ELCCOL          |   434.2 | AT..SI (9)  |
+| SUPCOA          |   371.7 | CZ..UK (12) |
 | INF             |   333.6 | AT..UK (22) |
-| COACOK          |   318.0 | CZ..UK (11) |
+| GASNAT          |   318.7 | NO          |
+| COACOK          |   316.2 | CZ..UK (11) |
 | AGRHET          |   308.6 | CY..UK (11) |
-| GASNAT          |   308.1 | NO          |
-| GASBFG          |   280.9 | AT..UK (14) |
-| SUPGAS          |   111.1 | NO          |
-| GASCOG          |    60.8 | BE..UK (10) |
+| GASBFG          |   280.6 | AT..UK (14) |
+| SUPGAS          |    84.5 | NO          |
+| GASCOG          |    61.2 | BE..UK (10) |
 | COABRO          |    45.6 | AT..SI (7)  |
 | INDBLQ          |    39.5 | AT..RO (5)  |
 | INDHH2          |    13.8 | DE          |
-| COALIG          |     4.1 | BE,CH       |
+| COALIG          |     4.8 | BE,CH       |
 | COMHET          |     1.1 | IS          |

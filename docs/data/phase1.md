@@ -1220,3 +1220,10 @@ not reach the DD), and the offices' heaters cover the intensity times the floor-
 the base year's heaters being stocks, imported as a dummy. `dwellings.py` (`service_stock`) now writes the 2019 point
 at the overlay's stock (the 2060 point kept); about 40 values change, by a few percent. Tests
 `test_service_floor_area_demand_on_the_recalculated_stock` (and the older one adapted). In the next regeneration.
+
+## 63. The fifth v5 NetZero
+
+With sections 33-59 the NetZero solves to 42,724,213 (`JRC_NetZero_v5-20261202-235034`, nic5): the run-of-river
+potential's slack is gone, UC slack 124,035 (386,798): Ireland's interconnector, the nuclear life extension, the
+aluminium and paper structure UCs (section 56) and the gas turbines' capacity link in 2019; discounted dummies energy
+66,652, materials 8,907, demand 14,534 (the BAU's 2019 items).
