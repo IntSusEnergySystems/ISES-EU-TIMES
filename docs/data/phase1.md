@@ -1433,3 +1433,14 @@ Fixes, in the twenty-eighth regeneration:
 - `datapipe/veda/slurm/v5_full.sh` runs its heavy local steps (the workbooks, the run folder) under scripts/capped.sh
   and is itself started as a light unit: the heavy-job slot is free while it waits on nic5 (the fast loop's checks and
   fetches waited behind it).
+
+## 75. The twenty-eighth regeneration, read with the fast loop
+
+With sections 72-74 the fast 2019 solve (`JRC_BAU_v5_fast-20261203-144418`, run by `fast_debug.sh` right after the
+regeneration: 7 minutes from submission to the gate table) imports 19.8 PJ of dummies (71.6 on the twenty-seventh
+case): Sweden's, Finland's and Switzerland's are gone, Norway's 3.2, Croatia's 0.5 (its wood), and the grid lines
+carry 1,757 PJ. The gate's 2019 table: 195 of 544 cells within 5 % (fast). Left, to read next: Romania (its industry
+burns 1.19 x Eurostat's electricity, 1.16 its gas, 1.37 its coal, and its imports need 8.8 PJ of slack on the new
+cap), Cyprus (power short in every timeslice, value 1,946), pulp (2.3 PJ in five regions), the cooking and water-
+heating stocks of check C03 (Italy, Croatia, Slovakia, Romania, Czechia, Lithuania, Cyprus, Greece: 2.5 PJ), space
+heat in Greece, Slovenia, Norway and Malta.

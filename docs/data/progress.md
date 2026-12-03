@@ -212,6 +212,11 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 3 Dec 14:52: twenty-eighth BAU regenerated (sections 72-74); its fast case (7 min end to end): 2019 dummies 19.8 PJ
+  (71.6 on the twenty-seventh), grid trade back (1,757 PJ of line flows), gate 195 of 544 (fast). Left: Romania's
+  industry over-consuming (electricity 1.19, gas 1.16, coal 1.37 x Eurostat; its import cap takes 8.8 PJ of slack),
+  Cyprus's power short all year (value 1,946), pulp 2.3 PJ, small cooking and water-heating stocks (C03), space
+  heat in Greece, Slovenia, Norway, Malta. Full solve on nic5 (job 11467685).
 - 3 Dec 14:07: twenty-seventh v5 solve 37.77 M (26th: 37.81), gate 193 of 545; its 2019 against the fast case on the same
   DD: dummies 72.5 vs 71.6 PJ, 435 of 514 gate cells within 1 %, 466 within 5 % (phase1.md section 71). Twenty-
   eighth regenerating (xl2times nic5 job 11467576); the fast loop follows it automatically.
