@@ -1690,3 +1690,8 @@ every country, appliance by appliance: each 2019 demand and its stock scaled so 
 RCDR, and TV, IT and the other appliances ROEL), the UK's and Norway's Eurostat's total at the template's split; 162
 appliances rescaled, the projection re-anchored (`demand.py`, section 86). Test adapted. In the thirty-sixth
 regeneration.
+
+The thirty-fourth full solve (`JRC_BAU_v5-20261203-220427`, one per cent of headroom): 37,393,471; the gate's 2019
+table 237 of 544 cells within 5 %, the best yet (199 on the thirty-second); the households 65 of 140 and their absolute
+gap 183 TWh (261); 2019 dummies 12.9 PJ. The thirty-fifth fast case (devices fitted to the dwelling groups, section
+90): 230 cells (fast), 2019 dummies 9.5 PJ (Poland's detached houses' 1.6 gone; Italy's flats' cooking 0.8 left).

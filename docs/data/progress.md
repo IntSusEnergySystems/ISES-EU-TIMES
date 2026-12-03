@@ -227,6 +227,8 @@ or under `timeout`.
   regeneration next; thirty-fourth full solve on nic5.
 - 3 Dec 22:56: every country's lighting and appliances on JRC-IDEES, appliance by appliance (Hungary's were 0.70 x,
   France's 1.21 x; section 91). Thirty-fifth regenerating (section 90), thirty-fourth full solve on nic5.
+- 3 Dec 23:11: thirty-fourth v5 solve 37.39 M, gate 237 of 544 (best; 199), households 65 of 140 within 5 %, gap 183
+  TWh; thirty-fifth fast: 230, dummies 9.5 PJ. Thirty-sixth regeneration (appliances, section 91) next.
 - 3 Dec 19:33: the UK's and Norway's appliances on Eurostat, the appliance projection from the base year's demands
   (Switzerland's 2020 jump gone; section 86). Thirty-second regeneration (sections 85-86) next.
 - 3 Dec 19:29: thirty-first case's fast solve: the UK's household gas 293 TWh (279), but 26 PJ of its space heat short:
