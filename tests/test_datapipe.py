@@ -1433,3 +1433,20 @@ def test_electricity_trade_calibrated_on_2019_2023():
     assert float(rows[up + 2][de]) == pytest.approx(T.HIGH * f.at[("DE", "EXP"), 2019] + T.PLUS)
     rules = {r["uc"]: r["action"] for r in csv.DictReader(open(T.ROOT / "model" / "v5" / "uc_rebase.csv", encoding="utf-8"))}
     assert rules["UC_VAR4_IMP"] == "drop" and not any(k.startswith("UCE_BASE") for k in rules)
+
+
+def test_fleet_availability_on_2019_capacity_factors():
+    """the existing fleet's availability caps (Other_charact AFA UP, by fuel and EEPP*/ECHP*) were 2010's capacity
+    factors: 108 of 234 fleets ran exactly at them in the fast 2019 solve (Cyprus's oil plants, 2010: 0.515, 2019: 0.674;
+    docs/data/phase1.md section 76); now 1.1 x 2019's, within 0.02-0.95 (datapipe/build/powerplants.py availability)"""
+    from datapipe.build import powerplants as P
+    a = P.availability()
+    assert a[("AFA", "ELCHFO", "EEPP*", "CY")] == pytest.approx(1.1 * 3094.0 / (524.0 * 8.76), rel=0.01)
+    assert all(P.AFA_MIN <= v <= P.AFA_MAX for v in a.values())
+    assert a[("AFA", "ELCHFO", "ECHP*", "CY")] == P.AFA_MIN                         # 37 MW, nothing generated in 2019
+    rows = [["", "Attribute", "LimType", "PSET_CI", "PSET_PN", "Year", "AllRegions", "CY", "DE"],
+            ["", "AFA", "UP", "ELCHFO", "EEPP*", "2019", "", "0.5146", "0.2"],
+            ["", "EFF", "FX", "ELCHFO", "EEPP*", "2019", "", "0.4", "0.4"]]
+    out, n = P.recalibrate(rows, {k: v for k, v in a.items() if k[3] == "CY"})
+    assert float(out[1][7]) == pytest.approx(a[("AFA", "ELCHFO", "EEPP*", "CY")]) and out[1][8] == "0.2"
+    assert out[2][7] == "0.4"                                                     # efficiencies untouched here

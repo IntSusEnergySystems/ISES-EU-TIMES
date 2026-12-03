@@ -1,0 +1,7 @@
+description = "Experiment: the existing fleet's availability caps on 2019 capacity factors x 1.1 (phase1.md section 76)"
+base = "JRC_BAU_v5_fast"
+overrides = ["scenarios/JRC_BAU_v5_fast_afa/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

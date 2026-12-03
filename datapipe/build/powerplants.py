@@ -149,9 +149,11 @@ def write_v5() -> Path:
     rows = list(csv.reader(open(SOURCE / CHARACT, newline="", encoding="utf-8")))
     out, n = calibration_year(rows)
     out, m = recalibrate(out, charact(2019))
+    out, k = recalibrate(out, availability(2019))
     with open(TARGET / CHARACT, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
-    print(f"{CHARACT}: {n} rows to 2019, {m} efficiencies and power-to-heat ratios from JRC-IDEES 2019")
+    print(f"{CHARACT}: {n} rows to 2019, {m} efficiencies and power-to-heat ratios and {k} availabilities from "
+          "JRC-IDEES 2019")
     out, n = lowaf_life(list(csv.reader(open(LOWAF, newline="", encoding="utf-8"))))
     target = ROOT / "model" / "v5" / "SubRES_TMPL" / "SubRES_12_TECHS_PowerLowAF"
     target.mkdir(parents=True, exist_ok=True)
@@ -409,6 +411,33 @@ def charact(year: int = 2019, path: Path = POWERGEN) -> dict:
                         continue
                     out[("CHPR", f, kind, g)] = chpr
                 out[("EFF", f, kind, g)] = eff
+    return out
+
+
+AFA_MARGIN, AFA_MIN, AFA_MAX, AFA_MIN_MW = 1.1, 0.02, 0.95, 20.0
+
+
+def availability(year: int = 2019, path: Path = POWERGEN) -> dict:
+    """("AFA", fuel, process set, country) -> the existing fleet's upper availability: `AFA_MARGIN` x its `year` capacity
+    factor (JRC-IDEES 2023: net generation / net capacity / 8760 h, by fuel, electricity-only and CHP plants), within
+    `AFA_MIN`-`AFA_MAX`, for fleets of at least `AFA_MIN_MW`. The template's values were 2010's capacity factors (fixed
+    in the published model, upper bounds since section 31): in the fast 2019 solve 108 of the 234 fleets with one ran
+    exactly at it, Cyprus's oil plants among them (2010: 0.515, 2019: 0.674; its power then short all year) and
+    Romania's lignite and gas CHP (docs/data/phase1.md section 76)"""
+    p = pd.read_parquet(path, columns=["sheet", "code", "year", "value"])
+    p = p[p["sheet"].isin(["Thermal_ElecOnly", "Thermal_CHP"]) & (p["year"] == year)]
+    v = dict(zip(p["code"], p["value"]))
+    countries = sorted({c.split(".")[2] for c in v if c.startswith("CapNet.")} - {"EU27"})
+    out = {}
+    for g in countries:
+        for f, (tech, _) in CHARACT_FUEL.items():
+            for kind, sheet in (("EEPP*", "ElecOnly"), ("ECHP*", "CHP")):
+                cap = v.get(f"CapNet.MW.{g}.PG.ConvThermal.{sheet}.{tech}")
+                net = v.get(f"GenNetElc.GWh.{g}.PG.ConvThermal.{sheet}.{tech}")
+                if not cap or cap < AFA_MIN_MW or net is None or pd.isna(net):
+                    continue
+                cf = max(float(net), 0.0) / (float(cap) * 8.76)
+                out[("AFA", f, kind, g)] = min(AFA_MAX, max(AFA_MIN, AFA_MARGIN * cf))
     return out
 
 

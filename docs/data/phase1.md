@@ -1451,3 +1451,23 @@ thermal plant's activity and capacity to a low-availability twin (LOWAF_EEPP_HFO
 LOWAF_PEAK_HIGHAF and LOWAF_PEAK_LOWAF, the latter 6.67 per unit), whose utilisation commodities run short on an
 island without links (LOWAF_BASE_LOWAF from the dummy, 0.5 PJ). Next: how the method's utilisation chain should act
 in the base years (it applies from 2015, after the published base year).
+
+## 76. The existing fleet's availability on 2019 capacity factors; pulp
+
+Cyprus's power was short in every timeslice although its oil plants ran on cheap fuel: they ran exactly at their
+availability caps (Other_charact AFA UP, by fuel and EEPP*/ECHP*: heavy fuel oil 0.515, distillate 0.19). Those caps
+are 2010's capacity factors, carried to 2019 by `calibration_year` (fixed in the published model, upper bounds since
+section 31). In the fast 2019 solve of the twenty-eighth case 108 of the 234 fleets with a cap ran exactly at it
+(coal and gas CHP in 15 regions each, lignite, Greece's gas CHP at 0.102, Romania's lignite CHP at 0.309):
+the base year's power mix was 2010's. `powerplants.availability` (in `powerplants.write_v5`) sets the caps to 1.1 x
+2019's capacity factor (JRC-IDEES 2023: net generation / net capacity, by fuel, electricity-only and CHP plants),
+within 0.02-0.95, for fleets of at least 20 MW (216 values; Cyprus's heavy fuel oil 0.742, its 37 MW of oil CHP that
+generated nothing 0.02; Romania's coal CHP, 1,096 MW without generation in JRC-IDEES, 0.02). The caps stay the
+existing fleet's for its life, as the 2010 ones did. Test `test_fleet_availability_on_2019_capacity_factors`.
+Experiment `JRC_BAU_v5_fast_afa` (the caps as overrides on the fast case, 342 fleets): solving.
+
+Pulp (2.3 PJ of the dummy material in five regions): Austria's virgin pulp stock is 0.545 Mt (chemical 0.363,
+mechanical 0.182; the IND workbook's split), against 2.09 Mt of pulp in JRC-IDEES 2023's 2019; its recycled pulp is
+held by its input (1.6 of 3.1). Hungary makes no pulp (JRC-IDEES: 0) but its paper needs some, and the model has no
+pulp import or trade: the dummy. Open, with the IND port (decision D11): the virgin pulp stocks on JRC-IDEES's pulp
+output, and a pulp import at a world price.
