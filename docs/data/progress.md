@@ -214,6 +214,8 @@ or under `timeout`.
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
 - 3 Dec 20:19: thirty-first v5 solve 37.39 M (lowest so far), 2019 dummies 35.2 PJ (the UK's 26, fixed in the 32nd),
   gate 197; households' gap 261 TWh (325). Thirty-second regenerating (sections 85-86).
+- 3 Dec 20:22: thirty-second case's fast solve: 2019 dummies 8.5 PJ (lowest), Norway's households on Eurostat; the UK's
+  electricity 0.82 (the heaters' headroom lets the dear fuel give way; section 87). Thirty-second full solve on nic5.
 - 3 Dec 19:33: the UK's and Norway's appliances on Eurostat, the appliance projection from the base year's demands
   (Switzerland's 2020 jump gone; section 86). Thirty-second regeneration (sections 85-86) next.
 - 3 Dec 19:29: thirty-first case's fast solve: the UK's household gas 293 TWh (279), but 26 PJ of its space heat short:

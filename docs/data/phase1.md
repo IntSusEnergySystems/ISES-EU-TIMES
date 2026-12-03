@@ -1622,3 +1622,12 @@ only. Test `test_appliances_outside_jrc_idees_and_their_projection`. In the thir
 The thirty-first full solve (`JRC_BAU_v5-20261203-191917`, nic5): 37,387,223, the lowest so far; 2019 dummies 35.2 PJ
 (the UK's space heat, 26 of them, fixed by section 85); gate 197 of 545; the households' absolute gap 261 TWh (325 on
 the twenty-eighth), industry's 509, services' 120, transport's 163, agriculture's 83.
+
+## 87. The thirty-second regeneration (sections 85-86), read with the fast loop
+
+`JRC_BAU_v5_fast-20261203-201626`: 2019 dummies 8.5 PJ, the lowest yet (the UK's gone; left: Romania 3.3, Austria's
+pulp 1.5, Switzerland 0.9, Norway 0.8, Hungary's pulp 0.5, Belgium 0.4...). Norway's households on Eurostat in every
+carrier (electricity 0.95, bioenergy 1.02, ambient heat 0.98); the UK's gas 1.05, but its electricity 0.82 (85 TWh
+against 104) and bioenergy 0.79: each fuel's heaters can give up to 1.05 x its useful heat, so the cheap fuels run at
+their most and the dear one gives the 5 % up, and the corridor's LO side, 0.9 x min(the previous solve, Eurostat),
+follows the shortfall from solve to solve.
