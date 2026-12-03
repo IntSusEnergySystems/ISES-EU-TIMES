@@ -1273,3 +1273,20 @@ Portugal and Sweden, all in 2019. The caps on RSDBIO and RSDFINOIL bound in most
 UK's household demand is above the statistic (88 units of dummies). Only the biomass, the cheap fuel that distorted
 the mix, keeps its UP side on Eurostat (`UP_ON_STATS = {"RSDBIO"}`); the other household fuels are back on max(B,
 Eurostat). Corridor re-based on the twenty-third solve; test extended. Gate on this solve: 189 of 544 cells.
+
+## 68. The twenty-fourth v5 solve; the households' heaters on their useful heat
+
+With only the households' biomass capped on Eurostat (section 67) the BAU solves to 37,805,545 (`JRC_BAU_v5-20261203-
+052049`, nic5): households' bioenergy 1.05 x Eurostat, but the 2019 energy dummies stay at 169,185 (cooking in 13
+regions, space heat in Cyprus, Croatia, Portugal and Sweden, where the biomass stock has no stand-in), and the
+corridor, re-based on the capped twenty-third solve, capped the households' oil at 1.21 x Eurostat (binding again for
+cooking). The corridor chases its previous solve; the cause is in the template. TechHeat-RES's heaters can give their
+fuel's 2019 useful heat times 1.3-1.4 (stock x availability x activity-to-flow), uniformly within a country, so the
+base-year mix is the model's choice. (The households' 2019 space-heat demand is 0.95-1.00 x JRC-IDEES's useful heat;
+the R_ES-*-SpHeat-I commodities repeat it.)
+
+`datapipe/build/heaters.py` (after rsd in `datapipe.build.all`) scales each fuel's space heaters' availability, EU-27,
+so that their most heat is at most 1.05 x JRC-IDEES 2019's useful space heat of the fuel (biomass, gas, oil, LPG,
+solids, district heat, geothermal; the resistive heaters on ConvElc, the heat pumps on AdvElc); a fuel JRC-IDEES does
+not have keeps a tiny availability (xl2times drops a 0). 162 country-fuels scaled (Germany x 0.80 for every fuel);
+rerunning changes nothing. Test `test_household_heaters_on_their_useful_heat`. In the next regeneration.

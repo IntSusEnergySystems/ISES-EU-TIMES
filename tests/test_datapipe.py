@@ -1309,3 +1309,21 @@ def test_gate_bioenergy_closes_the_balance():
     x = d[(d.nrg_bal == "FC_OTH_HH_E") & (d.time.astype(int) == 2019) & (d.unit == "TJ") & (d.geo == "DE")].set_index("siec")["value"]
     parts = [s for ss in v.CARRIERS.values() for s in ss] + ["W6100_6220"]
     assert abs(x.reindex(parts).fillna(0).sum() - x["TOTAL"]) < 1e-6 * x["TOTAL"]
+
+
+def test_household_heaters_on_their_useful_heat():
+    """TechHeat-RES's heaters could give 1.3-1.4 x their fuel's 2019 useful heat (stock x availability x activity-flow),
+    so the base-year mix was the model's choice and the cheap biomass ran at its limit (France's households 113 TWh
+    against 76). Each fuel's heaters now give at most 1.05 x JRC-IDEES's useful space heat; rerunning changes nothing."""
+    import csv
+    from datapipe.build import heaters as h
+    heat = h.useful_heat()
+    rows = list(csv.reader(open(h.SHEET, newline="")))
+    t = h._tables(rows)
+    (hs, stock), (ha, afa), (hf, actflo) = t["Stock"], t["NCAP_AFA"], t["PRC_ACTFLO"]
+    most = 0.0
+    for p, row in afa.items():
+        if h.SYSTEM[h.HEATER.match(p).group(2)] == "Biomass" and row[ha.index("FR")].strip():
+            most += float(stock[p][hs.index("FR")]) * float(row[ha.index("FR")]) * float(actflo[p][hf.index("FR")] or 1)
+    assert most <= 1.05 * heat[("FR", "Biomass")] + 1e-6 and most > 0.95 * heat[("FR", "Biomass")]
+    assert h.scale(rows, heat)[1] == {}
