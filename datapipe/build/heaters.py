@@ -25,6 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SHEET = ROOT / "model" / "v5" / "VT_EUReg_RSD_V2p0" / "TechHeat-RES.csv"
 HEADROOM, TINY, KTOE_PJ = 1.05, 1e-6, 0.041868
+# no headroom for solar: free to run, its water heaters ran at their most, 1.05 x the useful heat, above Eurostat
+# (Germany's households' solar 8.97 TWh against 8.11 in the twenty-ninth solve; section 81)
+HEADROOM_BY = {"Solar": 1.0}
 HEATER = re.compile(r"^R_ES-SH-(DH|DH-70|SD|FL)_(BIO|COA|GAS|HET|LPG|OIL|GEO|ELC-R|ELC-HPA|ELC-HPG)$")
 SYSTEM = {"BIO": "Biomass", "COA": "Solids", "GAS": "Gas", "HET": "DistrHeat", "LPG": "LPG", "OIL": "Oil", "GEO": "Geo",
           "ELC-R": "ConvElc", "ELC-HPA": "AdvElc", "ELC-HPG": "AdvElc"}
@@ -102,7 +105,7 @@ def _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, 
             if cap and a:
                 most[s] = most.get(s, 0.0) + cap * a * (f or 1.0)
         for s, m in most.items():
-            k = headroom * heat.get((c, s), 0.0) / m
+            k = (HEADROOM_BY.get(s, headroom) if headroom == HEADROOM else headroom) * heat.get((c, s), 0.0) / m
             if abs(k - 1) > 1e-9 and (down or k > 1):
                 changed = False
                 for p, row in afa.items():

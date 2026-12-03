@@ -1547,3 +1547,13 @@ Norway's 2019 demands of space heat, water heating and cooking on this estimate 
 it (`heaters.useful` for countries outside JRC-IDEES); Switzerland (SFOE's end-use analysis) and Iceland later.
 Industry, the largest gap, is in its coefficients: the IND template's port (decision D11; 106,420 formulas in 25
 sheets: to rebuild from JRC-IDEES 2023's processes rather than formula by formula).
+
+## 81. The twenty-ninth full solve; solar without headroom
+
+`JRC_BAU_v5-20261203-165209` (nic6): 37,633,985 (twenty-eighth: 37,437,661; the difference is Malta's heat-pump slack,
+fixed in section 79 for the next regeneration); 2019 dummies 11.3 PJ (the fast case: 10.8); gate 199 of 545 cells
+(203). Lost: Germany's and France's households' solar (8.97 TWh against Eurostat's 8.11; 2.62 against 2.31), Greece's
+households' electricity (its seeded heat pumps), Latvia's and Portugal's gas, by little; won: Greece's bioenergy.
+Solar is free to run: with 5 % headroom its water heaters ran at their most, 1.05 x the useful heat. `heaters.py`
+gives solar no headroom (HEADROOM_BY: 1.0; the water-heating sheet rebuilt from before section 77's scaling). Test
+adapted.

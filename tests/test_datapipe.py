@@ -1472,7 +1472,7 @@ def test_water_heaters_and_cookers_with_headroom():
         for c, s in (("IT", "Gas"), ("CY", "Solar") if use == "WH" else ("CY", "Elc")):
             most = sum(num(stock.get(p), hs, c) * num(row, ha, c) * (num(fac.get(p), hf, c) or 1.0)
                        for p, row in afa.items() if system[regex.match(p).group(2)] == s)
-            assert most >= 1.05 * heat[(c, s)] - 1e-6, (use, c, s)
+            assert most >= H.HEADROOM_BY.get(s, 1.05) * heat[(c, s)] - 1e-6, (use, c, s)   # solar: 1.0
         assert all(num(row, ha, c) <= 1.0 for row in afa.values() for c in ("IT", "CY", "EL"))
         assert H.scale(rows, heat, regex=regex, system=system, factor=factor, down=down)[1] == {}   # a fixed point
 
