@@ -212,6 +212,11 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 3 Dec 15:27: next batch ready (sections 76-77): the existing fleet's availability caps raised to 1.1 x 2019's capacity
+  factors (they were 2010's; Cyprus's power short); the households' water heaters and cookers with 5 % headroom,
+  heat pumps seeded where JRC-IDEES has them and the template none (Greece, Slovenia, Croatia, Cyprus...). Open:
+  pulp (stocks, import), Romania's industry, Norway's electric heating, the residual-load twins on islands.
+  Twenty-eighth full solve running on nic5 (job 11467685); twenty-ninth regeneration next.
 - 3 Dec 14:52: twenty-eighth BAU regenerated (sections 72-74); its fast case (7 min end to end): 2019 dummies 19.8 PJ
   (71.6 on the twenty-seventh), grid trade back (1,757 PJ of line flows), gate 195 of 544 (fast). Left: Romania's
   industry over-consuming (electricity 1.19, gas 1.16, coal 1.37 x Eurostat; its import cap takes 8.8 PJ of slack),

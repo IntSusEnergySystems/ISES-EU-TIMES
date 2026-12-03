@@ -1446,7 +1446,59 @@ def test_fleet_availability_on_2019_capacity_factors():
     assert a[("AFA", "ELCHFO", "ECHP*", "CY")] == P.AFA_MIN                         # 37 MW, nothing generated in 2019
     rows = [["", "Attribute", "LimType", "PSET_CI", "PSET_PN", "Year", "AllRegions", "CY", "DE"],
             ["", "AFA", "UP", "ELCHFO", "EEPP*", "2019", "", "0.5146", "0.2"],
-            ["", "EFF", "FX", "ELCHFO", "EEPP*", "2019", "", "0.4", "0.4"]]
-    out, n = P.recalibrate(rows, {k: v for k, v in a.items() if k[3] == "CY"})
-    assert float(out[1][7]) == pytest.approx(a[("AFA", "ELCHFO", "EEPP*", "CY")]) and out[1][8] == "0.2"
+            ["", "EFF", "FX", "ELCHFO", "EEPP*", "2019", "", "0.4", "0.4"],
+            ["", "AFA", "UP", "ELCHFO", "ECHP*", "2019", "", "", "0.3"]]
+    out, n = P.recalibrate(rows, {k: v for k, v in a.items() if k[3] in ("CY", "DE")}, combine=max)
+    assert float(out[1][7]) == pytest.approx(a[("AFA", "ELCHFO", "EEPP*", "CY")])          # raised from 0.5146
+    assert float(out[1][8]) == pytest.approx(max(0.2, a[("AFA", "ELCHFO", "EEPP*", "DE")]))  # never lowered
     assert out[2][7] == "0.4"                                                     # efficiencies untouched here
+    assert out[3][7] == ""                       # Cyprus's oil CHP: no value in the sheet, its default (0.9) stays
+
+
+def test_water_heaters_and_cookers_with_headroom():
+    """cooking stocks gave exactly JRC-IDEES 2019's useful cooking of each fuel (availabilities all 1) and Cyprus's
+    solar water heaters 0.92 x theirs, so a demand 1-3 % above JRC-IDEES met a dummy (check C03); each fuel's devices
+    now give at least 1.05 x (the stock takes over when the availability is at 1; scaled up only)
+    (datapipe/build/heaters.py, docs/data/phase1.md section 77)"""
+    import csv
+    from datapipe.build import heaters as H
+    for name, use, regex, system, factor, down in H.END_USES[1:]:
+        rows = list(csv.reader(open(H.SHEET.parent / name, newline="", encoding="utf-8")))
+        heat = H.useful(2019, use)
+        t = H._tables(rows, regex)
+        (hs, stock), (ha, afa), (hf, fac) = t["Stock"], t["NCAP_AFA"], t[factor]
+        num = lambda row, head, c: float(row[head.index(c)]) if row is not None and c in head and \
+            len(row) > head.index(c) and row[head.index(c)].strip() else 0.0
+        for c, s in (("IT", "Gas"), ("CY", "Solar") if use == "WH" else ("CY", "Elc")):
+            most = sum(num(stock.get(p), hs, c) * num(row, ha, c) * (num(fac.get(p), hf, c) or 1.0)
+                       for p, row in afa.items() if system[regex.match(p).group(2)] == s)
+            assert most >= 1.05 * heat[(c, s)] - 1e-6, (use, c, s)
+        assert all(num(row, ha, c) <= 1.0 for row in afa.values() for c in ("IT", "CY", "EL"))
+        assert H.scale(rows, heat, regex=regex, system=system, factor=factor, down=down)[1] == {}   # a fixed point
+
+
+def test_heat_pumps_seeded_where_jrc_idees_has_them():
+    """Greece, Slovenia, Croatia, Cyprus, Romania, Malta and Luxembourg have heat-pump heat in JRC-IDEES 2019 (Greece
+    4.4 PJ) but no heat-pump stock in TechHeat-RES, which the availability scaling cannot raise: their space heat was
+    short (the fast solve's dummies in Cyprus, Greece, Slovenia); a stock is seeded at 1.05 x the useful heat
+    (datapipe/build/heaters.py seed, docs/data/phase1.md section 77)"""
+    import csv
+    from datapipe.build import heaters as H
+    rows = list(csv.reader(open(H.SHEET, newline="", encoding="utf-8")))
+    heat = H.useful(2019, "SH")
+    t = H._tables(rows)
+    (hs, stock), (ha, afa), (hf, fl) = t["Stock"], t["NCAP_AFA"], t["PRC_ACTFLO"]
+    num = lambda row, head, c: float(row[head.index(c)]) if row is not None and c in head and \
+        len(row) > head.index(c) and row[head.index(c)].strip() else 0.0
+    for c in ("CY", "EL", "SI", "HR"):
+        most = sum(num(stock.get(p), hs, c) * num(r, ha, c) * (num(fl.get(p), hf, c) or 1.0)
+                   for p, r in afa.items() if H.SYSTEM[H.HEATER.match(p).group(2)] == "AdvElc")
+        assert most == pytest.approx(1.05 * heat[(c, "AdvElc")], rel=1e-6), c
+    assert H.seed(rows, heat)[1] == {}                                           # rerunning seeds nothing
+    blank = [list(r) for r in rows]
+    tb = H._tables(blank)
+    for p in tb["Stock"][1]:
+        if "ELC-HP" in p:
+            tb["Stock"][1][p][tb["Stock"][0].index("CY")] = "0"
+    seeded = H.seed(blank, heat)[1]
+    assert set(k for k in seeded if k[0] == "CY") == {("CY", "AdvElc")}

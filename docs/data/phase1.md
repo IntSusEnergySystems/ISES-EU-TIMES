@@ -1464,10 +1464,34 @@ the base year's power mix was 2010's. `powerplants.availability` (in `powerplant
 within 0.02-0.95, for fleets of at least 20 MW (216 values; Cyprus's heavy fuel oil 0.742, its 37 MW of oil CHP that
 generated nothing 0.02; Romania's coal CHP, 1,096 MW without generation in JRC-IDEES, 0.02). The caps stay the
 existing fleet's for its life, as the 2010 ones did. Test `test_fleet_availability_on_2019_capacity_factors`.
-Experiment `JRC_BAU_v5_fast_afa` (the caps as overrides on the fast case, 342 fleets): solving.
+Experiment `JRC_BAU_v5_fast_afa` (the caps as overrides on the fast case, 342 fleets): Cyprus's power is no longer
+short (its value 1,946 -> 52), but the CHP plants that also give industry its heat, lowered to 2019's electricity
+capacity factor, left 4.5 PJ of industry's low-temperature heat to the dummy (Croatia, Sweden); objective +25,000, gate
+190 (195). The caps now only rise: the larger of the sheet's and 1.1 x 2019's, and a cell the sheet leaves empty (its
+default, 0.9) stays empty: 80 caps raised, none lowered (Cyprus's heavy fuel oil 0.515 -> 0.742).
 
 Pulp (2.3 PJ of the dummy material in five regions): Austria's virgin pulp stock is 0.545 Mt (chemical 0.363,
 mechanical 0.182; the IND workbook's split), against 2.09 Mt of pulp in JRC-IDEES 2023's 2019; its recycled pulp is
 held by its input (1.6 of 3.1). Hungary makes no pulp (JRC-IDEES: 0) but its paper needs some, and the model has no
 pulp import or trade: the dummy. Open, with the IND port (decision D11): the virgin pulp stocks on JRC-IDEES's pulp
 output, and a pulp import at a world price.
+
+## 77. The households' water heaters, cookers and missing heat pumps
+
+The check C03 found the base year's cooking and water-heating stocks 1-3 % short of their demand (Italy, Croatia,
+Slovakia, Romania, Czechia, Lithuania; Cyprus's and Greece's water heating). The cooking stocks give exactly JRC-IDEES
+2019's useful cooking of each fuel (stock x availability x capacity factor; availabilities all 1), the water heaters
+about 1.1 x, but Cyprus's solar water heaters 0.92 x. Cyprus's, Greece's and Slovenia's space heat stayed short with
+every fuel's heaters at 1.05 x: their heat pumps, which JRC-IDEES gives 0.75, 4.4 and 2.5 PJ, have no stock in
+TechHeat-RES (nor Croatia's 1.0, Romania's, Malta's, Luxembourg's), and the availability scaling of section 68 cannot
+raise a stock of zero.
+
+`datapipe/build/heaters.py` now does the three end uses (space heat, water heating, cooking: END_USES): each fuel's
+devices give 1.05 x the fuel's useful energy, space heat both ways as before, water heating and cooking up only (to
+close gaps; space heat had shown that taking headroom away can open others); where an availability would pass 1 the
+stock takes the rest (the cookers; Lithuania's heat pumps); and `seed` gives a system that JRC-IDEES has and the
+template does not (heat pumps) a stock of 1.05 x its useful heat, spread over the dwelling types as the country's
+other heaters' heat, at the template's availability and activity-flow factor. 100 cooking fuels, 23 water-heating
+fuels (mostly solar), seven countries' heat pumps; rerunning changes nothing. Tests
+`test_water_heaters_and_cookers_with_headroom`, `test_heat_pumps_seeded_where_jrc_idees_has_them`. In the twenty-ninth
+regeneration, with section 76's availabilities.

@@ -149,7 +149,7 @@ def write_v5() -> Path:
     rows = list(csv.reader(open(SOURCE / CHARACT, newline="", encoding="utf-8")))
     out, n = calibration_year(rows)
     out, m = recalibrate(out, charact(2019))
-    out, k = recalibrate(out, availability(2019))
+    out, k = recalibrate(out, availability(2019), combine=max)
     with open(TARGET / CHARACT, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     print(f"{CHARACT}: {n} rows to 2019, {m} efficiencies and power-to-heat ratios and {k} availabilities from "
@@ -423,7 +423,9 @@ def availability(year: int = 2019, path: Path = POWERGEN) -> dict:
     `AFA_MIN`-`AFA_MAX`, for fleets of at least `AFA_MIN_MW`. The template's values were 2010's capacity factors (fixed
     in the published model, upper bounds since section 31): in the fast 2019 solve 108 of the 234 fleets with one ran
     exactly at it, Cyprus's oil plants among them (2010: 0.515, 2019: 0.674; its power then short all year) and
-    Romania's lignite and gas CHP (docs/data/phase1.md section 76)"""
+    Romania's lignite and gas CHP (docs/data/phase1.md section 76). Only raised (`write_v5`: the larger of the two):
+    lowered to 2019's, the CHP plants that also give industry its heat left 4.5 PJ of it to the dummy in the fast
+    solve (Croatia, Sweden)"""
     p = pd.read_parquet(path, columns=["sheet", "code", "year", "value"])
     p = p[p["sheet"].isin(["Thermal_ElecOnly", "Thermal_CHP"]) & (p["year"] == year)]
     v = dict(zip(p["code"], p["value"]))
@@ -441,8 +443,9 @@ def availability(year: int = 2019, path: Path = POWERGEN) -> dict:
     return out
 
 
-def recalibrate(rows: list[list[str]], values: dict) -> tuple[list[list[str]], int]:
-    """Other_charact's EFF and CHPR rows (TFM_INS by PSET_CI fuel and PSET_PN ECHP*/EEPP*) with `values` where given"""
+def recalibrate(rows: list[list[str]], values: dict, combine=None) -> tuple[list[list[str]], int]:
+    """Other_charact's EFF and CHPR rows (TFM_INS by PSET_CI fuel and PSET_PN ECHP*/EEPP*) with `values` where given
+    (`combine(old, new)` instead of `new` when given: the availabilities only rise, section 76)"""
     out, n, head = [list(r) for r in rows], 0, None
     for r in out:
         if "Attribute" in r and "PSET_PN" in r and "PSET_CI" in r:
@@ -455,8 +458,17 @@ def recalibrate(rows: list[list[str]], values: dict) -> tuple[list[list[str]], i
         attr, ci, pn = (r[head.index(k)].strip() for k in ("Attribute", "PSET_CI", "PSET_PN"))
         for j, c in enumerate(head):
             if (attr, ci, pn, c) in values and j < len(r):
-                r[j] = repr(float(values[(attr, ci, pn, c)]))
-                n += 1
+                v = float(values[(attr, ci, pn, c)])
+                if combine is not None:
+                    if not r[j].strip():                 # no value in the sheet: its default (e.g. 0.9) stays
+                        continue
+                    try:
+                        v = combine(float(r[j]), v)
+                    except ValueError:
+                        continue
+                if r[j].strip() != repr(v):
+                    n += 1
+                r[j] = repr(v)
     return out, n
 
 

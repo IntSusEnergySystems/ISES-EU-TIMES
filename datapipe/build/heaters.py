@@ -1,4 +1,5 @@
-"""The households' space heaters at most 5 % above their fuel's base-year useful heat (docs/data/phase1.md section 68).
+"""The households' space heaters, water heaters and cookers at 5 % above their fuel's base-year useful energy
+(docs/data/phase1.md sections 68, 77).
 
 VT_EUReg_RSD's TechHeat-RES gives each heater (R_ES-SH-<dwelling>_<fuel>) a stock, an availability (NCAP_AFA UP) and an
 activity-to-flow factor; their product, the most heat the stock can give in 2019, was 1.4-2 x JRC-IDEES 2019's useful
@@ -27,15 +28,32 @@ HEADROOM, TINY, KTOE_PJ = 1.05, 1e-6, 0.041868
 HEATER = re.compile(r"^R_ES-SH-(DH|DH-70|SD|FL)_(BIO|COA|GAS|HET|LPG|OIL|GEO|ELC-R|ELC-HPA|ELC-HPG)$")
 SYSTEM = {"BIO": "Biomass", "COA": "Solids", "GAS": "Gas", "HET": "DistrHeat", "LPG": "LPG", "OIL": "Oil", "GEO": "Geo",
           "ELC-R": "ConvElc", "ELC-HPA": "AdvElc", "ELC-HPG": "AdvElc"}
+# water heating and cooking (section 77; scaled up only): their stocks gave exactly (cooking) or about 1.1 x (water heating, but solar
+# 0.92 in Cyprus) JRC-IDEES's useful energy of each fuel, and the 2019 demand is 1-3 % above it in places: dummies
+WATER = re.compile(r"^R_ES-WH-(DH|DH-70|SD|FL)_(BIO|COA|GAS|HET|LPG|OIL|GEO|ELC|SOL)$")
+COOKER = re.compile(r"^R_ES-CK-(DH|DH-70|SD|FL)_(BIO|COA|GAS|LPG|ELC)$")
+WH_SYSTEM = {"BIO": "Biomass", "COA": "Solids", "GAS": "Gas", "HET": "DistrHeat", "LPG": "LPG", "OIL": "Oil", "GEO": "Geo",
+             "ELC": "Elc", "SOL": "Solar"}
+CK_SYSTEM = {"BIO": "Biomass", "COA": "Solids", "GAS": "Gas", "LPG": "LPG", "ELC": "Elc"}
+# (sheet, JRC-IDEES end use, devices, fuel -> system, the table that turns stock x availability into output)
+# (space heat both ways: its headroom let the cheap biomass take the mix, section 68; the others up only, to close gaps)
+END_USES = [("TechHeat-RES.csv", "SH", HEATER, SYSTEM, "PRC_ACTFLO", True),
+            ("TechWaterHeat-RES.csv", "WH", WATER, WH_SYSTEM, "PRC_CAPACT", False),
+            ("TechCook-RES.csv", "CO", COOKER, CK_SYSTEM, "PRC_CAPACT", False)]
+
+
+def useful(year: int = 2019, use: str = "SH") -> dict:
+    """(country, JRC-IDEES system) -> PJ of useful energy (TES) of the households' end use (SH, WH, CO)"""
+    from datapipe.build.rsd import index_2023
+    return {(c, s): v * KTOE_PJ for (k, c, u, s), v in index_2023(year).items() if k == "TES" and u == use and s}
 
 
 def useful_heat(year: int = 2019) -> dict:
     """(country, JRC-IDEES system) -> PJ of useful space heat (TES)"""
-    from datapipe.build.rsd import index_2023
-    return {(c, s): v * KTOE_PJ for (k, c, u, s), v in index_2023(year).items() if k == "TES" and u == "SH" and s}
+    return useful(year, "SH")
 
 
-def _tables(rows: list[list[str]]) -> dict:
+def _tables(rows: list[list[str]], regex: re.Pattern = HEATER) -> dict:
     """attribute -> (header, {heater: row}) for the sheet's ~FI_T tables"""
     out = {}
     for i, r in enumerate(rows):
@@ -45,7 +63,7 @@ def _tables(rows: list[list[str]]) -> dict:
             head = rows[i + 1]
             body = {}
             for x in rows[i + 2:]:
-                if len(x) > 2 and x[2].strip() and HEATER.match(x[2].strip()):
+                if len(x) > 2 and x[2].strip() and regex.match(x[2].strip()):
                     body.setdefault(x[2].strip(), x)
                 elif len(x) > 2 and x[2].strip().startswith("~"):
                     break
@@ -53,52 +71,113 @@ def _tables(rows: list[list[str]]) -> dict:
     return out
 
 
-def scale(rows: list[list[str]], heat: dict, headroom: float = HEADROOM) -> tuple[list[list[str]], dict]:
+def scale(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: re.Pattern = HEATER,
+          system: dict = SYSTEM, factor: str = "PRC_ACTFLO", down: bool = True) -> tuple[list[list[str]], dict]:
     """the heaters' NCAP_AFA scaled so that each fuel's most heat is `headroom` x its useful heat (an availability at
-    most 1); (country, system) -> factor applied"""
+    most 1; above it, the stock takes the rest: cooking's availabilities are all 1, France's heat pumps were short at
+    1); (country, system) -> factor applied"""
     out = [list(r) for r in rows]
-    t = _tables(out)
-    (hs, stock), (ha, afa), (hf, actflo) = t["Stock"], t["NCAP_AFA"], t["PRC_ACTFLO"]
+    t = _tables(out, regex)
+    (hs, stock), (ha, afa), (hf, actflo) = t["Stock"], t["NCAP_AFA"], t[factor]
     countries = sorted({c for (c, _) in heat} & {c for c in ha if len(c) == 2 and c.isupper()})
     num = lambda row, head, c: float(row[head.index(c)]) if row is not None and c in head and len(row) > head.index(c) \
         and row[head.index(c)].strip() else None
     factors = {}
     for _ in range(30):                                  # until no availability moves (some stop at 1)
-        moved = _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors)
+        moved = _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors, regex, system,
+                            down)
         if not moved:
             break
     return out, factors
 
 
-def _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors) -> bool:
+def _scale_once(afa, stock, actflo, ha, hs, hf, countries, heat, headroom, num, factors, regex=HEATER,
+                system=SYSTEM, down=True) -> bool:
     moved = False
     for c in countries:
         most = {}
         for p, row in afa.items():
-            s = SYSTEM[HEATER.match(p).group(2)]
+            s = system[regex.match(p).group(2)]
             cap, a, f = num(stock.get(p), hs, c), num(row, ha, c), num(actflo.get(p), hf, c)
             if cap and a:
                 most[s] = most.get(s, 0.0) + cap * a * (f or 1.0)
         for s, m in most.items():
             k = headroom * heat.get((c, s), 0.0) / m
-            if abs(k - 1) > 1e-9:
+            if abs(k - 1) > 1e-9 and (down or k > 1):
+                changed = False
                 for p, row in afa.items():
                     v = num(row, ha, c)
-                    if SYSTEM[HEATER.match(p).group(2)] == s and v and v > TINY:
+                    if system[regex.match(p).group(2)] == s and v and v > TINY:
                         new = min(max(v * k, TINY), 1.0)
+                        st = stock.get(p)
+                        cap = num(st, hs, c)
+                        if v * k > 1.0 + 1e-12 and cap:            # availability at 1: the stock takes the rest
+                            st[hs.index(c)] = repr(cap * v * k)
+                            changed = True
                         if abs(new - v) > 1e-12:
                             row[ha.index(c)] = repr(new)
-                            factors[(c, s)] = factors.get((c, s), 1.0) * k
-                            moved = True
+                            changed = True
+                if changed:
+                    factors[(c, s)] = factors.get((c, s), 1.0) * k
+                    moved = True
     return moved
 
 
+SEED = {"AdvElc": "ELC-HPA"}            # a system JRC-IDEES has and the template has no stock of: on these devices
+
+
+def seed(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: re.Pattern = HEATER, system: dict = SYSTEM,
+         factor: str = "PRC_ACTFLO", least: float = 0.05) -> tuple[list[list[str]], dict]:
+    """a stock for the systems of SEED that give JRC-IDEES useful heat (at least `least` PJ) in a country where the
+    template has none: Greece's heat pumps 4.4 PJ, Slovenia's 2.5, Croatia's 1.0, Cyprus's 0.75, Romania's, Malta's,
+    Luxembourg's (section 77): `headroom` x the useful heat, spread over the dwelling types as the country's other
+    heaters' heat, at the template's availability and activity-flow factor; (country, system) -> PJ seeded"""
+    out = [list(r) for r in rows]
+    t = _tables(out, regex)
+    (hs, stock), (ha, afa), (hf, fac) = t["Stock"], t["NCAP_AFA"], t[factor]
+    num = lambda row, head, c: float(row[head.index(c)]) if row is not None and c in head and len(row) > head.index(c) \
+        and row[head.index(c)].strip() else 0.0
+    seeded = {}
+    for (c, s), useful_pj in sorted(heat.items()):
+        if s not in SEED or useful_pj < least or c not in hs:
+            continue
+        out_by = {}                                    # (dwelling, system) -> most heat
+        for p, row in afa.items():
+            m = regex.match(p)
+            out_by[(m.group(1), system[m.group(2)])] = out_by.get((m.group(1), system[m.group(2)]), 0.0) + \
+                num(stock.get(p), hs, c) * num(row, ha, c) * (num(fac.get(p), hf, c) or 1.0)
+        if sum(v for (d, x), v in out_by.items() if x == s) > 1e-6:
+            continue
+        weight = {}
+        for (d, x), v in out_by.items():
+            weight[d] = weight.get(d, 0.0) + v
+        total = sum(weight.values())
+        if total <= 0:
+            continue
+        for d, w in weight.items():
+            p = next((q for q in afa if regex.match(q).group(1) == d and regex.match(q).group(2) == SEED[s]), None)
+            a, k = num(afa.get(p), ha, c), num(fac.get(p), hf, c) or 1.0
+            if p is None or a <= TINY or stock.get(p) is None:
+                continue
+            stock[p][hs.index(c)] = repr(headroom * useful_pj * w / total / (a * k))
+        seeded[(c, s)] = headroom * useful_pj
+    return out, seeded
+
+
 def write_v5(year: int = 2019) -> dict:
-    rows = list(csv.reader(open(SHEET, newline="", encoding="utf-8")))
-    out, factors = scale(rows, useful_heat(year))
-    with open(SHEET, "w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh).writerows(out)
-    print(f"{SHEET.name}: {len(factors)} fuels' space heaters scaled to at most {HEADROOM} x their {year} useful heat")
+    """each end use's devices (space heat, water heating, cooking) on HEADROOM x their fuel's useful energy"""
+    factors = {}
+    for name, use, regex, system, factor, down in END_USES:
+        sheet = SHEET.parent / name
+        rows = list(csv.reader(open(sheet, newline="", encoding="utf-8")))
+        rows, seeded = seed(rows, useful(year, use), regex=regex, system=system, factor=factor)
+        if seeded:
+            print(f"{name}: a stock seeded for " + ", ".join(f"{c} {s} {v:.2f} PJ" for (c, s), v in seeded.items()))
+        out, f = scale(rows, useful(year, use), regex=regex, system=system, factor=factor, down=down)
+        with open(sheet, "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows(out)
+        print(f"{name}: {len(f)} fuels' devices scaled to {HEADROOM} x their {year} useful energy ({use})")
+        factors.update({(use, *k): v for k, v in f.items()})
     return factors
 
 
@@ -106,9 +185,16 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--write", action="store_true")
     a = p.parse_args(argv)
-    factors = write_v5() if a.write else scale(list(csv.reader(open(SHEET, newline="", encoding="utf-8"))), useful_heat())[1]
-    for (c, s), k in sorted(factors.items())[:40]:
-        print(f"{c} {s}: x{k:.3f}")
+    if a.write:
+        factors = write_v5()
+    else:
+        factors = {}
+        for name, use, regex, system, factor, down in END_USES:
+            rows = list(csv.reader(open(SHEET.parent / name, newline="", encoding="utf-8")))
+            factors.update({(use, *k): v for k, v in scale(rows, useful(2019, use), regex=regex, system=system,
+                                                            factor=factor, down=down)[1].items()})
+    for (u, c, s), k in sorted(factors.items())[:60]:
+        print(f"{u} {c} {s}: x{k:.3f}")
 
 
 if __name__ == "__main__":
