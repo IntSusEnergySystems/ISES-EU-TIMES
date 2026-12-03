@@ -240,6 +240,51 @@ def seed(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: r
     return out, seeded
 
 
+def final_energy(year: int = 2019, use: str = "SH") -> dict:
+    """(country, JRC-IDEES system) -> PJ of final energy (FEC) of the households' end use (EU-27)"""
+    from datapipe.build.rsd import index_2023
+    return {(c, s): v * KTOE_PJ for (k, c, u, s), v in index_2023(year).items() if k == "FEC" and u == use and s}
+
+
+def calibrate_efficiency(rows: list[list[str]], heat: dict, fec: dict, regex: re.Pattern = HEATER,
+                         system: dict = SYSTEM, flow: bool = True) -> tuple[list[list[str]], dict]:
+    """each country's devices' efficiency (EFF; for space heat EFF x PRC_ACTFLO, the heat per unit of fuel) set to
+    JRC-IDEES's useful over final energy of their system, by a factor on EFF: the heat pumps gave 1.9-2.4 against
+    JRC-IDEES's 2.7-3.2, the biomass water heaters 0.42-0.55 against 0.71-0.82, the gas cookers 0.44-0.49 against
+    0.58-0.63, and with the useful energy on JRC-IDEES the households burned more fuel than Eurostat (section 92);
+    (country, system) -> factor"""
+    out = [list(r) for r in rows]
+    t = _tables(out, regex)
+    he, eff = t["EFF"]
+    hf, fl = t.get("PRC_ACTFLO", ([], {})) if flow else ([], {})
+    factors = {}
+    for (c, s), useful_pj in heat.items():
+        final = fec.get((c, s))
+        if not final or final < 0.05 or useful_pj <= 0 or c not in he:
+            continue
+        devices, effs = [], []
+        for p, r in eff.items():
+            if system[regex.match(p).group(2)] != s or len(r) <= he.index(c) or not r[he.index(c)].strip():
+                continue
+            try:
+                e = float(r[he.index(c)])
+                if fl.get(p) is not None and c in hf and fl[p][hf.index(c)].strip():
+                    e *= float(fl[p][hf.index(c)])
+            except ValueError:
+                continue
+            devices.append(r)
+            effs.append(e)
+        if not effs or min(effs) <= 0:
+            continue
+        k = (useful_pj / final) / (sum(effs) / len(effs))
+        if abs(k - 1) <= 1e-4:
+            continue
+        for r in devices:
+            r[he.index(c)] = repr(float(r[he.index(c)]) * k)
+        factors[(c, s)] = k
+    return out, factors
+
+
 def write_v5(year: int = 2019) -> dict:
     """each end use's devices (space heat, water heating, cooking) on HEADROOM x their fuel's useful energy"""
     factors = {}
@@ -256,6 +301,9 @@ def write_v5(year: int = 2019) -> dict:
         heat = useful(year, use)
         types = {(c, g): v for c in sorted({c for c, _ in heat}) for g, v in outside.type_need(stock_rows, c, use).items()}
         out, f = scale(rows, heat, regex=regex, system=system, factor=factor, down=down, types=types)
+        out, e = calibrate_efficiency(out, heat, final_energy(year, use), regex=regex, system=system, flow=(use == "SH"))
+        if e:
+            print(f"{name}: {len(e)} systems' efficiency on JRC-IDEES's useful / final energy")
         with open(sheet, "w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerows(out)
         print(f"{name}: {len(f)} fuels' devices scaled to {HEADROOM} x their {year} useful energy ({use})")

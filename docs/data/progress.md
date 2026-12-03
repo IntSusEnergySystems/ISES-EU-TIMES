@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 00:13: the households' device efficiencies on JRC-IDEES (heat pumps, water heaters, cookers: the households
+  burned more fuel than Eurostat for the same useful energy; section 92). Thirty-seventh regeneration next;
+  thirty-sixth full solve racing on nic5/nic6.
 - 4 Dec 00:08: thirty-sixth case's fast solve: gate 246 (230), the households' electricity within 5 % in 22 of 27
   countries (8); dummies 9.5 PJ. Thirty-sixth full solve on nic5.
 - 3 Dec 20:19: thirty-first v5 solve 37.39 M (lowest so far), 2019 dummies 35.2 PJ (the UK's 26, fixed in the 32nd),

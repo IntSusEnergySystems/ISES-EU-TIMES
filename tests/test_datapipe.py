@@ -1609,3 +1609,23 @@ def test_household_devices_fitted_to_fuels_and_dwelling_groups():
             for g, v in need.items():
                 assert most[g] == pytest.approx(total * v / sum(need.values()), rel=2e-3), (use, c, g)
                 assert most[g] >= v * 0.999, (use, c, g)                          # every group can meet its need
+
+
+def test_household_device_efficiencies_on_jrc_idees():
+    """the households' devices delivered JRC-IDEES's useful energy but at their template efficiencies (heat pumps 1.9-2.4
+    against JRC-IDEES's 2.7-3.2, biomass water heaters 0.42-0.55 against 0.71-0.82, gas cookers 0.44-0.49 against
+    0.58-0.63), so they burned more fuel than Eurostat: each country's system efficiency (EFF, x PRC_ACTFLO for space
+    heat) is now JRC-IDEES's useful over final energy (heaters.calibrate_efficiency, section 92)"""
+    import csv
+    from datapipe.build import heaters as H
+    for name, use, regex, system, factor, down in H.END_USES:
+        rows = list(csv.reader(open(H.SHEET.parent / name, newline="", encoding="utf-8")))
+        heat, fec = H.useful(2019, use), H.final_energy(2019, use)
+        assert H.calibrate_efficiency(rows, heat, fec, regex=regex, system=system, flow=(use == "SH"))[1] == {}
+        t = H._tables(rows, regex)
+        he, eff = t["EFF"]
+        hf, fl = t.get("PRC_ACTFLO", ([], {})) if use == "SH" else ([], {})
+        s = {"SH": "AdvElc", "WH": "Biomass", "CO": "Gas"}[use]
+        e = [float(r[he.index("PT")]) * (float(fl[p][hf.index("PT")]) if fl.get(p) is not None and fl[p][hf.index("PT")].strip() else 1)
+             for p, r in eff.items() if system[regex.match(p).group(2)] == s and r[he.index("PT")].strip()]
+        assert sum(e) / len(e) == pytest.approx(heat[("PT", s)] / fec[("PT", s)], rel=1e-3), use

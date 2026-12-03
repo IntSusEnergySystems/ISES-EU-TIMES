@@ -1700,3 +1700,17 @@ The thirty-sixth fast case (`JRC_BAU_v5_fast-20261204-000308`, section 91's appl
 230 -> 246 (fast); the households' electricity within 5 % of Eurostat in 22 of 27 countries (8): left Sweden 1.07,
 Portugal 1.09, Greece 1.14, Cyprus 1.38. 2019 dummies 9.5 PJ (Romania 3.3, Austria's pulp 1.5, Norway 1.0,
 Switzerland 0.9, Italy's cooking 0.8, Hungary's pulp 0.5, Croatia 0.4, Belgium 0.4).
+
+## 92. The households' device efficiencies on JRC-IDEES
+
+The households' devices now give JRC-IDEES's useful energy, but at the template's efficiencies: the space heaters'
+EFF x PRC_ACTFLO equals JRC-IDEES's useful over final energy for most systems, but the heat pumps gave 1.9-2.4 against
+2.7-3.2 (Portugal's, Greece's, Sweden's households' electricity 1.07-1.14 x Eurostat, their ambient heat low), the
+water heaters' biomass 0.42-0.55 against 0.71-0.82, gas 0.53-0.68 against 0.70-0.81, oil 0.50-0.64 against 0.59-0.72,
+solar 0.81-0.95 against 1.0, the cookers' biomass 0.33 against 0.58, gas 0.44-0.49 against 0.58-0.63: for the same
+useful energy the households burned more fuel than Eurostat (gas, bioenergy, oil at 1.05-1.15 x in many countries).
+`heaters.calibrate_efficiency` (in `heaters.write_v5`, after the scaling, which is on the output side) sets each EU-27
+country's system efficiency to JRC-IDEES's useful over final energy by a factor on its devices' EFF: 50 space-heating,
+162 water-heating and 84 cooking systems. The UK's and Norway's useful energy was derived at their own efficiencies
+(section 82) and stays. Rerunning changes nothing. Test `test_household_device_efficiencies_on_jrc_idees`. In the
+thirty-seventh regeneration.
