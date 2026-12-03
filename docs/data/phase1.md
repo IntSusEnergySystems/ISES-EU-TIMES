@@ -1695,3 +1695,8 @@ The thirty-fourth full solve (`JRC_BAU_v5-20261203-220427`, one per cent of head
 table 237 of 544 cells within 5 %, the best yet (199 on the thirty-second); the households 65 of 140 and their absolute
 gap 183 TWh (261); 2019 dummies 12.9 PJ. The thirty-fifth fast case (devices fitted to the dwelling groups, section
 90): 230 cells (fast), 2019 dummies 9.5 PJ (Poland's detached houses' 1.6 gone; Italy's flats' cooking 0.8 left).
+
+The thirty-sixth fast case (`JRC_BAU_v5_fast-20261204-000308`, section 91's appliances): the gate's 2019 cells
+230 -> 246 (fast); the households' electricity within 5 % of Eurostat in 22 of 27 countries (8): left Sweden 1.07,
+Portugal 1.09, Greece 1.14, Cyprus 1.38. 2019 dummies 9.5 PJ (Romania 3.3, Austria's pulp 1.5, Norway 1.0,
+Switzerland 0.9, Italy's cooking 0.8, Hungary's pulp 0.5, Croatia 0.4, Belgium 0.4).
