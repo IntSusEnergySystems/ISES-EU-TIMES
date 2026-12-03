@@ -1530,3 +1530,22 @@ def test_households_outside_jrc_idees_on_eurostat_end_uses():
     assert O.adjustment("UK") == pytest.approx(0.915284, abs=1e-5) and O.adjustment("NO") == 1.0
     assert O.scale_demand(rows, {(c, use): O.demand(rows, c)[use] for c in O.COUNTRIES for use in O.DEMAND})[1] == {}
     assert ("UK", "Gas") in H.useful(2019, "SH") and ("DE", "Gas") in H.useful(2019, "SH")
+
+
+def test_appliances_outside_jrc_idees_and_their_projection():
+    """the UK's and Norway's lighting and appliances on Eurostat's electricity (nrg_d_hhq FC_OTH_HH_E_LE: Norway 35 PJ,
+    the model's 61), and every country's appliance projection from the base year's own demands (TechELC-RES), not an
+    older build's: Switzerland's 2020 demands were 1.22 x its 2019 ones, Norway's 0.83 x (section 86)"""
+    import csv
+    from datapipe.build import demand as D, outside as O
+    rows = list(csv.reader(open(O.RSD / O.APPLIANCE, newline="", encoding="utf-8")))
+    target = O.lighting_and_appliances()
+    for c in O.COUNTRIES:
+        assert O.appliance_electricity(rows, c) == pytest.approx(target[c], rel=1e-6)
+    assert O.scale_appliances(rows, target)[1] == {}                                  # a fixed point
+    app = D.appliance_demands()
+    pr = list(csv.reader(open(D.TARGET / "Projection.csv", newline="", encoding="utf-8")))
+    hp = next(r for r in pr if "UK" in r and "NO" in r)
+    for c in ("CH", "NO", "IS", "UK", "DE"):
+        p20 = next(float(r[hp.index(c)]) for r in pr if len(r) > 4 and r[3] == "2020" and r[4] == "RLIG")
+        assert p20 / app[(c, "RLIG")] == pytest.approx(1.0, abs=0.02), c

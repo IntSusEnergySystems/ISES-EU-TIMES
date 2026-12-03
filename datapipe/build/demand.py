@@ -80,9 +80,29 @@ def rescale(rows: list[list[str]], base: pd.Series) -> tuple[list[list[str]], pd
     return out, pd.DataFrame(factors)
 
 
+def appliance_demands(path: Path = ROOT / "model" / "v5" / "VT_EUReg_RSD_V2p0" / "TechELC-RES.csv") -> pd.Series:
+    """the households' lighting and appliances' 2019 demands (TechELC-RES's DEMAND table: the base year's own, as
+    rsd.py and outside.py leave them): the projection starts from them, not from the base_all DD of an older build,
+    whose values had Switzerland's 2020 demands 1.22 x its 2019 ones and Norway's and Iceland's 0.83 x (section 86)"""
+    from datapipe.build import outside
+    rows = list(csv.reader(open(path, newline="", encoding="utf-8")))
+    head, demand, _, _, _ = outside.appliance_tables(rows)
+    out = {}
+    for d, r in demand.items():
+        for j, c in enumerate(head):
+            if len(c) == 2 and c.isupper() and j < len(r) and r[j].strip():
+                out[(c, d.upper())] = float(r[j])
+    s = pd.Series(out)
+    s.index = s.index.set_names(["country", "demand"])
+    return s
+
+
 def write_v5(dd: Path = BASE_DD) -> Path:
     rows = list(csv.reader(open(SOURCE / "Projection.csv", newline="", encoding="utf-8")))
-    out, factors = rescale(rows, base_demands(dd))
+    base = base_demands(dd)
+    app = appliance_demands()
+    base = pd.concat([base[~base.index.isin(app.index)], app])
+    out, factors = rescale(rows, base)
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / "Projection.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(out)

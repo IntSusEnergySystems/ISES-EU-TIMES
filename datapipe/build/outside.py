@@ -11,7 +11,10 @@ inferred from the ambient heat Eurostat reports (RA600 / (COP - 1)), the rest of
 - `useful(year, use)`: (country, system) -> PJ of useful energy, the form of JRC-IDEES's (heaters.useful takes it for
   these countries: their devices on their fuels' useful energy, as the EU-27's);
 - `scale_demand`: the dwellings' per-dwelling inputs (All_Stock INPUT, VDA_FLOP of R_ES-*-SpHeat-I, -WatHeat, -Cook)
-  of these countries scaled so that the dwelling stock (Dwelling_stock's PASTI) times them gives that useful energy.
+  of these countries scaled so that the dwelling stock (Dwelling_stock's PASTI) times them gives that useful energy
+  (space heat: times the year's weather adjustment, section 85);
+- `scale_appliances`: their lighting and appliances' 2019 demands and stocks (TechELC-RES) so that their electricity
+  is Eurostat's (FC_OTH_HH_E_LE; section 86).
 Runs after datapipe.build.rsd, before heaters; rerunning changes nothing.
 
     .venv/bin/python -m datapipe.build.outside [--write]
@@ -179,6 +182,68 @@ def scale_demand(rows: list[list[str]], target: dict) -> tuple[list[list[str]], 
     return out, factors
 
 
+APPLIANCE = "TechELC-RES.csv"
+
+
+def appliance_tables(rows: list[list[str]]) -> tuple[list[str], dict, list[str], dict, dict]:
+    """TechELC-RES: the DEMAND table's header and rows by demand (RLIG...), and for each appliance its Stock row and its
+    INPUT row (electricity per unit of service), with their headers"""
+    demand, stock, inp, tag = {}, {}, {}, None
+    dhead = shead = None
+    for i, r in enumerate(rows):
+        t = next((c.split(":")[1].strip() for c in r if c.strip().startswith("~FI_T")), None)
+        if t:
+            tag, head = t, rows[i + 1]
+            if tag == "DEMAND":
+                dhead = head
+            elif tag in ("Stock", "INPUT"):
+                shead = head
+            continue
+        if tag == "DEMAND" and len(r) > 4 and r[4].strip() and r[4].strip() != "CommName":
+            demand[r[4].strip()] = r
+        elif tag in ("Stock", "INPUT") and len(r) > 2 and r[2].strip().endswith("ELC00"):
+            (stock if tag == "Stock" else inp).setdefault(r[2].strip()[:-5], r)
+    return dhead, demand, shead, stock, inp
+
+
+def appliance_electricity(rows: list[list[str]], c: str) -> float:
+    """PJ of electricity of the country's lighting and appliances in 2019: demand x input per unit"""
+    dhead, demand, shead, _, inp = appliance_tables(rows)
+    total = 0.0
+    for d, r in demand.items():
+        try:
+            total += float(r[dhead.index(c)]) * float(inp[d][shead.index(c)])
+        except (KeyError, ValueError, IndexError):
+            pass
+    return total
+
+
+def scale_appliances(rows: list[list[str]], target: dict) -> tuple[list[list[str]], dict]:
+    """TechELC-RES with the demands and stocks of the countries in `target` (PJ of electricity) scaled to it"""
+    out = [list(r) for r in rows]
+    dhead, demand, shead, stock, _ = appliance_tables(out)
+    factors = {}
+    for c, t in target.items():
+        now = appliance_electricity(out, c)
+        if not now or abs(t / now - 1) < 1e-9:
+            continue
+        k = t / now
+        for d, r in demand.items():
+            for row, head in ((r, dhead), (stock.get(d), shead)):
+                if row is not None and c in head and row[head.index(c)].strip():
+                    row[head.index(c)] = repr(float(row[head.index(c)]) * k)
+        factors[c] = k
+    return out, factors
+
+
+def lighting_and_appliances(year: int = 2019, path: Path = EUROSTAT) -> dict:
+    """country -> PJ of the households' electricity for lighting and appliances (nrg_d_hhq FC_OTH_HH_E_LE)"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[d["geo"].isin(COUNTRIES) & (d["time"].astype(str) == str(year)) & (d["nrg_bal"] == "FC_OTH_HH_E_LE")
+          & (d["siec"] == "E7000")]
+    return (d.groupby("geo")["value"].sum() / 1000).to_dict()
+
+
 def write_v5(year: int = 2019) -> dict:
     # the demand is the heaters' useful heat times the weather adjustment (space heat): at the adjustment's 0.915 the
     # UK's heaters, at 1.05 x Eurostat's useful heat, fell 26 PJ short of a demand set at the useful heat (section 85)
@@ -190,6 +255,13 @@ def write_v5(year: int = 2019) -> dict:
         csv.writer(fh).writerows(out)
     print("All_Stock.csv: the UK's and Norway's per-dwelling inputs on Eurostat's end uses: "
           + ", ".join(f"{c} {u} x{k:.3f}" for (c, u), k in factors.items()))
+    # their lighting and appliances (Norway's 61 PJ of electricity against Eurostat's 35, the UK's 238 against 278)
+    path = RSD / APPLIANCE
+    out, af = scale_appliances(list(csv.reader(open(path, newline="", encoding="utf-8"))), lighting_and_appliances(year))
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    print(f"{APPLIANCE}: lighting and appliances on Eurostat: " + ", ".join(f"{c} x{k:.3f}" for c, k in af.items()))
+    factors.update({(c, "LA"): k for c, k in af.items()})
     return factors
 
 

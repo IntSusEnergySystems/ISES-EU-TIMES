@@ -1608,3 +1608,13 @@ meet. `outside.adjustment` reads it and the space-heat target is the useful heat
 Test extended. Norway's electricity stays 1.11 x: its lighting and appliances (RLIG, ROEL, RREF, RCDR, RCWA, RDWA)
 take 61 PJ against Eurostat's 35 (nrg_d_hhq FC_OTH_HH_E_LE), the UK's 238 against 278: the appliances' base-year
 demands and stocks of these two countries on Eurostat next.
+
+## 86. The UK's and Norway's appliances; the appliance projection from the base year
+
+`outside.py` puts the UK's and Norway's lighting and appliances (TechELC-RES: RLIG, RREF, RCWA, RCDR, RDWA, ROEL,
+whose electricity is the 2019 demand times its input per unit) on Eurostat's (nrg_d_hhq FC_OTH_HH_E_LE): Norway x0.573
+(61 -> 35 PJ), the UK x1.167 (238 -> 278), demands and stocks together. `demand.py` now starts the appliance
+projection from the base year's own demands (TechELC-RES's DEMAND table, `appliance_demands`) instead of the base_all
+DD of an older build, whose values had made Switzerland's 2020 demands 1.22 x its 2019 ones and Norway's and Iceland's
+0.83 x (no other model region differed by more than 5 %); the projection changed for those four countries' appliances
+only. Test `test_appliances_outside_jrc_idees_and_their_projection`. In the thirty-second regeneration, with section 85.
