@@ -1236,3 +1236,16 @@ energy 56,743 (64,354), materials 8,266, demand 12,210; UC slack 64,348; togethe
 189 of 557 cells within 5 %. The 2019 dummies left: the services' space heat and cooking in Switzerland (template
 data), Croatia and Romania (Romania's oil-fired heaters need more oil than Eurostat's, section 35), Cyprus's and
 Croatia's residential heat, pulp and paper (progress.md's open item).
+
+## 65. The gate's bioenergy as its components
+
+The services' bioenergy stood at 0.28 x Eurostat in every country, while the model matches JRC-IDEES (Germany's
+services: 1,528 ktoe of biomass for space heat, 17.8 TWh; model 18.0). The gate took nrg_bal_c's aggregate BIOE, which
+does not close the sectors' totals: with the components (solid biofuels R5110-5150_W6000RI, charcoal R5160, liquid
+biofuels R5210-R5290, biogas R5300, renewable municipal waste W6210) the households', services' and industry's final
+consumption add up exactly to TOTAL (Germany's households 671.6 TWh), with BIOE they exceed it (689.9; Sweden's
+services 58.2 against 46.8). The excess is not ambient heat or solar. The gate's Bioenergy is now the components
+(validate.py; test `test_gate_bioenergy_closes_the_balance`); section 42's open question on industry's BIOE was the
+same. On the twenty-second solve: households' bioenergy 1.26 x Eurostat (676 TWh against 535), services' 0.79, industry
+1.19, transport 1.04, agriculture 0.57; gate 186 of 547 cells within 5 %. The households' bioenergy over the statistic
+is now a gap to look at (the RSD template's wood use).

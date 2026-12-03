@@ -1287,3 +1287,16 @@ def test_service_floor_area_demand_on_the_recalculated_stock():
     head = next(r for r in rows if "Attribute" in r and "CSET_CN" in r and "Year" in r)
     off = next(r for r in rows if len(r) > 5 and r[head.index("CSET_CN")] == "NR_Offic" and r[head.index("Year")] == "2019")
     assert abs(float(off[head.index("BE")]) - s[("BE", "NR_Offic")]) < 1e-9 and abs(s[("BE", "NR_Offic")] - 83.82) < 0.01
+
+
+def test_gate_bioenergy_closes_the_balance():
+    """nrg_bal_c's aggregate BIOE does not close the sectors' totals (Germany's households 93.1 TWh of BIOE, 74.8 of
+    components; Sweden's services 12.5 against 1.1): the gate's Bioenergy is its components, with which the
+    households', services' and industry's final consumption add up to TOTAL."""
+    import pandas as pd
+    from datapipe import validate as v
+    d = pd.read_parquet(v.ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet")
+    assert "BIOE" not in v.CARRIERS["Bioenergy"]
+    x = d[(d.nrg_bal == "FC_OTH_HH_E") & (d.time.astype(int) == 2019) & (d.unit == "TJ") & (d.geo == "DE")].set_index("siec")["value"]
+    parts = [s for ss in v.CARRIERS.values() for s in ss] + ["W6100_6220"]
+    assert abs(x.reindex(parts).fillna(0).sum() - x["TOTAL"]) < 1e-6 * x["TOTAL"]

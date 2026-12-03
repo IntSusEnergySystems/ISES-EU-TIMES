@@ -197,6 +197,9 @@ or under `timeout`.
   calibration of IPP on the 2019 demands, after datapipe.build.demand.
 - 3 Dec 02:50: twenty-second v5 solve 37.68 M: Belgium's services dummies gone; dummies and slack 0.38 %;
   gate 189 of 557 (section 64).
+- 3 Dec 02:53: the gate's bioenergy as Eurostat's components (BIOE does not close the sector totals; test;
+  section 65): services 0.79 (was 0.28), households 1.26; gate 186 of 547. Next: households' bioenergy and gas
+  (the UK's gas 1.29), industry coal (Germany), pulp and paper.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

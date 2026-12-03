@@ -32,7 +32,11 @@ SECTORS = {"Industry": ["FC_IND_E"], "Transport": ["FC_TRA_E", "INTAVI", "INTMAR
 # the Sankey's final carriers -> Eurostat products (siec); hydrogen and synthetic fuels have none; the steel works'
 # gases (blast furnace, coke oven) are Coal in the model's names, manufactured gases in Eurostat's
 CARRIERS = {"Electricity": ["E7000"], "Heat": ["H8000"], "Natural gas": ["G3000"],
-            "Coal": ["C0000X0350-0370", "C0350-0370", "P1000", "S2000"], "Oil products": ["O4000XBIO"], "Bioenergy": ["BIOE"],
+            "Coal": ["C0000X0350-0370", "C0350-0370", "P1000", "S2000"], "Oil products": ["O4000XBIO"],
+            # bioenergy as its components: nrg_bal_c's aggregate BIOE does not close the sectors' TOTAL (Germany's
+            # households 93.1 TWh against 74.8 of components, which close it exactly; docs/data/phase1.md section 65)
+            "Bioenergy": ["R5110-5150_W6000RI", "R5160", "R5210B", "R5210P", "R5220B", "R5220P", "R5230B", "R5230P",
+                          "R5290", "R5300", "W6210"],
             "Solar": ["RA410"], "Ambient heat": ["RA600"], "Geothermal": ["RA200"]}
 TJ_PER_TWH = 3600.0
 PJ_PER_TWH = 3.6
