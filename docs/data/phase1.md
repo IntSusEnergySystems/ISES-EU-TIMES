@@ -1525,3 +1525,25 @@ units of slack: the seeded stock (section 77) was sized at Malta's own availabil
 four times the units. `heaters.seed` now uses at least the device's median availability over the countries that have
 a stock of it: Malta's semi-detached houses 4.6 thousand heat pumps (cap 22.8), Cyprus's and Greece's well within
 theirs. Test extended. In the thirtieth regeneration.
+
+## 80. Where the gate's gaps are (twenty-eighth solve), and the households outside JRC-IDEES
+
+The gate's 2019 table of the twenty-eighth full solve, cells above 1 TWh, by sector: industry 52 of 139 within 5 %
+and 505 TWh of absolute gap (15 % of its 3,305), households 31 of 140 and 325 TWh (10 %), services 71 of 113 and 120
+TWh (7 %), transport 40 of 78 and 163 TWh (3 %), agriculture 9 of 56 and 83 TWh (25 %). By carrier, bioenergy is the
+worst (11 of 92 cells). The largest cells: the UK's households' gas (344 TWh against 279), Germany's industry coal
+(63 against 125), France's industry gas (89 against 119), Germany's industry bioenergy (55 against 32), Spain's
+industry gas (87 against 108), Germany's agriculture oil (6 against 25), the UK's households' electricity (125
+against 104).
+
+The households of the UK, Norway, Switzerland and Iceland keep the template's 2010 inputs (JRC-IDEES 2023 covers the
+EU-27 only; `rsd.py`), and `heaters.py` cannot calibrate them. Eurostat's household end uses (nrg_d_hhq, 2019) cover
+the UK and Norway: space heating 993 PJ of final energy in the UK (gas 755), 124 in Norway (electricity 81, ambient
+heat 21). With JRC-IDEES's EU-27 ratios of useful to final energy by system (gas 0.69, oil 0.63, biomass 0.70,
+district heat 0.83, resistive 0.79, heat pumps 2.97 with their ambient heat), their useful space heat is about 690
+PJ in the UK (810 with condensing boilers' 0.85) against the model's 894, and about 103 PJ in Norway against 56: the
+UK's demand is too high (its gas 1.23 x Eurostat), Norway's too low (its electricity 0.90 x). Next: the UK's and
+Norway's 2019 demands of space heat, water heating and cooking on this estimate (`demand.py`), and their devices on
+it (`heaters.useful` for countries outside JRC-IDEES); Switzerland (SFOE's end-use analysis) and Iceland later.
+Industry, the largest gap, is in its coefficients: the IND template's port (decision D11; 106,420 formulas in 25
+sheets: to rebuild from JRC-IDEES 2023's processes rather than formula by formula).
