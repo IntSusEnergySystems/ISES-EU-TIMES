@@ -16,7 +16,7 @@ ON=${2:-nic6}
 capped() {      # scripts/capped.sh --wait, waiting while another heavy job holds the slot (3) or memory is short (4)
     local rc
     while :; do
-        scripts/capped.sh --wait --mem 6G --hours 1 "$@" && return 0 || rc=$?
+        scripts/capped.sh --wait --mem "${HEAVY_MEM:-5G}" --hours 1 "$@" && return 0 || rc=$?
         [ "$rc" -eq 3 ] || [ "$rc" -eq 4 ] || return "$rc"
         sleep 120
     done
