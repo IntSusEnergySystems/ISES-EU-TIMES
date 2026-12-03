@@ -1495,6 +1495,10 @@ def test_heat_pumps_seeded_where_jrc_idees_has_them():
                    for p, r in afa.items() if H.SYSTEM[H.HEATER.match(p).group(2)] == "AdvElc")
         assert most == pytest.approx(1.05 * heat[(c, "AdvElc")], rel=1e-6), c
     assert H.seed(rows, heat)[1] == {}                                           # rerunning seeds nothing
+    # at least the device's median availability: Malta's own (0.005-0.02) needed more heat pumps than the template
+    # lets its dwellings have (UC_RSD_HPCAP-SD_MAX 22.8 thousand; the twenty-ninth fast solve: 66 units of slack)
+    mt_sd = sum(num(stock[p], hs, "MT") for p in stock if H.HEATER.match(p).group(1) == "SD" and "ELC-HP" in p)
+    assert mt_sd < 22.8
     blank = [list(r) for r in rows]
     tb = H._tables(blank)
     for p in tb["Stock"][1]:

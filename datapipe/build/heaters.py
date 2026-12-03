@@ -156,9 +156,17 @@ def seed(rows: list[list[str]], heat: dict, headroom: float = HEADROOM, regex: r
             continue
         for d, w in weight.items():
             p = next((q for q in afa if regex.match(q).group(1) == d and regex.match(q).group(2) == SEED[s]), None)
-            a, k = num(afa.get(p), ha, c), num(fac.get(p), hf, c) or 1.0
-            if p is None or a <= TINY or stock.get(p) is None:
+            if p is None or stock.get(p) is None:
                 continue
+            # at least the device's median availability where it has a stock: Malta's, 0.005-0.02, would have
+            # needed more heat pumps than its dwellings may have (UC_RSD_HPCAP-*_MAX, 66 units of slack)
+            have = sorted(num(afa[p], ha, g) for g in hs if len(g) == 2 and g.isupper() and g in ha
+                          and num(stock[p], hs, g) > TINY and num(afa[p], ha, g) > TINY)
+            a = max(num(afa.get(p), ha, c), have[len(have) // 2] if have else 0.0)
+            k = num(fac.get(p), hf, c) or 1.0
+            if a <= TINY:
+                continue
+            afa[p][ha.index(c)] = repr(a)
             stock[p][hs.index(c)] = repr(headroom * useful_pj * w / total / (a * k))
         seeded[(c, s)] = headroom * useful_pj
     return out, seeded

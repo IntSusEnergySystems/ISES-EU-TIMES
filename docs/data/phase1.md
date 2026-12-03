@@ -1513,3 +1513,15 @@ processes cannot switch fuel freely: a fuel's cap becomes a material's shortage.
 is in its coefficients (the IND template's port, decision D11). The comparison shows the larger gap: Germany's
 industry coal at half of Eurostat's (62.5 TWh against 125.3, in the gate's old blast-furnace convention), its
 bioenergy at 1.7 x.
+
+## 79. The twenty-ninth regeneration (sections 76-77), read with the fast loop
+
+The fast 2019 solve of the twenty-ninth case (`JRC_BAU_v5_fast-20261203-163344`): dummies 10.8 PJ (19.8 on the
+twenty-eighth): Cyprus's, Greece's, Slovenia's, Italy's and Malta's are gone. Left: Romania 3.3 (industry's coke-oven
+gas, services' heat), Norway 3.2 (space heat; it is not in JRC-IDEES, its electric heaters at their limit), pulp
+(Austria 1.5, Hungary 0.5, Slovakia 0.2), Switzerland's services 0.9, industry's process heat (Belgium, Norway).
+New: Malta's heat-pump capacity caps (UC_RSD_HPCAP-*_MAX, the number of heat pumps its dwellings may have) took 66
+units of slack: the seeded stock (section 77) was sized at Malta's own availability, 0.005-0.02, so the same heat took
+four times the units. `heaters.seed` now uses at least the device's median availability over the countries that have
+a stock of it: Malta's semi-detached houses 4.6 thousand heat pumps (cap 22.8), Cyprus's and Greece's well within
+theirs. Test extended. In the thirtieth regeneration.
