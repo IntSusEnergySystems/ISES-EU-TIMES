@@ -155,13 +155,20 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
     return out
 
 
+UP_ON_STATS = {"RSD"}      # sectors whose UP side is anchored on Eurostat alone (their heaters have headroom)
+
+
 def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band: tuple = (0.9, 1.1),
-                         regions: set | None = None, stats: pd.Series | None = None) -> tuple[list[list[str]], int]:
+                         regions: set | None = None, stats: pd.Series | None = None,
+                         up_on_stats: set = UP_ON_STATS) -> tuple[list[list[str]], int]:
     """the sheet anchored on the model's own base year: the first year column becomes `year` with the band `band`
     (LO, UP) around the base-year value B, the later columns the template's factors (row 1) times B; plus 0.1 PJ on
     the UP side, so that an aggregate the base year does not produce stays possible. With `stats` (Eurostat by
     country, sector, group: final_energy) the LO side is anchored on min(B, Eurostat) and the UP side on max(B,
-    Eurostat): a corridor re-based on a solve whose base year fell short of its stock's needs kept that shortfall"""
+    Eurostat): a corridor re-based on a solve whose base year fell short of its stock's needs kept that shortfall.
+    For the sectors in `up_on_stats` the UP side is Eurostat alone: the households' heaters can each deliver 1.4-2 x
+    their fuel's 2019 useful heat, the mix is the model's choice, and on max(B, Eurostat) the cheap biomass kept its
+    excess from solve to solve (France's households 113 TWh against 76; section 66)"""
     out = [list(r) for r in rows]
     n = 0
     for b in blocks(out):
@@ -178,7 +185,7 @@ def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band
             lo = r[b + 4] == "LO"
             e = stats.get((r[b], r[b + 2][:3].upper(), group(r[b + 2]))) if stats is not None else None
             if e is not None and not pd.isna(e):
-                v = min(v, float(e)) if lo else max(v, float(e))
+                v = min(v, float(e)) if lo else (float(e) if r[b + 2][:3].upper() in up_on_stats else max(v, float(e)))
             for j in (b + 5, b + 6, b + 7):
                 if r[j] in ("", None):
                     continue

@@ -1080,6 +1080,12 @@ def test_corridor_anchors_on_model_and_statistics():
     assert abs(value("COMBIO", "UP") - (1.1 * 4.3 + 0.1)) < 1e-9 and abs(value("COMBIO", "LO") - 0.9 * 0.1) < 1e-9
     assert abs(value("COMGAS", "UP") - (1.1 * 40 + 0.1)) < 1e-9 and abs(value("COMGAS", "LO") - 0.9 * 30) < 1e-9
     assert abs(value("COMFINOIL", "UP") - (1.1 * 4.0 + 0.1)) < 1e-9
+    # households: the UP side on Eurostat alone (their heaters' headroom let the cheap biomass keep its excess)
+    base2 = pd.Series({("RO", "RSDBIO"): 400.0, ("RO", "RSDGAS"): 20.0})
+    stats2 = pd.Series({("RO", "RSD", "BIO"): 270.0, ("RO", "RSD", "GAS"): 30.0})
+    out, n = c.rewrite_on_base_year(rows, base2, 2019, regions={"RO"}, stats=stats2)
+    assert abs(value("RSDBIO", "UP") - (1.1 * 270 + 0.1)) < 1e-9 and abs(value("RSDBIO", "LO") - 0.9 * 270) < 1e-9
+    assert abs(value("RSDGAS", "UP") - (1.1 * 30 + 0.1)) < 1e-9 and abs(value("RSDGAS", "LO") - 0.9 * 20) < 1e-9
 
 
 def test_new_nuclear_units_on_their_dates():

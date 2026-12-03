@@ -1249,3 +1249,16 @@ services 58.2 against 46.8). The excess is not ambient heat or solar. The gate's
 same. On the twenty-second solve: households' bioenergy 1.26 x Eurostat (676 TWh against 535), services' 0.79, industry
 1.19, transport 1.04, agriculture 0.57; gate 186 of 547 cells within 5 %. The households' bioenergy over the statistic
 is now a gap to look at (the RSD template's wood use).
+
+## 66. The households' corridor capped on Eurostat
+
+On consistent definitions (section 65) households burn 1.26 x Eurostat's bioenergy (676 TWh against 535): France 113
+against 76, Germany 96 against 75, Sweden and Norway twice the statistic. JRC-IDEES 2019, on which rsd.py builds the
+heaters, matches Eurostat (France 77.6 TWh). The RSD template sizes each heater stock to deliver 1.4-2 x its fuel's
+2019 useful heat (France's gas heaters 506 PJ at their availability against JRC-IDEES's 266, biomass 284 against 203),
+so the base-year mix is the model's choice and the cheap biomass runs at its limit; the corridor, the only device on
+the mix, had its UP side on max(B, Eurostat) since section 35, which carried the excess from solve to solve (France's
+RSDBIO cap 449 PJ). For the households (`calibration.UP_ON_STATS`) the UP side is now Eurostat alone (France 296 PJ,
+Germany 289); the LO side and the other sectors keep min/max (the services' heaters are sized exactly, where the max
+anchor avoids dummies). The corridor is re-based on the twenty-second solve at the same time. Test extended. In the
+next regeneration.
