@@ -206,6 +206,8 @@ or under `timeout`.
   heating: the oil cap; the UK): only RSDBIO on Eurostat now (section 67). Twenty-fourth BAU regenerating.
 - 3 Dec 06:30: twenty-fourth v5 solve 37.81 M (bio 1.05, dummies 0.17 M); the households' heaters scaled to
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
+- 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
+  heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
 - 1 Dec 09:00: ninth v5 solve 39.25 M (UC slack 0.27 M; gate 147 of 557 cells within 5 %; phase1.md section 30).
   v5 NetZero chain running (nic5 job 11455171). Since: the gate's measure counts industry's autoproducer fuel
   (Eurostat's convention), and the heat and gas calibration bounds are re-based on Eurostat 2019/2020/2023 (industry

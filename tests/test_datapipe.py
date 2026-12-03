@@ -1326,4 +1326,8 @@ def test_household_heaters_on_their_useful_heat():
         if h.SYSTEM[h.HEATER.match(p).group(2)] == "Biomass" and row[ha.index("FR")].strip():
             most += float(stock[p][hs.index("FR")]) * float(row[ha.index("FR")]) * float(actflo[p][hf.index("FR")] or 1)
     assert most <= 1.05 * heat[("FR", "Biomass")] + 1e-6 and most > 0.95 * heat[("FR", "Biomass")]
+    # up as well: France's heat pumps could give 42 PJ against JRC-IDEES's 154 (81 PJ of space heat short)
+    hp = sum(float(stock[p][hs.index("FR")]) * float(row[ha.index("FR")]) * float(actflo[p][hf.index("FR")] or 1)
+             for p, row in afa.items() if h.SYSTEM[h.HEATER.match(p).group(2)] == "AdvElc" and row[ha.index("FR")].strip())
+    assert abs(hp - 1.05 * heat[("FR", "AdvElc")]) < 1e-3 * hp
     assert h.scale(rows, heat)[1] == {}

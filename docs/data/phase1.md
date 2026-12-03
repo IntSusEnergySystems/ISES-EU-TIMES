@@ -1290,3 +1290,13 @@ so that their most heat is at most 1.05 x JRC-IDEES 2019's useful space heat of 
 solids, district heat, geothermal; the resistive heaters on ConvElc, the heat pumps on AdvElc); a fuel JRC-IDEES does
 not have keeps a tiny availability (xl2times drops a 0). 162 country-fuels scaled (Germany x 0.80 for every fuel);
 rerunning changes nothing. Test `test_household_heaters_on_their_useful_heat`. In the next regeneration.
+
+## 69. The twenty-fifth v5 solve; the heaters scaled both ways
+
+With the households' heaters scaled down to 1.05 x their fuel's useful heat (section 68) the BAU solves to 38,102,595
+(`JRC_BAU_v5-20261203-071120`, nic5): the households' mix is close to Eurostat (electricity 1.00, district heat 1.02,
+bioenergy 1.05, gas and oil 1.10, coal 1.15) and the gate table reaches 195 of 545 cells within 5 %, the best so far;
+but 166 units of 2019 space heat were dummies in 11 regions (energy dummies 421,892). Some stocks are short of their
+fuel's useful heat: France's heat pumps (AdvElc) can give 42 PJ against JRC-IDEES's 154, which the other fuels'
+headroom used to cover. `heaters.py` now scales each fuel both ways, to 1.05 x its useful heat (availabilities at most
+1; iterated until none moves, so that a rerun changes nothing). Test extended. In the next regeneration.
