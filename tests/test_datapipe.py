@@ -1517,7 +1517,8 @@ def test_households_outside_jrc_idees_on_eurostat_end_uses():
     f = O.final()
     assert f.loc[("UK", "SH"), "G3000"] == pytest.approx(755.1, abs=0.1)
     u = O.useful(2019, "SH")
-    assert u[("UK", "Gas")] == pytest.approx(755.1 * 0.9, rel=1e-3)                  # the model's gas boilers: 0.9
+    e = O.efficiencies("SH")[("UK", "Gas")]                     # the model's gas boilers: 0.9 x ACTFLO (0.755 ...)
+    assert 0.6 < e < 0.75 and u[("UK", "Gas")] == pytest.approx(755.1 * e, rel=1e-3)
     cop = O.efficiencies("SH")[("NO", "AdvElc")]                                      # air 2.5 and ground 3.0: 2.75
     assert u[("NO", "AdvElc")] == pytest.approx(f.loc[("NO", "SH"), "RA600"] * cop / (cop - 1), rel=1e-6)
     rows = list(csv.reader(open(O.RSD / "All_Stock.csv", newline="", encoding="utf-8")))

@@ -1584,3 +1584,14 @@ coefficients per tonne come from its own 2010 formulas, not from the 2019 balanc
 port (decision D11): each process's input coefficients from JRC-IDEES 2023's energy by process (ISI_fec: sinter and
 pellets, blast/basic oxygen furnace, furnaces and rolling, finishing) and the balance's blast-furnace inputs, so that
 the base year's industry burns the balance's fuels; checked against `validate --carriers` per country.
+
+## 84. The thirtieth regeneration, read with the fast loop; the space heaters' activity-to-heat factor
+
+The fast 2019 solve of the thirtieth case (sections 79, 81, 82; `JRC_BAU_v5_fast-20261203-182520`): Malta's
+heat-pump slack is gone, the gate's cells 194 -> 196, the UK's households' electricity 0.97 x Eurostat (1.13),
+bioenergy 0.99 (0.53); but 34.9 PJ of the UK's space heat came from the dummy and its gas stayed at 1.25 x, and
+Norway's electricity rose to 1.26 x (50.5 TWh against 40). The UK's gas boilers burned 1,050 PJ for Eurostat's 755:
+a space heater's heat is its activity times PRC_ACTFLO (the UK's gas boilers: EFF 0.9 x ACTFLO 0.755 = 0.68), and
+`outside.efficiencies` had taken EFF alone, so the useful heat it put in the demand was too high. It now multiplies
+by the activity-to-heat factor: the UK's space heat 874 -> 671 PJ, Norway's 118 -> 103, their heaters recalibrated
+(the UK's gas x0.755). Test adapted. In the thirty-first regeneration.

@@ -3,8 +3,8 @@
 JRC-IDEES 2023 covers the EU-27 only: `rsd.py` leaves the UK, Norway, Switzerland and Iceland with the template's 2010
 inputs, and `heaters.py` cannot calibrate their devices. Eurostat's household end uses (nrg_d_hhq: final energy of
 space heating, water heating and cooking by fuel) cover the UK and Norway. Converted to useful energy with the model's
-own device efficiencies of the country (TechHeat-RES, TechWaterHeat-RES, TechCook-RES: EFF; so that the devices then
-burn Eurostat's fuel), their 2019 space heat is about 870 PJ in the UK (the model's demand: 894) and 118 in Norway
+own device efficiencies of the country (TechHeat-RES, TechWaterHeat-RES, TechCook-RES: EFF, times the space heaters'
+activity-to-heat factor PRC_ACTFLO: the UK's gas boilers 0.9 x 0.755; so that the devices then burn Eurostat's fuel), their 2019 space heat is about 870 PJ in the UK (the model's demand: 894) and 118 in Norway
 (the model's: 56; its electricity 0.90 x Eurostat's, its space heat partly a dummy). The heat pumps' electricity is
 inferred from the ambient heat Eurostat reports (RA600 / (COP - 1)), the rest of the electricity is resistive.
 
@@ -50,7 +50,9 @@ def efficiencies(use: str) -> dict:
     from datapipe.build import heaters as H
     name, _, regex, system, _, _ = next(e for e in H.END_USES if e[1] == use)
     rows = list(csv.reader(open(RSD / name, newline="", encoding="utf-8")))
-    he, eff = H._tables(rows, regex)["EFF"]
+    t = H._tables(rows, regex)
+    he, eff = t["EFF"]
+    hf, flo = t.get("PRC_ACTFLO", ([], {}))          # space heaters: heat = activity x ACTFLO (UK gas 0.9 x 0.755)
     out = {}
     for c in COUNTRIES:
         if c not in he:
@@ -58,7 +60,10 @@ def efficiencies(use: str) -> dict:
         for p, r in eff.items():
             s = system[regex.match(p).group(2)]
             try:
-                out.setdefault((c, s), []).append(float(r[he.index(c)]))
+                e = float(r[he.index(c)])
+                if flo.get(p) is not None and c in hf and flo[p][hf.index(c)].strip():
+                    e *= float(flo[p][hf.index(c)])
+                out.setdefault((c, s), []).append(e)
             except (ValueError, IndexError):
                 pass
     return {k: sum(v) / len(v) for k, v in out.items() if v}
