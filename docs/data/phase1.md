@@ -1444,3 +1444,10 @@ burns 1.19 x Eurostat's electricity, 1.16 its gas, 1.37 its coal, and its import
 cap), Cyprus (power short in every timeslice, value 1,946), pulp (2.3 PJ in five regions), the cooking and water-
 heating stocks of check C03 (Italy, Croatia, Slovakia, Romania, Czechia, Lithuania, Cyprus, Greece: 2.5 PJ), space
 heat in Greece, Slovenia, Norway and Malta.
+
+Cyprus: its oil plants run at half their capacity on cheap fuel (heavy fuel oil 10.4, distillate 16.6) while its
+power is worth 1,946 in every timeslice. The residual-load method holds them too: UC_VARU_ACT/CAP_<plant> tie each
+thermal plant's activity and capacity to a low-availability twin (LOWAF_EEPP_HFO_TH: NCAP_TLIFE 1, inputs
+LOWAF_PEAK_HIGHAF and LOWAF_PEAK_LOWAF, the latter 6.67 per unit), whose utilisation commodities run short on an
+island without links (LOWAF_BASE_LOWAF from the dummy, 0.5 PJ). Next: how the method's utilisation chain should act
+in the base years (it applies from 2015, after the published base year).
