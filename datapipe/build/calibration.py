@@ -339,6 +339,9 @@ def capped(shares: pd.DataFrame, caps: dict = BIO_CAP) -> pd.DataFrame:
 # 2023 keep the floor only (Eurostat's 2023 shows 0 for Greece's and Croatia's diesel: reporting gaps under the EU
 # targets)
 BIO_UPPER, BIO_UP_YEARS = 1.03, (2019,)
+# the 2019 floor on Eurostat's share itself: at 0.97 the blend sat at the band's cheap end and the gate's transport
+# bioenergy at 0.92-0.95 in Germany, Denmark, the Netherlands and the UK (the forty-ninth fast case)
+BIO_MARGIN_BY_YEAR = {2019: 1.0}
 
 
 def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_MARGIN,
@@ -348,7 +351,8 @@ def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_
     blend; RHS 0 in 2019, 2020 and 2023 only (option 1: no extrapolation), the EU targets taking over from 2020; and for
     each year of `upper` (Eurostat's shares, uncapped), UC_CAL_BIOUP<blend>: at most `up` x the share"""
     rows = [["", "", "~UC_SETS: R_E: AllRegions"], []]
-    tables = [(y, "LO", "UC_CAL_BIO", shares, margin) for y in shares.columns]
+    tables = [(y, "LO", "UC_CAL_BIO", shares, BIO_MARGIN_BY_YEAR.get(y, margin) if margin == BIO_MARGIN else margin)
+              for y in shares.columns]
     if upper is not None:
         tables += [(y, "UP", "UC_CAL_BIOUP", upper, up) for y in upper.columns]
     for y, lim, name, table, k in tables:

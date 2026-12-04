@@ -2301,3 +2301,11 @@ floor (biodiesel 3 % of the mass, 2.6 % of the energy) is above Malta's, Cyprus'
 
 Test `test_biofuel_blend_two_sided_in_2019`. In the forty-ninth regeneration. Open: 2020 and 2023 (the floors and
 Eurostat's gaps), the ETBE's fossil part counted as biofuel (a blend recipe for the TRA port).
+
+The forty-ninth fast case (`JRC_BAU_v5_fast-20261204-163317`, section 112): the gate's 2019 cells 328 -> 341 of 532
+(fast); transport's bioenergy 2 -> 14 of 23 cells within 5 %, its gap 53.8 -> 22.6 TWh (Italy 1.50 -> 0.98, Greece
+2.00 -> 0.98, Germany 1.28 -> 0.95, the UK 1.41 -> 0.92); no UC slack on the new bounds. The blend sits at the band's
+cheap end, 0.97 x the share: Germany, Denmark, the Netherlands, the UK at 0.92-0.95; France and Romania under the
+petrol cap (6.5 %, the blending's reach; Eurostat 7.3 and 6.9 %); Sweden, Norway and Finland need the HVO the 2019
+stock lacks (0.35-0.72). The 2019 floor is now Eurostat's share itself (`BIO_MARGIN_BY_YEAR`: 1.0 in 2019, 0.97 in
+2020 and 2023), with the 1.03 ceiling: in the fiftieth regeneration.

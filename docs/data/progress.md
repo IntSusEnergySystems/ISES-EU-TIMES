@@ -216,6 +216,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 16:45: forty-ninth fast case (section 112): gate 341 of 532 (328); transport bioenergy 14 of 23 within 5 %
+  (2), gap 53.8 -> 22.6 TWh. The 2019 biofuel floor at Eurostat's share (1.0, was 0.97): next regeneration.
 - 4 Dec 15:50: transport's bioenergy (21 gate cells, 52.9 TWh) traced to the petrol blender's uniform floors (bio-ETBE
   7.6 % of the mass, counted whole as biofuel) and the E5 wall's cheap ethanol: 9 % bio everywhere (Italy 29.7 PJ
   against 1.3). The 2019 blend now two-sided on Eurostat (0.97-1.03 x), the floors from 2020 (section 112,

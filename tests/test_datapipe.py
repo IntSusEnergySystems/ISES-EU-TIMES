@@ -1220,7 +1220,11 @@ def test_biofuel_blend_calibrated_on_eurostat():
     head = next(r for r in rows if "UC_N" in r)
     dsl = [r for r in rows if len(r) > 4 and r[2] == "UC_CAL_BIODSL"]
     assert rows[2][5] == "~UC_T: UC_FLO~2019~LO" and dsl[0][head.index("AT")] == "1" and dsl[0][head.index("CH")] == ""
-    assert abs(float(dsl[1][head.index("AT")]) + 0.97 * 0.05) < 1e-12 and dsl[0][head.index("UC_RHSRT~0")] == "1"
+    # (the 2019 floor at the share itself since section 112; 0.97 x in 2020 and 2023)
+    assert abs(float(dsl[1][head.index("AT")]) + 1.0 * 0.05) < 1e-12 and dsl[0][head.index("UC_RHSRT~0")] == "1"
+    rows = c.biofuel_sheet(pd.DataFrame({2020: [0.05, 0.04]}, index=toy.index), ["AT", "CH"])
+    dsl = [r for r in rows if len(r) > 4 and r[2] == "UC_CAL_BIODSL"]
+    assert abs(float(dsl[1][head.index("AT")]) + 0.97 * 0.05) < 1e-12
     caps = c.capped(pd.DataFrame({2019: [0.25, 0.073], 2023: [0.27, 0.2]},
                                  index=pd.MultiIndex.from_tuples([("DSL", "SE"), ("GSL", "FR")], names=["blend", "country"])))
     assert caps.loc[("DSL", "SE"), 2019] == 0.085 and caps.loc[("DSL", "SE"), 2023] == 0.27 and caps.loc[("GSL", "FR"), 2023] == 0.13
@@ -1244,7 +1248,7 @@ def test_biofuel_blend_two_sided_in_2019():
     lo = {r[2]: r for r in rows if len(r) > 4 and r[2].startswith("UC_CAL_BIO") and not r[2].startswith("UC_CAL_BIOUP")
           and r[4] != "GREENCERT-FIN"}
     assert float(up["UC_CAL_BIOUPDSL"][5]) == pytest.approx(-1.03 * 0.25)         # the uncapped share: above the floor
-    assert float(lo["UC_CAL_BIODSL"][5]) == pytest.approx(-0.97 * 0.085)
+    assert float(lo["UC_CAL_BIODSL"][5]) == pytest.approx(-1.0 * 0.085)            # the 2019 floor: the share itself
     assert float(up["UC_CAL_BIOUPGSL"][5]) == pytest.approx(-1.03 * 0.004)
     sheet = list(csv.reader(open(c.TARGET / c.BIO_SHEET, newline="", encoding="utf-8")))
     assert any(len(r) > 5 and r[5] == "~UC_T: UC_FLO~2019~UP" for r in sheet)
