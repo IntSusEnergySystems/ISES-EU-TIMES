@@ -2170,3 +2170,9 @@ The forty-fifth fast case (`JRC_BAU_v5_fast-20261204-115312`, section 106): the 
 108: transport's gap 197 -> 179 TWh), industry 48 of its cells (49), one transport cell across the 5 % edge. The
 base-year UC slack left: Finland's chemicals (1.1) and the UK's LPG vehicles (1.2, its fleet).
 
+The forty-sixth fast case (`JRC_BAU_v5_fast-20261204-121841`, section 107): the gate's 2019 cells 310 -> 325 of 535
+(fast); agriculture 25 -> 40 of 56 within 5 %, its absolute gap 55 -> 22 TWh (electricity, gas and oil within 0-6 % in
+most countries). Left: the bioenergy of Sweden (0.57), France (0.53) and Germany (0.78), whose liquid biofuels count
+as bioenergy only by the national blend share (as Sweden's services, section 97), and the UK's and Norway's
+agriculture, whose end-use and fuel split is the template's (Norway's electricity 0.13, the UK's oil 0.52): next.
+
