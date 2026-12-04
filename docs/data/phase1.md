@@ -2191,7 +2191,9 @@ general). Norway's agriculture 13.6 PJ (= Eurostat), the UK's 51.2 (50.7); their
 
 The forty-seventh fast case (`JRC_BAU_v5_fast-20261204-134607`, section 109): the gate's 2019 cells 325 -> 329 of 534
 (fast); agriculture 40 -> 44 of 56 within 5 %, its gap 22 -> 12 TWh; Norway's agriculture electricity and oil on
-Eurostat (1.00, 1.00), the UK's electricity and oil (1.00) and bioenergy 1.10.
+Eurostat (1.00, 1.00), the UK's electricity and oil (1.00) and bioenergy 1.10. Its full solve
+(`JRC_BAU_v5-20261204-134114`, nic5): 37,462,228, gate 337 of 533 cells within 5 % (the forty-sixth 334), dummies
+18,624, UC slack 12,758.
 
 
 ## 110. The households' cookers with an efficiency of 0

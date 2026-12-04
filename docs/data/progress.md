@@ -216,6 +216,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 14:53: forty-seventh full solve (nic5, section 109): 37,462,228, gate 337 of 533 (best so far; the
+  forty-sixth 334), dummies 18,624, UC slack 12,758.
 - 4 Dec 15:05: NetZero regenerating with sections 104-111 (`regen-v5-JRC_NetZero`, xl2times nic5, solve nic5); the
   forty-eighth BAU regenerating (`regen-v5-JRC_BAU`; then its case frozen as case_s48 and its fast case on nic6 by
   tmp/s110/after_regen48.sh); the forty-seventh full solve running on nic5. Read meanwhile: the high-quality paper
