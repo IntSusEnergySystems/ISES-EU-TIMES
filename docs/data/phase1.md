@@ -2087,3 +2087,13 @@ PJ, France 166 -> 191, Spain 98 -> 123, the Netherlands 146 -> 174, the UK 40 ->
 Iceland, in neither source, as published). Only the seven agriculture rows changed (the base-year DD and the
 appliance demands as at the last write). Test `test_agriculture_projection_through_its_2019_base`. In the forty-fourth
 regeneration.
+
+The first NetZero v5 full solve with sections 71-103 (`JRC_NetZero_v5-20261204-090759`, nic6): 42,200,380; the
+gate's 2019 table 296 of 540. Dummies 8.05 PJ in 2019 (BAU's kinds), and late ones: Norway's ELCBFT 2.4 in 2060
+(0.6 in 2050). UC slack, discounted 57,863 (BAU 12,789): the aluminium route floors (TUC_ISTRUC_ALU-HHE 5.0 in 10
+regions over 2019-2060, -ANO 2.3 from 2030), the nuclear extension path in 2050-2060 (3.8), the open-cycle gas
+turbines' low-availability twins in 2019 (2.6, five regions), the mechanical pulp floor in 2050 (2.5), the share
+of centralised electricity in industry (Switzerland, Lithuania 1.8), Ireland's interconnection target at 0.15 of
+its capacity from 2050 (1.0), Finland's chemicals and the UK's LPG cars as BAU. The phase-1 gate needs NetZero
+without them: next, the industry structure floors (TUC_ISTRUC) against the re-based routes, then the rest.
+
