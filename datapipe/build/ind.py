@@ -97,6 +97,49 @@ def _code(label) -> str:
     return str(label or "").split(" [")[0].strip()
 
 
+# IIS's crude-steel routes (rows 35-40: shares of the steel demand, hard-coded 2010 values): the oxygen-converter group
+# (blast furnace iron) and the electric group, each set to JRC-IDEES's 2019 output (ISI.BF_BOF, ISI.EAF), split within
+# the group as the template does (docs/data/phase1.md section 99)
+ROUTE_ROWS = {"AOD": 35, "BOF": 36, "BOFSCR": 37, "DRIEAF": 38, "EAF": 39, "CUPOLA": 40}
+ROUTE_GROUPS = {"ISI.BF_BOF": ("BOF", "BOFSCR"), "ISI.EAF": ("EAF", "DRIEAF", "AOD", "CUPOLA")}
+IIS_HEADER = 53                                           # the process table's header: the regions' columns
+
+
+def route_shares(template: dict, bf_bof: float, eaf: float) -> dict:
+    """{route: share} of the crude steel: each group's share JRC-IDEES's, split within the group as `template` (route ->
+    template share); a group the template leaves empty goes to its first route (BOF, EAF)"""
+    total = bf_bof + eaf
+    if total <= 0:
+        return dict(template)
+    out = {}
+    for code, group in ROUTE_GROUPS.items():
+        share = (bf_bof if code == "ISI.BF_BOF" else eaf) / total
+        within = sum(template.get(r, 0.0) for r in group)
+        for r in group:
+            out[r] = share * (template.get(r, 0.0) / within if within > 0 else float(r == group[0]))
+    return out
+
+
+def route_overrides(out_kt: pd.Series, wb) -> dict:
+    """{("IIS", cell): share} of the crude-steel routes for the countries JRC-IDEES has"""
+    ws = wb["IIS"]
+    import csv
+    # the header's cells are formulas (=G$46...): the regions from the published sheet's values (CSV column k = sheet
+    # column k + 1)
+    rows = list(csv.reader(open(ROOT / "model" / "veda" / "VT_EUReg_IND_V2p0" / "IIS.csv", newline="", encoding="utf-8")))
+    cols = {c: k + 1 for k, c in enumerate(rows[IIS_HEADER - 1]) if k >= 6 and len(c) == 2 and c.isupper()}
+    out = {}
+    for c, j in cols.items():
+        bf, ea = out_kt.get((c, "ISI.BF_BOF")), out_kt.get((c, "ISI.EAF"))
+        if bf is None or ea is None:
+            continue
+        # the template's shares as computed (some cells are formulas: EAF = 1 - the others)
+        template = {r: float(rows[row - 1][j - 1] or 0.0) for r, row in ROUTE_ROWS.items()}
+        for r, v in route_shares(template, float(bf), float(ea)).items():
+            out[("IIS", ws.cell(ROUTE_ROWS[r], j).coordinate)] = v
+    return out
+
+
 def overrides(year: int = 2019) -> dict:
     """{(sheet, cell): value} of the template's balance and IDEES output cells (numbers, not formulas)"""
     wb = openpyxl.load_workbook(BOOK, data_only=False)
@@ -119,6 +162,7 @@ def overrides(year: int = 2019) -> dict:
         for c, j in cols.items():
             put(ws, r, j, bal.get((indic, product, c), 0.0))
     out_kt = outputs(year)
+    out.update(route_overrides(out_kt, wb))
     ws = wb[DEMANDS]
     for r, codes in OUTPUT.items():
         header = next(k for k in range(r, 0, -1) if ws.cell(k, 4).value == "Region")

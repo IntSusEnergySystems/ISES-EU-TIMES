@@ -212,6 +212,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 03:30: IND template mapped for its port (section 99); the steel routes on JRC-IDEES (Germany 55 % electric
+  against 30 %, Austria without blast furnace): Germany's blast-furnace iron 12.7 -> 22.1 Mt, Austria's 0 -> 6.2
+  (`ind.route_overrides`, test). Thirty-ninth regeneration done (03:06): full solve queued on nic5, fast case
+  running; fortieth (section 99) next.
 - 4 Dec 03:15: the unmet paper (Belgium 0.67 Mt, Norway 0.62) traced to the black-liquor loop: the paper boilers'
   fixed Eurostat fuel shares against the template's pulp mix (section 98): for the IND port, with section 95.
 - 4 Dec 03:00: thirty-eighth v5 solve 37.46 M (nic6), gate 304 of 541 (best; 289), services 88 of 113 within 5 %

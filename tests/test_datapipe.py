@@ -1250,7 +1250,10 @@ def test_cement_slag_within_the_furnaces_supply():
     from datapipe.build import cement as ce
     iis = list(csv.reader(open(ce.IIS, newline="")))
     supply = ce.slag_supply(iis)
-    assert abs(supply["DE"] - (12.66 * 0.25 + 0.436 * 1.2)) < 0.05 and supply["EL"] == 0
+    head0 = next(r for r in iis if len(r) > 6 and r[2] == "TechName")
+    stock = {r[2]: float(r[head0.index("DE")] or 0) for r in iis if len(r) > 6 and r[3] == "STOCK"}
+    # (Germany's furnaces 22.1 Mt of iron and 0.22 of ferrochrome since the steel routes are JRC-IDEES's, section 99)
+    assert abs(supply["DE"] - (stock["IISBLAFUR00"] * 0.25 + stock["IISFECRFR00"] * 1.2)) < 0.05 and supply["EL"] == 0
     icm = list(csv.reader(open(ce.ICM, newline="")))
     head, t = ce._table(icm)
     slag, clk = t[("ICMFINPRO00", "INPUT", "MISBFS")], t[("ICMFINPRO00", "INPUT", "MCMCLK")]
@@ -1720,3 +1723,24 @@ def test_liquid_biofuels_with_the_oil_devices():
     assert e[("SE", "COM", "BIO")] == pytest.approx(1.58, abs=0.01)
     assert e[("SE", "COM", "OIL")] == pytest.approx(com.eurostat(2019)[("SE", "Oil products")], rel=1e-6)  # with 2.2 PJ of biofuels
     assert e[("FR", "COM", "BIO")] == pytest.approx(com.eurostat(2019)[("FR", "Bioenergy")], rel=1e-6)
+
+
+def test_steel_routes_on_jrc_idees():
+    """IIS's crude-steel routes were hard-coded 2010 shares: Germany 55 % electric (21.8 Mt against JRC-IDEES's 11.9),
+    so its blast furnaces made 12.7 Mt of iron and burnt half the coal of the balance (section 83); Austria 90 % argon-
+    oxygen (stainless) steel and no blast furnace. The oxygen-converter and electric groups now take JRC-IDEES's 2019
+    output, split within the group as the template does (datapipe/build/ind.py, docs/data/phase1.md section 99)"""
+    from datapipe.build import ind
+    t = {"AOD": 0.05, "BOF": 0.3, "BOFSCR": 0.1, "EAF": 0.55}
+    s = ind.route_shares(t, 27722, 11905)                       # Germany 2019 (kt)
+    assert sum(s.values()) == pytest.approx(1.0)
+    assert s["BOF"] + s["BOFSCR"] == pytest.approx(27722 / 39627) and s["BOF"] / s["BOFSCR"] == pytest.approx(3.0)
+    assert s["AOD"] / s["EAF"] == pytest.approx(0.05 / 0.55)
+    a = ind.route_shares({"AOD": 0.9, "EAF": 0.1}, 6882, 710)  # Austria: no converter in the template -> BOF
+    assert a["BOF"] == pytest.approx(6882 / 7592) and a["BOFSCR"] == 0
+    assert ind.route_shares(t, 0, 0) == t
+    import csv
+    rows = list(csv.reader(open(ind.ROOT / "model" / "v5" / "VT_EUReg_IND_V2p0" / "IIS.csv", newline="")))
+    head = rows[ind.IIS_HEADER - 1]
+    bf = next(r for r in rows if len(r) > 4 and r[2] == "IISBLAFUR00" and r[3] == "STOCK")
+    assert float(bf[head.index("AT")]) > 5.0 and float(bf[head.index("DE")]) > 20.0   # Mt of iron, 2019

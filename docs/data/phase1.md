@@ -1878,3 +1878,31 @@ black-liquor share is Eurostat's, the chemical pulp stock the template's constan
 agree. Fixing one share alone cannot work (the FX shares must add up); the pulp mix, the black-liquor yield and the
 boilers' fuel shares have to be set together, with pulp trade (section 95). Recorded as a requirement of the IND
 port (decision D11), with sections 95's experiment; nothing changed in the model here.
+
+## 99. The steel routes on JRC-IDEES (the IND template's map)
+
+A survey of the IND template for its port (decision D11; summary kept for the port: 25 sheets, 106,420 formulas;
+the subsector sheets' input coefficients are hard-coded 2010-era numbers or default x per-country multipliers, not
+linked to the balance; their STOCK rows follow the demands through hard-coded shares; JRC-IDEES 2023 gives each
+subsector's final energy by process and fuel (FEC.ktoe.<c>.<X>.<process>.<use>.<kind>.<fuel>) and its physical output,
+EU-27 only; the blast furnaces' transformation inputs are in its energy balance, TI_BF_E/TO_BF) found the root of
+section 83's coal gap: IIS's crude-steel routes (rows 35-40: argon-oxygen, oxygen converter, converter with scrap,
+DRI, electric arc, cupola) are hard-coded 2010 shares of each country's steel. Germany's put 55 % on the electric
+arc (21.8 Mt against JRC-IDEES's 11.9 in 2019) and 40 % on the converters (17.8 against 27.7), so its blast furnaces
+made 12.7 Mt of iron (2019: about 25); Austria's put 90 % on the argon-oxygen route (stainless steel, 6.8 Mt) and none
+on the converters, so the model had no Austrian blast furnace (voestalpine's); the Netherlands' 47 % electric (none
+in JRC-IDEES).
+
+`ind.route_overrides` (in `ind.overrides`) sets each EU-27 country's two groups from JRC-IDEES's 2019 output: the
+converters (BOF, BOF with scrap) take ISI.BF_BOF's share, the electric routes (arc furnace, DRI, argon-oxygen,
+cupola) ISI.EAF's, each split within its group as the template's shares (from the published sheet's values: some
+cells are formulas), a group the template leaves empty going to its first route. The blast furnaces, sinter and
+pellets follow through the template's formulas: Germany's blast-furnace iron 12.7 -> 22.1 Mt, Austria's 0 -> 6.2, the
+Netherlands' 2.9 -> 6.0, France's 4.9 -> 7.5, Italy's 5.8 -> 2.7 (electric 13.2 -> 17.4 Mt of steel). `cement.py`
+re-derives the slag the furnaces give (Germany 3.4 -> 5.8 Mt). Tests `test_steel_routes_on_jrc_idees`,
+`test_cement_slag_within_the_furnaces_supply` (adapted: the stocks from the sheet). In the fortieth regeneration.
+
+Also from the survey, for the port: ind.py's overrides of Demands_Sources rows 27 (other non-ferrous), 56 (ceramics)
+and 110 (pulp) are read by no formula; the high-quality paper (IPH) is JRC-IDEES's printing, given a paper machine's
+8 GJ/t of heat and 1.02 t of pulp per tonne; the paper boilers' INDBIO (Eurostat's solid biofuels) already contains
+the black liquor their INDBLQ adds again (section 98).
