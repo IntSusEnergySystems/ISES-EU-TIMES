@@ -140,6 +140,50 @@ def route_overrides(out_kt: pd.Series, wb) -> dict:
     return out
 
 
+# the blast furnaces' coke and coal per tonne of iron (IIS rows 146 and 145, hard-coded 2010-era numbers: the
+# Netherlands' 18.8 GJ/t against Eurostat's 15.1) from Eurostat's transformation input of the blast furnaces (TI_BF_E,
+# 2019 methodology: everything the furnace burns) over the furnaces' iron (docs/data/phase1.md section 101)
+BF_ROWS = {"INDCOK": 146, "INDCOA": 145}
+COKE = ["C0311", "C0312"]                                 # coke-oven and gas coke; the other solid fuels are coal
+SOLIDS = "C0000X0350-0370"
+
+
+def blast_furnace_inputs(year: int, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.DataFrame:
+    """country x {INDCOK, INDCOA}: PJ of coke and of the other solid fuels into the blast furnaces (TI_BF_E)"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["nrg_bal"] == "TI_BF_E") & (d["time"].astype(int) == year)]
+    v = d.pivot_table(index="geo", columns="siec", values="value", aggfunc="sum").fillna(0.0) / 1000
+    coke = v.reindex(columns=COKE, fill_value=0.0).sum(axis=1)
+    solid = v[SOLIDS] if SOLIDS in v else 0.0
+    return pd.DataFrame({"INDCOK": coke, "INDCOA": (solid - coke).clip(lower=0.0)})
+
+
+def blast_furnace_overrides(year: int) -> dict:
+    """{("IIS", cell): GJ per t of iron} of the blast furnaces' coke and coal, for the countries with a furnace (the
+    recalculated IIS's IISBLAFUR00 STOCK, Mt: it follows the routes, not these coefficients) and a TI_BF_E"""
+    import csv
+    from openpyxl.utils import get_column_letter
+    src = ROOT / "model" / "v5" / "VT_EUReg_IND_V2p0" / "IIS.csv"
+    rows = list(csv.reader(open(src if src.exists() else ROOT / "model" / "veda" / "VT_EUReg_IND_V2p0" / "IIS.csv",
+                                newline="", encoding="utf-8")))
+    head = rows[IIS_HEADER - 1]
+    stock = next(r for r in rows if len(r) > 4 and r[2] == "IISBLAFUR00" and r[3] == "STOCK")
+    inputs = blast_furnace_inputs(year)
+    out = {}
+    for k, c in enumerate(head):
+        if k < 6 or len(c) != 2 or not c.isupper() or c not in inputs.index:
+            continue
+        try:
+            iron = float(stock[k])
+        except (ValueError, IndexError):
+            continue
+        if iron <= 0.01 or inputs.loc[c].sum() <= 0:
+            continue
+        for com, row in BF_ROWS.items():
+            out[("IIS", f"{get_column_letter(k + 1)}{row}")] = float(inputs.at[c, com]) / iron
+    return out
+
+
 def overrides(year: int = 2019) -> dict:
     """{(sheet, cell): value} of the template's balance and IDEES output cells (numbers, not formulas)"""
     wb = openpyxl.load_workbook(BOOK, data_only=False)
@@ -163,6 +207,7 @@ def overrides(year: int = 2019) -> dict:
             put(ws, r, j, bal.get((indic, product, c), 0.0))
     out_kt = outputs(year)
     out.update(route_overrides(out_kt, wb))
+    out.update(blast_furnace_overrides(year))
     ws = wb[DEMANDS]
     for r, codes in OUTPUT.items():
         header = next(k for k in range(r, 0, -1) if ws.cell(k, 4).value == "Region")

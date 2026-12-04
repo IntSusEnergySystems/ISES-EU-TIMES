@@ -35,9 +35,12 @@ RECALC = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
-def table_cells(path: Path) -> dict[str, list[str]]:
+def table_cells(path: Path, also: set | None = None) -> dict[str, list[str]]:
     """sheet -> the formula cells inside its Veda tables (rows below a tag down to the first empty row, the tag's
-    header extended over adjacent cells, as datapipe.build.vedatable.locate)"""
+    header extended over adjacent cells, as datapipe.build.vedatable.locate), and the cells of `also` {(sheet, cell)}
+    inside them whatever they hold (overridden constants or empty cells: without them an override of a table's
+    constant, IIS's hard-coded blast-furnace coefficients, never reached the CSV; docs/data/phase1.md section 101)"""
+    also = also or set()
     wb = openpyxl.load_workbook(path, data_only=False)
     out = {}
     for ws in wb.worksheets:
@@ -57,8 +60,9 @@ def table_cells(path: Path) -> dict[str, list[str]]:
             for rr in range(r + 1, end + 1):
                 for cc in range(first, last + 1):
                     v2 = cells.get((rr, cc))
-                    if isinstance(v2, str) and v2.startswith("="):
-                        found.append(f"{openpyxl.utils.get_column_letter(cc)}{rr}")
+                    name = f"{openpyxl.utils.get_column_letter(cc)}{rr}"
+                    if (isinstance(v2, str) and v2.startswith("=")) or (ws.title, name) in also:
+                        found.append(name)
         if found:
             out[ws.title] = found
     return out
@@ -115,7 +119,7 @@ def recalculate(src: Path) -> Path:
 def recompute(path: Path, overrides: dict | None = None, cells: dict | None = None) -> tuple[dict, list]:
     """{(sheet, cell): value} of the Veda tables' formula cells (or of `cells` {sheet: [cell]}), after `overrides`
     {(sheet, cell): value}; and the cells LibreOffice could not evaluate (their stored values kept)"""
-    targets = table_cells(path) if cells is None else cells
+    targets = table_cells(path, set(overrides or {})) if cells is None else cells
     # the new inputs written into a copy (openpyxl: formulas kept, no stored results; an override may also replace a
     # formula by a constant); a circular reference (the RSD template's dwelling stocks) is resolved by the caller,
     # which fixes one link as constants and iterates (rsd.py)

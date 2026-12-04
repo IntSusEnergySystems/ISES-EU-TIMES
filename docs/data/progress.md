@@ -212,6 +212,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 04:50: fortieth fast case (steel routes): gate 294, industry gap 484 TWh (491), but 8.5 Mt of dummy iron:
+  the furnaces capped by the corridor's old-convention solids and their 2010-era coefficients. Corridor's industry
+  solids FC_IND_E + TI_BF_E, the furnaces' coke and coal per tonne from TI_BF_E, overrides of tables' constants
+  now written (section 101, test). Forty-first regeneration (sections 100-101) next.
 - 4 Dec 04:05: UC slack: the wind fleet of 2000 on the 2000 vintage (the 1970-1990 shares were dead or retired in
   2020: Germany 51.1 GW against 54.2), the onshore potentials at half the existing fleet (section 100, test).
   Fortieth regeneration (steel routes) running; the thirty-ninth full solve queued on both clusters.

@@ -1939,3 +1939,30 @@ was below half its 16.5 GW of turbines, Cyprus's high class had none in 2030 tho
 that year, like the hydro and geothermal potentials (France 7.5 -> 8.3 GW, Denmark 2.2 -> 2.6, Greece 1.6 -> 1.8;
 26 values; Germany's 27.7 already above). Test `test_wind_fleet_vintages_and_potentials`. In the forty-first
 regeneration.
+
+## 101. The fortieth fast case; the blast furnaces on Eurostat's inputs
+
+The fortieth fast case (`JRC_BAU_v5_fast-20261204-040358`, section 99's steel routes): the gate's 2019 cells 292 ->
+294 (fast), industry's gap 491 -> 484 TWh (Italy's coal 24.9 -> 14.8 TWh, Eurostat 17.1; Germany's coal 64.5 ->
+70.3 and gas, France's gas closer); but 8.5 Mt of dummy raw iron (Austria 3.4, the Netherlands 2.0, Belgium 1.6,
+Finland 0.9, Spain 0.7), with the slag and the Netherlands' crude steel after it, and the Netherlands' industrial
+coal at 0. The furnaces now sized on JRC-IDEES's steel ran part-loaded: the corridor's industry solids
+(INDFINSOLID UP) bound in the Netherlands (72.0), Austria (67.0), Belgium (91.7) and Germany (453.1). Two causes:
+
+- the corridor's Eurostat side was the old balances' convention (`ind.balance`), in which the coke equal to the
+  furnaces' gas output is transformation; INDFINSOLID counts everything the processes burn, the furnaces' coke and
+  coal included. Its counterpart is FC_IND_E + TI_BF_E (2019 methodology): the Netherlands' 99.4 PJ against 65.4,
+  Germany's 530.9 against 354.0. `calibration.final_energy` now takes that for industry's solids;
+- the furnaces' coke and coal per tonne of iron (IIS rows 146 and 145) are hard-coded 2010-era numbers (default 10
+  and 5.2 GJ/t; the Netherlands 8.78 and 10; Germany 7.24 and 9.0): with the furnaces' iron on JRC-IDEES they burnt
+  more than Eurostat's. `ind.blast_furnace_overrides` sets them per EU country to Eurostat's transformation input of
+  the blast furnaces (TI_BF_E: coke C0311 + C0312, coal the other solids) over the furnaces' iron (the recalculated
+  IISBLAFUR00 STOCK, which follows the routes, not these coefficients): Germany 11.6 GJ of coke and 6.6 of coal per
+  tonne, the Netherlands 8.1 and 7.1, Austria 9.6 and 3.3, France 13.2 and 8.9. Poland's 24.3 GJ/t of coke shows its
+  furnaces' iron too low (its template routes have no regular converter, only BOF with scrap): open, for the port.
+
+And a bug of the recalculation: `evaluate.recompute` wrote back only the Veda tables' formula cells, so an override
+of a table's constant (Germany's hard-coded coke) never reached the CSV while a formula cell's (the Netherlands' coke,
+=F146*0.878) did. `table_cells` now also takes the overridden cells inside the tables (`also`); the households' and
+services' overrides have none (checked: no change there). Test `test_blast_furnaces_on_eurostat`. In the forty-first
+regeneration, with section 100.

@@ -1768,3 +1768,26 @@ def test_wind_fleet_vintages_and_potentials():
     assert float(m[head.index("FR")]) == pytest.approx(1.01 * 0.5 * alive["FR"], rel=1e-5)
     assert float(m[head.index("DE")]) == pytest.approx(27.733156, rel=1e-6)          # above half Germany's fleet
     assert P.wind_potential_existing(out, v)[1] == 0                                   # rerunning changes nothing
+
+
+def test_blast_furnaces_on_eurostat():
+    """With the steel routes on JRC-IDEES the blast furnaces' iron doubled in Germany and appeared in Austria, but their
+    hard-coded coke and coal per tonne (the Netherlands' 18.8 GJ/t against Eurostat's 15.1) and the corridor's old-
+    convention industry solids (the coke equal to the furnaces' gas left out: the Netherlands' 65 PJ against 99 of
+    FC_IND_E + TI_BF_E) capped them: 8.5 Mt of dummy iron in the fortieth fast case. The coefficients are now TI_BF_E
+    over the furnaces' iron, the corridor's industry solids FC_IND_E + TI_BF_E, and an override of a table's constant
+    reaches the CSV (evaluate.table_cells `also`). docs/data/phase1.md section 101"""
+    import csv
+    from datapipe.build import calibration as C, ind
+    i = ind.blast_furnace_inputs(2019)
+    assert i.at["NL", "INDCOK"] == pytest.approx(48.3, abs=0.1) and i.at["NL", "INDCOA"] == pytest.approx(42.4, abs=0.1)
+    rows = list(csv.reader(open(ind.ROOT / "model" / "v5" / "VT_EUReg_IND_V2p0" / "IIS.csv", newline="")))
+    head = rows[ind.IIS_HEADER - 1]
+    get = lambda att, com: next(r for r in rows if len(r) > 4 and r[2] == "IISBLAFUR00" and r[3] == att and r[4] == com)
+    stock = get("STOCK", "-")
+    for c in ("NL", "DE", "AT"):
+        k = head.index(c)
+        burnt = float(stock[k]) * (float(get("INPUT", "INDCOK")[k]) + float(get("INPUT", "INDCOA")[k]))
+        assert burnt == pytest.approx(i.loc[c].sum(), rel=1e-6)                        # = Eurostat's TI_BF_E solids
+    e = C.final_energy(2019)
+    assert e[("NL", "IND", "SOLID")] == pytest.approx(99.4, abs=0.1)

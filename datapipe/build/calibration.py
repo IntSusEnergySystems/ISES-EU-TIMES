@@ -111,6 +111,14 @@ def final_energy(year: int, path: Path = EUROSTAT) -> pd.Series:
     for geo in d["geo"].unique():               # the bunkers' oil other than fuel oil: the model's TRADST
         oil, rfo = v.get(("INTMARB", "O4000XBIO", geo), 0.0), v.get(("INTMARB", "O4680", geo), 0.0)
         out[(geo, "TRA", "OIL")] = out.get((geo, "TRA", "OIL"), 0.0) + max(oil - rfo, 0.0) / 1000
+    # industry's solid fuels as INDFINSOLID counts them: everything the processes burn, the blast furnaces' coke and
+    # coal included (FC_IND_E + TI_BF_E, 2019 methodology); the old convention left out the coke equal to the
+    # furnaces' gas, and with the furnaces on JRC-IDEES's steel the corridor capped them (section 101)
+    solids = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    solids = solids[(solids["time"].astype(int) == year) & solids["siec"].isin(SIEC["SOLID"])
+                    & solids["nrg_bal"].isin(["FC_IND_E", "TI_BF_E"])]
+    for geo, v in solids.groupby("geo")["value"].sum().items():
+        out[(geo, "IND", "SOLID")] = v / 1000
     s = pd.Series(out)
     s.index = s.index.set_names(["country", "sector", "group"])
     return s
