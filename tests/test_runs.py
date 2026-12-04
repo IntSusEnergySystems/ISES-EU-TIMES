@@ -69,3 +69,37 @@ def test_run_status_stages(tmp_path):
     (r / "gamslp.log").write_text("  12   1.0e+07  9.0e+06  1.0e+00 1.0e-01  1.0e+00    30s\n")
     out = lib("run_status", str(r))
     assert "STAGE solving" in out and "PROGRESS   12" in out and "VERDICT" not in out
+
+
+def test_cluster_runs_get_their_own_case_copy(tmp_path):
+    """The cluster backend copied a run folder to studio/cases/<folder name>: the BAU and NetZero folders are both named
+    "case", so NetZero's submission (rsync --delete) replaced the files of a BAU run still pending on nic5, which then
+    solved the NetZero data (the forty-eighth BAU full solve: 42.21 M, NetZero's objective and UC slack;
+    docs/data/phase1.md section 113). Each run now gets studio/cases/<run_id>/<folder name>."""
+    import os
+    import subprocess
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    bin_, log = tmp_path / "bin", tmp_path / "calls.log"
+    bin_.mkdir()
+    (bin_ / "ssh").write_text(f"""#!/bin/bash
+echo "ssh $*" >> {log}
+if [ "$1" = "-G" ]; then echo "controlmaster auto"; fi
+case "$*" in *sbatch*) echo 4242 ;; esac
+cat > /dev/null
+""")
+    (bin_ / "rsync").write_text(f'#!/bin/bash\necho "rsync $*" >> {log}\n')
+    for f in ("ssh", "rsync"):
+        os.chmod(bin_ / f, 0o755)
+    env = {**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "NIC6_ROOT": "/scratch/x", "NIC6_HOST": "nic5",
+           "STUDIO_SOLVER": "gurobi", "STUDIO_CPUS": "4"}
+    for run, case in (("JRC_BAU_v5-1", tmp_path / "bau" / "case"), ("JRC_NetZero_v5-1", tmp_path / "nz" / "case")):
+        case.mkdir(parents=True)
+        out = subprocess.run(["bash", str(root / "backends" / "nic6.sh"), "start", run, str(case)], env=env,
+                             capture_output=True, text=True, timeout=60)
+        assert out.returncode == 0 and "JOB 4242" in out.stdout, out.stderr
+    calls = log.read_text().splitlines()
+    dest = [c.split()[-1] for c in calls if c.startswith("rsync")]
+    assert dest == ["nic5:/scratch/x/studio/cases/JRC_BAU_v5-1/case/", "nic5:/scratch/x/studio/cases/JRC_NetZero_v5-1/case/"]
+    jobs = [c for c in calls if "cat > /scratch/x/studio/runs/" in c]
+    assert len(jobs) == 2

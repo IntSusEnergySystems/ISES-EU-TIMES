@@ -216,6 +216,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 16:48: the forty-eighth BAU full solve (42.21 M) solved NetZero's data: the cluster backend copied each run
+  folder to studio/cases/<folder name>, BAU's and NetZero's are both `case`, and NetZero's upload replaced the files of
+  the pending BAU job. Each run now has its own copy (cases/<run_id>/<case>; section 113, test); the forty-eighth's
+  results renamed INVALID; the forty-ninth full solve (110-112) and NetZero's are sound (each read its own).
 - 4 Dec 16:45: forty-ninth fast case (section 112): gate 341 of 532 (328); transport bioenergy 14 of 23 within 5 %
   (2), gap 53.8 -> 22.6 TWh. The 2019 biofuel floor at Eurostat's share (1.0, was 0.97): next regeneration.
 - 4 Dec 15:50: transport's bioenergy (21 gate cells, 52.9 TWh) traced to the petrol blender's uniform floors (bio-ETBE

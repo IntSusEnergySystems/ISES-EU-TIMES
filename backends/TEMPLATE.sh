@@ -44,8 +44,10 @@ out=$DIR/runs/$run; r=$out/${STUDIO_CASE:-}
 case $verb in
   start)
     case_dir=$3; c=$(basename "$case_dir")
-    rsync -a --copy-unsafe-links "$case_dir/" "$HOST:$DIR/cases/$c/"          # the links to published files are copied
-    args=$(times_args "$DIR/cases/$c" "$out" "${STUDIO_CPUS:-4}" | sed "s/'/'\\\\''/g; s/.*/'&'/" | tr '\n' ' ')
+    # the run's own copy (cases/<run>/<case>): two runs of folders with the same name must not share one
+    ssh "$HOST" "mkdir -p $DIR/cases/$run"
+    rsync -a --copy-unsafe-links "$case_dir/" "$HOST:$DIR/cases/$run/$c/"     # the links to published files are copied
+    args=$(times_args "$DIR/cases/$run/$c" "$out" "${STUDIO_CPUS:-4}" | sed "s/'/'\\\\''/g; s/.*/'&'/" | tr '\n' ' ')
     pid=$(ssh "$HOST" "mkdir -p $out && cd $DIR/TIMES-OS && export ${STUDIO_ENV:-STUDIO=1} && \
           nohup setsid .venv/bin/python TIMES.py $args > $out/console.log 2>&1 < /dev/null & echo \$!")
     echo "JOB $pid" ;;

@@ -2309,3 +2309,25 @@ cheap end, 0.97 x the share: Germany, Denmark, the Netherlands, the UK at 0.92-0
 petrol cap (6.5 %, the blending's reach; Eurostat 7.3 and 6.9 %); Sweden, Norway and Finland need the HVO the 2019
 stock lacks (0.35-0.72). The 2019 floor is now Eurostat's share itself (`BIO_MARGIN_BY_YEAR`: 1.0 in 2019, 0.97 in
 2020 and 2023), with the 1.03 ceiling: in the fiftieth regeneration.
+
+## 113. A BAU full solve that solved NetZero's data (the cluster backend's shared case copy)
+
+The forty-eighth BAU full solve (`JRC_BAU_v5-20261204-153020`, nic5) gave 42,214,654 (the forty-seventh 37,462,228),
+gate 332, UC slack 45,115: the aluminium floors, the mechanical-pulp share in 2050, the nuclear life extensions in
+2050-2060, the OCGT twins of 2019, Ireland's interconnection, the centralised-electricity share of Switzerland and
+Lithuania; NetZero's list, and NetZero's objective of the morning (42,200,380). Its local case was BAU's (the CO2
+targets of co2_040, the same UC names and run file as the forty-seventh; the DD differs from the forty-seventh only in
+sections 110-111's household and iron-and-steel values). The cause is the cluster backend: `backends/nic6.sh` copied
+a run folder to `$NIC6_ROOT/studio/cases/<folder name>/` (rsync --delete), and the regenerated cases' folders are both
+named `case` (tmp/v5/JRC_BAU/case, tmp/v5/JRC_NetZero/case): the BAU solve, submitted at 15:30 and pending, read the
+NetZero folder uploaded at 15:35 when it started. The NetZero solve (submitted 15:35, started 16:03) and the
+forty-ninth BAU (uploaded 16:31, after NetZero's start) read their own. Earlier pairs on one cluster (2 December,
+21:53/21:54 and 23:50/23:52) gave BAU-like and NetZero-like objectives (37.95/42.99 M, 37.69/42.72 M): one job had
+started before the other's upload.
+
+Each run now gets its own copy, `$NIC6_ROOT/studio/cases/<run_id>/<folder name>/` (the results' folder keeps the case
+name: TIMES-OS writes `runs/<run_id>/<case>/`); `backends/TEMPLATE.sh` the same. Test
+`test_cluster_runs_get_their_own_case_copy` (fake ssh and rsync: two runs of folders named `case` go to two places;
+it fails on the old script). The forty-eighth's diagnosis and gate are renamed `tmp/JRC_BAU_v5_s48_INVALID_netzero_*`;
+the forty-ninth full solve (sections 110-112) replaces it. The copies stay on the cluster's scratch (about 120 MB a
+run): to clear with the runs' folders.

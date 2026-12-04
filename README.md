@@ -649,8 +649,9 @@ The studio passes the scenario's settings as environment variables (`STUDIO_SOLV
 `STUDIO_ENV`, `STUDIO_CPUS`, `STUDIO_TIME`...) and the backend's own `env` from `studio.toml`; `backends/lib.sh` has
 the TIMES-OS command line (`times_args`) and the reading of a run's stage and progress (`run_status`).
 
-- `nic6` (`backends/nic6.sh`): rsync of the run folder to `$NIC6_ROOT/studio/cases/` (links to the published DD files
-  copied as files), a job script written next to the run, `sbatch`; `squeue`/`sacct` for the state; `srun --overlap
+- `nic6` (`backends/nic6.sh`): rsync of the run folder to `$NIC6_ROOT/studio/cases/<run_id>/<case>/` (the run's own
+  copy: two run folders with the same name, the regenerated BAU and NetZero `case`, must not share one; links to the
+  published DD files copied as files), a job script written next to the run, `sbatch`; `squeue`/`sacct` for the state; `srun --overlap
   pkill -INT` to interrupt Gurobi inside the job; `scancel`. For another Slurm cluster: copy it, change the host, the
   root, the environment script and the `sbatch` line. It stops unless ssh to the host is multiplexed (`require_mux`),
   and each verb is one ssh: a script that polls `studio status` does it every 5 minutes at most

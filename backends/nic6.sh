@@ -1,7 +1,9 @@
 #!/bin/bash
 # Backend "nic6": TIMES-OS + Gurobi on the CÉCI cluster nic6, through ssh and Slurm (contract: backends/TEMPLATE.sh).
 # On nic6: $NIC6_ROOT/TIMES-OS (installed with setup), $NIC6_ROOT/nic6_env.sh (modules, TIMESOS, TMPDIR); the studio's
-# run folders go to $NIC6_ROOT/studio/cases/<case>, its runs to $NIC6_ROOT/studio/runs/<run_id>/<case>.
+# run folders go to $NIC6_ROOT/studio/cases/<run_id>/<case>, its runs to $NIC6_ROOT/studio/runs/<run_id>/<case>.
+# (A run folder's copy is the run's own: with cases/<case> the BAU and NetZero folders, both named "case", shared one
+# copy, and a BAU job pending on nic5 solved the NetZero data uploaded after it; docs/data/phase1.md section 113.)
 # Another Slurm cluster uses this script with its own settings in studio.toml (backends.nic5: NIC6_HOST, NIC6_ROOT,
 # NIC6_ENV the environment script, NIC6_MEM_PER_CPU, NIC6_SBATCH extra options such as the partition).
 set -euo pipefail
@@ -17,10 +19,10 @@ out=$W/runs/$run; r=$out/${STUDIO_CASE:-}; job=${STUDIO_JOB:-}
 case $verb in
   start)
     case_dir=$3; c=$(basename "$case_dir"); cpus=${STUDIO_CPUS:-40}
-    ssh "$HOST" "mkdir -p $W/cases $out"
+    ssh "$HOST" "mkdir -p $W/cases/$run $out"
     # the links of a derived run folder point to the published DD files: they are copied as files
-    rsync -a --copy-unsafe-links --delete "$case_dir/" "$HOST:$W/cases/$c/"
-    mapfile -t args < <(times_args "$W/cases/$c" "$out" "$cpus")
+    rsync -a --copy-unsafe-links --delete "$case_dir/" "$HOST:$W/cases/$run/$c/"
+    mapfile -t args < <(times_args "$W/cases/$run/$c" "$out" "$cpus")
     {
       echo '#!/bin/bash'
       echo 'set -eo pipefail'
