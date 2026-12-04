@@ -218,7 +218,7 @@ or under `timeout`.
   the furnaces capped by the corridor's old-convention solids and their 2010-era coefficients. Corridor's industry
   solids FC_IND_E + TI_BF_E, the furnaces' coke and coal per tonne from TI_BF_E, overrides of tables' constants
   now written (section 101, test). Forty-first regeneration (sections 100-101) next.
-- 4 Dec 04:05: UC slack: the wind fleet of 2000 on the 2000 vintage (the 1970-1990 shares were dead or retired in
+- 4 Dec 03:57: UC slack: the wind fleet of 2000 on the 2000 vintage (the 1970-1990 shares were dead or retired in
   2020: Germany 51.1 GW against 54.2), the onshore potentials at half the existing fleet (section 100, test).
   Fortieth regeneration (steel routes) running; the thirty-ninth full solve queued on both clusters.
 - 4 Dec 03:40: thirty-ninth fast case (sections 95-97): dummies' cost energy 8,049 -> 3,737, materials 4,857 -> 593
