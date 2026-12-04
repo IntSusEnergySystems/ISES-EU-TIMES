@@ -216,6 +216,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 17:33: forty-ninth full solve (sections 110-112): 37,429,929, gate 344 of 532 (best; 337), dummies energy
+  3,874 (7,848), materials 1,033 (4,212), demand 6,421, UC slack 12,726.
 - 4 Dec 17:13: NetZero full solve (sections 104-111): 42,214,654.298873, the forty-eighth "BAU"'s objective exactly
   (section 113 confirmed); UC slack 45,115 (57,863): nuclear 2050-60, mechanical pulp 2050, primary aluminium
   2019-60, OCGT twins 2019, CH/LT centralised electricity, Ireland's interconnection; dummies Norway's ELCBFT 2060,

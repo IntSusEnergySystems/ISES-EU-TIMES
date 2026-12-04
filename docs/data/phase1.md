@@ -2341,3 +2341,10 @@ anodes' (CH, UK, 2035-2060), the OCGT twins of 2019 (DE, NL, PL, RO), the centra
 and Lithuania (2019, 2023), Ireland's interconnection target (2050-2060); its dummies: Norway's ELCBFT in 2060,
 calcined alumina (seven countries), France's raw iron in 2019 (0.8 Mt), and the BAU's (high-quality paper, Swiss
 services). Gate 332 of 533 (2019).
+
+The forty-ninth full solve (`JRC_BAU_v5-20261204-163134`, nic5; sections 110-112, its own case): 37,429,929 (the
+forty-seventh 37,462,228), gate 344 of 532 cells within 5 % (the best: 337), discounted dummies energy 3,874 (7,848),
+materials 1,033 (4,212), demand 6,421, UC slack 12,726. Left in 2019: the high-quality paper (BE, HR, NO), Swiss
+services' space heat, France's coke-oven gas, clinker (IS, PT), calcined alumina (NL, SE, UK), Norway's crude steel;
+UC slack: the nuclear life extensions in 2060 (BG, FR, SK), Finland's chemicals and minerals shares, the UK's LPG
+vehicles, Lithuania's centralised electricity (2023). Results kept in data/JRC_BAU_v5_s49.
