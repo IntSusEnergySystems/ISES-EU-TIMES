@@ -2065,3 +2065,10 @@ cooking 0.7, Switzerland's services); one UC of its own needs slack in 2019: UC_
 Germany, the Netherlands, Poland and Romania: the residual-load method's low-availability twins of the open-cycle
 gas turbines). Its full solve raced on nic5 and nic6 (case_nz1).
 
+The forty-third full solve (`JRC_BAU_v5-20261204-075349`, nic5; section 103): 37,440,038; the gate's 2019 table 302 of
+540 cells (households 116 of 140, services 85 of 113, industry 51 of 139, transport 41 of 78, agriculture 9 of 56;
+absolute gaps 63, 83, 454, 163, 83 TWh), 2019 dummies 6.96 PJ; the UC slack's discounted cost 16,001 -> 12,789
+(Italy's steel floors none). Left: the nuclear extension path in 2060 (France, Slovakia: the discretisation),
+Finland's chemicals (S_ICHM 0.9, 2019), the UK's LPG vehicles (its fleet, open), Lithuania's share of centralised
+electricity in industry (0.4, 2023), the electric vehicles' charging stations (0.2, 2020).
+
