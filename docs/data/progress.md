@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 02:15: Romania's coke-oven gas dummy: the fork dropped a region's 0 INPUT where the template's default is
+  of another year (2010 column, 2019 base): fixed (fork 452b962, test; section 96). In the thirty-ninth
+  regeneration with sections 95-96.
 - 4 Dec 02:00: thirty-seventh v5 solve 37.39 M (nic6), gate 289 of 542 (best; 254), households 117 of 140 within 5 %,
   their gap 62 TWh (145); 2019 dummies 9.8 PJ (pulp, Romania: fixes in the 38th-39th). The race's loser was left
   queued on nic5: `studio stop` only interrupts a running solver, a queued job needs `stop --hard` (cancelled).

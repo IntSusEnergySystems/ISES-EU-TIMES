@@ -1819,3 +1819,18 @@ their stock, both from the recalculated template; a cap above the need stays (Ge
 experiment this removed the pulp dummies; Slovakia's industrial oil and electricity crossed 5 % (the pulp now made at
 home: 3.6 against 3.4 TWh, 13.0 against 12.3). Test `test_recovered_paper_caps_on_the_2019_need`. In the
 thirty-ninth regeneration.
+
+## 96. A region's zero flow over a default of another year (xl2times)
+
+Romania's other 2019 dummy (0.9 PJ of coke-oven gas, GASCOG) fed its sinter plant (IISSINTER00 -> INDCOG00): no
+region makes coke-oven gas without coke ovens, and Romania has none (Eurostat 2017-2020: no C0350; it imports coke).
+IND's IIS sheet gives the sinter's fuels in the Attribute layout, a default in the year column "2010" (coke-oven gas
+0.9) and a value per region column (Romania 0, coke 1.8); the region columns go to the base year. Veda writes a
+base-year template's INPUT of 0 only where it overrides another value of the same flow (published DD:
+'RO'.2010.'IISSINTER00'.'INDCOG' 0); the fork matched that other value on the year too. With the 2010 base both
+were 2010 and the 0 was kept; with 2019 the region's 0 (2019) found no value of its year, was dropped, and the
+default 0.9 (2010, extrapolated) applied. The fork (452b962, `_base_zero_flows`) matches on region, process and
+commodity only. Checked against the published DD: Veda writes 236 flow coefficients of 0 where the same flow has
+another value in another year; the 124 the phase-0 regeneration lacks are SubRES processes (the LowAF CCUS
+plants, not used in BAU), outside this rule: noted as open. Test `test_region_zero_over_a_default_of_another_year`
+(fork). In the thirty-ninth regeneration.
