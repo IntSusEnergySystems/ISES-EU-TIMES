@@ -2028,3 +2028,10 @@ The forty-third fast case (`JRC_BAU_v5_fast-20261204-075506`, section 103): Ital
 UC slack's cost 7,626 -> 4,422), the base year unchanged (296 of 541). The base-year UC slack left: Finland's
 chemicals (S_ICHM 0.9, S_INMM 0.2) and the UK's LPG vehicles (cars 0.8, buses 0.3, vans 0.1).
 
+The UK's LPG vehicles' slack (TUC_TRA_Car/Bus/Lcv-Lpg, UP: cars 0.8, buses 0.3, vans 0.1): `tra.fuel_shares` re-bases
+these caps on JRC-IDEES's fleet, EU-27 only; the UK keeps the template's 2011 share (cars 0.09 %), measured on its
+template fleet, which is about 2.4 x its re-based 2019 demand (capacity 1,533 against 647 bn pkm). Its LPG cars run
+at their fixed availability (1.38 bn pkm, 0.21 % of the demand) while the rest of the fleet idles, so the share cap
+cannot hold. Not patched in the cap: the UK's (and Norway's, Switzerland's, Iceland's) transport fleets need the
+treatment their households had (section 82: on Eurostat), open for phase 1.
+

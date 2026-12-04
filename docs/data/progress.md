@@ -212,6 +212,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 08:10: the UK's LPG vehicles' slack traced to its template fleet (2.4 x its demand): the UK's, Norway's,
+  Switzerland's transport on Eurostat is open (as their households, section 82).
 - 4 Dec 08:09: forty-third fast case: Italy's steel floors without slack (UC slack 4,422); left Finland's chemicals
   and the UK's LPG vehicles. Forty-second full solve running on nic5, forty-third's raced nic5/nic6 (case_s43).
 - 4 Dec 07:11: forty-second fast case: base year unchanged (296), UC slack 7,626; Italy's steel share floors lowered
