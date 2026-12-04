@@ -2116,3 +2116,11 @@ UC-IALICU floors with their routes' shares, never raises them (48 values; Poland
 anode floor 0). NetZero's floors after 2030 are its own structural change (the model leaving primary aluminium):
 what is left of them goes to the relaxation of section 4.4's kind once the data are right. Test
 `test_aluminium_routes_on_jrc_idees`. In the forty-fifth regeneration.
+
+The forty-fourth fast case (`JRC_BAU_v5_fast-20261204-101738`, section 105): the gate's 2019 cells 296 -> 312 of 542
+(fast); agriculture 9 -> 25 of 56 within 5 %, its absolute gap 83 -> 55 TWh, its electricity within 1-4 % of
+Eurostat nearly everywhere. Left in agriculture: bioenergy low (Germany 0.13, Czechia 0.07, France 0.43, the
+Netherlands 0.61, Sweden 0.55), oil high (Denmark 1.47, the Netherlands 1.40, Sweden 1.39, Portugal 1.32), Germany's
+gas 3.18 x: JRC-IDEES's agriculture fuels are "NG_BIOGAS" and "DIESEL_LIQBIO", which the template's mapping puts
+on AGRGAS and AGRDST, while Eurostat counts their biogas and biofuels as bioenergy (next).
+
