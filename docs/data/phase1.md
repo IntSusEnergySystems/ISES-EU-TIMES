@@ -1981,3 +1981,11 @@ sinter's 0.9 GJ/t, 3.8 PJ, and the finishing's 5.4), so the sinter runs short an
 port: the steel works' coke-oven and blast-furnace gas per tonne on Eurostat's use of them (FC_IND_IS_E,
 NRG_BF_E/NRG_CO_E of C0350 and C0371), as the furnaces' coke and coal (section 101).
 
+The forty-first full solve (`JRC_BAU_v5-20261204-051836`, nic6; sections 95-101): 37,479,275; the gate's 2019 table
+302 of 541 cells within 5 % (304 on the thirty-eighth: the cells at the 5 % edge of sections 95-97); industry's
+absolute gap 508 -> 454 TWh, the other sectors' unchanged (services 83, households 63, transport 163, agriculture 83).
+2019 dummies 6.95 PJ (8.6): the paper (section 98), the coke-oven gas's iron (above), the dwellings' cooking of
+Croatia, Italy and Slovakia, Switzerland's services. UC slack: Ireland's interconnection target (5.8, from 2030),
+the nuclear life extensions (3.8, 2019-2060), Italy's steel route floors (TUC_ISTRUC_CST, 1.8), Finland's chemicals
+(0.9), the UK's LPG cars (0.8).
+
