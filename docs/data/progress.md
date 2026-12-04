@@ -212,6 +212,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 08:20: NetZero v5 regeneration started (the first since 2 Dec: sections 71-103 in it; the gate needs both
+  cases), its fast case after.
 - 4 Dec 08:18: forty-second v5 solve 37.44 M (nic5): gate 302, Ireland's interconnection slack gone, nuclear only 2060
   (UC slack cost 40,608 -> 16,001). Forty-third full solve racing.
 - 4 Dec 08:10: the UK's LPG vehicles' slack traced to its template fleet (2.4 x its demand): the UK's, Norway's,
