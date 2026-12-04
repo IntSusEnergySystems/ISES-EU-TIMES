@@ -2224,3 +2224,35 @@ The forty-sixth full solve (`JRC_BAU_v5-20261204-122220`, nic6; sections 105-107
 Its 2019 dummies: recovered paper (AT, ES, FI, FR), high-quality paper demand (BE, CH, HR, NO), the cookers above, the
 coke-oven gas of Austria's steel, Swiss services' space heat, clinker (IS, PT); UC slack: nuclear life extensions in
 2060 (BG, FR, SK), Finland's chemicals and non-metallic minerals shares (S_ICHM, S_INMM), the UK's LPG road vehicles.
+
+## 111. Iron and steel's other solid fuels on Eurostat
+
+The forty-sixth full solve's largest 2019 dummy was raw iron (IMPMATZ MISRIR: Austria 0.6 Mt, Finland 0.3, France
+0.25, Spain): the oxygen converters needed their stock's iron (Austria 6.19 Mt) and the blast furnaces, sized on it,
+made 0.90 of it in Austria, 0.85 in Finland, 0.97 in France. Their sinter, pellets and the share UC
+(TUC_ISTRUC_RIR-BLA, a production coefficient of 0) did not bind: the corridor's industry solids did (INDFINSOLID UP,
+Austria 101.1 PJ, all used). Section 101 put the furnaces' coke and coal on Eurostat's TI_BF_E at their stock and
+the corridor's industry solids on FC_IND_E + TI_BF_E; but the other iron and steel processes kept the template's
+solids, far above Eurostat's final consumption of the iron and steel industry (FC_IND_IS_E solids):
+
+| country | template (PJ) | FC_IND_IS_E (PJ) | of which the finishing mills |
+|:---|--:|--:|:---|
+| Austria | 28.3 | 6.8 | 17.2 of coke |
+| France | 45.7 | 4.2 | 33.4 of coal |
+| Finland | 19.7 | 1.1 | 14.1 of coke |
+| Germany | 35.3 | 28.4 | 0 |
+| Spain | 12.2 | 3.7 | 8.1 |
+| Romania | 5.9 | 21.2 | |
+
+The finishing mills' coke and coal (IIS rows 57 and 59, IISFINPRO00) are the template's residual of the old balance,
+in which part of the furnaces' coke was the industry's final consumption: with the furnaces on TI_BF_E it was
+counted twice. `ind.steel_solid_overrides` now sets, per country with a FC_IND_IS_E, the solids of the iron and steel
+processes other than the furnaces (finishing, sinter, pellets, ferro-chrome, AOD converters) so that at their stock
+they burn FC_IND_IS_E's solids: the finishing mills take what is left after the other processes (split as Eurostat's
+coke and other solids), 0 where nothing is left; the other processes are scaled down where they alone exceed it
+(Austria x 0.62: sinter 0.56 GJ of coke per tonne, ferro-chrome 8.7; France x 0.35; Finland x 0.20; Germany x 0.80).
+Where Eurostat has more than the other processes, the finishing mills take it (Romania 21.2 PJ, Czechia 9.9,
+Norway's 8.3: its ferro-alloys are in Eurostat's iron and steel). The coefficients are the template's constants (the
+published sheet's) and the stocks the recalculated sheet's (they follow the routes): a rebuild gives the same values.
+Every country's other iron and steel solids now equal FC_IND_IS_E. Test `test_steel_other_solids_on_eurostat`. With
+section 110 in the forty-eighth regeneration (restarted for it).

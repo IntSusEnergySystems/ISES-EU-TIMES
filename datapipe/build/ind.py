@@ -184,6 +184,77 @@ def blast_furnace_overrides(year: int) -> dict:
     return out
 
 
+# the other iron and steel processes' solid fuels (sinter, pellets, ferro-chrome, AOD converters, finishing) on
+# Eurostat's final consumption of the iron and steel industry (FC_IND_IS_E, 2019 methodology: the blast furnaces' coke
+# and coal are TI_BF_E, section 101). The finishing mills' coke and coal (IIS rows 57 and 59) are the template's
+# residual of the old balance, in which part of the furnaces' coke was final consumption: Austria's 17.2 PJ of coke
+# and France's 33.4 of coal against FC_IND_IS_E solids of 6.8 and 4.2 PJ; with the corridor's industry solids at
+# FC_IND_E + TI_BF_E they held the furnaces at 0.85-0.97 of their iron (dummy iron in Austria, Finland, France,
+# Spain). The finishing mills take what Eurostat leaves after the other processes (0 where nothing is left), and the
+# other processes are scaled down where they alone exceed it (docs/data/phase1.md section 111)
+FINISHING = "IISFINPRO00"
+SOLID_COMS = ("INDCOK", "INDCOA", "INDCOB", "INDCOL")
+
+
+def steel_final_solids(year: int, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.DataFrame:
+    """country x {INDCOK, INDCOA}: PJ of coke and of the other solid fuels in the iron and steel industry's final
+    consumption (FC_IND_IS_E)"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["nrg_bal"] == "FC_IND_IS_E") & (d["time"].astype(int) == year)]
+    v = d.pivot_table(index="geo", columns="siec", values="value", aggfunc="sum").fillna(0.0) / 1000
+    coke = v.reindex(columns=COKE, fill_value=0.0).sum(axis=1)
+    solid = v[SOLIDS] if SOLIDS in v else 0.0
+    return pd.DataFrame({"INDCOK": coke, "INDCOA": (solid - coke).clip(lower=0.0)})
+
+
+def steel_solid_overrides(year: int) -> dict:
+    """{("IIS", cell): GJ per t} of the solid fuels of the iron and steel processes other than the blast furnaces, for
+    the countries with a FC_IND_IS_E: the coefficients the template's constants (the published sheet: a region's cell,
+    or the 2010 default where it is empty), the stocks the recalculated sheet's (they follow the routes), so the
+    result does not depend on a previous build's overrides"""
+    import csv
+    from openpyxl.utils import get_column_letter
+    veda = list(csv.reader(open(ROOT / "model" / "veda" / "VT_EUReg_IND_V2p0" / "IIS.csv", newline="", encoding="utf-8")))
+    src = ROOT / "model" / "v5" / "VT_EUReg_IND_V2p0" / "IIS.csv"
+    built = list(csv.reader(open(src, newline="", encoding="utf-8"))) if src.exists() else veda
+    head = veda[IIS_HEADER - 1]
+    end = next(i for i in range(IIS_HEADER, len(veda)) if any(x.strip().startswith("~") for x in veda[i]))
+    stock = {r[2]: r for r in built[IIS_HEADER:end] if len(r) > 4 and r[3] == "STOCK"}
+    uses = [(i, r[2], r[4]) for i, r in enumerate(veda[IIS_HEADER:end], start=IIS_HEADER)
+            if len(r) > 5 and r[3] == "INPUT" and r[4] in SOLID_COMS and r[2].startswith("IIS")
+            and not r[2].startswith("IISBLAFUR")]
+    num = lambda row, k: float(row[k]) if row is not None and k < len(row) and row[k].strip() else None
+    target = steel_final_solids(year)
+    out = {}
+    for k, c in enumerate(head):
+        if k < 6 or len(c) != 2 or not c.isupper() or c not in target.index:
+            continue
+        coef = {}                                       # row -> (process, commodity, GJ/t, stock)
+        for i, p, com in uses:
+            a = num(veda[i], k)
+            a = num(veda[i], 5) if a is None else a
+            s = num(stock.get(p), k) or 0.0
+            if a and s > 1e-6:
+                coef[i] = (p, com, a, s)
+        if not coef:
+            continue
+        others = sum(a * s for p, _, a, s in coef.values() if p != FINISHING)
+        e = float(target.loc[c].sum())
+        k_other = min(1.0, e / others) if others > 0 else 1.0
+        left = max(0.0, e - others * k_other)
+        for i, (p, com, a, s) in coef.items():
+            if p != FINISHING and k_other < 1.0:
+                out[("IIS", f"{get_column_letter(k + 1)}{i + 1}")] = a * k_other
+        # the finishing mills' rows (coke and coal) get the rest, split as Eurostat's coke and other solids
+        rows = {com: i for i, p, com in uses if p == FINISHING}
+        s = num(stock.get(FINISHING), k) or 0.0
+        if s > 1e-6:
+            for com, i in rows.items():
+                part = float(target.at[c, com]) / e if com in target.columns and e > 0 else 0.0
+                out[("IIS", f"{get_column_letter(k + 1)}{i + 1}")] = left * part / s
+    return out
+
+
 def overrides(year: int = 2019) -> dict:
     """{(sheet, cell): value} of the template's balance and IDEES output cells (numbers, not formulas)"""
     wb = openpyxl.load_workbook(BOOK, data_only=False)
@@ -209,6 +280,7 @@ def overrides(year: int = 2019) -> dict:
     out.update(route_overrides(out_kt, wb))
     out.update(aluminium_overrides(out_kt))
     out.update(blast_furnace_overrides(year))
+    out.update(steel_solid_overrides(year))
     ws = wb[DEMANDS]
     for r, codes in OUTPUT.items():
         header = next(k for k in range(r, 0, -1) if ws.cell(k, 4).value == "Region")

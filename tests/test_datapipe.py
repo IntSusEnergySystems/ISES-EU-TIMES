@@ -1820,6 +1820,43 @@ def test_blast_furnaces_on_eurostat():
     assert e[("NL", "IND", "SOLID")] == pytest.approx(99.4, abs=0.1)
 
 
+def test_steel_other_solids_on_eurostat():
+    """With the blast furnaces on TI_BF_E (section 101), the other iron and steel processes still burnt the template's
+    solids: the finishing mills' coke and coal (the old balance's residual: Austria 17.2 PJ of coke, France 33.4 of
+    coal), sinter, pellets, ferro-chrome; Austria's 28.3 PJ against FC_IND_IS_E's 6.8. Under the corridor's industry
+    solids (FC_IND_E + TI_BF_E) they held the furnaces at 0.85-0.97 of their iron: dummy iron (MISRIR) in Austria,
+    Finland, France, Spain. Now these processes burn FC_IND_IS_E's solids at their stock: the finishing mills the rest
+    after the others (0 where none is left), the others scaled down where they alone exceed it (ind.py, section 111)"""
+    import csv
+    from datapipe.build import ind
+    t = ind.steel_final_solids(2019)
+    assert t.loc["AT"].sum() == pytest.approx(6.79, abs=0.01) and t.loc["FR"].sum() == pytest.approx(4.16, abs=0.01)
+    rows = list(csv.reader(open(ind.ROOT / "model" / "v5" / "VT_EUReg_IND_V2p0" / "IIS.csv", newline="")))
+    head = rows[ind.IIS_HEADER - 1]
+    body = rows[ind.IIS_HEADER:206]
+    stock = {r[2]: r for r in body if len(r) > 4 and r[3] == "STOCK"}
+    num = lambda row, k: float(row[k]) if k < len(row) and row[k].strip() else None
+    for c in ("AT", "FR", "FI", "DE", "RO", "IT", "UK"):
+        k = head.index(c)
+        need, fin = 0.0, 0.0
+        for r in body:
+            if len(r) > 5 and r[3] == "INPUT" and r[4] in ind.SOLID_COMS and r[2].startswith("IIS") \
+                    and not r[2].startswith("IISBLAFUR"):
+                a = num(r, k) if num(r, k) is not None else (num(r, 5) or 0.0)
+                v = a * (num(stock.get(r[2], []), k) or 0.0)
+                need += v
+                fin += v if r[2] == ind.FINISHING else 0.0
+        assert need == pytest.approx(t.loc[c].sum(), rel=1e-6), c
+        if c in ("AT", "FR", "FI", "DE"):
+            assert fin == 0.0, c                                     # the others alone exceed Eurostat's
+    # the overrides depend on the template and the routes only: the same on a rebuild
+    o = ind.steel_solid_overrides(2019)
+    from openpyxl.utils.cell import coordinate_from_string, column_index_from_string
+    for (_, cell), v in o.items():
+        col, row = coordinate_from_string(cell)
+        assert float(rows[row - 1][column_index_from_string(col) - 1]) == pytest.approx(v, rel=1e-9), cell
+
+
 def test_nuclear_extension_path_in_steps():
     """AU_NUC_CAPLifeExt bounds the existing reactors and their retrofits by the fleet's retirement path: France's path
     gives each fall's year before and year, Bulgaria's, Romania's and Slovenia's one point per level, which the
