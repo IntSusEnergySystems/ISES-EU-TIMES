@@ -1865,6 +1865,17 @@ The thirty-eighth full solve (`JRC_BAU_v5-20261204-022029`, nic6; sections 93-94
 bound needs none any more (section 93); left Ireland's interconnection target (5.7, from 2030), the nuclear life
 extensions (3.8) and the 2019 onshore wind floors (3.1).
 
+The thirty-ninth fast case (`JRC_BAU_v5_fast-20261204-030808`, sections 95-97): the 2019 dummies' discounted cost
+falls (energy 8,049 -> 3,737, materials 4,857 -> 593): the pulp, Romania's coke-oven gas and Sweden's and France's
+services' heat are gone; left Belgium's, Croatia's and Norway's paper (section 98), the dwellings' cooking of
+Croatia, Italy and Slovakia (0.7), Switzerland's services' heat (0.9, outside JRC-IDEES and Eurostat) and the clinker
+of Iceland and Portugal (0.3). The gate's 2019 cells 300 -> 292 of 541 (fast), all at the 5 % edge: Slovakia's
+industrial oil and electricity (its pulp now made at home), Sweden's industrial gas 0.99 -> 0.78 and oil (the
+corridor re-anchored on the thirty-seventh solve), Austria's and the Netherlands' services' bioenergy (0.95,
+0.91), Spain's industrial oil (0.94), and Sweden's services' oil 0.98 -> 1.22: its oil heaters now burn its 2.2 PJ
+of liquid biofuels too, and the gate moves back to Bioenergy only the model's blend share, which is national (the
+biofuel blend of Biofuel_Calibration), not Eurostat's 19 % of Sweden's services: open (a buildings' blend).
+
 ## 98. Paper: the black-liquor loop (for the IND port)
 
 The thirty-eighth solve's unmet high-quality paper (IMPDEMZ IPH: Belgium 0.67 Mt, Norway 0.62, Croatia 0.13,

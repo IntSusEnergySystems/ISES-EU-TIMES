@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 03:40: thirty-ninth fast case (sections 95-97): dummies' cost energy 8,049 -> 3,737, materials 4,857 -> 593
+  (pulp, Romania's coke-oven gas, services' heat gone); gate 300 -> 292 (cells at the 5 % edge; Sweden's services' oil
+  1.22: the national blend share). Thirty-ninth full solve racing; fortieth regeneration (steel routes) running.
 - 4 Dec 03:30: IND template mapped for its port (section 99); the steel routes on JRC-IDEES (Germany 55 % electric
   against 30 %, Austria without blast furnace): Germany's blast-furnace iron 12.7 -> 22.1 Mt, Austria's 0 -> 6.2
   (`ind.route_overrides`, test). Thirty-ninth regeneration done (03:06): full solve queued on nic5, fast case
