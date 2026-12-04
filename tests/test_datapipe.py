@@ -1826,7 +1826,8 @@ def test_steel_other_solids_on_eurostat():
     coal), sinter, pellets, ferro-chrome; Austria's 28.3 PJ against FC_IND_IS_E's 6.8. Under the corridor's industry
     solids (FC_IND_E + TI_BF_E) they held the furnaces at 0.85-0.97 of their iron: dummy iron (MISRIR) in Austria,
     Finland, France, Spain. Now these processes burn FC_IND_IS_E's solids at their stock: the finishing mills the rest
-    after the others (0 where none is left), the others scaled down where they alone exceed it (ind.py, section 111)"""
+    after the others (0 where none is left), the others scaled down where they alone exceed it; their coke-oven gas
+    likewise (ind.py, section 111)"""
     import csv
     from datapipe.build import ind
     t = ind.steel_final_solids(2019)
@@ -1849,6 +1850,16 @@ def test_steel_other_solids_on_eurostat():
         assert need == pytest.approx(t.loc[c].sum(), rel=1e-6), c
         if c in ("AT", "FR", "FI", "DE"):
             assert fin == 0.0, c                                     # the others alone exceed Eurostat's
+    # their coke-oven gas the same, where Eurostat has coke-oven gas (Austria's sinter and finishing burnt 9.1 PJ against
+    # 3.2, more than its coke ovens made: dummy gas)
+    g = ind.steel_final_cog(2019)
+    assert "FR" not in g.index and g.at["AT", "INDCOG"] == pytest.approx(3.19, abs=0.01)
+    for c in ("AT", "DE", "FI"):
+        k = head.index(c)
+        need = sum((num(r, k) if num(r, k) is not None else (num(r, 5) or 0.0)) * (num(stock.get(r[2], []), k) or 0.0)
+                   for r in body if len(r) > 5 and r[3] == "INPUT" and r[4] == "INDCOG" and r[2].startswith("IIS")
+                   and not r[2].startswith("IISBLAFUR"))
+        assert need == pytest.approx(g.at[c, "INDCOG"], rel=1e-6), c
     # the overrides depend on the template and the routes only: the same on a rebuild
     o = ind.steel_solid_overrides(2019)
     from openpyxl.utils.cell import coordinate_from_string, column_index_from_string

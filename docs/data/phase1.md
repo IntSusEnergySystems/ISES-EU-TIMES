@@ -2254,5 +2254,12 @@ coke and other solids), 0 where nothing is left; the other processes are scaled 
 Where Eurostat has more than the other processes, the finishing mills take it (Romania 21.2 PJ, Czechia 9.9,
 Norway's 8.3: its ferro-alloys are in Eurostat's iron and steel). The coefficients are the template's constants (the
 published sheet's) and the stocks the recalculated sheet's (they follow the routes): a rebuild gives the same values.
-Every country's other iron and steel solids now equal FC_IND_IS_E. Test `test_steel_other_solids_on_eurostat`. With
-section 110 in the forty-eighth regeneration (restarted for it).
+Every country's other iron and steel solids now equal FC_IND_IS_E.
+
+Their coke-oven gas (INDCOG) is the same residual: Austria's finishing mills (0.70 GJ/t) and sinter (0.9) burnt 9.1 PJ
+(9.5 with the furnaces at their stock) against FC_IND_IS_E's 3.19, more than its coke ovens made (7.9 PJ, held by
+their ACT_BND): 1.2 PJ of dummy gas (GASCOG and INDCOG) in the forty-sixth. The same rule sets it on FC_IND_IS_E's
+coke-oven gas (C0350) where the balance has coke-oven gas (TO_CO > 0; France's is confidential, kept): Austria's
+sinter 0.69, its finishing mills 0; Germany's finishing 0.37 -> 0.25. A country whose template has no such use keeps
+none. Test `test_steel_other_solids_on_eurostat`. With section 110 in the forty-eighth regeneration (restarted for
+it).

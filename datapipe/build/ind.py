@@ -191,9 +191,12 @@ def blast_furnace_overrides(year: int) -> dict:
 # and France's 33.4 of coal against FC_IND_IS_E solids of 6.8 and 4.2 PJ; with the corridor's industry solids at
 # FC_IND_E + TI_BF_E they held the furnaces at 0.85-0.97 of their iron (dummy iron in Austria, Finland, France,
 # Spain). The finishing mills take what Eurostat leaves after the other processes (0 where nothing is left), and the
-# other processes are scaled down where they alone exceed it (docs/data/phase1.md section 111)
+# other processes are scaled down where they alone exceed it (docs/data/phase1.md section 111). The same for their
+# coke-oven gas (INDCOG: the finishing mills' and the sinter's, Austria's 9.1 PJ against FC_IND_IS_E's 3.2, beyond what
+# its coke ovens make: dummy gas), in the countries where Eurostat has coke-oven gas (France's is confidential)
 FINISHING = "IISFINPRO00"
 SOLID_COMS = ("INDCOK", "INDCOA", "INDCOB", "INDCOL")
+COG = "C0350"
 
 
 def steel_final_solids(year: int, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.DataFrame:
@@ -207,11 +210,29 @@ def steel_final_solids(year: int, path: Path = ROOT / "data" / "sources" / "euro
     return pd.DataFrame({"INDCOK": coke, "INDCOA": (solid - coke).clip(lower=0.0)})
 
 
+def steel_final_cog(year: int, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.DataFrame:
+    """country x {INDCOG}: PJ of coke-oven gas in the iron and steel industry's final consumption (FC_IND_IS_E), for
+    the countries whose balance has coke-oven gas (their coke ovens' output TO_CO; none: confidential, France)"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["siec"] == COG) & (d["time"].astype(int) == year) & d["nrg_bal"].isin(["FC_IND_IS_E", "TO_CO"])]
+    v = d.pivot_table(index="geo", columns="nrg_bal", values="value", aggfunc="sum").fillna(0.0) / 1000
+    v = v[v.get("TO_CO", 0.0) > 0]
+    return pd.DataFrame({"INDCOG": v.get("FC_IND_IS_E", 0.0)})
+
+
 def steel_solid_overrides(year: int) -> dict:
-    """{("IIS", cell): GJ per t} of the solid fuels of the iron and steel processes other than the blast furnaces, for
-    the countries with a FC_IND_IS_E: the coefficients the template's constants (the published sheet: a region's cell,
-    or the 2010 default where it is empty), the stocks the recalculated sheet's (they follow the routes), so the
-    result does not depend on a previous build's overrides"""
+    """{("IIS", cell): GJ per t} of the solid fuels and the coke-oven gas of the iron and steel processes other than the
+    blast furnaces, for the countries with a FC_IND_IS_E"""
+    out = _steel_overrides(SOLID_COMS, steel_final_solids(year))
+    out.update(_steel_overrides(("INDCOG",), steel_final_cog(year)))
+    return out
+
+
+def _steel_overrides(coms: tuple, target: pd.DataFrame) -> dict:
+    """{("IIS", cell): GJ per t} of the commodities `coms` into the iron and steel processes other than the blast
+    furnaces, so that at their stock they burn `target` (country x commodity, PJ): the coefficients the template's
+    constants (the published sheet: a region's cell, or the 2010 default where it is empty), the stocks the
+    recalculated sheet's (they follow the routes), so the result does not depend on a previous build's overrides"""
     import csv
     from openpyxl.utils import get_column_letter
     veda = list(csv.reader(open(ROOT / "model" / "veda" / "VT_EUReg_IND_V2p0" / "IIS.csv", newline="", encoding="utf-8")))
@@ -221,10 +242,9 @@ def steel_solid_overrides(year: int) -> dict:
     end = next(i for i in range(IIS_HEADER, len(veda)) if any(x.strip().startswith("~") for x in veda[i]))
     stock = {r[2]: r for r in built[IIS_HEADER:end] if len(r) > 4 and r[3] == "STOCK"}
     uses = [(i, r[2], r[4]) for i, r in enumerate(veda[IIS_HEADER:end], start=IIS_HEADER)
-            if len(r) > 5 and r[3] == "INPUT" and r[4] in SOLID_COMS and r[2].startswith("IIS")
+            if len(r) > 5 and r[3] == "INPUT" and r[4] in coms and r[2].startswith("IIS")
             and not r[2].startswith("IISBLAFUR")]
     num = lambda row, k: float(row[k]) if row is not None and k < len(row) and row[k].strip() else None
-    target = steel_final_solids(year)
     out = {}
     for k, c in enumerate(head):
         if k < 6 or len(c) != 2 or not c.isupper() or c not in target.index:
@@ -245,7 +265,7 @@ def steel_solid_overrides(year: int) -> dict:
         for i, (p, com, a, s) in coef.items():
             if p != FINISHING and k_other < 1.0:
                 out[("IIS", f"{get_column_letter(k + 1)}{i + 1}")] = a * k_other
-        # the finishing mills' rows (coke and coal) get the rest, split as Eurostat's coke and other solids
+        # the finishing mills' rows (coke and coal) get the rest, split as Eurostat's (coke and other solids)
         rows = {com: i for i, p, com in uses if p == FINISHING}
         s = num(stock.get(FINISHING), k) or 0.0
         if s > 1e-6:

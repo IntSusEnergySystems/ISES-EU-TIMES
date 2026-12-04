@@ -219,7 +219,8 @@ or under `timeout`.
 - 4 Dec 14:45: the forty-sixth's dummy iron (MISRIR: AT, FI, FR, ES) traced to the corridor's industry solids: the
   other iron and steel processes burnt the template's solids (finishing mills' coke, the old balance's residual:
   Austria 28.3 PJ against FC_IND_IS_E's 6.8), which held the blast furnaces at 0.85-0.97; now on FC_IND_IS_E at
-  their stock (section 111, test). The forty-eighth regeneration restarted with sections 110 and 111.
+  their stock (section 111, test); their coke-oven gas likewise (Austria's dummy gas). The forty-eighth regeneration
+  restarted with sections 110 and 111 (14:40).
 - 4 Dec 14:25: the households' cookers with an EFF of 0 (Italy's, Croatia's, Slovakia's biomass: dropped by xl2times,
   their cooking on dummies) on JRC-IDEES's useful / final energy; the rebuilt RSD sheets also change the split of the
   heaters' output between stock and availability (same output by fuel; the committed sheets were not reproducible
