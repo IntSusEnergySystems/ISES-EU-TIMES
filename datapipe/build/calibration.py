@@ -60,6 +60,9 @@ SECTOR = {"Industry": "IND", "Transport": "TRA", "Residential": "RSD", "Services
 BALANCE = {"TRA": ["FC_TRA_E", "INTAVI"], "RSD": ["FC_OTH_HH_E"], "COM": ["FC_OTH_CP_E"]}
 SIEC = {"SOLID": ["C0000X0350-0370", "P1000", "S2000"], "OIL": ["O4000XBIO"], "GAS": ["G3000", "C0350-0370"],
         "HEAT": ["H8000"], "BIO": ["R5110-5150_W6000RI", "R5300"]}
+# the buildings' oil devices burn the blended liquid biofuels, their biomass boilers the charcoal and renewable waste
+# too: the corridor counts them as the services' reconciliation does (datapipe.build.com.products, section 97)
+BUILDINGS = {"OIL": ["R5210B", "R5210P", "R5220B", "R5220P", "R5230B", "R5230P", "R5290"], "BIO": ["R5160", "W6210"]}
 SOURCE_COLS = {"SOLID": 107, "OIL": 108, "GAS": 109, "HEAT": 110, "BIO": 112}   # DD..DI of the sheet: 2015, PJ
 REGION_COL, SECTOR_COL = 104, 105                                                 # DA, DB
 
@@ -94,14 +97,16 @@ def final_energy(year: int, path: Path = EUROSTAT) -> pd.Series:
         if g:
             out[(geo, "IND", g)] = out.get((geo, "IND", g), 0.0) + v / 1000
     codes = {s: g for g, ss in SIEC.items() for s in ss}
+    buildings = {**codes, **{s: g for g, ss in BUILDINGS.items() for s in ss}}
     d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
-    d = d[(d["time"].astype(int) == year) & d["siec"].isin(list(codes) + ["O4680"])
+    d = d[(d["time"].astype(int) == year) & d["siec"].isin(list(buildings) + ["O4680"])
           & d["nrg_bal"].isin([b for bs in BALANCE.values() for b in bs] + ["INTMARB"])]
     v = d.groupby(["nrg_bal", "siec", "geo"])["value"].sum(min_count=1).fillna(0.0)
     for (bal, siec, geo), x in v.items():
         for sector, bals in BALANCE.items():
-            if bal in bals and siec in codes:
-                key = (geo, sector, codes[siec])
+            cs = buildings if sector in ("RSD", "COM") else codes
+            if bal in bals and siec in cs:
+                key = (geo, sector, cs[siec])
                 out[key] = out.get(key, 0.0) + x / 1000
     for geo in d["geo"].unique():               # the bunkers' oil other than fuel oil: the model's TRADST
         oil, rfo = v.get(("INTMARB", "O4000XBIO", geo), 0.0), v.get(("INTMARB", "O4680", geo), 0.0)

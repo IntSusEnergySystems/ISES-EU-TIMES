@@ -1834,3 +1834,25 @@ commodity only. Checked against the published DD: Veda writes 236 flow coefficie
 another value in another year; the 124 the phase-0 regeneration lacks are SubRES processes (the LowAF CCUS
 plants, not used in BAU), outside this rule: noted as open. Test `test_region_zero_over_a_default_of_another_year`
 (fork). In the thirty-ninth regeneration.
+
+## 97. The thirty-eighth fast case; liquid biofuels with the oil devices
+
+The thirty-eighth fast case (`JRC_BAU_v5_fast-20261204-021255`, sections 93-94): the gate's 2019 cells 282 -> 300 of
+541 (fast); the services 71 -> 88 of 113 within 5 %, their absolute gap 120 -> 82 TWh (oil 36.7 -> 19.2, gas 23.4 ->
+16.6, electricity 24.5 -> 17.0, bioenergy 10.0 -> 3.0). Romania's import bound needs no slack any more (UC slack cost
+34,351 -> 17,585) and its services' heat dummies are gone. New small services' heat dummies in Sweden (sports and
+shops, 0.6 PJ) and France (offices, 0.3).
+
+Sweden's: Eurostat's services' bioenergy (the gate's components) is 1.6 PJ of solid biomass and 2.2 of liquid
+biofuels (biodiesel R5220B/P, R5210B), which the model blends into the oil its oil heaters burn (the gate moves the
+blend's share back to Bioenergy: `validate.blended_bio`). Section 94 reconciled JRC-IDEES's biomass systems with all
+of it (x 2.4); the biomass boilers it sized then met the corridor, whose bioenergy is solid biomass and biogas only
+(1.6 PJ), and sat idle while their heat was a dummy. France's: its renewable waste (W6210, 2.4 PJ) was in the
+reconciled bioenergy but not in the corridor's.
+
+The liquid biofuels now count with the oil products (`validate.LIQUID_BIO`; `com.products`: the oil systems' target is
+O4000XBIO plus the liquid biofuels, bioenergy's the solid biomass, charcoal, biogas and renewable waste), and the
+buildings' corridor counts the same (`calibration.BUILDINGS`, households and services: oil with the liquid biofuels,
+bioenergy with charcoal and renewable waste; industry and transport unchanged). Sweden's services' oil and
+bioenergy then match JRC-IDEES (factor 1.00 instead of 2.4 on bioenergy). The corridor rerun on the thirty-seventh
+solve (680 bounds re-based). Test `test_liquid_biofuels_with_the_oil_devices`. In the thirty-ninth regeneration.

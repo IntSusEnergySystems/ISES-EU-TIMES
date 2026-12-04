@@ -212,6 +212,11 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 02:35: thirty-eighth fast case (trade, services): gate 300 of 541 (282), services 88 of 113 within 5 % (71),
+  their gap 82 TWh (120); Romania's slack and services' dummies gone. Sweden's and France's small services' heat
+  dummies: liquid biofuels now with the oil devices, the buildings' corridor counts them the same (section 97,
+  test; corridor rerun on the 37th solve). Thirty-eighth full solve raced nic5/nic6 (case_s38); thirty-ninth
+  regeneration (sections 95-97) next.
 - 4 Dec 02:15: Romania's coke-oven gas dummy: the fork dropped a region's 0 INPUT where the template's default is
   of another year (2010 column, 2019 base): fixed (fork 452b962, test; section 96). In the thirty-ninth
   regeneration with sections 95-96.

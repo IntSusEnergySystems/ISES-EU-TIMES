@@ -1703,3 +1703,20 @@ def test_recovered_paper_caps_on_the_2019_need():
     assert [r[6] for r in caps] == ["2005", "2050"] and caps[0][8] == caps[1][8]
     assert P.raised(out, n)[1] == {}                                   # rerunning changes nothing
     assert P.raised(rows, pd.Series({"AT": 1.0}))[1] == {}             # a cap above the need is kept
+
+
+def test_liquid_biofuels_with_the_oil_devices():
+    """Sweden's services: Eurostat's bioenergy is 1.6 PJ of solid biomass and 2.2 of liquid biofuels, which the model
+    blends into the oil its oil heaters burn; reconciled as bioenergy (x 2.4) they went to biomass boilers that the
+    corridor (solid biomass and biogas) capped, and their heat was a dummy. Liquid biofuels count with the oil, in the
+    reconciliation and in the buildings' corridor (com.products, calibration.BUILDINGS; phase1.md section 97)"""
+    from datapipe.build import calibration as C, com
+    from datapipe.validate import CARRIERS, LIQUID_BIO
+    assert set(LIQUID_BIO) <= set(CARRIERS["Bioenergy"]) and C.BUILDINGS["OIL"] == LIQUID_BIO
+    assert "R5220B" in com.products("Oil products") and "R5220B" not in com.products("Bioenergy")
+    f = com.reconciled(com.index_2023(2019), 2019)[1]
+    assert abs(f.get(("SE", "Bioenergy"), 1) - 1) < 0.01 and abs(f.get(("SE", "Oil products"), 1) - 1) < 0.01
+    e = C.final_energy(2019)
+    assert e[("SE", "COM", "BIO")] == pytest.approx(1.58, abs=0.01)
+    assert e[("SE", "COM", "OIL")] == pytest.approx(com.eurostat(2019)[("SE", "Oil products")], rel=1e-6)  # with 2.2 PJ of biofuels
+    assert e[("FR", "COM", "BIO")] == pytest.approx(com.eurostat(2019)[("FR", "Bioenergy")], rel=1e-6)

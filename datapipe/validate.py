@@ -38,6 +38,9 @@ CARRIERS = {"Electricity": ["E7000"], "Heat": ["H8000"], "Natural gas": ["G3000"
             "Bioenergy": ["R5110-5150_W6000RI", "R5160", "R5210B", "R5210P", "R5220B", "R5220P", "R5230B", "R5230P",
                           "R5290", "R5300", "W6210"],
             "Solar": ["RA410"], "Ambient heat": ["RA600"], "Geothermal": ["RA200"]}
+# the liquid biofuels: the model blends them into the oil products the sectors burn (blended_bio moves their share
+# back to Bioenergy), so the devices that burn them are the oil ones (docs/data/phase1.md section 97)
+LIQUID_BIO = ["R5210B", "R5210P", "R5220B", "R5220P", "R5230B", "R5230P", "R5290"]
 TJ_PER_TWH = 3600.0
 PJ_PER_TWH = 3.6
 

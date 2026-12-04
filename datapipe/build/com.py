@@ -12,8 +12,8 @@ base year, for the EU-27 (the others keep the template's values until their sour
   (SurfaceArea.ksqm.<country>.Ser.Bld) stands for it (AT: 157.9 million m2 serviced in 2010, 163.2 floor area in 2019).
 
 JRC-IDEES 2023's services are reconciled with Eurostat's current balance first (`reconciled`, docs/data/phase1.md
-section 94): per country and carrier (oil, gas, bioenergy, heat, coal, electricity; the gate's products of
-FC_OTH_CP_E, datapipe.validate.CARRIERS), the systems' final and useful energy are scaled together by Eurostat over
+section 94): per country and carrier (oil with the liquid biofuels, gas, bioenergy, heat, coal, electricity; the gate's
+products of FC_OTH_CP_E, datapipe.validate.CARRIERS, section 97), the systems' final and useful energy are scaled together by Eurostat over
 JRC-IDEES, so the efficiencies stay and the useful demand follows (Romania's oil: 12.5 PJ in JRC-IDEES, 4.5 in
 Eurostat; France's 2.3 x). A carrier JRC-IDEES does not have (below 0.01 PJ) is left as it is.
 
@@ -80,14 +80,25 @@ THERMAL = ("SH", "SC", "HW", "CA")
 MIN_PJ = 0.01
 
 
+def products(carrier: str) -> list[str]:
+    """Eurostat's products of a carrier's systems: the gate's (datapipe.validate.CARRIERS), the liquid biofuels with
+    the oil products (the model blends them into the oil its oil devices burn), not with the biomass boilers'
+    bioenergy (section 97: Sweden's services' 2.2 PJ of biodiesel went to biomass boilers the corridor then capped)"""
+    from datapipe.validate import CARRIERS, LIQUID_BIO
+    if carrier == "Oil products":
+        return CARRIERS[carrier] + LIQUID_BIO
+    if carrier == "Bioenergy":
+        return [x for x in CARRIERS[carrier] if x not in LIQUID_BIO]
+    return CARRIERS[carrier]
+
+
 def eurostat(year: int, path: Path = EUROSTAT) -> dict:
-    """(country, carrier) -> PJ of the services' final consumption (FC_OTH_CP_E), in the gate's products"""
-    from datapipe.validate import CARRIERS
+    """(country, carrier) -> PJ of the services' final consumption (FC_OTH_CP_E), in `products`"""
     d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
     d = d[(d["nrg_bal"] == "FC_OTH_CP_E") & (d["time"].astype(int) == year)]
     out = {}
     for carrier in SYSTEMS:
-        s = d[d["siec"].isin(CARRIERS[carrier])].groupby("geo")["value"].sum() / 1000
+        s = d[d["siec"].isin(products(carrier))].groupby("geo")["value"].sum() / 1000
         out.update({(c, carrier): float(v) for c, v in s.items()})
     return out
 
