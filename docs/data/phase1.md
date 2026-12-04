@@ -1727,6 +1727,11 @@ cells 246 -> 282 of 542 (fast); the households 79 -> 116 of 140 within 5 %, thei
 gas, bioenergy and oil of most countries within 1 %). 2019 dummies: the pulp of Austria, Hungary and three others
 (2.4 PJ), Romania's industrial CHP gas (0.9) and services' heat (sections 93-94), Switzerland's services' heat.
 
+The thirty-seventh full solve (`JRC_BAU_v5-20261204-012227`, nic6): 37,390,248; the gate's 2019 table 289 of 542
+cells within 5 %, the best yet (254 on the thirty-sixth); the households 117 of 140 (82), their absolute gap 62 TWh
+(145). Industry 52 of 139 (gap 503 TWh), services 71 of 113 (120), transport 40 of 78 (163), agriculture 9 of 56
+(83). 2019 dummies 9.8 PJ; UC slack as on the thirty-sixth (Romania's import cap 11.3, section 93).
+
 ## 93. The trade with the countries outside the model on Eurostat
 
 The thirty-sixth full solve's largest UC slack was Romania's import bound (UCE_CAL-IMP-MAX, section 74: 8.4 PJ in

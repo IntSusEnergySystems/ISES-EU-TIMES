@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 02:00: thirty-seventh v5 solve 37.39 M (nic6), gate 289 of 542 (best; 254), households 117 of 140 within 5 %,
+  their gap 62 TWh (145); 2019 dummies 9.8 PJ (pulp, Romania: fixes in the 38th-39th). The race's loser was left
+  queued on nic5: `studio stop` only interrupts a running solver, a queued job needs `stop --hard` (cancelled).
 - 4 Dec 01:55: pulp experiments read (section 95): the caps alone remove the pulp dummies (gate 280); the JRC-IDEES
   mix cuts the industry gap 497 -> 458 TWh (Germany's and Italy's bioenergy) but stalls on the black-liquor chain,
   left to the IND port. `paper.py`: recovered-paper caps on the 2019 need (test). In the thirty-ninth regeneration.
