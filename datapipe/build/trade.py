@@ -62,7 +62,44 @@ def sheet(f: pd.DataFrame, regions=REGIONS) -> list[list[str]]:
     return rows
 
 
+INTERCONNECTION = Path("SuppXLS") / "Scen_X-YesGrid_MaxINV" / "MS_15_by_2030_regulation.csv"
+
+
+def interconnection_target(rows: list[list[str]]) -> tuple[list[list[str]], list[str]]:
+    """UC_Interconn_INV_MS_15pct (each country's interconnectors, weighted, at least 0.1 x its generating capacity from
+    2030, 0.15 from 2050) with the region columns that sat past an empty header cell moved into the table: Ireland's
+    (0.53) followed UK's after an empty column, outside the table for Veda as for xl2times, so Ireland's side had no
+    interconnector and its whole requirement was UC slack (5.8 over 2030-2060; docs/data/phase1.md section 102)"""
+    out = [list(r) for r in rows]
+    tag = next(i for i, r in enumerate(out) if any(c.strip().startswith("~UC_T") for c in r))
+    head = out[tag + 1]
+    end = tag + 2
+    while end < len(out) and any(c.strip() for c in out[end]):
+        end += 1
+    moved = []
+    for j in range(1, len(head)):
+        if head[j - 1].strip() or not (len(head[j].strip()) == 2 and head[j].strip().isupper()):
+            continue
+        k = j - 1
+        while k > 0 and not head[k - 1].strip():
+            k -= 1
+        if k == 0 or not (len(head[k - 1].strip()) == 2 and head[k - 1].strip().isupper()):
+            continue
+        for r in out[tag + 1:end]:
+            if len(r) > j:
+                r[k], r[j] = r[j], ""
+        moved.append(head[k])
+    return out, moved
+
+
 def write_v5() -> Path:
+    rows, moved = interconnection_target(list(csv.reader(open(ROOT / "model" / "veda" / INTERCONNECTION, newline="",
+                                                                encoding="utf-8"))))
+    target = ROOT / "model" / "v5" / INTERCONNECTION
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(rows)
+    print(f"{INTERCONNECTION.name}: region columns moved into the table: {', '.join(moved) or 'none'}")
     rows = sheet(flows())
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     with open(TARGET, "w", newline="", encoding="utf-8") as fh:

@@ -1989,3 +1989,24 @@ Croatia, Italy and Slovakia, Switzerland's services. UC slack: Ireland's interco
 the nuclear life extensions (3.8, 2019-2060), Italy's steel route floors (TUC_ISTRUC_CST, 1.8), Finland's chemicals
 (0.9), the UK's LPG cars (0.8).
 
+
+## 102. UC slack: the reactors' extension path in steps; Ireland's interconnection target
+
+Of the forty-first solve's UC slack, two pieces were the original data's:
+
+- AU_NUC_CAPLifeExt (Scen_ZIETASSUMPTIONS) bounds the existing reactors and their life-extension retrofits
+  (EUNUCLifeExt) by each country's retirement path (UC_RHSRT UP by year). France's, Spain's, Sweden's... give the year
+  before and the year of each fall; Bulgaria's, Romania's and Slovenia's one point per level (Bulgaria 1.91 GW in
+  2015, 0.95 in 2048, 0 in 2052), which the interpolation made a ramp under the running units: Kozloduy 5-6's
+  1.91 GW against 1.79 in 2019, Cernavoda's and Krsko's alike (slack in 2019-2035). `nuclear.extension_steps` holds
+  each fall until the year before (Bulgaria 2047 and 2051, Romania 2056 and 2067, Slovenia 2041). Left: France's (2.1
+  GW) and Slovakia's (0.2) in 2060 and small ones in 2040-2045: retrofits of the 2040s period live 20 years, past
+  the path's end within the period, discounted to little (the discretisation; not changed).
+- UC_Interconn_INV_MS_15pct (Scen_X-YesGrid_MaxINV: each country's interconnectors, weighted, at least 0.1 x its
+  generating capacity from 2030, 0.15 from 2050) had Ireland's weight (0.53) after an empty column past UK's, outside
+  the table for Veda (the published DD has no Irish interconnector in it either) as for xl2times: Ireland's whole
+  requirement was slack (5.8 over 2030-2060), though it has the link to Great Britain and, from 2030 in the model, the
+  Celtic Interconnector to France. `trade.interconnection_target` moves such columns into the table.
+
+Tests `test_nuclear_extension_path_in_steps`, `test_interconnection_target_reaches_ireland`. In the forty-second
+regeneration.

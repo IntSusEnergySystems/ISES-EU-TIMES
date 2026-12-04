@@ -1791,3 +1791,37 @@ def test_blast_furnaces_on_eurostat():
         assert burnt == pytest.approx(i.loc[c].sum(), rel=1e-6)                        # = Eurostat's TI_BF_E solids
     e = C.final_energy(2019)
     assert e[("NL", "IND", "SOLID")] == pytest.approx(99.4, abs=0.1)
+
+
+def test_nuclear_extension_path_in_steps():
+    """AU_NUC_CAPLifeExt bounds the existing reactors and their retrofits by the fleet's retirement path: France's path
+    gives each fall's year before and year, Bulgaria's, Romania's and Slovenia's one point per level, which the
+    interpolation made a ramp under the running units (Bulgaria's cap 1.79 GW in 2019 against Kozloduy 5-6's 1.91): UC
+    slack in 2019-2035. Each fall is now held until the year before (datapipe/build/nuclear.py, phase1.md section 102)"""
+    import csv
+    from datapipe.build import nuclear as N
+    rows = list(csv.reader(open(N.VEDA / N.EXTENSION, newline="", encoding="utf-8")))
+    out, n = N.extension_steps(rows)
+    assert n == 5
+    path = lambda reg: [(int(r[9]), float(r[11])) for r in out if len(r) > 11 and r[8] == reg and r[9].isdigit()]
+    assert path("BG") == [(2015, 1.91), (2047, 1.91), (2048, 0.95), (2051, 0.95), (2052, 0.0)]
+    assert path("SI")[:2] == [(2015, 0.69), (2041, 0.69)]
+    assert path("FR") == [(int(r[9]), float(r[11])) for r in rows if len(r) > 11 and r[8] == "FR" and r[9].isdigit()]
+    assert N.extension_steps(out)[1] == 0                                              # rerunning adds nothing
+
+
+def test_interconnection_target_reaches_ireland():
+    """UC_Interconn_INV_MS_15pct weights each country's interconnectors against 0.1 x its generating capacity; Ireland's
+    coefficient (0.53) sat after an empty column past UK's, outside the table for Veda (the published DD) and xl2times:
+    Ireland's side had no interconnector and its requirement was all UC slack (5.8 over 2030-2060). The column is moved
+    into the table (datapipe/build/trade.py, docs/data/phase1.md section 102)"""
+    import csv
+    from datapipe.build import trade as T
+    rows = list(csv.reader(open(T.ROOT / "model" / "veda" / T.INTERCONNECTION, newline="", encoding="utf-8")))
+    out, moved = T.interconnection_target(rows)
+    assert moved == ["IE"]
+    head = out[4]
+    k = head.index("IE")
+    assert head[k - 1] == "UK" and float(out[5][k]) == pytest.approx(0.5333, abs=1e-4)
+    assert "IE" not in head[k + 1:] and out[5][k + 1] == ""
+    assert T.interconnection_target(out)[1] == []                                     # rerunning moves nothing

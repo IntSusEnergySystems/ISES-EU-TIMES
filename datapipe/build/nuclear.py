@@ -77,7 +77,46 @@ def _write(rel: Path, rows: list[list[str]]) -> None:
     shutil.copy2(VEDA / rel.parent / "_workbook.json", V5 / rel.parent / "_workbook.json")
 
 
+EXTENSION = Path("SuppXLS") / "Scen_ZIETASSUMPTIONS" / "INS.csv"
+EXTENSION_UC = "AU_NUC_CAPLIFEEXT"
+
+
+def extension_steps(rows: list[list[str]]) -> tuple[list[list[str]], int]:
+    """AU_NUC_CAPLifeExt (the existing reactors and their life-extension retrofits within the fleet's retirement path,
+    UC_RHSRT UP by region and year) with each fall held until the year before it: France's path gives the year before
+    and the year of each fall, Bulgaria's, Romania's and Slovenia's a single point per level (Bulgaria 1.91 GW in 2015,
+    0.95 in 2048), which the interpolation made a ramp under the running units (Kozloduy 5-6's 1.91 GW against 1.79 in
+    2019: UC slack in 2019-2035; docs/data/phase1.md section 102)"""
+    out = [list(r) for r in rows]
+    head_i = next(i for i, r in enumerate(out) if "UC_N" in r and "Region" in r and "Year" in r
+                  and any(EXTENSION_UC == c.strip().upper() for x in out[i + 1:i + 2] for c in x))
+    head = out[head_i]
+    reg, year, rhs = head.index("Region"), head.index("Year"), head.index("UC_RHSRT~UP")
+    end = head_i + 1
+    while end < len(out) and any(c.strip() for c in out[end]):
+        end += 1
+    body, n, new = out[head_i + 1:end], 0, []
+    for k, r in enumerate(body):
+        new.append(r)
+        nxt = body[k + 1] if k + 1 < len(body) else None
+        if not nxt or r[reg].strip() != nxt[reg].strip() or not r[reg].strip():
+            continue
+        try:
+            y1, v1, y2, v2 = int(r[year]), float(r[rhs]), int(nxt[year]), float(nxt[rhs])
+        except ValueError:
+            continue
+        if y2 - y1 > 1 and v2 < v1 - 1e-9:
+            step = list(r)
+            step[year] = str(y2 - 1)
+            new.append(step)
+            n += 1
+    return out[:head_i + 1] + new + out[end:], n
+
+
 def write_v5() -> int:
+    out, n = extension_steps(list(csv.reader(open(VEDA / EXTENSION, newline="", encoding="utf-8"))))
+    _write(EXTENSION, out)
+    print(f"{EXTENSION.name}: {n} steps in the reactors' life-extension path")
     dates, total = plans(), 0
     for f in sorted((VEDA / STOCK).glob("ELC_*.csv")):
         out, n = rewrite_stock(list(csv.reader(open(f, newline="", encoding="utf-8"))), dates)
