@@ -219,7 +219,9 @@ or under `timeout`.
 - 4 Dec 15:50: transport's bioenergy (21 gate cells, 52.9 TWh) traced to the petrol blender's uniform floors (bio-ETBE
   7.6 % of the mass, counted whole as biofuel) and the E5 wall's cheap ethanol: 9 % bio everywhere (Italy 29.7 PJ
   against 1.3). The 2019 blend now two-sided on Eurostat (0.97-1.03 x), the floors from 2020 (section 112,
-  `blending.py`, test). Forty-ninth regeneration next.
+  `blending.py`, test). Forty-ninth regeneration running (`regen-v5-JRC_BAU`; then case_s49 and its fast case on nic6,
+  tmp/s110/after_regen.sh); the forty-eighth full solve (nic5) and NetZero's (`JRC_NetZero_v5-20261204-153504`,
+  sections 104-111, nic5) running, each with one watcher at 600 s.
 - 4 Dec 15:45: forty-eighth fast case (sections 110-111): the dummy iron, Austria's coke-oven gas and the cooking
   dummies gone (fast dummies 8,326); gate 328 of 534 (329): industry's coal below the gate's old-convention statistic
   in AT, FI, ES, BE, Austria's other industries on the freed solids (section 111). The forty-eighth full solve runs on
