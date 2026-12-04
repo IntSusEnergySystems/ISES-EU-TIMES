@@ -2057,3 +2057,11 @@ nic5's and nic6's through the gateway's, a repeated command 0.2 s instead of 0.7
 stops the cluster backend and the regeneration scripts when a host is not multiplexed; the polls are every 600 s in
 `v5_full.sh` and `after_full.sh` and every 300 s in `fast_debug.sh`, and the agent's watchers poll every 300 s or more,
 one loop per job. The rules: `docs/data/clusters.md`; README section 5 ("Clusters and ssh").
+
+The first NetZero v5 regeneration since 2 December (sections 71-103 in it) and its fast case
+(`JRC_NetZero_v5_fast-20261204-090150`): the gate's 2019 cells 297 of 541, the base year as BAU's; 2019 dummies the
+same kinds (the paper of Belgium, Switzerland, Croatia and Norway 2.3, the coke-oven gas's iron 1.7, the dwellings'
+cooking 0.7, Switzerland's services); one UC of its own needs slack in 2019: UC_VARU_CAP_EEPP_NATGAS_OCGT (1.8 in
+Germany, the Netherlands, Poland and Romania: the residual-load method's low-availability twins of the open-cycle
+gas turbines). Its full solve raced on nic5 and nic6 (case_nz1).
+
