@@ -2035,3 +2035,9 @@ at their fixed availability (1.38 bn pkm, 0.21 % of the demand) while the rest o
 cannot hold. Not patched in the cap: the UK's (and Norway's, Switzerland's, Iceland's) transport fleets need the
 treatment their households had (section 82: on Eurostat), open for phase 1.
 
+The forty-second full solve (`JRC_BAU_v5-20261204-064039`, nic5; section 102): 37,443,900; the gate's 2019 table 302 of
+540 cells (unchanged), 2019 dummies 6.96 PJ. Over the horizon: Ireland's interconnection target needs no slack, the
+nuclear extension path only France's and Slovakia's 2060 (2.3, the retrofits' discretisation), the UC slack's
+discounted cost 40,608 -> 16,001. Left: Italy's steel floors (fixed in the forty-third), Finland's chemicals, the
+UK's LPG cars, Lithuania's centralised electricity share in industry (0.4, 2023).
+
