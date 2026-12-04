@@ -1744,3 +1744,27 @@ def test_steel_routes_on_jrc_idees():
     head = rows[ind.IIS_HEADER - 1]
     bf = next(r for r in rows if len(r) > 4 and r[2] == "IISBLAFUR00" and r[3] == "STOCK")
     assert float(bf[head.index("AT")]) > 5.0 and float(bf[head.index("DE")]) > 20.0   # Mt of iron, 2019
+
+
+def test_wind_fleet_vintages_and_potentials():
+    """Germany's onshore wind of 2000 was spread over the vintages 1970-2000 like a thermal plant's: with a life of 30
+    the 1970 and 1980 shares were dead in 2019 (51.1 GW against JRC-IDEES's 54.2) and the 1990 share retired in 2020,
+    1.5 GW of UC_NonDecrWinONCAP slack. Wind and solar of 2000 are now the 2000 vintage; the onshore potentials of the
+    medium and high classes (each counting half the existing stock) at least half the fleet alive (France's 2020
+    potential 7.5 GW against 16.5 GW of turbines). datapipe/build/powerplants.py, docs/data/phase1.md section 100"""
+    import csv
+    from datapipe.build import powerplants as P
+    v = P.pasti(P.capacities())
+    de = v.loc[("DE", "ElecOnly", "EEPP_windON")]
+    assert de[1970] == de[1980] == de[1990] == 0 and de[2000] > 5
+    coal = v.loc[("DE", "ElecOnly", "EEPP_lignite_thermal")]
+    assert coal[1970] == coal[1980] == coal[1990] == coal[2000]                       # thermal plants unchanged
+    alive = P.onshore_alive(v, 2020)
+    assert alive["DE"] == pytest.approx(sum(de[y] for y in de.index), rel=1e-9)      # nothing retires in 2020
+    rows = list(csv.reader(open(P.WIND, newline="", encoding="utf-8")))
+    out, n = P.wind_potential_existing(rows, v)
+    head = next(r for r in out if "UC_N" in r and "Year" in r)
+    m = next(r for r in out if r and r[0] == "AU_ELC_WONCAP_M")
+    assert float(m[head.index("FR")]) == pytest.approx(1.01 * 0.5 * alive["FR"], rel=1e-5)
+    assert float(m[head.index("DE")]) == pytest.approx(27.733156, rel=1e-6)          # above half Germany's fleet
+    assert P.wind_potential_existing(out, v)[1] == 0                                   # rerunning changes nothing

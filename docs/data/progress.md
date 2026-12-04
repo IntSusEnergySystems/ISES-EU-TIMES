@@ -212,6 +212,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 04:05: UC slack: the wind fleet of 2000 on the 2000 vintage (the 1970-1990 shares were dead or retired in
+  2020: Germany 51.1 GW against 54.2), the onshore potentials at half the existing fleet (section 100, test).
+  Fortieth regeneration (steel routes) running; the thirty-ninth full solve queued on both clusters.
 - 4 Dec 03:40: thirty-ninth fast case (sections 95-97): dummies' cost energy 8,049 -> 3,737, materials 4,857 -> 593
   (pulp, Romania's coke-oven gas, services' heat gone); gate 300 -> 292 (cells at the 5 % edge; Sweden's services' oil
   1.22: the national blend share). Thirty-ninth full solve racing; fortieth regeneration (steel routes) running.

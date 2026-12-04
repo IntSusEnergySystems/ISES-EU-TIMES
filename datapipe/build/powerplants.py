@@ -2,8 +2,8 @@
 IDEES-2015's past investments (NCAP_PASTI, GW, of the EEPP_* electricity-only and ECHP_* CHP processes) from JRC-IDEES
 2023's PowerGen (net capacity and new net capacity, MW, by technology), EU-27; the other countries keep theirs.
 
-As the template: the capacity of 2000 split equally over the vintages 1970, 1980, 1990, 2000, and the new capacity of
-2001-10 at 2010, of 2011-15 at 2015; the last vintage is 2019 (new capacity 2016-19), the base year, instead of 2018.
+As the template: the capacity of 2000 split equally over the vintages 1970, 1980, 1990, 2000 (wind and solar: all at
+2000, section 100), and the new capacity of 2001-10 at 2010, of 2011-15 at 2015; the last vintage is 2019 (new capacity 2016-19), the base year, instead of 2018.
 Technologies map as in the template's MatchingDictionary (biogas plants, which JRC-IDEES 2023 separates, with the
 natural-gas plants of their turbine type; dedicated waste plants with biomass; internal combustion engines are
 autoproducers, elsewhere in the model). The template's CAP_BND block beside the PASTI table has no tag of its own and
@@ -56,6 +56,11 @@ THERMAL = {   # (fuel, technology) -> process suffix (EEPP_ for electricity only
     ("BiomassWaste", "IGCC"): "biomass_CCGT", ("BiomassWaste", "FBC"): "biomass_thermal",
     ("BiomassWaste", "ST"): "biomass_thermal", ("Waste", None): "biomass_thermal",
 }
+# wind and solar built before 2000 date from the 1990s: their capacity of 2000 is the 2000 vintage, not spread over
+# 1970-2000 as the thermal plants' (with a 30-year life the 1970-1990 shares were dead in 2019 or retired in 2020:
+# Germany's onshore wind 54.2 GW in JRC-IDEES, 51.1 in the model's 2019, 49.6 from 2020; docs/data/phase1.md
+# section 100)
+YOUNG = ("windON", "windOFF", "PV", "CSP")
 RENEWABLE = {"Wind.Onshore": "windON", "Wind.Offshore": "windOFF", "SolarPV": "PV", "SolarThermal": "CSP",
              "Geothermal": "geothermal", "Ocean": "OCE"}
 
@@ -105,8 +110,9 @@ def pasti(caps: pd.DataFrame) -> pd.DataFrame:
         g = g.droplevel(["country", "kind", "process"])
         r = {}
         stock = g["CapNet"].get(2000, 0.0)
+        young = any(str(proc).endswith(s) for s in YOUNG)
         for v in (1970, 1980, 1990, 2000):
-            r[v] = stock / 4
+            r[v] = (stock if v == 2000 else 0.0) if young else stock / 4
         for v, years in VINTAGES.items():
             r[v] = float(g["CapNewNet"].reindex(list(years)).fillna(0.0).sum())
         rows[(c, kind, proc)] = r
@@ -178,6 +184,10 @@ def write_v5() -> Path:
         csv.writer(fh).writerows(out)
     shutil.copy2(HYDRO.parent / "_workbook.json", target / "_workbook.json")
     print(f"{HYDRO.name}: {n} pumped-storage potentials raised to the existing capacity")
+    out, n = wind_potential_existing(list(csv.reader(open(WIND, newline="", encoding="utf-8"))), values)
+    with open(target / WIND.name, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(out)
+    print(f"{WIND.name}: {n} onshore wind potentials raised to half the existing fleet")
     out, n = geothermal_potential(list(csv.reader(open(GEOTH, newline="", encoding="utf-8"))), geothermal_production())
     with open(target / GEOTH.name, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
@@ -336,6 +346,53 @@ def hydro_potential_existing(rows: list[list[str]], caps: dict) -> tuple[list[li
                     continue
                 if v < caps[(block, c)]:
                     r[j] = repr(float(caps[(block, c)]))
+                    n += 1
+    return out, n
+
+
+WIND = HYDRO.parent / "Wind.csv"
+WIND_LIFE = 30                      # EEPP_windON's NCAP_TLIFE
+WIND_CLASSES = ("AU_ELC_WONCAP_M", "AU_ELC_WONCAP_H")   # each counts 0.5 x the existing onshore stock (EEPP_WINDON)
+
+
+def onshore_alive(values: pd.DataFrame, year: int) -> dict:
+    """country -> the existing onshore wind (EEPP_windON's NCAP_PASTI, GW) still alive in `year`"""
+    out = {}
+    for (c, _, proc), r in values.iterrows():
+        if proc == "EEPP_windON":
+            out[c] = out.get(c, 0.0) + sum(float(r[v]) for v in r.index if int(v) + WIND_LIFE > year)
+    return out
+
+
+def wind_potential_existing(rows: list[list[str]], values: pd.DataFrame,
+                            margin: float = 1.01) -> tuple[list[list[str]], int]:
+    """Scen_UC_ElcPot's onshore wind potentials of the medium and high classes (AU_ELC_WONCAP_M/H: new units of the
+    class + 0.5 x the existing EEPP_WINDON <= potential) at least `margin` x half the existing stock alive in each
+    year: their 2020 values, an older projection, were below half of the 2019 fleet (France 7.5 GW per class against
+    16.5 GW of turbines), UC slack in 2020 (docs/data/phase1.md section 100)"""
+    out, n, head, block = [list(r) for r in rows], 0, None, None
+    for r in out:
+        if "UC_N" in r and "Year" in r:
+            head = r
+            continue
+        if head is None or len(r) <= head.index("Pset_PN"):
+            continue
+        name = r[head.index("UC_N")].strip()
+        if name:
+            block = name if name in WIND_CLASSES else None
+        pset, year = r[head.index("Pset_PN")].strip(), r[head.index("Year")].strip()
+        if block is None or not year.isdigit() or not pset.upper().startswith(("EUWINONM", "EUWINONH")):
+            continue
+        alive = onshore_alive(values, int(year))
+        for j, c in enumerate(head):
+            if c in alive and j < len(r) and r[j].strip():
+                try:
+                    v = float(r[j])
+                except ValueError:
+                    continue
+                need = round(margin * 0.5 * alive[c], 6)
+                if v < need:
+                    r[j] = repr(need)
                     n += 1
     return out, n
 

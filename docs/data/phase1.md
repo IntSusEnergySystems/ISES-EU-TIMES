@@ -1917,3 +1917,25 @@ Also from the survey, for the port: ind.py's overrides of Demands_Sources rows 2
 and 110 (pulp) are read by no formula; the high-quality paper (IPH) is JRC-IDEES's printing, given a paper machine's
 8 GJ/t of heat and 1.02 t of pulp per tonne; the paper boilers' INDBIO (Eurostat's solid biofuels) already contains
 the black liquor their INDBLQ adds again (section 98).
+
+## 100. The wind fleet's vintages; the onshore potentials at the existing fleet
+
+UC slack left in the thirty-eighth solve, besides Ireland's interconnection target and the nuclear life extensions:
+Scen_UC-ELC's UC_NonDecrWinONCAP (onshore wind capacity not decreasing between periods) in 16 regions in 2019
+(Germany 1.5 GW, Denmark 0.6, Spain 0.6), and the onshore potentials AU_ELC_WONCAP_H/M in 2020 (France 0.7, Greece
+0.2) and in Cyprus and Luxembourg from 2023.
+
+The first: Germany's onshore wind was 51.1 GW in the model's 2019 and 49.6 from 2020, against JRC-IDEES's 54.2. The
+template's (and `powerplants.py`'s) existing fleet puts each technology's capacity of 2000 equally on the vintages
+1970, 1980, 1990 and 2000, right for thermal plants; but the wind (and solar) of 2000 dates from the 1990s, and with
+a life of 30 its 1970 and 1980 shares were dead before 2019 and the 1990 share retired in 2020: the non-decreasing
+UC met a fall it could not hold. Wind and solar (YOUNG: windON, windOFF, PV, CSP) now put their capacity of 2000 on
+the 2000 vintage (Germany's onshore wind alive in 2019 and 2020: 54.2 GW; 37 rows of ELE_VEDA).
+
+The second: the medium and high onshore classes' potentials count half the existing stock each (UC_CAP 0.5 of
+EEPP_WINDON) plus the class's new units, against a 2020 value from an older projection; France's 7.5 GW per class
+was below half its 16.5 GW of turbines, Cyprus's high class had none in 2030 though it has turbines.
+`powerplants.wind_potential_existing` raises each year's potential to at least 1.01 x half the onshore fleet alive
+that year, like the hydro and geothermal potentials (France 7.5 -> 8.3 GW, Denmark 2.2 -> 2.6, Greece 1.6 -> 1.8;
+26 values; Germany's 27.7 already above). Test `test_wind_fleet_vintages_and_potentials`. In the forty-first
+regeneration.
