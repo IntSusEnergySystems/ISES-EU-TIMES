@@ -2023,3 +2023,8 @@ lowers each floor of the converters, the converters with scrap, the cupola and t
 share (`ind.route_ratios`: Italy x 0.47), never raises one (a floor's basis is not exactly the route share: Germany's
 converters 0.306 against 0.30, so a raised floor could exceed the route; a route that grew keeps its old floor
 within reach): 9 floors. Test `test_steel_share_floors_follow_the_routes`. In the forty-third regeneration.
+
+The forty-third fast case (`JRC_BAU_v5_fast-20261204-075506`, section 103): Italy's steel floors need no slack (the
+UC slack's cost 7,626 -> 4,422), the base year unchanged (296 of 541). The base-year UC slack left: Finland's
+chemicals (S_ICHM 0.9, S_INMM 0.2) and the UK's LPG vehicles (cars 0.8, buses 0.3, vans 0.1).
+
