@@ -32,7 +32,7 @@ FACTOR = {("Lo", "2015"): 0.98, ("Up", "2015"): 1.02, ("Up", "2050"): 1.3}
 
 def district_heat_shares(year: int = 2019) -> pd.DataFrame:
     """country x sector (C services, R dwellings): district heat's share of useful space heat (JRC-IDEES 2023)"""
-    from datapipe.build.com import index_2023 as com
+    from datapipe.build.com import index as com
     from datapipe.build.rsd import index_2023 as rsd
     out = {}
     for sector, ix in (("C", com(year)), ("R", rsd(year))):

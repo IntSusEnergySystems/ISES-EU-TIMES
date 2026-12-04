@@ -22,7 +22,7 @@ so that it passes through the 2019 stock at the same rate: with the 2010 path, t
 demolished early where it is larger (Austria's flats: 1,816 against 1,439 thousand in 2020) and could not follow
 where it is smaller (UC slack in Cyprus and Greece from 2020).
 
-Runs after datapipe.build.rsd (reads its Dwelling stock).
+Runs after datapipe.build.rsd and datapipe.build.com (reads their Dwelling stock and Building_stock).
 
     .venv/bin/python -m datapipe.build.dwellings [--write]
 """

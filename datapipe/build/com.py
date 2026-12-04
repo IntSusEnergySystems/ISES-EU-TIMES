@@ -11,6 +11,12 @@ base year, for the EU-27 (the others keep the template's values until their sour
   was serviced floor area in 2015 (million m2) and is a number of lamps in 2023: the floor area
   (SurfaceArea.ksqm.<country>.Ser.Bld) stands for it (AT: 157.9 million m2 serviced in 2010, 163.2 floor area in 2019).
 
+JRC-IDEES 2023's services are reconciled with Eurostat's current balance first (`reconciled`, docs/data/phase1.md
+section 94): per country and carrier (oil, gas, bioenergy, heat, coal, electricity; the gate's products of
+FC_OTH_CP_E, datapipe.validate.CARRIERS), the systems' final and useful energy are scaled together by Eurostat over
+JRC-IDEES, so the efficiencies stay and the useful demand follows (Romania's oil: 12.5 PJ in JRC-IDEES, 4.5 in
+Eurostat; France's 2.3 x). A carrier JRC-IDEES does not have (below 0.01 PJ) is left as it is.
+
     .venv/bin/python -m datapipe.build.com [--year 2019] [--write]
 """
 import argparse
@@ -65,6 +71,64 @@ def index_2023(year: int, path: Path = ROOT / "data" / "sources" / "jrc_idees" /
     return out
 
 
+EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
+KTOE_PJ = 0.041868
+SYSTEMS = {"Oil products": ["Oil", "LPG"], "Natural gas": ["Gas", "GasTH", "GasHP"], "Bioenergy": ["Biomass"],
+           "Heat": ["DistrHeat"], "Coal": ["Solids"],
+           "Electricity": ["Elc", "AC", "AdvElc", "ConvElc", "TotalCirculation"]}
+THERMAL = ("SH", "SC", "HW", "CA")
+MIN_PJ = 0.01
+
+
+def eurostat(year: int, path: Path = EUROSTAT) -> dict:
+    """(country, carrier) -> PJ of the services' final consumption (FC_OTH_CP_E), in the gate's products"""
+    from datapipe.validate import CARRIERS
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["nrg_bal"] == "FC_OTH_CP_E") & (d["time"].astype(int) == year)]
+    out = {}
+    for carrier in SYSTEMS:
+        s = d[d["siec"].isin(CARRIERS[carrier])].groupby("geo")["value"].sum() / 1000
+        out.update({(c, carrier): float(v) for c, v in s.items()})
+    return out
+
+
+def reconciled(ix: dict, year: int) -> tuple[dict, dict]:
+    """(the index with each country's services carriers at Eurostat's final energy: FEC and TES of the carrier's
+    systems, and for electricity the specific uses, times Eurostat / JRC-IDEES, the totals moved by the same amounts;
+    {(country, carrier): factor})"""
+    e = eurostat(year)
+    out, factors = dict(ix), {}
+    for c in sorted({k[1] for k in ix if k[0] == "TOTAL"}):
+        for carrier, systems in SYSTEMS.items():
+            keys = [("FEC", c, u, s) for u in THERMAL for s in systems if ("FEC", c, u, s) in ix]
+            seu = [k for k in ix if k[0] == "SEU" and k[1] == c] if carrier == "Electricity" else []
+            jrc = (sum(ix[k] for k in keys) + ix.get(("SEU", c, "ALL"), 0.0) * bool(seu)) * KTOE_PJ
+            if (c, carrier) not in e or jrc < MIN_PJ:
+                continue
+            f = e[(c, carrier)] / jrc
+            if abs(f - 1) < 1e-9:
+                continue
+            factors[(c, carrier)] = f
+            for kind in ("FEC", "TES"):
+                for u in THERMAL:
+                    for s in systems:
+                        if (kind, c, u, s) in ix:
+                            d = ix[(kind, c, u, s)] * (f - 1)
+                            out[(kind, c, u, s)] += d
+                            for total in ((kind, c, u, None), (kind, c, "ALL", None)) + ((("TOTAL", c),) if kind == "FEC" else ()):
+                                if total in out:
+                                    out[total] += d
+            for k in seu:
+                out[k] = ix[k] * f
+            if seu and ("TOTAL", c) in out:
+                out[("TOTAL", c)] += ix.get(("SEU", c, "ALL"), 0.0) * (f - 1)
+    return out, factors
+
+
+def index(year: int) -> dict:
+    """index_2023 reconciled with Eurostat"""
+    return reconciled(index_2023(year), year)[0]
+
 def _thermal(ix: dict, kind: str, c: str, end_use: str, fuel: str) -> float | None:
     """an end use's consumption of a 2015 fuel: the sum of its systems in 2023; 0 where the end use is reported
     without that fuel"""
@@ -75,8 +139,8 @@ def _thermal(ix: dict, kind: str, c: str, end_use: str, fuel: str) -> float | No
 
 def overrides(year: int = 2019) -> dict:
     """{(sheet, cell): value} of the template's JRC-IDEES input cells (numbers, not formulas), for the countries
-    JRC-IDEES 2023 has"""
-    ix = index_2023(year)
+    JRC-IDEES 2023 has (reconciled with Eurostat)"""
+    ix = index(year)
     have = {k[1] for k in ix}
     wb = openpyxl.load_workbook(BOOK, data_only=False)
     out = {}

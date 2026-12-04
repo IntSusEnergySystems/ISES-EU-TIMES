@@ -1288,14 +1288,18 @@ def test_service_floor_area_demand_on_the_recalculated_stock():
     """ServBldg_Projection's 2019 floor-area demand (COM_PROJ of NR_*) kept the published 2010 value while com.py
     recalculates the buildings' stock (Building_stock's NCAP_PASTI): Belgium's offices 86.9 against 83.8, the
     difference built new in 2019 and its space heat a dummy import (the base year's heaters are stocks). The 2019
-    demand is now the overlay's stock."""
+    demand is now the overlay's stock. (Belgium has no ENTRANZE floor area: the template scales a reference country's
+    by their thermal consumption, so the services' reconciliation with Eurostat moved it to 92.7, section 94; the
+    build runs dwellings after com.)"""
     import csv
     from datapipe.build import dwellings as dw
     s = dw.service_stock(dw._read(dw.BUILDINGS))
     rows = list(csv.reader(open(dw.V5 / dw.SERV, newline="")))
     head = next(r for r in rows if "Attribute" in r and "CSET_CN" in r and "Year" in r)
     off = next(r for r in rows if len(r) > 5 and r[head.index("CSET_CN")] == "NR_Offic" and r[head.index("Year")] == "2019")
-    assert abs(float(off[head.index("BE")]) - s[("BE", "NR_Offic")]) < 1e-9 and abs(s[("BE", "NR_Offic")] - 83.82) < 0.01
+    assert abs(float(off[head.index("BE")]) - s[("BE", "NR_Offic")]) < 1e-9 and abs(s[("BE", "NR_Offic")] - 92.69) < 0.01
+    from datapipe.build.all import ORDER
+    assert ORDER.index("com") < ORDER.index("dwellings")
 
 
 def test_gate_bioenergy_closes_the_balance():
@@ -1657,3 +1661,27 @@ def test_extra_eu_trade_on_eurostat():
     sup = X.with_processes(X._read(X.SUP), ["IMPELC-ME", "EXPELC-TR"])
     assert [",".join(r[1:5]) for r in sup if "IMPELC-ME" in r][0] == "IMPELC-ME,Electricity import from Montenegro,,ELCHIG"
     assert any(r[1:4] == ["EXP", "EXPELC-TR", "Electricity export to Turkey"] for r in sup)
+
+
+def test_services_reconciled_with_eurostat():
+    """JRC-IDEES 2023's services against Eurostat's balance: Romania's oil 12.5 PJ against 4.5, France's 2.3 x; the
+    devices sized on JRC-IDEES ran into the oil corridor and the heat was imported as a dummy. Each carrier's systems
+    scaled to Eurostat, final and useful energy together, the totals consistent (datapipe/build/com.py, docs/data/
+    phase1.md section 94)"""
+    from datapipe.build import com
+    ix = com.index_2023(2019)
+    out, f = com.reconciled(ix, 2019)
+    e = com.eurostat(2019)
+    assert f[("RO", "Oil products")] == pytest.approx(0.36, abs=0.01)
+    pj = lambda d, c, car: (sum(d.get(("FEC", c, u, s), 0) for u in com.THERMAL for s in com.SYSTEMS[car])
+                            + (d.get(("SEU", c, "ALL"), 0) if car == "Electricity" else 0)) * com.KTOE_PJ
+    for c, car in (("RO", "Oil products"), ("FR", "Oil products"), ("AT", "Electricity"), ("SE", "Bioenergy")):
+        assert pj(out, c, car) == pytest.approx(e[(c, car)], rel=1e-9)
+    for kind in ("FEC", "TES"):                                     # the efficiencies kept, the totals consistent
+        assert out[(kind, "RO", "SH", "Oil")] / ix[(kind, "RO", "SH", "Oil")] == pytest.approx(f[("RO", "Oil products")])
+        for u in com.THERMAL:
+            parts = sum(v for k, v in out.items() if len(k) == 4 and k[:3] == (kind, "RO", u) and k[3] is not None)
+            assert parts == pytest.approx(out[(kind, "RO", u, None)], rel=1e-6)
+    assert out[("TES", "RO", "SH", "Oil")] / out[("FEC", "RO", "SH", "Oil")] == pytest.approx(
+        ix[("TES", "RO", "SH", "Oil")] / ix[("FEC", "RO", "SH", "Oil")])
+    assert com.reconciled(out, 2019)[1] == {} or max(abs(v - 1) for v in com.reconciled(out, 2019)[1].values()) < 1e-6

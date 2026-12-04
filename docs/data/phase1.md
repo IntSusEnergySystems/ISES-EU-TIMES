@@ -1748,3 +1748,29 @@ thirty-eighth regeneration.
 Open: the projections from 2030 (Romania 27 PJ from Moldova and 13 PJ from Turkey, Spain 24 PJ from Algeria, Poland
 29 PJ from Ukraine) are the published scenario's; they should be reviewed against ENTSO-E's TYNDP when the
 scenarios are updated (phase 2).
+
+## 94. The services' JRC-IDEES reconciled with Eurostat
+
+Romania's 2019 dummies (2.1 PJ of the services' space heat and cooking) came from its oil heaters: the services'
+devices are sized on JRC-IDEES 2023's useful energy (the template's stocks give exactly each building type's and
+fuel's useful heat at AFA 0.15, no headroom), and JRC-IDEES gives Romania's services 12.5 PJ of oil where Eurostat's
+balance has 4.5; the corridor (COMFINOIL UP 8.8 PJ, section 35) stopped the oil heaters of three building types, and
+the other fuels' devices were full. JRC-IDEES 2023 departs from Eurostat's current balance for the services in 24 of
+91 (country, fuel) cells by more than 10 % (154 PJ): oil in France 2.3 x and Romania 2.8 x, Czechia 0.6 x;
+bioenergy in Greece 0.2 x, Sweden 0.4 x; gas in Finland 1.6 x; Cyprus's and Malta's gas, which Eurostat does not
+have. The gate's services cells were 71 of 113 within 5 % (gap 120 TWh, oil 37).
+
+`com.reconciled` (in `com.overrides`, before the template's recalculation) scales, per EU-27 country and carrier
+(oil, gas, bioenergy, heat, coal, electricity, in the gate's products of FC_OTH_CP_E), the final and useful energy of
+the carrier's systems (and for electricity the specific uses) by Eurostat over JRC-IDEES, and moves the end-use and
+thermal totals by the same amounts: the efficiencies stay, the useful demand follows (Romania's oil x 0.36, France's
+x 0.44; Austria's electricity x 0.93, Italy's x 0.94; Greece's bioenergy x 4.4). A carrier JRC-IDEES does not have
+is left as it is (Slovenia's and Malta's bioenergy). `shares.py` takes the reconciled shares of district heat. The
+template estimates the floor area of the countries without ENTRANZE data from a reference country's by their
+thermal consumption, so it moves too (Belgium's offices 83.8 -> 92.7 million m2); `dwellings.py`, which takes the
+2019 floor-area demand from that stock, now runs after `com.py` (it ran before, on the previous stock). Tests
+`test_services_reconciled_with_eurostat`, `test_service_floor_area_demand_on_the_recalculated_stock`. In the
+thirty-eighth regeneration.
+
+Open: the UK's, Norway's, Switzerland's and Iceland's services keep the template's values (the UK's oil 0.38 x
+Eurostat, gas 0.86 x): their services need the same treatment as their households (section 82).
