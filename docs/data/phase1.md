@@ -2265,3 +2265,15 @@ coke-oven gas (C0350) where the balance has coke-oven gas (TO_CO > 0; France's i
 sinter 0.69, its finishing mills 0; Germany's finishing 0.37 -> 0.25. A country whose template has no such use keeps
 none. Test `test_steel_other_solids_on_eurostat`. With section 110 in the forty-eighth regeneration (restarted for
 it).
+
+The forty-eighth fast case (`JRC_BAU_v5_fast-20261204-153230`, sections 110-111): the dummy iron is gone everywhere,
+Austria's coke-oven gas too, the cooking dummies of Italy and Croatia (Slovakia's 0.0); discounted dummies of the
+fast solve 8,326 (IMPMATZ 786). Left in 2019: the high-quality paper (BE, HR, NO), Swiss services' space heat, France's
+coke-oven gas (no Eurostat line), clinker (IS, PT), Norway's crude steel 0.1 Mt (new: its finishing mills now burn
+Eurostat's 8.3 PJ of solids). The gate's 2019 cells 329 -> 328 of 534 (fast): industry's coal moved below the gate's
+statistic in Austria (0.93 -> 0.84), Finland (1.02 -> 0.83), Spain (0.86 -> 0.69), Belgium (0.89 -> 0.78). The gate
+compares industry in the old blast-furnace convention (the furnaces' coke beyond the gas they make, and their own
+use of coke-oven gas, are iron and steel's), these targets are the new convention's final consumption; and Austria's
+other industries took the solids freed under the corridor's UP (max of the previous solve and Eurostat: 101.1 PJ
+against 91.9), coal +9.8 PJ for gas (Austria's industry gas 0.75 -> 0.65). Section 78 showed the corridor cannot
+carry industry's calibration (a fuel's cap becomes a material's shortage): its coefficients can, the IND port (D11).
