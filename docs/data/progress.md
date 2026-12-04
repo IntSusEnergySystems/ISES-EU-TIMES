@@ -216,7 +216,7 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
-- 4 Dec 09:09: NetZero v5 regenerated: fast case 297 of 541, dummies as BAU's, one slack of its own (the OCGT
+- 4 Dec 09:08: NetZero v5 regenerated: fast case 297 of 541, dummies as BAU's, one slack of its own (the OCGT
   low-availability twins UC, 1.8 in 2019); its full solve raced nic5/nic6 (case_nz1).
 - 4 Dec 08:46: the CÉCI administrators' request (too many ssh connections through gwceci): ssh multiplexed for
   gwceci, nic5, nic6 (checked), `require_mux` in the scripts, polls every 5-10 minutes (section 104,
