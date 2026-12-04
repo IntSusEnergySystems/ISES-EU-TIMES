@@ -2143,3 +2143,9 @@ geothermal as given). The demand follows (`demand.agriculture_demands`: Germany 
 and no gas. `eurostat=False` keeps the template's path (the builder's check against the template's 844 values).
 Tests `test_agriculture_fuels_reconciled_with_eurostat` and section 105's (adapted). In the forty-sixth
 regeneration.
+
+The forty-fourth full solve (`JRC_BAU_v5-20261204-102223`, nic6; section 105): 37,501,964; the gate's 2019 table 320 of
+541 cells within 5 %, the best yet (302); agriculture 25 of 56 (9), its gap 55 TWh (83); 2019 dummies 7.01 PJ; the
+UC slack's discounted cost 12,892. Sections 106-107 (aluminium, agriculture's fuels) follow in the forty-fifth and
+forty-sixth regenerations.
+
