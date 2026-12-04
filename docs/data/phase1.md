@@ -2164,3 +2164,9 @@ gas. The gate's transport now leaves pipeline transport out of Eurostat's side (
 none: transport 41 of 74 cells within 5 % (of 78), its gap 163 -> 145 TWh. Open for phase 2: the compressors as an
 exogenous demand of the gas system (an energy use of about 80 PJ the model's gas balance lacks). Test
 `test_gate_transport_without_pipelines`.
+
+The forty-fifth fast case (`JRC_BAU_v5_fast-20261204-115312`, section 106): the aluminium floors need no slack in 2019
+(Poland's and Sweden's gone); the gate's 2019 cells 310 of 538 (fast; computed without pipeline transport, section
+108: transport's gap 197 -> 179 TWh), industry 48 of its cells (49), one transport cell across the 5 % edge. The
+base-year UC slack left: Finland's chemicals (1.1) and the UK's LPG vehicles (1.2, its fleet).
+
