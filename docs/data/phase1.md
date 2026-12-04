@@ -2188,3 +2188,8 @@ none of is dropped (Sweden's 5 PJ of biomass for Norway; also Cyprus's 0.12 PJ o
 general). Norway's agriculture 13.6 PJ (= Eurostat), the UK's 51.2 (50.7); their demand base is the same sum
 (`demand.agriculture_demands`). Switzerland and Iceland (in neither) keep the template's. Test
 `test_agriculture_uk_norway_on_a_proxy`. In the forty-seventh regeneration.
+
+The forty-seventh fast case (`JRC_BAU_v5_fast-20261204-134607`, section 109): the gate's 2019 cells 325 -> 329 of 534
+(fast); agriculture 40 -> 44 of 56 within 5 %, its gap 22 -> 12 TWh; Norway's agriculture electricity and oil on
+Eurostat (1.00, 1.00), the UK's electricity and oil (1.00) and bioenergy 1.10.
+

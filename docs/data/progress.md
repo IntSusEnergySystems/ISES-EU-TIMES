@@ -216,6 +216,7 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 14:02: forty-seventh fast case: gate 329 of 534, agriculture 44 of 56 (40), its gap 12 TWh (22).
 - 4 Dec 13:52: the forty-sixth full solve runs on nic6 (its nic5 copy cancelled); forty-seventh regeneration done
   (13:41, section 109): its fast case queued on nic6, its full solve on nic5 only (case_s47; no race: one job).
 - 4 Dec 12:29: the UK's and Norway's agriculture on a proxy's structure (France's, Sweden's) reconciled with their
