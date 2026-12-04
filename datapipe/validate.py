@@ -8,7 +8,9 @@ The model's final energy of a sector is what the dashboard's system Sankey shows
 final_energy, by carrier, distribution steps not counted twice). Eurostat's is the final consumption (FC_*_E, energy use) of all
 products (siec TOTAL), or with --carriers of the product groups of CARRIERS (the phase-1 gate: by sector, fuel and
 country). Transport is FC_TRA_E plus international aviation and maritime bunkers (INTAVI, INTMARB), which the model's
-transport demands include. Industry includes the fuel of its own heat plants and CHP autoproducers in proportion to
+transport demands include, without pipeline transport (FC_TRA_PIPE_E: the compressors' gas and electricity, about 80
+PJ of gas in the EU-27), which the model does not represent (its pipelines' own use is a supply-side coefficient on
+part of the gas; docs/data/phase1.md section 108: open, an exogenous demand for phase 2). Industry includes the fuel of its own heat plants and CHP autoproducers in proportion to
 their heat (autoproducer_heat_fuel), as Eurostat counts the fuel for heat used on site. The biofuel blended into
 oil products counts as Bioenergy (blended_bio), as in Eurostat, and the buildings' heat pumps' ambient heat as Ambient
 heat (ambient_heat), which the Sankey has no carrier for. With --carriers, Eurostat's
@@ -27,6 +29,8 @@ import duckdb
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+# balance items taken out of a sector's Eurostat total: what the model does not represent there (section 108)
+WITHOUT = {"Transport": ["FC_TRA_PIPE_E"]}
 SECTORS = {"Industry": ["FC_IND_E"], "Transport": ["FC_TRA_E", "INTAVI", "INTMARB"], "Residential": ["FC_OTH_HH_E"],
            "Commercial": ["FC_OTH_CP_E"], "Agriculture": ["FC_OTH_AF_E"]}
 # the Sankey's final carriers -> Eurostat products (siec); hydrogen and synthetic fuels have none; the steel works'
@@ -160,11 +164,12 @@ def compare(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -
         if not f.exists():
             sys.exit(f"missing {f} (fetch the scenario's results with the studio; datapipe.eurostat for Eurostat)")
     model = model_final_energy(scenario, data, carriers)
-    codes = pd.DataFrame([(s, b) for s, bs in SECTORS.items() for b in bs], columns=["sector", "nrg_bal"])
+    codes = pd.DataFrame([(s, b, 1.0) for s, bs in SECTORS.items() for b in bs]
+                         + [(s, b, -1.0) for s, bs in WITHOUT.items() for b in bs], columns=["sector", "nrg_bal", "sign"])
     products = pd.DataFrame([(c, p) for c, ps in CARRIERS.items() for p in ps] if carriers else [("", "TOTAL")],
                             columns=["carrier", "siec"])
     stat = duckdb.sql(f"""SELECT e.geo AS region, CAST(e.time AS INTEGER) AS year, k.sector, p.carrier,
-                                 sum(e.value) / {TJ_PER_TWH} AS eurostat_twh
+                                 sum(e.value * k.sign) / {TJ_PER_TWH} AS eurostat_twh
                           FROM read_parquet('{eurostat}') e JOIN codes k USING (nrg_bal) JOIN products p USING (siec)
                           WHERE e.unit = 'TJ' AND e.value IS NOT NULL GROUP BY ALL""").df()
     if carriers:

@@ -1901,3 +1901,13 @@ def test_agriculture_fuels_reconciled_with_eurostat():
     assert d["DK"] == pytest.approx(e.loc["DK"].sum() * agr.KTOE_PJ, rel=1e-4)                # 30.0 -> 24.3 (solar, geothermal as given)
     raw = agr.from_jrc_idees(2019, eurostat=False)[0]
     assert raw["DE"] == pytest.approx(153.1, abs=0.1)                                         # the template path unchanged
+
+
+def test_gate_transport_without_pipelines():
+    """Eurostat's transport includes pipeline transport (FC_TRA_PIPE_E: the gas compressors, Germany 26.8 PJ), which the
+    model does not represent (its pipelines' own use is a small supply-side coefficient on part of the gas, and making
+    it carry the compressors gave 6-33 % of that throughput: the transit is not in the model). The gate's transport
+    leaves pipeline transport out on Eurostat's side (datapipe/validate.py WITHOUT; phase1.md section 108)"""
+    from datapipe import validate as v
+    assert v.WITHOUT == {"Transport": ["FC_TRA_PIPE_E"]}
+    assert "FC_TRA_PIPE_E" not in v.SECTORS["Transport"]

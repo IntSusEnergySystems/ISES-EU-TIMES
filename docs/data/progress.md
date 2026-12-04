@@ -216,6 +216,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 10:59: the gate's transport without pipeline transport (the model has none; tying the compressors to its
+  pipeline throughput was tried and reverted: 6-33 %); transport gap 163 -> 145 TWh (section 108; open for phase 2).
 - 4 Dec 10:55: forty-fourth v5 solve 37.50 M (nic6): gate 320 of 541 (best; 302), agriculture 25 of 56.
 - 4 Dec 10:35: agriculture's fuels reconciled with Eurostat (JRC-IDEES's gas includes biogas: Germany's 23.5 PJ now
   bioenergy; carriers scaled to FC_OTH_AF_E; section 107, tests). Forty-fifth regeneration (aluminium) running.

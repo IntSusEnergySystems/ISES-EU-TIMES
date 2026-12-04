@@ -2149,3 +2149,18 @@ The forty-fourth full solve (`JRC_BAU_v5-20261204-102223`, nic6; section 105): 3
 UC slack's discounted cost 12,892. Sections 106-107 (aluminium, agriculture's fuels) follow in the forty-fifth and
 forty-sixth regenerations.
 
+
+## 108. The gate's transport without pipeline transport
+
+Of transport's gap (163 TWh, the forty-fourth solve), natural gas was 22: the model's transport burns 20 TWh of gas,
+Eurostat's 42, but the road's gas matches (Germany 2.3 against 1.7 TWh, Austria and Poland 0.2 and 0.2) and the rest
+of Eurostat's is pipeline transport (FC_TRA_PIPE_E: the gas compressors, Germany 26.8 PJ, Poland 14.0, Austria 9.7,
+Italy 7.9, Slovakia 7.5; about 80 PJ of gas in the EU-27, 0.5 % of its gas). The model has no such use: its gas
+pipeline (SPIPGAS100) burns a coefficient of its throughput (`sup.py`: pipeline energy over the country's oil and gas
+production and imports), 0.49 PJ for Germany, and that throughput is only part of the gas (Germany's 277 PJ against
+its ~3,200 PJ consumption; no transit). Putting the compressors' energy on it was tried and reverted: it meant 6-33 %
+of the throughput (Austria 21 %, Bulgaria 33 %), which would have charged the transit's compressors to the domestic
+gas. The gate's transport now leaves pipeline transport out of Eurostat's side (`validate.WITHOUT`), as the model has
+none: transport 41 of 74 cells within 5 % (of 78), its gap 163 -> 145 TWh. Open for phase 2: the compressors as an
+exogenous demand of the gas system (an energy use of about 80 PJ the model's gas balance lacks). Test
+`test_gate_transport_without_pipelines`.
