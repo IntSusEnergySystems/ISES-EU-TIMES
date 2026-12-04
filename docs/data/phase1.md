@@ -1975,3 +1975,9 @@ Finland, France), with coke-oven gas in Austria and France (1.5 PJ); the UC slac
 non-decreasing and potential UCs need none (section 100); left the steel share floors of Italy (TUC_ISTRUC_CST,
 1.8), Finland's chemicals (0.9), the UK's LPG cars (0.8) and the nuclear life extensions (0.5).
 
+The dummy iron left (Austria 0.6 Mt, France 0.25, Finland 0.3) is the coke-oven gas: the coke ovens (SSCDCOKE00,
+on Eurostat's coke) make less gas than the steel works' fixed coefficients ask (Austria 7.9 PJ against 8.6: the
+sinter's 0.9 GJ/t, 3.8 PJ, and the finishing's 5.4), so the sinter runs short and the furnaces with it. For the IND
+port: the steel works' coke-oven and blast-furnace gas per tonne on Eurostat's use of them (FC_IND_IS_E,
+NRG_BF_E/NRG_CO_E of C0350 and C0371), as the furnaces' coke and coal (section 101).
+
