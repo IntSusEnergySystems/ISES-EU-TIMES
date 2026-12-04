@@ -2124,3 +2124,22 @@ Netherlands 0.61, Sweden 0.55), oil high (Denmark 1.47, the Netherlands 1.40, Sw
 gas 3.18 x: JRC-IDEES's agriculture fuels are "NG_BIOGAS" and "DIESEL_LIQBIO", which the template's mapping puts
 on AGRGAS and AGRDST, while Eurostat counts their biogas and biofuels as bioenergy (next).
 
+
+## 107. Agriculture's fuels reconciled with Eurostat
+
+After section 105, agriculture's bioenergy was low and its oil and gas high: Germany's gas 3.18 x and bioenergy 0.13 x
+Eurostat, Denmark's, the Netherlands' and Sweden's oil 1.4-1.5 x. JRC-IDEES's agriculture burns "NG_BIOGAS" (gas
+including biogas: Germany's 34.3 PJ are Eurostat's 10.8 of natural gas and 23.5 of biogas) and "DIESEL_LIQBIO",
+which the template's fuels put on AGRGAS and AGRDST, and its totals are not the current Eurostat's everywhere
+(Denmark 30.0 PJ against 24.3).
+
+`agr.reconcile` (in `agr.from_jrc_idees`, as `com.reconciled` for the services, sections 94 and 97): per EU-27
+country, NG_BIOGAS is split into natural gas and biogas by Eurostat's ratio (G3000 against R5300), the biogas taken
+from the specific heat uses first, where it is burnt as AGRBIO (low enthalpy heat has no biomass input: what is left
+there stays with the gas); then every carrier is scaled to Eurostat's FC_OTH_AF_E (electricity, natural gas, oil
+with the liquid biofuels the model blends in, solid biomass with charcoal and renewable waste, heat, coal; solar and
+geothermal as given). The demand follows (`demand.agriculture_demands`: Germany 153.1 -> 147.0 PJ, Denmark 30.0 ->
+24.3, France 190.8 -> 179.4); Germany's specific heat uses burn 25.1 PJ of AGRBIO (4.2 of biomass, 20.9 of biogas)
+and no gas. `eurostat=False` keeps the template's path (the builder's check against the template's 844 values).
+Tests `test_agriculture_fuels_reconciled_with_eurostat` and section 105's (adapted). In the forty-sixth
+regeneration.

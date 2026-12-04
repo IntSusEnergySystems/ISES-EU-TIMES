@@ -1854,12 +1854,12 @@ def test_agriculture_projection_through_its_2019_base():
     import csv
     from datapipe.build import demand as D
     a = D.agriculture_demands()
-    assert a[("DE", D.AGRICULTURE)] == pytest.approx(153.1, abs=0.1)
+    assert a[("DE", D.AGRICULTURE)] == pytest.approx(147.0, abs=0.2)                 # reconciled (section 107)
     assert a[("NO", D.AGRICULTURE)] == pytest.approx(13.6, abs=0.1) and ("CH", D.AGRICULTURE) not in a.index
     rows = list(csv.reader(open(D.TARGET / "Projection.csv", newline="", encoding="utf-8")))
     head = next(r for r in rows if "AT" in r and "DE" in r)
     v2020 = next(r for r in rows if len(r) > 4 and r[4] == "AGR_Agr_For_Fis" and r[3] == "2020")
-    assert float(v2020[head.index("DE")]) == pytest.approx(153.4, abs=0.5)               # through 153.1 in 2019
+    assert float(v2020[head.index("DE")]) == pytest.approx(147.3, abs=0.5)               # through 147.0 in 2019
     assert float(v2020[head.index("CH")]) == pytest.approx(6.84, abs=0.01)               # kept as published
 
 
@@ -1884,3 +1884,20 @@ def test_aluminium_routes_on_jrc_idees():
     k = head.index("PL")
     assert float(hhe(rows)[k]) < 0 and float(hhe(out)[k]) == 0                               # no smelter, no floor
     assert n > 0 and ind.aluminium_floors(out, o)[1] <= n
+
+
+def test_agriculture_fuels_reconciled_with_eurostat():
+    """JRC-IDEES's agriculture burns "NG_BIOGAS" and "DIESEL_LIQBIO", which the template's fuels put on AGRGAS and
+    AGRDST: Germany's gas came out 3.18 x Eurostat's natural gas (23.5 of its 34.3 PJ are biogas) and its bioenergy 0.13
+    x; Denmark's whole agriculture 30 PJ against Eurostat's 24. NG_BIOGAS is split by Eurostat's ratio, the biogas
+    burnt as AGRBIO in the specific heat uses, every carrier scaled to Eurostat's FC_OTH_AF_E (datapipe/build/agr.py,
+    phase1.md section 107)"""
+    from datapipe.build import agr
+    e = agr.eurostat_agriculture(2019)
+    d, uses, fuels = agr.from_jrc_idees(2019)
+    heat = fuels["HEAT_USE"]
+    assert heat.at["AGRBIO", "DE"] * agr.KTOE_PJ == pytest.approx(25.1, abs=0.2)             # biomass 4.2 + biogas 20.9
+    assert heat.at["AGRGAS", "DE"] == pytest.approx(0.0, abs=1e-9)
+    assert d["DK"] == pytest.approx(e.loc["DK"].sum() * agr.KTOE_PJ, rel=1e-4)                # 30.0 -> 24.3 (solar, geothermal as given)
+    raw = agr.from_jrc_idees(2019, eurostat=False)[0]
+    assert raw["DE"] == pytest.approx(153.1, abs=0.1)                                         # the template path unchanged

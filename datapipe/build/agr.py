@@ -30,19 +30,82 @@ END_USES = {"FARM_DRIVES": "AGR_Far_Mac_Dri", "LIGHT": "AGR_Lig", "LOW_ENTH": "A
 # geothermal for specific heat uses, as the template's rows; ambient heat is no purchased fuel, left out)
 FUELS = {"LOW_ENTH": {"STEAM_DISTR": "AGRHET", "DIESEL_LIQBIO": "AGRDST", "ELEC": "AGRELC", "NG_BIOGAS": "AGRGAS",
                       "SOLAR_GEO": "AGRSOL"},
-         "HEAT_USE": {"BIOMASS_WASTE": "AGRBIO", "DIESEL_LIQBIO": "AGRDST", "RFO": "AGROIL", "NG_BIOGAS": "AGRGAS",
+         "HEAT_USE": {"BIOMASS_WASTE": "AGRBIO", "BIOGAS": "AGRBIO", "DIESEL_LIQBIO": "AGRDST", "RFO": "AGROIL", "NG_BIOGAS": "AGRGAS",
                       "SOLAR_GEO": "AGRGEO", "LPG": "AGRLPG", "SOLIDS": "AGRCOA"}}
 GROUP_OUTPUT = {"LOW_ENTH": "AGR_Low_Ent_Het", "HEAT_USE": "AGR_Spe_Het_Use"}
 MANUAL = {("LOW_ENTH", "MT"): "AGRDST", ("HEAT_USE", "DE"): "AGRDST"}
 
 
-def from_jrc_idees(year: int, path: Path = ROOT / "data" / "sources" / "jrc_idees" / "tertiary.parquet"):
-    """(demand PJ by country, end-use energy: output × country, fuel energy: {group: commodity × country}) of a year"""
+# agriculture's fuels reconciled with Eurostat's FC_OTH_AF_E (docs/data/phase1.md section 107): JRC-IDEES fuel -> the
+# carrier it is scaled to; NG_BIOGAS is first split into natural gas and biogas by Eurostat's ratio (Germany's 34.3 PJ
+# of "gas incl. biogas": 10.8 of natural gas and 23.5 of biogas); the biogas is burnt as AGRBIO where the end use takes
+# it (specific heat uses), the rest stays with the gas (low enthalpy heat has no biomass input)
+AGR_CARRIER = {"ELEC": "elec", "NG_BIOGAS": "gas", "BIOGAS": "biogas", "DIESEL_LIQBIO": "oil", "RFO": "oil",
+               "LPG": "oil", "BIOMASS_WASTE": "bio", "STEAM_DISTR": "heat", "SOLIDS": "coal"}
+EUROSTAT_AGR = {"elec": ["E7000"], "gas": ["G3000"], "biogas": ["R5300"],
+                "oil": ["O4000XBIO", "R5210B", "R5210P", "R5220B", "R5220P", "R5230B", "R5230P", "R5290"],
+                "bio": ["R5110-5150_W6000RI", "R5160", "W6210"], "heat": ["H8000"],
+                "coal": ["C0000X0350-0370", "C0350-0370", "P1000", "S2000"]}
+BIOGAS_USE = "HEAT_USE"
+
+
+def eurostat_agriculture(year: int, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.DataFrame:
+    """country x carrier: agriculture's final consumption (FC_OTH_AF_E), ktoe (JRC-IDEES's unit)"""
+    x = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    x = x[(x["nrg_bal"] == "FC_OTH_AF_E") & (x["time"].astype(int) == year)]
+    out = {k: x[x["siec"].isin(v)].groupby("geo")["value"].sum() / 1000 / KTOE_PJ for k, v in EUROSTAT_AGR.items()}
+    return pd.DataFrame(out).fillna(0.0)
+
+
+def reconcile(d: pd.DataFrame, e: pd.DataFrame) -> pd.DataFrame:
+    """JRC-IDEES's agriculture rows (country, use, fuel, value ktoe) with each carrier at Eurostat's: NG_BIOGAS split
+    into gas and BIOGAS (the biogas taken from the specific heat uses first), then every carrier's rows scaled to
+    Eurostat's total; a carrier JRC-IDEES does not have, or a country Eurostat does not, left as it is"""
+    out = []
+    for c, x in d.groupby("country"):
+        x = x.copy()
+        if c not in e.index:
+            out.append(x)
+            continue
+        ng = x["fuel"] == "NG_BIOGAS"
+        both = e.at[c, "gas"] + e.at[c, "biogas"]
+        biogas = min(x.loc[ng, "value"].sum() * (e.at[c, "biogas"] / both if both > 0 else 0.0), x.loc[ng, "value"].sum())
+        moved = []
+        for use in [BIOGAS_USE] + sorted(set(x.loc[ng, "use"]) - {BIOGAS_USE}):
+            for i in x.index[ng & (x["use"] == use)]:
+                take = min(biogas, x.at[i, "value"])
+                if take > 0:
+                    x.at[i, "value"] -= take
+                    if use == BIOGAS_USE:
+                        moved.append({**x.loc[i].to_dict(), "fuel": "BIOGAS", "value": take})
+                    else:                             # no biomass input there: it stays gas, counted as gas's
+                        x.at[i, "value"] += take
+                    biogas -= take
+        x = pd.concat([x, pd.DataFrame(moved)], ignore_index=True) if moved else x
+        carrier = x["fuel"].map(AGR_CARRIER)
+        for k in e.columns:
+            if k == "biogas":                         # moved above, at most Eurostat's
+                continue
+            # (the gas rows keep any biogas low enthalpy heat burns: scaled to Eurostat's natural gas, as the gate
+            # counts AGRGAS)
+            have, target = x.loc[carrier == k, "value"].sum(), e.at[c, k]
+            if have > 0 and target > 0:
+                x.loc[carrier == k, "value"] *= target / have
+        out.append(x)
+    return pd.concat(out, ignore_index=True)
+
+
+def from_jrc_idees(year: int, path: Path = ROOT / "data" / "sources" / "jrc_idees" / "tertiary.parquet",
+                   eurostat: bool = True):
+    """(demand PJ by country, end-use energy: output × country, fuel energy: {group: commodity × country}) of a year,
+    the fuels reconciled with Eurostat's (`reconcile`) unless `eurostat` is False"""
     d = pd.read_parquet(path)
     d = d[(d["sheet"] == "AGR_fec") & (d["year"] == year) & d["code"].str.startswith("FEC.")]
     parts = d["code"].str.split(".")
     d = d.assign(use=parts.str[6], fuel=parts.str[-1])
     d = d[d["country"].str.len() == 2]                      # the countries (not the EU aggregate)
+    if eurostat:
+        d = reconcile(d[["country", "use", "fuel", "value", "code"]], eurostat_agriculture(year))
     uses = d.assign(out=d["use"].map(END_USES)).dropna(subset=["out"])
     uses = uses.pivot_table(index="out", columns="country", values="value", aggfunc="sum")
     fuels = {}
