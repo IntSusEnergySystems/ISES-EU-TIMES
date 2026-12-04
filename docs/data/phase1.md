@@ -1722,6 +1722,11 @@ agriculture 9 of 56 (83). 2019 dummies 9.8 PJ, later periods below 0.4 PJ. UC sl
 (UCE_CAL-IMP-MAX, 11.3, 2019-2023), Ireland's interconnection target (5.7, from 2030), the nuclear life extensions
 (3.8).
 
+The thirty-seventh fast case (`JRC_BAU_v5_fast-20261204-005623`, section 92's device efficiencies): the gate's 2019
+cells 246 -> 282 of 542 (fast); the households 79 -> 116 of 140 within 5 %, their absolute gap 151 -> 74 TWh (the
+gas, bioenergy and oil of most countries within 1 %). 2019 dummies: the pulp of Austria, Hungary and three others
+(2.4 PJ), Romania's industrial CHP gas (0.9) and services' heat (sections 93-94), Switzerland's services' heat.
+
 ## 93. The trade with the countries outside the model on Eurostat
 
 The thirty-sixth full solve's largest UC slack was Romania's import bound (UCE_CAL-IMP-MAX, section 74: 8.4 PJ in
