@@ -212,6 +212,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 06:53: forty-second regeneration done (06:42, section 102): its fast case and its full solve queued (the full
+  solve raced nic5/nic6 on case_s42).
 - 4 Dec 05:59: UC slack: the reactors' extension path in steps (Bulgaria, Romania, Slovenia), Ireland's
   interconnection weight inside its table (section 102, tests). Forty-second regeneration next.
 - 4 Dec 05:55: forty-first v5 solve 37.48 M (nic6), gate 302 of 541, industry gap 454 TWh (508), 2019 dummies 6.95
