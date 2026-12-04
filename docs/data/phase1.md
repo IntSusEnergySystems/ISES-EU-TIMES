@@ -2097,3 +2097,22 @@ of centralised electricity in industry (Switzerland, Lithuania 1.8), Ireland's i
 its capacity from 2050 (1.0), Finland's chemicals and the UK's LPG cars as BAU. The phase-1 gate needs NetZero
 without them: next, the industry structure floors (TUC_ISTRUC) against the re-based routes, then the rest.
 
+
+## 106. The aluminium routes on JRC-IDEES
+
+NetZero's largest UC slack, the aluminium route floors (TUC_Istruc_ALU-HHE, -ANO), is in part the base year's, as
+the steel's was (sections 99, 103): Poland's and Sweden's floors bind from 2019 in BAU too. IAL's routes (sheet "IAL
+ICU INF", rows 126-129: Hall-Heroult regular, with point feeders, inert anodes, recycling) are hard-coded 2010
+shares of each country's aluminium: Poland 25 % Hall-Heroult (its smelter, Konin, closed in 2009; JRC-IDEES 2019: all
+secondary), Greece 5 % and Sweden 15 % primary (JRC-IDEES: all primary), France 25 % (68 %), Slovakia 60 % inert
+anodes, a technology not commercial in 2019 (Switzerland 80 %, Germany 17 %).
+
+`ind.aluminium_overrides` (in `ind.overrides`) sets each EU country's routes from JRC-IDEES's 2019 output: the
+Hall-Heroult routes take the primary share (NFM.PRIM_ALU), split as the template's, recycling the secondary
+(NFM.SEC_ALU); inert anodes none in the base year (`ind.group_shares`, which `route_shares` of the steel is a case
+of). The stocks follow through the template (Poland's Hall-Heroult 0.125 -> 0 Mt, Greece's 0.009 -> 0.182, Sweden's
+0.018 -> 0.12, Germany's inert anodes 0.199 -> 0, its Hall-Heroult 0.233 -> 0.508). `ind.aluminium_floors` lowers the
+UC-IALICU floors with their routes' shares, never raises them (48 values; Poland's Hall-Heroult floor 0, every inert
+anode floor 0). NetZero's floors after 2030 are its own structural change (the model leaving primary aluminium):
+what is left of them goes to the relaxation of section 4.4's kind once the data are right. Test
+`test_aluminium_routes_on_jrc_idees`. In the forty-fifth regeneration.

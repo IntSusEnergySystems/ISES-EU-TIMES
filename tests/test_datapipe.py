@@ -1861,3 +1861,26 @@ def test_agriculture_projection_through_its_2019_base():
     v2020 = next(r for r in rows if len(r) > 4 and r[4] == "AGR_Agr_For_Fis" and r[3] == "2020")
     assert float(v2020[head.index("DE")]) == pytest.approx(153.4, abs=0.5)               # through 153.1 in 2019
     assert float(v2020[head.index("CH")]) == pytest.approx(6.84, abs=0.01)               # kept as published
+
+
+def test_aluminium_routes_on_jrc_idees():
+    """IAL's aluminium routes were hard-coded 2010 shares: Poland 25 % Hall-Heroult (no primary smelter since 2009;
+    JRC-IDEES: all secondary), Greece 5 % and Sweden 15 % primary (JRC-IDEES: all), Slovakia 60 % inert anodes (not
+    commercial); the route floors (TUC_Istruc_ALU-*) were UC slack. Primary and secondary now follow JRC-IDEES, inert
+    anodes 0 in the base year, the floors lowered with the routes (datapipe/build/ind.py, phase1.md section 106)"""
+    import csv
+    from datapipe.build import ind
+    o = ind.outputs(2019)
+    t = ind.aluminium_table(o)
+    assert t["PL"][2]["RCY"] == pytest.approx(1.0) and t["PL"][2]["HHREG"] == 0
+    assert t["EL"][2]["HHREG"] == pytest.approx(1.0) and all(t[c][2]["INERT"] == 0 for c in t)
+    de = t["DE"][2]
+    assert de["HHREG"] + de["HHPF"] == pytest.approx(508 / 1200, rel=1e-6)
+    assert de["HHPF"] / de["HHREG"] == pytest.approx(0.1345 / 0.06, rel=1e-6)                # the template's split
+    rows = list(csv.reader(open(ind.ROOT / "model" / "veda" / ind.AL_FLOORS, newline="", encoding="utf-8")))
+    out, n = ind.aluminium_floors(rows, o)
+    head = next(r for r in out if r and r[0] == "UC_N")
+    hhe = lambda rr: next(r for r in rr if r and r[0] == "TUC_Istruc_ALU-HHE")
+    k = head.index("PL")
+    assert float(hhe(rows)[k]) < 0 and float(hhe(out)[k]) == 0                               # no smelter, no floor
+    assert n > 0 and ind.aluminium_floors(out, o)[1] <= n

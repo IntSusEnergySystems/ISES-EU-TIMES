@@ -207,6 +207,7 @@ def overrides(year: int = 2019) -> dict:
             put(ws, r, j, bal.get((indic, product, c), 0.0))
     out_kt = outputs(year)
     out.update(route_overrides(out_kt, wb))
+    out.update(aluminium_overrides(out_kt))
     out.update(blast_furnace_overrides(year))
     ws = wb[DEMANDS]
     for r, codes in OUTPUT.items():
@@ -274,6 +275,93 @@ def route_floors(rows: list[list[str]], ratios: dict) -> tuple[list[list[str]], 
     return out, n
 
 
+# IAL's aluminium routes (sheet "IAL ICU INF", rows 126-129: Hall-Heroult regular, with point feeders, inert anodes,
+# recycling; hard-coded 2010 shares of the aluminium demand): the primary routes take JRC-IDEES's primary share
+# (NFM.PRIM_ALU), recycling its secondary one (NFM.SEC_ALU); inert anodes, not commercial in 2019, none in the base year
+# (docs/data/phase1.md section 106)
+AL_SHEET, AL_CSV, AL_HEADER = "IAL ICU INF", "IAL_ICU_INF.csv", 125
+AL_ROWS = {"HHREG": 126, "HHPF": 127, "INERT": 128, "RCY": 129}
+AL_GROUPS = {"NFM.PRIM_ALU": ("HHREG", "HHPF"), "NFM.SEC_ALU": ("RCY",)}
+AL_FLOORS = Path("SuppXLS") / "Scen_UC-IND" / "UC-IALICU.csv"
+AL_FLOOR_ROUTES = {"TUC_ISTRUC_ALU-HHE": ("HHREG", "HHPF"), "TUC_ISTRUC_ALU-ANO": ("INERT",),
+                   "TUC_ISTRUC_ALU-RCY": ("RCY",)}
+
+
+def group_shares(template: dict, outputs: dict, groups: dict) -> dict:
+    """{route: share}: each group's share its output's in the total, split within the group as `template`; a group the
+    template leaves empty goes to its first route; a route in no group gets 0; `template` itself if nothing is made"""
+    total = sum(outputs.values())
+    if total <= 0:
+        return dict(template)
+    out = {r: 0.0 for r in template}
+    for code, group in groups.items():
+        share = outputs.get(code, 0.0) / total
+        within = sum(template.get(r, 0.0) for r in group)
+        for r in group:
+            out[r] = share * (template.get(r, 0.0) / within if within > 0 else float(r == group[0]))
+    return out
+
+
+def aluminium_table(out_kt: pd.Series) -> dict:
+    """{country: (template shares, new shares)} of the aluminium routes, for the countries JRC-IDEES has (columns of
+    the published sheet's values)"""
+    import csv
+    rows = list(csv.reader(open(ROOT / "model" / "veda" / "VT_EUReg_IND_V2p0" / AL_CSV, newline="", encoding="utf-8")))
+    out = {}
+    for k, c in enumerate(rows[AL_HEADER - 1]):
+        if k < 6 or len(c) != 2 or not c.isupper():
+            continue
+        made = {code: out_kt.get((c, code)) for code in AL_GROUPS}
+        if any(v is None for v in made.values()):
+            continue
+        template = {r: float(rows[row - 1][k] or 0.0) for r, row in AL_ROWS.items()}
+        out[c] = (k + 1, template, group_shares(template, {kk: float(v) for kk, v in made.items()}, AL_GROUPS))
+    return out
+
+
+def aluminium_overrides(out_kt: pd.Series) -> dict:
+    """{("IAL ICU INF", cell): share} of the aluminium routes"""
+    from openpyxl.utils import get_column_letter
+    out = {}
+    for c, (col, _, new) in aluminium_table(out_kt).items():
+        for r, v in new.items():
+            out[(AL_SHEET, f"{get_column_letter(col)}{AL_ROWS[r]}")] = v
+    return out
+
+
+def aluminium_floors(rows: list[list[str]], out_kt: pd.Series) -> tuple[list[list[str]], int]:
+    """Scen_UC-IND's aluminium route floors (TUC_Istruc_ALU-HHE/-ANO/-RCY) lowered, never raised, with the routes' new
+    shares (Poland's Hall-Heroult floor with no primary smelter since 2009: UC slack from 2019; the inert anodes' 0)"""
+    table = aluminium_table(out_kt)
+    out, n, head, routes = [list(r) for r in rows], 0, None, None
+    for r in out:
+        if r and r[0] == "UC_N":
+            head = r
+            continue
+        if head is None or not r or len(r) < len(head):
+            continue
+        if r[0].strip():
+            routes = AL_FLOOR_ROUTES.get(r[0].strip().upper())
+        if routes is None or not r[head.index("Year")].strip():
+            continue
+        for k, c in enumerate(head):
+            if c not in table:
+                continue
+            _, old, new = table[c]
+            before = sum(old[x] for x in routes)
+            if before <= 0:
+                continue
+            f = sum(new[x] for x in routes) / before
+            try:
+                v = float(r[k])
+            except ValueError:
+                continue
+            if v and f < 1 - 1e-12:
+                r[k] = repr(v * f)
+                n += 1
+    return out, n
+
+
 def write_v5(year: int = 2019) -> Path:
     from datapipe.build import evaluate
     import csv
@@ -286,6 +374,11 @@ def write_v5(year: int = 2019) -> Path:
     with open(ROOT / "model" / "v5" / FLOORS, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh, lineterminator="\n").writerows(rows)
     print(f"{FLOORS.name}: {n} crude-steel share floors scaled with the routes")
+    rows, n = aluminium_floors(list(csv.reader(open(ROOT / "model" / "veda" / AL_FLOORS, newline="", encoding="utf-8"))),
+                               outputs(year))
+    with open(ROOT / "model" / "v5" / AL_FLOORS, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(rows)
+    print(f"{AL_FLOORS.name}: {n} aluminium route floors scaled with the routes")
     return ROOT / "model" / "v5" / BOOK.stem
 
 

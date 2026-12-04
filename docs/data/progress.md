@@ -216,6 +216,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 09:48: the aluminium routes on JRC-IDEES (Poland's Hall-Heroult, Greece's and Sweden's primary, no inert
+  anodes), their floors lowered (section 106, test). Forty-fourth regeneration (section 105) running.
 - 4 Dec 09:40: NetZero v5 solve 42.20 M (nic6): gate 296; UC slack 57,863 (aluminium and pulp structure floors,
   nuclear 2050-2060, the OCGT twins, Ireland from 2050), late dummies (Norway's ELCBFT 2060). Next: those.
 - 4 Dec 09:21: agriculture's projection kept the 2010 Reference's level (Germany 33 PJ against 153): re-based on
