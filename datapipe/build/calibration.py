@@ -332,22 +332,52 @@ def capped(shares: pd.DataFrame, caps: dict = BIO_CAP) -> pd.DataFrame:
     return out
 
 
-def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_MARGIN) -> list[list[str]]:
+# the 2019 blend two-sided (section 112): the template's floors (bio-ETBE at least 7.6 % of the petrol blend's mass in
+# every country, the model counting the whole ETBE as biofuel) and the E5 wall's cheap ethanol made 9 % of the petrol
+# blend bio everywhere: Italy's 29.7 PJ against Eurostat's 1.3, Germany's 66.3 against 30.1. In 2019 the blend is also
+# at most BIO_UPPER x Eurostat's share (the template's floors start in 2020, datapipe/build/blending.py); 2020 and
+# 2023 keep the floor only (Eurostat's 2023 shows 0 for Greece's and Croatia's diesel: reporting gaps under the EU
+# targets)
+BIO_UPPER, BIO_UP_YEARS = 1.03, (2019,)
+
+
+def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_MARGIN,
+                  upper: pd.DataFrame | None = None, up: float = BIO_UPPER) -> list[list[str]]:
     """Scen_ZATEMP_Calibration's Biofuel_Calibration: for each blend and year of `shares`, UC_CAL_BIO<blend> (each
     region): the blender's green certificates (its biofuel, PJ) at least `margin` x the share times its output of the
-    blend; RHS 0 in 2019, 2020 and 2023 only (option 1: no extrapolation), the EU targets taking over from 2020"""
+    blend; RHS 0 in 2019, 2020 and 2023 only (option 1: no extrapolation), the EU targets taking over from 2020; and for
+    each year of `upper` (Eurostat's shares, uncapped), UC_CAL_BIOUP<blend>: at most `up` x the share"""
     rows = [["", "", "~UC_SETS: R_E: AllRegions"], []]
-    for y in shares.columns:
-        rows += [["", "", "", "", "", f"~UC_T: UC_FLO~{y}~LO"],
+    tables = [(y, "LO", "UC_CAL_BIO", shares, margin) for y in shares.columns]
+    if upper is not None:
+        tables += [(y, "UP", "UC_CAL_BIOUP", upper, up) for y in upper.columns]
+    for y, lim, name, table, k in tables:
+        rows += [["", "", "", "", "", f"~UC_T: UC_FLO~{y}~{lim}"],
                  ["", "", "UC_N", "PSET_PN", "CSET_CN", *regions, "UC_RHSRT", "UC_RHSRT~0"]]
         for blend, (proc, out, _, _) in BLENDS.items():
-            have = [g for g in regions if (blend, g) in shares.index and pd.notna(shares.at[(blend, g), y])]
-            rows.append(["", "", f"UC_CAL_BIO{blend}", proc, "GREENCERT-FIN",
+            have = [g for g in regions if (blend, g) in table.index and pd.notna(table.at[(blend, g), y])]
+            rows.append(["", "", f"{name}{blend}", proc, "GREENCERT-FIN",
                          *["1" if g in have else "" for g in regions], "0", "1"])
-            rows.append(["", "", f"UC_CAL_BIO{blend}", proc, out,
-                         *[repr(-margin * float(shares.at[(blend, g), y])) if g in have else "" for g in regions], "", ""])
+            rows.append(["", "", f"{name}{blend}", proc, out,
+                         *[repr(-k * float(table.at[(blend, g), y])) if g in have else "" for g in regions], "", ""])
         rows.append([])
     return rows
+
+
+def write_biofuel(regions: list[str] | None = None) -> Path:
+    """Biofuel_Calibration alone (it needs no solved case): the regions those of the sheet already written"""
+    if regions is None:
+        rows = list(csv.reader(open(TARGET / BIO_SHEET, newline="", encoding="utf-8")))
+        head = next(r for r in rows if "UC_N" in r)
+        regions = head[head.index("CSET_CN") + 1:head.index("UC_RHSRT")]
+    shares = biofuel_shares()
+    with open(TARGET / BIO_SHEET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(biofuel_sheet(capped(shares), regions, upper=shares[list(BIO_UP_YEARS)]))
+    book = json.loads((TARGET / "_workbook.json").read_text())
+    if not any(s["csv"] == BIO_SHEET for s in book["sheets"]):
+        book["sheets"].append({"title": "Biofuel Calibration", "csv": BIO_SHEET})
+        (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
+    return TARGET / BIO_SHEET
 
 
 def template_2015(rows: list[list[str]]) -> pd.Series:
@@ -390,13 +420,7 @@ def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
         with open(TARGET / sheet, "w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerows(out)
         print(f"{sheet}: {n} rows as 2019/2020/2023 bounds from Eurostat")
-    regions = sorted(set(base.index.get_level_values("region")))
-    with open(TARGET / BIO_SHEET, "w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh).writerows(biofuel_sheet(capped(biofuel_shares()), regions))
-    book = json.loads((TARGET / "_workbook.json").read_text())
-    if not any(s["csv"] == BIO_SHEET for s in book["sheets"]):
-        book["sheets"].append({"title": "Biofuel Calibration", "csv": BIO_SHEET})
-        (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
+    write_biofuel(sorted(set(base.index.get_level_values("region"))))
     print(f"{BIO_SHEET}: the 2019-2023 biofuel blend from Eurostat")
     return TARGET
 
@@ -405,7 +429,11 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--year", type=int, default=2019)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--biofuel", action="store_true", help="write Biofuel_Calibration alone (no solved case needed)")
     a = p.parse_args(argv)
+    if a.biofuel:
+        print(f"-> {write_biofuel()}")
+        return
     if a.write:
         print(f"-> {write_v5(a.year)}")
         return

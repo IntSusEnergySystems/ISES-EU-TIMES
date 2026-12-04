@@ -2277,3 +2277,27 @@ use of coke-oven gas, are iron and steel's), these targets are the new conventio
 other industries took the solids freed under the corridor's UP (max of the previous solve and Eurostat: 101.1 PJ
 against 91.9), coal +9.8 PJ for gas (Austria's industry gas 0.75 -> 0.65). Section 78 showed the corridor cannot
 carry industry's calibration (a fuel's cap becomes a material's shortage): its coefficients can, the IND port (D11).
+
+## 112. The 2019 biofuel blend two-sided
+
+Transport's bioenergy was the gate's largest group of misses outside industry in the forty-eighth fast case: 21 cells
+off by more than 5 %, 52.9 TWh. The diesel blend was right (Germany's biodiesel 76.7 PJ against Eurostat's 79.6,
+Italy's 50.5 against 52.2): the petrol blend was 9 % bio in every country (Germany 66.3 PJ against 30.1, Italy 29.7
+against 1.3, the UK 54.8 against 16.2, Greece 9.1 against 1.1). SUP_Blending (SubRES_22) gives the petrol blender
+(BLDGSLSP95) floor shares in its year-less column, the start year's and extrapolated: bio-ETBE at least 7.6 % of the
+blend's mass, ethanol 0.4 %, the same in every country; the model counts the whole ETBE as biofuel (its green
+certificates and the gate's blended_bio; Eurostat's biogasoline only its bio part, about 37 %), so the floor alone is
+6.4 % of the blend's energy, and ethanol, as cheap as petrol, filled the E5 wall (UC_MINBIOETHA_E5, an upper bound,
+binding). The calibration's UC_CAL_BIOGSL (section 46: at least 0.97 x Eurostat's share) did not bind. The diesel
+floor (biodiesel 3 % of the mass, 2.6 % of the energy) is above Malta's, Cyprus's and Latvia's 2019 blend.
+
+- `calibration.biofuel_sheet` now also writes UC_CAL_BIOUP<blend> for 2019: the green certificates at most 1.03 x
+  Eurostat's share (uncapped) times the blend; `calibration --biofuel` writes Biofuel_Calibration alone (no solved
+  case needed). 2020 and 2023 keep the floor only: Eurostat's 2023 shows 0 for Greece's and Croatia's diesel
+  (reporting gaps), which an upper bound would set against the EU targets.
+- `datapipe/build/blending.py` (in the build's order before legacy) moves the two blenders' biofuel floors to 2020:
+  the year-less value 0, the first LO~2020 column the template's value (BLDGSLSP95's ETBE 0.0762 and ethanol 0.0043,
+  BLDDSL's biodiesel 0.03); a rerun leaves them.
+
+Test `test_biofuel_blend_two_sided_in_2019`. In the forty-ninth regeneration. Open: 2020 and 2023 (the floors and
+Eurostat's gaps), the ETBE's fossil part counted as biofuel (a blend recipe for the TRA port).

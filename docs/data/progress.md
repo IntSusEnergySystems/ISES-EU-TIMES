@@ -216,6 +216,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 15:50: transport's bioenergy (21 gate cells, 52.9 TWh) traced to the petrol blender's uniform floors (bio-ETBE
+  7.6 % of the mass, counted whole as biofuel) and the E5 wall's cheap ethanol: 9 % bio everywhere (Italy 29.7 PJ
+  against 1.3). The 2019 blend now two-sided on Eurostat (0.97-1.03 x), the floors from 2020 (section 112,
+  `blending.py`, test). Forty-ninth regeneration next.
 - 4 Dec 15:45: forty-eighth fast case (sections 110-111): the dummy iron, Austria's coke-oven gas and the cooking
   dummies gone (fast dummies 8,326); gate 328 of 534 (329): industry's coal below the gate's old-convention statistic
   in AT, FI, ES, BE, Austria's other industries on the freed solids (section 111). The forty-eighth full solve runs on

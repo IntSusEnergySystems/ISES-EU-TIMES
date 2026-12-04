@@ -1226,6 +1226,39 @@ def test_biofuel_blend_calibrated_on_eurostat():
     assert caps.loc[("DSL", "SE"), 2019] == 0.085 and caps.loc[("DSL", "SE"), 2023] == 0.27 and caps.loc[("GSL", "FR"), 2023] == 0.13
 
 
+def test_biofuel_blend_two_sided_in_2019():
+    """The template's floors (bio-ETBE at least 7.6 % of the petrol blend's mass, counted whole as biofuel; biodiesel
+    3 %) and the E5 wall's cheap ethanol made the 2019 petrol blend 9 % bio everywhere: Italy's 29.7 PJ against
+    Eurostat's 1.3, Germany's 66.3 against 30.1 (transport bioenergy off by more than 5 % in 21 of the gate's cells).
+    In 2019 the blend is now also at most 1.03 x Eurostat's share (UC_CAL_BIOUP<blend>, uncapped shares), and the
+    floors start in 2020 (datapipe/build/blending.py; docs/data/phase1.md section 112)"""
+    import csv
+    import pandas as pd
+    from datapipe.build import blending as B, calibration as c
+    toy = pd.DataFrame({2019: [0.25, 0.004]},
+                       index=pd.MultiIndex.from_tuples([("DSL", "SE"), ("GSL", "SE")], names=["blend", "country"]))
+    rows = c.biofuel_sheet(c.capped(toy), ["SE"], upper=toy)
+    tags = [r[5] for r in rows if len(r) > 5 and r[5].startswith("~UC_T")]
+    assert tags == ["~UC_T: UC_FLO~2019~LO", "~UC_T: UC_FLO~2019~UP"]
+    up = {r[2]: r for r in rows if len(r) > 4 and r[2].startswith("UC_CAL_BIOUP") and r[4] != "GREENCERT-FIN"}
+    lo = {r[2]: r for r in rows if len(r) > 4 and r[2].startswith("UC_CAL_BIO") and not r[2].startswith("UC_CAL_BIOUP")
+          and r[4] != "GREENCERT-FIN"}
+    assert float(up["UC_CAL_BIOUPDSL"][5]) == pytest.approx(-1.03 * 0.25)         # the uncapped share: above the floor
+    assert float(lo["UC_CAL_BIODSL"][5]) == pytest.approx(-0.97 * 0.085)
+    assert float(up["UC_CAL_BIOUPGSL"][5]) == pytest.approx(-1.03 * 0.004)
+    sheet = list(csv.reader(open(c.TARGET / c.BIO_SHEET, newline="", encoding="utf-8")))
+    assert any(len(r) > 5 and r[5] == "~UC_T: UC_FLO~2019~UP" for r in sheet)
+    # the floors from 2020 in the overlay; a rerun leaves them
+    v5 = list(csv.reader(open(B.V5 / B.SHEET, newline="", encoding="utf-8")))
+    again, moved = B.floors_from_2020(v5)
+    assert moved == [] and again == v5
+    _, moved = B.floors_from_2020(list(csv.reader(open(B.VEDA / B.SHEET, newline="", encoding="utf-8"))))
+    assert [(t, com) for t, com, _ in moved] == [("BLDGSLSP95", "BIOETBE"), ("BLDGSLSP95", "BIOETHA"), ("BLDDSL", "BIOEMHV")]
+    head = next(r for r in v5 if "TechName" in r and "LO~2020" in r)
+    etbe = next(r for r in v5 if len(r) > 5 and r[5] == "BIOETBE")
+    assert etbe[head.index("LO")] == "0" and float(etbe[head.index("LO~2020")]) == pytest.approx(0.0762, abs=1e-4)
+
+
 def test_base_year_keeps_new_industry_units_out(tmp_path):
     """The IND template's new units have no START, and some no investment cost, so the base-year rule (NCAP_START <=
     start and NCAP_COST > 0) let the fifteenth solve build 771 units of them in 2019 beside idle existing units sized on
