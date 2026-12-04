@@ -1,0 +1,201 @@
+parameter,indices,value,unit,comment
+ACT_BND,CZ.2005.MINMPPRYC1.ANNUAL.UP,0.36432864935,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 0.301 (2005)"
+ACT_BND,CZ.2050.MINMPPRYC1.ANNUAL.UP,0.36432864935,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 0.301 (2005)"
+ACT_BND,DE.2005.MINMPPRYC1.ANNUAL.UP,19.499998583809003,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 15.300 (2005)"
+ACT_BND,DE.2050.MINMPPRYC1.ANNUAL.UP,19.499998583809003,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 15.300 (2005)"
+ACT_BND,HU.2005.MINMPPRYC1.ANNUAL.UP,0.97782746326735,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 0.108 (2005)"
+ACT_BND,HU.2050.MINMPPRYC1.ANNUAL.UP,0.97782746326735,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 0.108 (2005)"
+ACT_BND,SK.2005.MINMPPRYC1.ANNUAL.UP,0.4359280428763999,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 0.187 (2005)"
+ACT_BND,SK.2050.MINMPPRYC1.ANNUAL.UP,0.4359280428763999,,"recovered paper: 1.01 x the 2019 need (virgin pulp on JRC-IDEES), was 0.187 (2005)"
+PRC_RESID,AT.2019.IPPPUPCHE00,1.3935133333333334,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,AT.2019.IPPPUPMEC00,0.6967566666666665,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,AT.2019.IPPPUPRYC00,1.5398821200000001,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,BE.2019.IPPPUPCHE00,0.20844705227924806,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,BE.2019.IPPPUPMEC00,0.4794282203474324,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,BE.2019.IPPPUPRYC00,1.6907102035733197,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,BG.2019.IPPPUPCHE00,0.17224196723426885,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,BG.2019.IPPPUPMEC00,0.06654803276573115,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,BG.2019.IPPPUPRYC00,0.04637105468999991,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,CY.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,CY.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,CY.2019.IPPPUPRYC00,0.009617214918,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,CZ.2019.IPPPUPCHE00,0.12993633333333335,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,CZ.2019.IPPPUPMEC00,0.4269336666666666,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,CZ.2019.IPPPUPRYC00,0.24749690000000002,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,DE.2019.IPPPUPCHE00,1.8184778181464385,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,DE.2019.IPPPUPMEC00,0.5074821818535612,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,DE.2019.IPPPUPRYC00,15.060634165999998,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,DK.2019.IPPPUPCHE00,0.0020700000002610323,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,DK.2019.IPPPUPMEC00,0.002759999999738968,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,DK.2019.IPPPUPRYC00,0.12230255593,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,EE.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,EE.2019.IPPPUPMEC00,0.1619491967,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,EE.2019.IPPPUPRYC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,EL.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,EL.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,EL.2019.IPPPUPRYC00,0.29970583495,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,ES.2019.IPPPUPCHE00,1.4562,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,ES.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,ES.2019.IPPPUPRYC00,3.1091613330000003,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,FI.2019.IPPPUPCHE00,8.993884138,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,FI.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,FI.2019.IPPPUPRYC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,FR.2019.IPPPUPCHE00,1.626,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,FR.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,FR.2019.IPPPUPRYC00,4.465407837999999,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,HR.2019.IPPPUPCHE00,0.04685,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,HR.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,HR.2019.IPPPUPRYC00,0.3228048,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,HU.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,HU.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,HU.2019.IPPPUPRYC00,0.7763878289,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,IE.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,IE.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,IE.2019.IPPPUPRYC00,0.102,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,IT.2019.IPPPUPCHE00,0.2781500000057531,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,IT.2019.IPPPUPMEC00,0.05562999999424683,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,IT.2019.IPPPUPRYC00,7.7240877099,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LT.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LT.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LT.2019.IPPPUPRYC00,0.140677168148,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LU.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LU.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LU.2019.IPPPUPRYC00,0.03169385624,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LV.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LV.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,LV.2019.IPPPUPRYC00,0.03767236757,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,NL.2019.IPPPUPCHE00,0.030438000001157317,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,NL.2019.IPPPUPMEC00,0.003381999998842684,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,NL.2019.IPPPUPRYC00,2.3040087684,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,PL.2019.IPPPUPCHE00,1.62254,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,PL.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,PL.2019.IPPPUPRYC00,2.0447456319999997,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,PT.2019.IPPPUPCHE00,1.32777560501875,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,PT.2019.IPPPUPMEC00,0.4425918683812499,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,PT.2019.IPPPUPRYC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,RO.2019.IPPPUPCHE00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,RO.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,RO.2019.IPPPUPRYC00,0.556246375,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SE.2019.IPPPUPCHE00,11.163777271,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SE.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SE.2019.IPPPUPRYC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SI.2019.IPPPUPCHE00,0.092,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SI.2019.IPPPUPMEC00,0.0,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SI.2019.IPPPUPRYC00,0.4627847649,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SK.2019.IPPPUPCHE00,0.4197857142788299,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SK.2019.IPPPUPMEC00,0.23321428572117014,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+PRC_RESID,SK.2019.IPPPUPRYC00,0.3148799336,,"pulp stock: virgin = min(JRC-IDEES 2019 pulp output, need), template's mechanical/chemical split; recycled the rest"
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.AT.2011.MPPPUP.ANNUAL,-0.372355727432528,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.AT.2025.MPPPUP.ANNUAL,-0.3053316964946729,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.AT.2050.MPPPUP.ANNUAL,-0.22341343645951675,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.BE.2011.MPPPUP.ANNUAL,-0.0850058334043534,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.BE.2025.MPPPUP.ANNUAL,-0.0697047833915698,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.BE.2050.MPPPUP.ANNUAL,-0.051003500042612046,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.BG.2011.MPPPUP.ANNUAL,-0.5858959539562616,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.BG.2025.MPPPUP.ANNUAL,-0.4804346822441345,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.BG.2050.MPPPUP.ANNUAL,-0.3515375723737569,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.CZ.2011.MPPPUP.ANNUAL,-0.15669247868520367,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.CZ.2025.MPPPUP.ANNUAL,-0.128487832521867,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.CZ.2050.MPPPUP.ANNUAL,-0.09401548721112218,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.DE.2011.MPPPUP.ANNUAL,-0.09936126137373168,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.DE.2025.MPPPUP.ANNUAL,-0.07948900909898533,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.DE.2050.MPPPUP.ANNUAL,-0.05961675682423901,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.DK.2011.MPPPUP.ANNUAL,-0.015793751530126913,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.DK.2025.MPPPUP.ANNUAL,-0.012950876254850249,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.DK.2050.MPPPUP.ANNUAL,-0.00947625091880704,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.EL.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.EL.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.EL.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.ES.2011.MPPPUP.ANNUAL,-0.3093980732010697,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.ES.2025.MPPPUP.ANNUAL,-0.2537064200248772,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.ES.2050.MPPPUP.ANNUAL,-0.18563884392064187,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.FI.2011.MPPPUP.ANNUAL,-0.9699999999803905,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.FI.2025.MPPPUP.ANNUAL,-0.7953999999839204,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.FI.2050.MPPPUP.ANNUAL,-0.5819999999882344,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.FR.2011.MPPPUP.ANNUAL,-0.2589253653035563,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.FR.2025.MPPPUP.ANNUAL,-0.21231879954891614,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.FR.2050.MPPPUP.ANNUAL,-0.15535521918213377,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.HR.2011.MPPPUP.ANNUAL,-0.12293767049690686,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.HR.2025.MPPPUP.ANNUAL,-0.10080888980746362,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.HR.2050.MPPPUP.ANNUAL,-0.0737626022981441,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.HU.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.HU.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.HU.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.IT.2011.MPPPUP.ANNUAL,-0.033483485919078265,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.IT.2025.MPPPUP.ANNUAL,-0.02745645845364418,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.IT.2050.MPPPUP.ANNUAL,-0.02009009155144696,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LT.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LT.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LT.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LU.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LU.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LU.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LV.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LV.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.LV.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.NL.2011.MPPPUP.ANNUAL,-0.012629179858692142,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.NL.2025.MPPPUP.ANNUAL,-0.010355927484127558,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.NL.2050.MPPPUP.ANNUAL,-0.007577507915215286,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.PL.2011.MPPPUP.ANNUAL,-0.4291631353355135,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.PL.2025.MPPPUP.ANNUAL,-0.35191377097512105,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.PL.2050.MPPPUP.ANNUAL,-0.25749788120130807,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.PT.2011.MPPPUP.ANNUAL,-0.7275000000102733,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.PT.2025.MPPPUP.ANNUAL,-0.5965500000084242,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.PT.2050.MPPPUP.ANNUAL,-0.436500000006164,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.RO.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.RO.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.RO.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SE.2011.MPPPUP.ANNUAL,-0.9699999999420746,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SE.2025.MPPPUP.ANNUAL,-0.7953999999525012,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SE.2050.MPPPUP.ANNUAL,-0.5819999999652449,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SI.2011.MPPPUP.ANNUAL,-0.16085517419466847,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SI.2025.MPPPUP.ANNUAL,-0.13190124283962812,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SI.2050.MPPPUP.ANNUAL,-0.09651310451680106,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SK.2011.MPPPUP.ANNUAL,-0.42070522255237197,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SK.2025.MPPPUP.ANNUAL,-0.34497828249294504,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-CHE.LHS.SK.2050.MPPPUP.ANNUAL,-0.2524231335314232,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.AT.2011.MPPPUP.ANNUAL,-0.1861778637162639,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.AT.2025.MPPPUP.ANNUAL,-0.15266584824733642,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.AT.2050.MPPPUP.ANNUAL,-0.11170671822975836,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.BE.2011.MPPPUP.ANNUAL,-0.1955134168300128,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.BE.2025.MPPPUP.ANNUAL,-0.1603210018006105,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.BE.2050.MPPPUP.ANNUAL,-0.11730805009800768,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.BG.2011.MPPPUP.ANNUAL,-0.2263688913012828,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.BG.2025.MPPPUP.ANNUAL,-0.1856224908670519,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.BG.2050.MPPPUP.ANNUAL,-0.1358213347807697,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.CZ.2011.MPPPUP.ANNUAL,-0.5148467156799548,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.CZ.2025.MPPPUP.ANNUAL,-0.42217430685756285,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.CZ.2050.MPPPUP.ANNUAL,-0.3089080294079729,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.DE.2011.MPPPUP.ANNUAL,-0.028312486717019254,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.DE.2025.MPPPUP.ANNUAL,-0.02321623910795579,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.DE.2050.MPPPUP.ANNUAL,-0.016987492030211552,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.DK.2011.MPPPUP.ANNUAL,-0.021058335383247768,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.DK.2025.MPPPUP.ANNUAL,-0.017267835007685153,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.DK.2050.MPPPUP.ANNUAL,-0.01263500122446698,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.EE.2011.MPPPUP.ANNUAL,-0.97,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.EE.2025.MPPPUP.ANNUAL,-0.7954,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.EE.2050.MPPPUP.ANNUAL,-0.582,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.EL.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.EL.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.EL.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.IT.2011.MPPPUP.ANNUAL,-0.006696697183815659,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.IT.2025.MPPPUP.ANNUAL,-0.005491291690728839,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.IT.2050.MPPPUP.ANNUAL,-0.004018018310289395,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.LT.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.LT.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.LT.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.LU.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.LU.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.LU.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.NL.2011.MPPPUP.ANNUAL,-0.0014032422065213476,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.NL.2025.MPPPUP.ANNUAL,-0.001150658609347505,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.NL.2050.MPPPUP.ANNUAL,-0.0008419453239128086,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.PT.2011.MPPPUP.ANNUAL,-0.2425000000034244,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.PT.2025.MPPPUP.ANNUAL,-0.198850000002808,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.PT.2050.MPPPUP.ANNUAL,-0.14550000000205462,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.RO.2011.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.RO.2025.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.RO.2050.MPPPUP.ANNUAL,-0.0,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.SK.2011.MPPPUP.ANNUAL,-0.23372512364020667,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.SK.2025.MPPPUP.ANNUAL,-0.19165460138496948,,share floor rescaled to the new pulp mix
+UC_COMPRD,TUC_ISTRUC_PUP-MEC.LHS.SK.2050.MPPPUP.ANNUAL,-0.140235074184124,,share floor rescaled to the new pulp mix

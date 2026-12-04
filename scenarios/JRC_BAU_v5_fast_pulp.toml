@@ -1,0 +1,7 @@
+description = "Experiment: virgin pulp stocks on JRC-IDEES 2019 output (min with the need), recycled the rest, share UCs and recovered-paper caps to match"
+base = "JRC_BAU_v5_fast"
+overrides = ["scenarios/JRC_BAU_v5_fast_pulp/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

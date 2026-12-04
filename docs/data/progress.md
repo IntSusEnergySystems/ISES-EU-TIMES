@@ -212,6 +212,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 01:45: the thirty-seventh full solve runs on nic6 (nic5 expected 07:00; its copy stopped). Pulp traced:
+  no pulp trade, the template's fixed pulp mix (Austria 85 % recycled) against 2005 recovered-paper caps (AT, CZ,
+  DE, HU, SK); virgin pulp far from JRC-IDEES (Germany 9.6 Mt against 2.3, Finland 4.9 against 11.6). Two fast
+  experiments on nic6: `_pulpcap` (caps to the 2019 need) and `_pulp` (virgin pulp on JRC-IDEES, recycled the rest).
 - 4 Dec 01:25: the thirty-seventh full solve still queued on nic5 (priority) after 27 min: a copy raced on nic6
   (`JRC_BAU_v5-20261204-012227`, case_s37), the first to start kept. Thirty-eighth regeneration: xl2times queued on
   nic5 (job 11469179).

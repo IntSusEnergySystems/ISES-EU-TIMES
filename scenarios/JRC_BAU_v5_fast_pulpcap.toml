@@ -1,0 +1,7 @@
+description = "Experiment: the recovered-paper supply caps (2005) raised to the 2019 need, template pulp mix (Austria's pulp dummies)"
+base = "JRC_BAU_v5_fast"
+overrides = ["scenarios/JRC_BAU_v5_fast_pulpcap/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]
