@@ -1685,3 +1685,21 @@ def test_services_reconciled_with_eurostat():
     assert out[("TES", "RO", "SH", "Oil")] / out[("FEC", "RO", "SH", "Oil")] == pytest.approx(
         ix[("TES", "RO", "SH", "Oil")] / ix[("FEC", "RO", "SH", "Oil")])
     assert com.reconciled(out, 2019)[1] == {} or max(abs(v - 1) for v in com.reconciled(out, 2019)[1].values()) < 1e-6
+
+
+def test_recovered_paper_caps_on_the_2019_need():
+    """Austria's recycled pulp (85 % of its pulp in the IND template) needed 4.0 Mt of recovered paper in 2019 against a
+    2005 cap of 2.31: the plants ran part-loaded and 1.5 Mt of pulp was a dummy (and Hungary's, Slovakia's, Czechia's).
+    The caps are now at least 1.01 x the need (datapipe/build/paper.py, docs/data/phase1.md section 95)"""
+    import pandas as pd
+    from datapipe.build import paper as P
+    n = P.need()
+    assert n["AT"] == pytest.approx(1.15 * 3.085629 + 0.09 * 4.98471, rel=1e-3)
+    rows = P._rows(P.RESERVES, P.VEDA)
+    out, changed = P.raised(rows, n)
+    assert set(changed) == {"AT", "CZ", "HU", "SK"}                    # Germany's 15.3 is above its 11.0
+    assert changed["AT"][0] == pytest.approx(2.3135, abs=1e-4) and changed["AT"][1] == pytest.approx(1.01 * n["AT"], abs=1e-6)
+    caps = [r for r in out if len(r) > 6 and r[2] == "MINMPPRYC1" and r[3] == "BNDACT"]
+    assert [r[6] for r in caps] == ["2005", "2050"] and caps[0][8] == caps[1][8]
+    assert P.raised(out, n)[1] == {}                                   # rerunning changes nothing
+    assert P.raised(rows, pd.Series({"AT": 1.0}))[1] == {}             # a cap above the need is kept

@@ -1779,3 +1779,38 @@ thirty-eighth regeneration.
 
 Open: the UK's, Norway's, Switzerland's and Iceland's services keep the template's values (the UK's oil 0.38 x
 Eurostat, gas 0.86 x): their services need the same treatment as their households (section 82).
+
+## 95. Pulp: the recovered-paper caps on the 2019 need; the pulp mix left to the IND port
+
+The largest 2019 dummy left in the thirty-seventh fast case was pulp (IMPMATZ MPPPUP: Austria 1.46 Mt, Hungary
+0.52, Slovakia 0.19, Czechia 0.13). The model has no pulp trade, and the IND template fixes each country's pulp mix
+with constant shares (IPP rows 48-50: Austria 5 % mechanical, 10 % chemical, 85 % recycled) of the pulp its paper
+production needs. Recycled pulp takes 1.15 t of recovered paper per tonne, whose supply (VT_EUReg_SUP's Reserves,
+MINMPPRYC1) is capped at 2005 values in five countries: Austria 2.31 Mt against a 2019 need of 4.0. Austria's
+recycled pulp plants ran at 1.6 of their 3.1 Mt and the rest was imported as a dummy.
+
+The mix itself is far from JRC-IDEES 2023's pulp output (virgin pulp, OUTPUT.kt.<c>.PPA.PULP): Germany 9.6 Mt in the
+model against 2.3, Italy 4.8 against 0.3, the Netherlands 1.2 against 0.03 (they import market pulp), Finland 4.9
+against 11.6, Sweden 6.7 against 12.1, Portugal 1.4 against 2.7 (they export it). Two fast experiments on the
+thirty-seventh case:
+
+| experiment | gate (of 542) | industry gap (TWh) | pulp dummies | share-UC slack |
+|:---|--:|--:|--:|--:|
+| thirty-seventh fast case | 282 | 497 | 2.4 Mt | 0 |
+| `_pulpcap`: the five caps raised to 1.01 x the 2019 need | 280 | 497 | 0 | 0 |
+| `_pulp`: virgin pulp = min(JRC-IDEES, need), recycled the rest, share UCs and caps rescaled | 281 | 458 | 10.3 Mt | 7.1 |
+
+The JRC-IDEES mix brought Germany's industrial bioenergy from 55.0 to 25.2 TWh (Eurostat 31.8) and Italy's from 20.4
+to 6.1 (4.8), but Finland's, Sweden's, Austria's and Spain's chemical pulp stopped at the old stock: its black liquor
+(18 GJ/t) and process heat (7.8 GJ/t) need the recovery boilers and CHP the template sizes on the old mix, so the
+added pulp was a dummy. Moving the mix means resizing that chain with it, which is the IND template's job: left to
+its port (decision D11), with the experiment's overrides as the reference (scenarios/JRC_BAU_v5_fast_pulp). Pulp
+trade (Finland's and Sweden's exports, Germany's imports) belongs there too.
+
+`paper.py` (after `ind.py` and `cement.py`) raises each recovered-paper cap to at least 1.01 x the 2019 need: the
+recycled pulp stock (IPP's IPPPUPRYC00 STOCK) x 1.15 plus the paper machines' direct input (IPPLOWQUA00, 0.09 t/t) x
+their stock, both from the recalculated template; a cap above the need stays (Germany's 15.3 against 11.0). Austria
+2.31 -> 4.04, Czechia 0.30 -> 0.45, Hungary 0.11 -> 0.71, Slovakia 0.19 -> 0.41 (2005 and 2050 rows). In the fast
+experiment this removed the pulp dummies; Slovakia's industrial oil and electricity crossed 5 % (the pulp now made at
+home: 3.6 against 3.4 TWh, 13.0 against 12.3). Test `test_recovered_paper_caps_on_the_2019_need`. In the
+thirty-ninth regeneration.
