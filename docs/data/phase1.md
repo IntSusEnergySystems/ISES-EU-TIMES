@@ -2193,3 +2193,34 @@ The forty-seventh fast case (`JRC_BAU_v5_fast-20261204-134607`, section 109): th
 (fast); agriculture 40 -> 44 of 56 within 5 %, its gap 22 -> 12 TWh; Norway's agriculture electricity and oil on
 Eurostat (1.00, 1.00), the UK's electricity and oil (1.00) and bioenergy 1.10.
 
+
+## 110. The households' cookers with an efficiency of 0
+
+Croatia's, Italy's and Slovakia's household cooking took dummies in every solve since the forty-fourth (2019: 1.1 PJ
+over the three dwelling types). The recalculated RSD template gives their biomass cookers an efficiency of 0 (EFF;
+Italy's `R_ES-CK-FL_BIO` with a stock of 532 and an availability of 0.96): the template's 2015 data had no such use
+there. xl2times creates no base-year process with EFF 0, and `heaters.calibrate_efficiency` (section 92) skipped the
+system, since a factor on 0 stays 0; JRC-IDEES 2019 has 2.1 PJ of biomass cooking in Italy, 0.55 in Croatia, 0.06 in
+Slovakia. Now an EFF of 0 is set outright to JRC-IDEES's useful over final energy of its system (divided by
+PRC_ACTFLO for space heat), the devices with an efficiency by the factor as before: Italy's biomass cookers 0.60,
+Croatia's 0.59, Slovakia's 0.58 (88 systems calibrated in cooking, 84 before). Slovakia's coal cooking (0.04 PJ,
+below the 0.05 PJ threshold) keeps its EFF of 0. Test `test_zero_efficiency_devices_get_jrc_idees_efficiency`.
+
+The rebuild (`--only rsd,outside,heaters`) changed more than these EFF cells: 300 stock and availability cells of the
+cookers, 219 of the space heaters and 15 of the water heaters. They are not from this change: the committed code
+alone (heaters.py and evaluate.py both as before) rebuilds the same sheets. The committed sheets were a fixed point
+of `heaters` alone (rerun on them, it changes nothing), reached through earlier partial runs, which a build from the
+template does not reproduce. In every country the output of each fuel's devices (stock x availability x activity
+flow) is the same, 1.01 x JRC-IDEES's 2019 useful energy (1.0 for solar); only its split changes: between stock and
+availability (Greece's heat pumps in flats 41.6 -> 98.6 PJ of capacity at a proportionally lower availability: they
+are seeded again at the median availability, section 77), and in Poland and Lithuania between dwelling types
+(Poland's heat pumps 8.3 PJ in flats and 7.1 in houses before, 3.8 and 11.5 now). The rebuilt sheets are kept, as the
+reproducible build. A larger heat-pump stock may meet the heat-pump capacity caps (UC_RSD_HPCAP) in later periods:
+watched in the forty-eighth solve. The capacity test of section 77 now allows the scaling's own tolerance (1e-4:
+Cyprus's solar water heaters 2e-5 short of the useful heat, covered by the other fuels' 1 % headroom).
+
+The forty-sixth full solve (`JRC_BAU_v5-20261204-122220`, nic6; sections 105-107): objective 37,462,565, gate 334 of
+534 cells within 5 % (the best so far; the forty-fourth 320 of 541), discounted dummies 18,642 and UC slack 12,765.
+Its 2019 dummies: recovered paper (AT, ES, FI, FR), high-quality paper demand (BE, CH, HR, NO), the cookers above, the
+coke-oven gas of Austria's steel, Swiss services' space heat, clinker (IS, PT); UC slack: nuclear life extensions in
+2060 (BG, FR, SK), Finland's chemicals and non-metallic minerals shares (S_ICHM, S_INMM), the UK's LPG road vehicles.

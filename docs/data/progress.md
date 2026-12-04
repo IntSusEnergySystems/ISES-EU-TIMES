@@ -216,6 +216,12 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 14:25: the households' cookers with an EFF of 0 (Italy's, Croatia's, Slovakia's biomass: dropped by xl2times,
+  their cooking on dummies) on JRC-IDEES's useful / final energy; the rebuilt RSD sheets also change the split of the
+  heaters' output between stock and availability (same output by fuel; the committed sheets were not reproducible
+  from the template), kept (section 110, test). Forty-eighth regeneration next.
+- 4 Dec 14:08: forty-sixth full solve (nic6): 37,462,565, gate 334 of 534 (best so far), dummies 18,642, UC slack
+  12,765 (section 110). The forty-seventh full solve runs on nic5.
 - 4 Dec 14:02: forty-seventh fast case: gate 329 of 534, agriculture 44 of 56 (40), its gap 12 TWh (22).
 - 4 Dec 13:52: the forty-sixth full solve runs on nic6 (its nic5 copy cancelled); forty-seventh regeneration done
   (13:41, section 109): its fast case queued on nic6, its full solve on nic5 only (case_s47; no race: one job).

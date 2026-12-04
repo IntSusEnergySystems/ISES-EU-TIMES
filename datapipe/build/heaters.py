@@ -262,21 +262,32 @@ def calibrate_efficiency(rows: list[list[str]], heat: dict, fec: dict, regex: re
         final = fec.get((c, s))
         if not final or final < 0.05 or useful_pj <= 0 or c not in he:
             continue
-        devices, effs = [], []
+        devices, effs, zero = [], [], []
+        target = useful_pj / final
         for p, r in eff.items():
             if system[regex.match(p).group(2)] != s or len(r) <= he.index(c) or not r[he.index(c)].strip():
                 continue
             try:
                 e = float(r[he.index(c)])
-                if fl.get(p) is not None and c in hf and fl[p][hf.index(c)].strip():
-                    e *= float(fl[p][hf.index(c)])
+                af = float(fl[p][hf.index(c)]) if fl.get(p) is not None and c in hf and fl[p][hf.index(c)].strip() else 1.0
             except ValueError:
                 continue
+            if e <= 0:
+                # an efficiency of 0 (the template's, where its 2015 data had no such use: Italy's biomass cookers):
+                # xl2times creates no base-year process with EFF 0, and a factor keeps it 0, so JRC-IDEES's useful
+                # over final energy is set outright (Italy's, Croatia's, Slovakia's cooking dummies; section 110)
+                if af > 0:
+                    zero.append((r, target / af))
+                continue
             devices.append(r)
-            effs.append(e)
-        if not effs or min(effs) <= 0:
+            effs.append(e * af)
+        for r, v in zero:
+            r[he.index(c)] = repr(float(v))
+        if zero:
+            factors[(c, s)] = float("inf")
+        if not effs:
             continue
-        k = (useful_pj / final) / (sum(effs) / len(effs))
+        k = target / (sum(effs) / len(effs))
         if abs(k - 1) <= 1e-4:
             continue
         for r in devices:
