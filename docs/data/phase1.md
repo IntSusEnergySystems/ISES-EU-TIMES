@@ -2072,3 +2072,18 @@ absolute gaps 63, 83, 454, 163, 83 TWh), 2019 dummies 6.96 PJ; the UC slack's di
 Finland's chemicals (S_ICHM 0.9, 2019), the UK's LPG vehicles (its fleet, open), Lithuania's share of centralised
 electricity in industry (0.4, 2023), the electric vehicles' charging stations (0.2, 2020).
 
+
+## 105. Agriculture's projection through its 2019 base
+
+The gate's weakest sector was agriculture: 9 of 56 cells within 5 %, its absolute gap 83 TWh, Germany's oil 0.23,
+electricity 0.22 and bioenergy 0.03 x Eurostat. `agr.py` puts JRC-IDEES 2023's agriculture (153.1 PJ for Germany,
+Eurostat's FC_OTH_AF_E 149.6) in the end-use and fuel shares of VT_EUReg_AGR, but the demand itself (COM_PROJ of
+AGR_Agr_For_Fis) comes only from Scen_20_Demand_REF2016's projection, and `demand.py` kept agriculture's as
+published, having no 2019 COM_PROJ to rescale it with: every country's agriculture stayed at the 2010 Reference's
+level (Germany 33.0 PJ in 2020; the template's 2010 value, 32.4, was JRC-IDEES 2015's). `demand.agriculture_demands`
+gives it a 2019 base, JRC-IDEES 2023's sum of the end uses for the EU-27 (as `agr.py`) and Eurostat's FC_OTH_AF_E
+for the UK and Norway, and the projection is rescaled through it like the other demands (Germany 2020: 33.0 -> 153.4
+PJ, France 166 -> 191, Spain 98 -> 123, the Netherlands 146 -> 174, the UK 40 -> 51, Norway 21 -> 14; Switzerland and
+Iceland, in neither source, as published). Only the seven agriculture rows changed (the base-year DD and the
+appliance demands as at the last write). Test `test_agriculture_projection_through_its_2019_base`. In the forty-fourth
+regeneration.

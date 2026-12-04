@@ -8,7 +8,9 @@ Years before the start year (2010, 2015) are dropped. A demand with no old value
 
 The 2019 demands come from the base-year workbooks through xl2times (`datapipe/veda/base_v5.sh`, all regions):
 COM_PROJ of 2019 in its output.dd. Agriculture's demand has no COM_PROJ in the base year (its template gives
-shares): its projection is kept as published.
+shares): its 2019 base is JRC-IDEES 2023's agriculture final energy (`agr.from_jrc_idees`, EU-27) or Eurostat's
+(FC_OTH_AF_E, the UK and Norway), so its projection passes through it like the others' (it was kept as published
+until section 105: Germany's 33 PJ, the 2010 Reference's, against 153 in JRC-IDEES and 150 in Eurostat).
 
     .venv/bin/python -m datapipe.build.demand [--dd tmp/v5/base_all/dd/output.dd] [--write]
 """
@@ -97,11 +99,30 @@ def appliance_demands(path: Path = ROOT / "model" / "v5" / "VT_EUReg_RSD_V2p0" /
     return s
 
 
+AGRICULTURE = "AGR_AGR_FOR_FIS"
+OUTSIDE_AGR = ("UK", "NO")                    # in Eurostat's balances, not in JRC-IDEES
+
+
+def agriculture_demands(year: int = START, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.Series:
+    """(country, AGR_AGR_FOR_FIS) -> agriculture's 2019 final energy, PJ: JRC-IDEES 2023's (the sum of its end uses, as
+    datapipe.build.agr), Eurostat's FC_OTH_AF_E for the UK and Norway"""
+    from datapipe.build import agr
+    out = {(c, AGRICULTURE): float(v) for c, v in agr.from_jrc_idees(year)[0].items()}
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["nrg_bal"] == "FC_OTH_AF_E") & (d["siec"] == "TOTAL") & (d["time"].astype(int) == year)]
+    out.update({(c, AGRICULTURE): float(v) / 1000 for c, v in zip(d["geo"], d["value"]) if c in OUTSIDE_AGR})
+    s = pd.Series(out)
+    s.index = s.index.set_names(["country", "demand"])
+    return s
+
+
 def write_v5(dd: Path = BASE_DD) -> Path:
     rows = list(csv.reader(open(SOURCE / "Projection.csv", newline="", encoding="utf-8")))
     base = base_demands(dd)
     app = appliance_demands()
     base = pd.concat([base[~base.index.isin(app.index)], app])
+    agri = agriculture_demands()
+    base = pd.concat([base[~base.index.isin(agri.index)], agri])
     out, factors = rescale(rows, base)
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / "Projection.csv", "w", newline="", encoding="utf-8") as f:

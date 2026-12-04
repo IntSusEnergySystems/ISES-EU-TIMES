@@ -1844,3 +1844,20 @@ def test_steel_share_floors_follow_the_routes():
     assert float(bfu(out)[it]) == pytest.approx(float(bfu(rows)[it]) * r[("IT", "BOF")])
     assert bfu(out)[de] == bfu(rows)[de]                                              # Germany's grew: kept
     assert n > 0 and ind.route_floors(rows, {})[1] == 0
+
+
+def test_agriculture_projection_through_its_2019_base():
+    """Agriculture's demand has no COM_PROJ in the base year, and demand.py kept its projection as published: every
+    country's agriculture followed the 2010 Reference's level (Germany 33 PJ in 2020 against JRC-IDEES's 153 and
+    Eurostat's 150; the gate's agriculture 9 of 56 cells within 5 %). Its 2019 base is now JRC-IDEES's (EU-27) or
+    Eurostat's (the UK, Norway), and the projection passes through it (datapipe/build/demand.py, phase1.md section 105)"""
+    import csv
+    from datapipe.build import demand as D
+    a = D.agriculture_demands()
+    assert a[("DE", D.AGRICULTURE)] == pytest.approx(153.1, abs=0.1)
+    assert a[("NO", D.AGRICULTURE)] == pytest.approx(13.6, abs=0.1) and ("CH", D.AGRICULTURE) not in a.index
+    rows = list(csv.reader(open(D.TARGET / "Projection.csv", newline="", encoding="utf-8")))
+    head = next(r for r in rows if "AT" in r and "DE" in r)
+    v2020 = next(r for r in rows if len(r) > 4 and r[4] == "AGR_Agr_For_Fis" and r[3] == "2020")
+    assert float(v2020[head.index("DE")]) == pytest.approx(153.4, abs=0.5)               # through 153.1 in 2019
+    assert float(v2020[head.index("CH")]) == pytest.approx(6.84, abs=0.01)               # kept as published
