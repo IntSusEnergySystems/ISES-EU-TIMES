@@ -219,11 +219,73 @@ def overrides(year: int = 2019) -> dict:
     return out
 
 
+FLOORS = Path("SuppXLS") / "Scen_UC-IND" / "UC-IIS.csv"
+FLOOR_ROUTE = {"TUC_ISTRUC_CST-BFU": "BOF", "TUC_ISTRUC_CST-SCR": "BOFSCR", "TUC_ISTRUC_CST-CUP": "CUPOLA",
+               "TUC_ISTRUC_CST-DRI": "DRIEAF"}
+
+
+def route_ratios(out_kt: pd.Series) -> dict:
+    """{(country, route): new share / template share} of the crude-steel routes (route_shares on JRC-IDEES)"""
+    import csv
+    rows = list(csv.reader(open(ROOT / "model" / "veda" / "VT_EUReg_IND_V2p0" / "IIS.csv", newline="", encoding="utf-8")))
+    out = {}
+    for k, c in enumerate(rows[IIS_HEADER - 1]):
+        if k < 6 or len(c) != 2 or not c.isupper():
+            continue
+        bf, ea = out_kt.get((c, "ISI.BF_BOF")), out_kt.get((c, "ISI.EAF"))
+        if bf is None or ea is None:
+            continue
+        template = {r: float(rows[row - 1][k] or 0.0) for r, row in ROUTE_ROWS.items()}
+        for r, v in route_shares(template, float(bf), float(ea)).items():
+            if template[r] > 0:
+                out[(c, r)] = v / template[r]
+    return out
+
+
+def route_floors(rows: list[list[str]], ratios: dict) -> tuple[list[list[str]], int]:
+    """Scen_UC-IND's crude-steel share floors (TUC_Istruc_CST-*: a route's output at least a share of the crude steel,
+    0.97 x the template's base share in 2011, 0.4 x in 2025, 0.2 x in 2050) lowered with the route's share (`ratios`):
+    with the routes on JRC-IDEES Italy's converters fell from 38 to 18 % of its steel and their floors were UC slack
+    (docs/data/phase1.md section 103)"""
+    out, n, head, route = [list(r) for r in rows], 0, None, None
+    for r in out:
+        if r and r[0] == "UC_N":
+            head = r
+            continue
+        if head is None or not r or len(r) < len(head):
+            continue
+        if r[0].strip():
+            route = FLOOR_ROUTE.get(r[0].strip().upper())
+        if route is None or not r[head.index("Year")].strip():
+            continue
+        for k, c in enumerate(head):
+            f = ratios.get((c, route))
+            # only lowered: a floor's basis is not exactly the route's share (Germany's converters 0.306 against a
+            # share of 0.30), and a route that grew keeps its old floor within reach
+            if f is None or f >= 1 - 1e-12:
+                continue
+            try:
+                v = float(r[k])
+            except ValueError:
+                continue
+            if v:
+                r[k] = repr(v * f)
+                n += 1
+    return out, n
+
+
 def write_v5(year: int = 2019) -> Path:
     from datapipe.build import evaluate
+    import csv
     values, failed = evaluate.recompute(BOOK, overrides(year))
     evaluate.write_sheets(BOOK.name, values)
     print(f"{len(values):,} cells recomputed, {len(failed)} kept as stored")
+    rows, n = route_floors(list(csv.reader(open(ROOT / "model" / "veda" / FLOORS, newline="", encoding="utf-8"))),
+                           route_ratios(outputs(year)))
+    (ROOT / "model" / "v5" / FLOORS).parent.mkdir(parents=True, exist_ok=True)
+    with open(ROOT / "model" / "v5" / FLOORS, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(rows)
+    print(f"{FLOORS.name}: {n} crude-steel share floors scaled with the routes")
     return ROOT / "model" / "v5" / BOOK.stem
 
 

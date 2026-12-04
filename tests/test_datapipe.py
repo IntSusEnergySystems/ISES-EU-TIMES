@@ -1825,3 +1825,22 @@ def test_interconnection_target_reaches_ireland():
     assert head[k - 1] == "UK" and float(out[5][k]) == pytest.approx(0.5333, abs=1e-4)
     assert "IE" not in head[k + 1:] and out[5][k + 1] == ""
     assert T.interconnection_target(out)[1] == []                                     # rerunning moves nothing
+
+
+def test_steel_share_floors_follow_the_routes():
+    """Scen_UC-IND's crude-steel share floors (0.97 x the template's base share of each route) were UC slack once the
+    routes followed JRC-IDEES: Italy's converters fell from 38 to 18 % of its steel. A floor is lowered with its route's
+    share, never raised (its basis is not exactly the share: Germany's converters 0.306 against 0.30).
+    datapipe/build/ind.py, docs/data/phase1.md section 103"""
+    import csv
+    from datapipe.build import ind
+    r = ind.route_ratios(ind.outputs(2019))
+    assert r[("IT", "BOF")] == pytest.approx(0.473, abs=0.001) and r[("DE", "BOF")] > 1
+    rows = list(csv.reader(open(ind.ROOT / "model" / "veda" / ind.FLOORS, newline="", encoding="utf-8")))
+    out, n = ind.route_floors(rows, r)
+    head = next(x for x in out if x and x[0] == "UC_N")
+    bfu = lambda rr: next(x for x in rr if x and x[0] == "TUC_Istruc_CST-BFU")
+    it, de = head.index("IT"), head.index("DE")
+    assert float(bfu(out)[it]) == pytest.approx(float(bfu(rows)[it]) * r[("IT", "BOF")])
+    assert bfu(out)[de] == bfu(rows)[de]                                              # Germany's grew: kept
+    assert n > 0 and ind.route_floors(rows, {})[1] == 0

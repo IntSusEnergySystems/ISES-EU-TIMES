@@ -2010,3 +2010,16 @@ Of the forty-first solve's UC slack, two pieces were the original data's:
 
 Tests `test_nuclear_extension_path_in_steps`, `test_interconnection_target_reaches_ireland`. In the forty-second
 regeneration.
+
+## 103. The forty-second fast case; the steel routes' share floors
+
+The forty-second fast case (`JRC_BAU_v5_fast-20261204-064258`, section 102): the base year unchanged (296 of 541;
+section 102 acts on 2019-2035's nuclear and 2030's interconnection), the UC slack's cost 8,871 -> 7,626 (the
+nuclear life extension's 2019-2020 slack gone). The largest base-year UC slack left was Italy's steel share floors
+(TUC_Istruc_CST-BFU and -SCR, 1.8): Scen_UC-IND's UC-IIS bounds each crude-steel route's output from below by a share
+of the crude steel (0.97 x the template's base share in 2011, 0.4 x in 2025, 0.2 x in 2050), and with the routes on
+JRC-IDEES (section 99) Italy's converters fell from 38 to 18 % of its steel. `ind.route_floors` (in `ind.write_v5`)
+lowers each floor of the converters, the converters with scrap, the cupola and the DRI furnaces with its route's
+share (`ind.route_ratios`: Italy x 0.47), never raises one (a floor's basis is not exactly the route share: Germany's
+converters 0.306 against 0.30, so a raised floor could exceed the route; a route that grew keeps its old floor
+within reach): 9 floors. Test `test_steel_share_floors_follow_the_routes`. In the forty-third regeneration.
