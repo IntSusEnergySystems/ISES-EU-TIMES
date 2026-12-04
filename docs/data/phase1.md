@@ -1864,3 +1864,17 @@ The thirty-eighth full solve (`JRC_BAU_v5-20261204-022029`, nic6; sections 93-94
 0.9 (section 96), the services' heat of Switzerland, France and Sweden (section 97). UC slack: Romania's import
 bound needs none any more (section 93); left Ireland's interconnection target (5.7, from 2030), the nuclear life
 extensions (3.8) and the 2019 onshore wind floors (3.1).
+
+## 98. Paper: the black-liquor loop (for the IND port)
+
+The thirty-eighth solve's unmet high-quality paper (IMPDEMZ IPH: Belgium 0.67 Mt, Norway 0.62, Croatia 0.13,
+Switzerland 0.04) is not a stock shortfall: each country's paper machines (IPPHIGQUA00) have exactly the 2019 demand
+as stock. They lack pulp, and the pulp plants lack process heat (IPPHTH): the paper boilers (INDIPPHTH00, below
+capacity: Belgium 9.74 of 11.5 PJ) burn fixed fuel shares (FLO_SHAR FX from the 2019 balance through the template:
+Belgium's black liquor 17.4 %, biomass 66.8 %, coal 6.3 %...), and black liquor comes only from chemical pulp
+(IPPPUPCHE00), which needs that heat. The loop caps the paper sector's heat at the black liquor the chemical pulp
+stock can yield over its share: Belgium's 2.14 PJ / 0.174 x 0.79 = 9.74 PJ, the boiler's output. The boiler's
+black-liquor share is Eurostat's, the chemical pulp stock the template's constant pulp mix (section 95): they do not
+agree. Fixing one share alone cannot work (the FX shares must add up); the pulp mix, the black-liquor yield and the
+boilers' fuel shares have to be set together, with pulp trade (section 95). Recorded as a requirement of the IND
+port (decision D11), with sections 95's experiment; nothing changed in the model here.
