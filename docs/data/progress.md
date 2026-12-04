@@ -216,7 +216,7 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
-- 4 Dec 12:05: forty-fifth fast case (aluminium): its floors without slack; gate 310 of 538 (without pipelines).
+- 4 Dec 12:04: forty-fifth fast case (aluminium): its floors without slack; gate 310 of 538 (without pipelines).
 - 4 Dec 11:52: the forty-fifth fast case had not run: its watcher waited on `pgrep -f "fast_debug.sh ..."`, which
   matched the watcher's own command line (and the next one's): both waited forever. Restarted, the watchers now wait
   on a PID file. Forty-fifth fast case running; forty-sixth regeneration's xl2times on nic5.
