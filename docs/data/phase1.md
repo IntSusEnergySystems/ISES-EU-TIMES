@@ -2176,3 +2176,15 @@ most countries). Left: the bioenergy of Sweden (0.57), France (0.53) and Germany
 as bioenergy only by the national blend share (as Sweden's services, section 97), and the UK's and Norway's
 agriculture, whose end-use and fuel split is the template's (Norway's electricity 0.13, the UK's oil 0.52): next.
 
+
+## 109. The UK's and Norway's agriculture on a proxy's structure
+
+The UK and Norway are in Eurostat's balances but not in JRC-IDEES: their agriculture kept the template's end-use and
+fuel split (Norway's electricity 0.13 x Eurostat and oil 2.17 x, the UK's oil 0.52 x and electricity 1.62 x), with
+section 105's Eurostat totals. `agr.from_jrc_idees` now gives them a proxy country's structure (`agr.PROXY`: the UK
+France's, which has every agricultural fuel; Norway Sweden's), which `agr.reconcile` scales to their own Eurostat
+carriers like the EU-27's; the proxy's solar, geothermal and ambient heat are not borrowed, and a carrier Eurostat has
+none of is dropped (Sweden's 5 PJ of biomass for Norway; also Cyprus's 0.12 PJ of gas, the one EU case: the rule is
+general). Norway's agriculture 13.6 PJ (= Eurostat), the UK's 51.2 (50.7); their demand base is the same sum
+(`demand.agriculture_demands`). Switzerland and Iceland (in neither) keep the template's. Test
+`test_agriculture_uk_norway_on_a_proxy`. In the forty-seventh regeneration.

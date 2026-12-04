@@ -1911,3 +1911,16 @@ def test_gate_transport_without_pipelines():
     from datapipe import validate as v
     assert v.WITHOUT == {"Transport": ["FC_TRA_PIPE_E"]}
     assert "FC_TRA_PIPE_E" not in v.SECTORS["Transport"]
+
+
+def test_agriculture_uk_norway_on_a_proxy():
+    """The UK's and Norway's agriculture (in Eurostat, not in JRC-IDEES) kept the template's end-use and fuel split
+    (Norway's electricity 0.13 x Eurostat, the UK's oil 0.52 x); they take a proxy's structure (France's, Sweden's)
+    reconciled with their own Eurostat totals, the proxy's solar and geothermal not borrowed, a carrier Eurostat has
+    none of dropped (Sweden's biomass for Norway). datapipe/build/agr.py PROXY, phase1.md section 109"""
+    from datapipe.build import agr
+    d, uses, fuels = agr.from_jrc_idees(2019)
+    e = agr.eurostat_agriculture(2019) * agr.KTOE_PJ
+    assert d["NO"] == pytest.approx(e.loc["NO"].sum(), rel=1e-3)                  # 13.6 PJ, no biomass
+    assert d["UK"] == pytest.approx(e.loc["UK"].sum(), rel=0.02)
+    assert "CH" not in d.index and agr.PROXY == {"UK": "FR", "NO": "SE"}

@@ -104,13 +104,11 @@ OUTSIDE_AGR = ("UK", "NO")                    # in Eurostat's balances, not in J
 
 
 def agriculture_demands(year: int = START, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.Series:
-    """(country, AGR_AGR_FOR_FIS) -> agriculture's 2019 final energy, PJ: JRC-IDEES 2023's (the sum of its end uses, as
-    datapipe.build.agr), Eurostat's FC_OTH_AF_E for the UK and Norway"""
+    """(country, AGR_AGR_FOR_FIS) -> agriculture's 2019 final energy, PJ: the sum of its end uses as datapipe.build.agr
+    makes them (JRC-IDEES 2023 reconciled with Eurostat; the UK and Norway on a proxy's structure)"""
     from datapipe.build import agr
+    # (the UK and Norway: their proxy structure on their Eurostat totals, agr.PROXY, section 109)
     out = {(c, AGRICULTURE): float(v) for c, v in agr.from_jrc_idees(year)[0].items()}
-    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
-    d = d[(d["nrg_bal"] == "FC_OTH_AF_E") & (d["siec"] == "TOTAL") & (d["time"].astype(int) == year)]
-    out.update({(c, AGRICULTURE): float(v) / 1000 for c, v in zip(d["geo"], d["value"]) if c in OUTSIDE_AGR})
     s = pd.Series(out)
     s.index = s.index.set_names(["country", "demand"])
     return s

@@ -7,8 +7,9 @@ logic of the template's "AGR" sheet:
   energy / the end use's total × 0.999 (0 where the end use has no share).
 
 The template typed the end-use shares with two decimals (JRC-IDEES 2015); JRC-IDEES 2023 (`AGR_fec`, ktoe, 2000-2023:
-datapipe.jrc_idees) gives them for the base year. The UK, Switzerland, Norway, Iceland and the Balkans (not in
-JRC-IDEES) keep the template's values.
+datapipe.jrc_idees) gives them for the base year. The UK and Norway (not in JRC-IDEES, in Eurostat) take a proxy
+country's structure reconciled with their own Eurostat totals (section 109); Switzerland, Iceland and the Balkans keep
+the template's values.
 
     .venv/bin/python -m datapipe.build.agr [--year 2019] [--write]
 """
@@ -47,6 +48,9 @@ EUROSTAT_AGR = {"elec": ["E7000"], "gas": ["G3000"], "biogas": ["R5300"],
                 "bio": ["R5110-5150_W6000RI", "R5160", "W6210"], "heat": ["H8000"],
                 "coal": ["C0000X0350-0370", "C0350-0370", "P1000", "S2000"]}
 BIOGAS_USE = "HEAT_USE"
+# the countries in Eurostat's balances but not in JRC-IDEES: their agriculture's end-use and fuel structure from a
+# proxy country's (all its fuels), reconciled with their own Eurostat totals (section 109)
+PROXY = {"UK": "FR", "NO": "SE"}
 
 
 def eurostat_agriculture(year: int, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> pd.DataFrame:
@@ -60,7 +64,8 @@ def eurostat_agriculture(year: int, path: Path = ROOT / "data" / "sources" / "eu
 def reconcile(d: pd.DataFrame, e: pd.DataFrame) -> pd.DataFrame:
     """JRC-IDEES's agriculture rows (country, use, fuel, value ktoe) with each carrier at Eurostat's: NG_BIOGAS split
     into gas and BIOGAS (the biogas taken from the specific heat uses first), then every carrier's rows scaled to
-    Eurostat's total; a carrier JRC-IDEES does not have, or a country Eurostat does not, left as it is"""
+    Eurostat's total (to 0 where Eurostat has none); a carrier JRC-IDEES does not have, or a country Eurostat does not,
+    left as it is"""
     out = []
     for c, x in d.groupby("country"):
         x = x.copy()
@@ -89,7 +94,7 @@ def reconcile(d: pd.DataFrame, e: pd.DataFrame) -> pd.DataFrame:
             # (the gas rows keep any biogas low enthalpy heat burns: scaled to Eurostat's natural gas, as the gate
             # counts AGRGAS)
             have, target = x.loc[carrier == k, "value"].sum(), e.at[c, k]
-            if have > 0 and target > 0:
+            if have > 0:                              # (a carrier Eurostat has none of goes: Cyprus's 0.12 PJ of gas)
                 x.loc[carrier == k, "value"] *= target / have
         out.append(x)
     return pd.concat(out, ignore_index=True)
@@ -105,7 +110,12 @@ def from_jrc_idees(year: int, path: Path = ROOT / "data" / "sources" / "jrc_idee
     d = d.assign(use=parts.str[6], fuel=parts.str[-1])
     d = d[d["country"].str.len() == 2]                      # the countries (not the EU aggregate)
     if eurostat:
-        d = reconcile(d[["country", "use", "fuel", "value", "code"]], eurostat_agriculture(year))
+        e = eurostat_agriculture(year)
+        # (the proxy's solar, geothermal and ambient heat are not borrowed: nothing says the country has them)
+        proxies = [d[(d["country"] == src) & d["fuel"].isin(list(AGR_CARRIER))].assign(country=c)
+                   for c, src in PROXY.items() if c in e.index]
+        d = pd.concat([d] + proxies, ignore_index=True)
+        d = reconcile(d[["country", "use", "fuel", "value", "code"]], e)
     uses = d.assign(out=d["use"].map(END_USES)).dropna(subset=["out"])
     uses = uses.pivot_table(index="out", columns="country", values="value", aggfunc="sum")
     fuels = {}
