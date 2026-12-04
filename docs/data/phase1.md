@@ -1966,3 +1966,12 @@ of a table's constant (Germany's hard-coded coke) never reached the CSV while a 
 =F146*0.878) did. `table_cells` now also takes the overridden cells inside the tables (`also`); the households' and
 services' overrides have none (checked: no change there). Test `test_blast_furnaces_on_eurostat`. In the forty-first
 regeneration, with section 100.
+
+The forty-first fast case (`JRC_BAU_v5_fast-20261204-051314`, sections 100-101): the gate's 2019 cells 294 -> 296 of
+541 (fast), industry's gap 484 -> 437 TWh; industry's coal closer to Eurostat in most countries (Germany 70 -> 87 TWh,
+Eurostat 125; Austria 11 -> 20, 21.6; Belgium 18 -> 22, 25.3; Spain 7.6 -> 12.6, 14.5; the UK 28 -> 33, 33.8), past
+it in France (52 against 43.5), Czechia (29, 21.5) and Poland (64, 49.6). The dummy iron 8.5 -> 1.2 Mt (Austria,
+Finland, France), with coke-oven gas in Austria and France (1.5 PJ); the UC slack's cost 20,758 -> 8,871: the wind's
+non-decreasing and potential UCs need none (section 100); left the steel share floors of Italy (TUC_ISTRUC_CST,
+1.8), Finland's chemicals (0.9), the UK's LPG cars (0.8) and the nuclear life extensions (0.5).
+
