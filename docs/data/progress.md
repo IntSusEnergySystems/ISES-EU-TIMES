@@ -216,6 +216,13 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 15:05: NetZero regenerating with sections 104-111 (`regen-v5-JRC_NetZero`, xl2times nic5, solve nic5); the
+  forty-eighth BAU regenerating (`regen-v5-JRC_BAU`; then its case frozen as case_s48 and its fast case on nic6 by
+  tmp/s110/after_regen48.sh); the forty-seventh full solve running on nic5. Read meanwhile: the high-quality paper
+  dummies (BE, NO; 6,577 of IMPDEMZ) are the pulp mix: Belgium's chemical pulp held by its black liquor's fixed share
+  in the paper heat (2.14 PJ, Eurostat's), the mix's share UC on slack: the IND port's pulp chain (mix, black liquor,
+  trade). The nuclear life-extension slack in 2060 (BG, FR, SK): retrofits of 20 years bought in the 2040s outlive
+  the licence path's 0 from 2052 (open).
 - 4 Dec 14:45: the forty-sixth's dummy iron (MISRIR: AT, FI, FR, ES) traced to the corridor's industry solids: the
   other iron and steel processes burnt the template's solids (finishing mills' coke, the old balance's residual:
   Austria 28.3 PJ against FC_IND_IS_E's 6.8), which held the blast furnaces at 0.85-0.97; now on FC_IND_IS_E at
