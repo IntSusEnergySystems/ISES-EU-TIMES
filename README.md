@@ -365,6 +365,13 @@ no Luxembourg/Cypriot heating after 2030 and no raw iron.
 The studio (section 8) does all of this for any scenario: `./studio.sh run <scenario> --on nic6`. What follows
 is how it was done by hand, and what the studio's nic6 backend automates.
 
+**Clusters and ssh.** Every ssh, rsync or scp to the CÉCI clusters goes through the `gwceci` gateway, whose
+administrators asked us (3-4 December 2026) to stop making a new connection about every minute. So: (1) the `Host`
+sections of `gwceci`, `nic5` and `nic6` in `~/.ssh/config` multiplex their connections (`ControlMaster auto`,
+`ControlPath ~/.ssh/cm-%r@%h:%p`, `ControlPersist 10m`), and the scripts refuse to reach a cluster without it
+(`require_mux` in `backends/lib.sh`); (2) jobs are polled at most every 5 minutes (10 for xl2times and full solves),
+one loop per job, several commands in one ssh. The rules, the checks and what changed: `docs/data/clusters.md`.
+
 ```bash
 ssh nic6
 cd $GLOBALSCRATCH/TIMES
@@ -645,7 +652,9 @@ the TIMES-OS command line (`times_args`) and the reading of a run's stage and pr
 - `nic6` (`backends/nic6.sh`): rsync of the run folder to `$NIC6_ROOT/studio/cases/` (links to the published DD files
   copied as files), a job script written next to the run, `sbatch`; `squeue`/`sacct` for the state; `srun --overlap
   pkill -INT` to interrupt Gurobi inside the job; `scancel`. For another Slurm cluster: copy it, change the host, the
-  root, the environment script and the `sbatch` line.
+  root, the environment script and the `sbatch` line. It stops unless ssh to the host is multiplexed (`require_mux`),
+  and each verb is one ssh: a script that polls `studio status` does it every 5 minutes at most
+  (`docs/data/clusters.md`).
 - `local` (`backends/local.sh`): TIMES-OS on this machine (`TIMES-OS/`, installed with `python TIMES.py setup`, which
   puts Julia, its packages and a Python environment in that folder), detached with `setsid`; signals to the process
   group to stop it. This machine has 15 GB: JRC-EU-TIMES (40 GB, Gurobi) runs on nic6; the local backend is for

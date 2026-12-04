@@ -8,6 +8,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 source "$here/lib.sh"
 HOST=${NIC6_HOST:-nic6}
+require_mux "$HOST"
 ROOT=${NIC6_ROOT:?set NIC6_ROOT in studio.toml}
 W=$ROOT/studio
 verb=$1; run=${2:-}

@@ -17,6 +17,8 @@ H=nic5
 export TMPDIR=$ROOT/tmp
 PY=$ROOT/.venv/bin/python
 REF=$ROOT/TIMES-OS-models/JRC-EU-TIMES/$CASE
+source "$ROOT/backends/lib.sh"
+require_mux "$H"             # multiplexed ssh only (docs/data/clusters.md)
 heavy() {      # <name> <shell command>: under scripts/capped.sh, waiting while the slot is taken (3) or memory short (4)
     local n=$1 rc; shift
     until "$ROOT/scripts/capped.sh" --wait --mem "${HEAVY_MEM:-6G}" --hours 1 "$n" bash -c "$*"; do
@@ -49,7 +51,8 @@ EOF
 rsync -a "$OUT/job.sbatch" $H:$REMOTE/v5/$CASE/job.sbatch
 JOB=$(ssh $H "sbatch --parsable $REMOTE/v5/$CASE/job.sbatch")
 echo "$CASE v5: xl2times job $JOB on $H"
-until ! ssh -o ConnectTimeout=15 $H "squeue -h -j $JOB 2>/dev/null | grep -q ." 2>/dev/null; do sleep 60; done
+# the job takes 40-60 min: polled every 10 min (one multiplexed ssh each; docs/data/clusters.md)
+until ! ssh -o ConnectTimeout=15 $H "squeue -h -j $JOB 2>/dev/null | grep -q ." 2>/dev/null; do sleep 600; done
 ssh $H "grep -q SUCCESS $REMOTE/v5/$CASE/xl2times.log" || { echo "$CASE v5: job $JOB failed"; ssh $H "tail -5 $REMOTE/v5/$CASE/xl2times.log"; exit 1; }
 mkdir -p "$OUT/dd"
 rsync -a $H:$REMOTE/v5/$CASE/dd/{output.dd,ts.dd,milestonyr.dd} "$OUT/dd/"

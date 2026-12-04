@@ -28,7 +28,8 @@ R=$(./studio.sh run "$S" --on "$ON" | awk '/ started on /{print $1; exit}')
 echo "$(date +%H:%M) run $R submitted"
 while :; do
     st=$(./studio.sh status "$R" 2>/dev/null | awk '/^state/{print $2}')
-    case $st in PENDING|RUNNING|"") sleep 60 ;; *) break ;; esac
+    # every 5 min: each status is an ssh to the cluster (multiplexed; docs/data/clusters.md)
+    case $st in PENDING|RUNNING|"") sleep 300 ;; *) break ;; esac
 done
 ./studio.sh status "$R"
 [ "$st" = DONE ] || { echo "$(date +%H:%M) run $R ended $st"; exit 1; }

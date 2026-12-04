@@ -40,3 +40,15 @@ solver_log() {
   local r=$1
   if [ -s "$r/gamslp.log" ]; then echo "$r/gamslp.log"; else echo "$r/julia.log"; fi
 }
+
+# require_mux <host>: refuse to reach a CECI cluster unless ssh multiplexes its connections (ControlMaster): every ssh,
+# rsync or scp otherwise opens a new connection through the gwceci gateway, and our polling loops made far too many
+# (the CECI administrators' requests of 3-4 Dec 2026). See README section "Clusters and ssh" and docs/data/clusters.md.
+require_mux() {
+  local h=$1
+  if ! ssh -G "$h" 2>/dev/null | grep -qi '^controlmaster auto'; then
+    echo "ssh to $h is not multiplexed: add 'ControlMaster auto', 'ControlPath ~/.ssh/cm-%r@%h:%p' and" \
+         "'ControlPersist 10m' to its Host section (and gwceci's) in ~/.ssh/config (docs/data/clusters.md)" >&2
+    return 1
+  fi
+}

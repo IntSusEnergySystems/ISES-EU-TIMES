@@ -5,7 +5,9 @@ set -e
 cd "$(dirname "$0")/../../.."
 export TMPDIR=$PWD/tmp
 CASE=$1 JOB=$2 OUT=$3 SOLVE=${4:-} H=${5:-nic5}
-until ! ssh -o ConnectTimeout=15 $H "squeue -h -j $JOB 2>/dev/null | grep -q ." 2>/dev/null; do sleep 60; done
+source backends/lib.sh
+require_mux "$H"             # multiplexed ssh only (docs/data/clusters.md)
+until ! ssh -o ConnectTimeout=15 $H "squeue -h -j $JOB 2>/dev/null | grep -q ." 2>/dev/null; do sleep 600; done          # every 10 min (docs/data/clusters.md)
 STATE=$(ssh $H "sacct -j $JOB -X -n -o State" | tr -d ' ')
 [ "$STATE" = COMPLETED ] && ssh $H "grep -q SUCCESS /scratch/ulg/thermlab/squoilin/TIMES/xl2times-runs/$OUT.log" || { echo "$CASE: job $JOB $STATE"; exit 1; }
 D=tmp/regen/$CASE; mkdir -p $D/dd

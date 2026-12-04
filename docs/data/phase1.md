@@ -2041,3 +2041,19 @@ nuclear extension path only France's and Slovakia's 2060 (2.3, the retrofits' di
 discounted cost 40,608 -> 16,001. Left: Italy's steel floors (fixed in the forty-third), Finland's chemicals, the
 UK's LPG cars, Lithuania's centralised electricity share in industry (0.4, 2023).
 
+
+## 104. Fewer ssh connections to the clusters (the CÉCI administrators' request)
+
+The CÉCI administrators wrote on 3 and 4 December 2026 that the agent made far too many ssh connections through the
+`gwceci` gateway: its log of 4 December 07:58-08:35 showed a new connection about every minute with bursts of four to
+eight within seconds. They came from the polling loops of this phase: `v5_full.sh` waited for xl2times with an
+`squeue` every 60 s, `fast_debug.sh` read `studio status` every 60 s, and the agent's watchers (a race of two copies of
+a solve, the fetch after it) polled every 60-120 s, each call a new ssh, and each ssh to nic5 or nic6 a second
+connection through the gateway (ProxyJump).
+
+Changed: `~/.ssh/config` multiplexes the connections of `gwceci`, `nic5` and `nic6` (`ControlMaster auto`,
+`ControlPath ~/.ssh/cm-%r@%h:%p`, `ControlPersist 10m`, as the administrators advised; checked: one master per host,
+nic5's and nic6's through the gateway's, a repeated command 0.2 s instead of 0.7-0.9); `require_mux` (`backends/lib.sh`)
+stops the cluster backend and the regeneration scripts when a host is not multiplexed; the polls are every 600 s in
+`v5_full.sh` and `after_full.sh` and every 300 s in `fast_debug.sh`, and the agent's watchers poll every 300 s or more,
+one loop per job. The rules: `docs/data/clusters.md`; README section 5 ("Clusters and ssh").

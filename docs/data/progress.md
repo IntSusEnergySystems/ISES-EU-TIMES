@@ -52,6 +52,10 @@ or under `timeout`.
 
 ## Now
 
+- **Standing rule (CÉCI administrators, 3-4 Dec 2026): few ssh connections to the clusters.** Every ssh to nic5/nic6
+  is multiplexed (`ControlMaster auto`, `ControlPath ~/.ssh/cm-%r@%h:%p`, `ControlPersist 10m` in `~/.ssh/config` for
+  gwceci, nic5, nic6; the scripts check it: `require_mux`); a job is polled at most every 5 minutes (xl2times and
+  full solves every 10), one loop per job, several commands in one ssh. `docs/data/clusters.md`.
 - **Phase 0 gate MET for both cases** (30 Nov, 21:05): NetZero regenerated, with the run folder's period-end rule,
   solves to 54,575,413.129 against 54,575,413.099 published (+5.4e-10; nic6, 961 s). Details below and phase0.md.
 - Phase 0 gate, BAU: MET with patch 31: 47,007,789.776 vs 47,007,790.077 published (-6.4e-9; BarHomogeneous=1,
@@ -212,6 +216,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 08:46: the CÉCI administrators' request (too many ssh connections through gwceci): ssh multiplexed for
+  gwceci, nic5, nic6 (checked), `require_mux` in the scripts, polls every 5-10 minutes (section 104,
+  docs/data/clusters.md).
 - 4 Dec 08:20: NetZero v5 regeneration started (the first since 2 Dec: sections 71-103 in it; the gate needs both
   cases), its fast case after.
 - 4 Dec 08:18: forty-second v5 solve 37.44 M (nic5): gate 302, Ireland's interconnection slack gone, nuclear only 2060
