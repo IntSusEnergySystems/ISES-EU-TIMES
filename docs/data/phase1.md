@@ -2331,3 +2331,13 @@ name: TIMES-OS writes `runs/<run_id>/<case>/`); `backends/TEMPLATE.sh` the same.
 it fails on the old script). The forty-eighth's diagnosis and gate are renamed `tmp/JRC_BAU_v5_s48_INVALID_netzero_*`;
 the forty-ninth full solve (sections 110-112) replaces it. The copies stay on the cluster's scratch (about 120 MB a
 run): to clear with the runs' folders.
+
+The NetZero full solve of the same regeneration (`JRC_NetZero_v5-20261204-153504`, sections 104-111) gave
+42,214,654.298873, the forty-eighth's objective to the last digit: both solved NetZero's data. Against the morning's
+NetZero (42,200,380, sections up to 103): discounted dummies 25,000 (IMPNRGZ 8,861, IMPMATZ 4,088, IMPDEMZ 12,051),
+UC slack 45,115 (57,863). Its slack: the nuclear life extensions in 2050-2060 (six countries), the mechanical-pulp
+share in 2050 (ten), the primary-aluminium floors (TUC_ISTRUC_ALU-HHE, eight countries, 2019-2060) and the inert
+anodes' (CH, UK, 2035-2060), the OCGT twins of 2019 (DE, NL, PL, RO), the centralised electricity share of Switzerland
+and Lithuania (2019, 2023), Ireland's interconnection target (2050-2060); its dummies: Norway's ELCBFT in 2060,
+calcined alumina (seven countries), France's raw iron in 2019 (0.8 Mt), and the BAU's (high-quality paper, Swiss
+services). Gate 332 of 533 (2019).

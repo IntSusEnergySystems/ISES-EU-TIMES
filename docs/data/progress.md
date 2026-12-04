@@ -216,6 +216,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 4 Dec 17:13: NetZero full solve (sections 104-111): 42,214,654.298873, the forty-eighth "BAU"'s objective exactly
+  (section 113 confirmed); UC slack 45,115 (57,863): nuclear 2050-60, mechanical pulp 2050, primary aluminium
+  2019-60, OCGT twins 2019, CH/LT centralised electricity, Ireland's interconnection; dummies Norway's ELCBFT 2060,
+  calcined alumina, France's raw iron 2019. Gate 332 of 533.
 - 4 Dec 16:48: the forty-eighth BAU full solve (42.21 M) solved NetZero's data: the cluster backend copied each run
   folder to studio/cases/<folder name>, BAU's and NetZero's are both `case`, and NetZero's upload replaced the files of
   the pending BAU job. Each run now has its own copy (cases/<run_id>/<case>; section 113, test); the forty-eighth's
