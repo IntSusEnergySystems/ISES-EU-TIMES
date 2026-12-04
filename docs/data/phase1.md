@@ -1856,3 +1856,11 @@ buildings' corridor counts the same (`calibration.BUILDINGS`, households and ser
 bioenergy with charcoal and renewable waste; industry and transport unchanged). Sweden's services' oil and
 bioenergy then match JRC-IDEES (factor 1.00 instead of 2.4 on bioenergy). The corridor rerun on the thirty-seventh
 solve (680 bounds re-based). Test `test_liquid_biofuels_with_the_oil_devices`. In the thirty-ninth regeneration.
+
+The thirty-eighth full solve (`JRC_BAU_v5-20261204-022029`, nic6; sections 93-94): 37,463,939; the gate's 2019 table
+304 of 541 cells within 5 %, the best yet (289 on the thirty-seventh); services 88 of 113 (71), their absolute gap
+82 TWh (120); households 116 of 140 (gap 63), industry 51 of 139 (508), transport 40 of 78 (163), agriculture 9 of
+56 (83). 2019 dummies 8.6 PJ (9.8): pulp 2.3 (section 95), industrial process heat 1.5, Romania's coke-oven gas
+0.9 (section 96), the services' heat of Switzerland, France and Sweden (section 97). UC slack: Romania's import
+bound needs none any more (section 93); left Ireland's interconnection target (5.7, from 2030), the nuclear life
+extensions (3.8) and the 2019 onshore wind floors (3.1).
