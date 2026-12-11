@@ -2441,3 +2441,14 @@ The fifty-first NetZero (`JRC_NetZero_v5-20261211-162719`, sections 116-117, on 
 interconnection target in 2050-2060 (UC_INTERCONN_INV_MS_15PCT, 0.9) and dummies: Norway's ELCBFT in 2050-2060 (2.3),
 calcined alumina (EL, NL, SE, UK), Czechia's domestic aviation (2030-2060), Malta's navigation (2035-2060); the rest is
 the BAU's 2019-2023 (gate 349 of 532, the BAU's).
+
+## 118. No new steel-gas power plants where no steel gas is made
+
+The fifty-first NetZero's largest dummy: Norway's ELCBFT (blast-furnace gas from top-gas recycling, for power), 2.3
+PJ in 2050-2060. Norway has no blast furnace; the model built 0.11 GW of EUSTIISGASCS101 (a steel-gas power plant
+with CO2 capture, counted in the dispatchable capacity: UC_VARI_MINDISP, UC_VARI_CAP_SYSTEMADEQUACY) and fed it with
+the dummy. The steel-gas plants (EUSTIIS*) may be built in every region. `datapipe/build/steelgas.py` (in the build's
+order) adds a sheet to Scen_ZIETASSUMPTIONS (BAU and NetZero, after the SubRES): NCAP_BND UP 0 in 2019, extrapolated
+(option 5), for EUSTIIS* in the regions whose blast furnaces have no stock in the recalculated IIS (16: BG, CH, CY,
+DK, EE, EL, HR, IE, IS, LT, LU, LV, MT, NO, PT, SI); existing plants keep their stock. Test
+`test_no_steel_gas_plants_without_furnaces`. In the fifty-second regeneration (BAU and NetZero).

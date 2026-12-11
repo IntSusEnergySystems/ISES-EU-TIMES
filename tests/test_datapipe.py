@@ -2076,3 +2076,23 @@ def test_netzero_structure_floors_from_2030():
     scen = lambda p: re.findall(r"(?im)^\$BATINCLUDE\s+(\S+)\.dd", next(p).read_text(errors="ignore").lower())
     nz, bau = scen(nz), scen(bau)
     assert "z_dac_limit" in nz and "z_dac_limit" not in bau and nz.index("z_dac_limit") > nz.index("uc-ind")
+
+
+def test_no_steel_gas_plants_without_furnaces():
+    """Norway (no blast furnace) built 0.11 GW of a steel-gas power plant with CO2 capture (EUSTIISGASCS101) in the
+    fifty-first NetZero and fed it with dummy top-gas-recycling gas (ELCBFT, 2.3 PJ in 2050-2060). The steel-gas plants
+    get no new capacity (NCAP_BND UP 0, extrapolated) in the regions whose blast furnaces have no stock
+    (datapipe/build/steelgas.py, docs/data/phase1.md section 118)"""
+    import csv
+    import json
+    from datapipe.build import steelgas as G
+    regions = G.without_furnaces()
+    assert {"NO", "IE", "DK", "PT", "CH"} <= set(regions) and not {"DE", "AT", "FR", "SE"} & set(regions)
+    rows = list(csv.reader(open(G.V5 / G.BOOK / G.SHEET, newline="", encoding="utf-8")))
+    head = rows[1]
+    assert rows[0][1] == "~TFM_INS" and head[6:] == regions
+    bound = next(r for r in rows if len(r) > 4 and r[4] == "2019")
+    option = next(r for r in rows if len(r) > 4 and r[4] == "0")
+    assert bound[2:6] == ["UP", "NCAP_BND", "2019", G.PLANTS] and set(bound[6:]) == {"0"} and set(option[6:]) == {"5"}
+    book = json.loads((G.V5 / G.BOOK / "_workbook.json").read_text())
+    assert [s["csv"] for s in book["sheets"]].count(G.SHEET) == 1 and any(s["csv"] == "INS.csv" for s in book["sheets"])

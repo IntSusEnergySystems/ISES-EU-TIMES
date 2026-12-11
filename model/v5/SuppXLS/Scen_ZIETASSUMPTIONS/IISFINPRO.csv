@@ -1,0 +1,10 @@
+,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,Attrib_COND,Val_COND,Pset_PN,AllRegions,,
+,,,OFFEPS,,,,,,1,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,~TFM_INS,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Other_Indexes,Attrib_COND,Val_COND,Pset_PN,AllRegions,,
+,,,START,,,,,IISFINPRO01,2040,,Before 2040 we want the country specific consumptions to play a role
+,,UP,NCAP_BND,0,,,,IISFINPRO00,1,,that is left unconsumed.

@@ -12,6 +12,10 @@
   {
    "title": "IISFINPRO",
    "csv": "IISFINPRO.csv"
+  },
+  {
+   "title": "Steel gas",
+   "csv": "SteelGas.csv"
   }
  ]
 }

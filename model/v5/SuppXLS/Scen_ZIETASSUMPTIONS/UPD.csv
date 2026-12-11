@@ -1,0 +1,13 @@
+Trans - Update,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,~TFM_UPD,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,AllRegions,Pset_Set,Pset_PN,Pset_PD,Pset_CI,Pset_CO,Cset_Set,Cset_CN,Cset_CD
+,,,START,,,,2030,,-SNK*,,,*SCO2N,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,~TFM_UPD,,,,,,,,,,,,,,
+,TimeSlice,LimType,Attribute,Year,Attrib_Cond,Val_Cond,AllRegions,Pset_Set,Pset_PN,,,,,,
+,,,START,,,,2020,,EUST*,,There was unwanted coal investments in 2015 ,,,,
+,,,,,,,,,,,2015 should be almost entirely covered by EEPP,,,,
