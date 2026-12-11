@@ -56,6 +56,11 @@ or under `timeout`.
   is multiplexed (`ControlMaster auto`, `ControlPath ~/.ssh/cm-%r@%h:%p`, `ControlPersist 10m` in `~/.ssh/config` for
   gwceci, nic5, nic6; the scripts check it: `require_mux`); a job is polled at most every 5 minutes (xl2times and
   full solves every 10), one loop per job, several commands in one ssh. `docs/data/clusters.md`.
+- **Working rule (user, 11 Dec 2026): fewer cluster round trips.** A regeneration cycle (xl2times ~40 min, the fast
+  case ~15, the BAU full solve ~65, NetZero on it ~70) is about 3 h: fixes are batched. Investigate several issues
+  offline from the last results (data/JRC_BAU_v5_sNN, data/JRC_NetZero_v5), implement each with its own test, then
+  one regeneration of BAU and NetZero; uncertain fixes first as override experiments on the fast case, several
+  submitted at once (no xl2times; one watcher for all, polls >= 5-10 min); bisect with experiments if a batch fails.
 - **Phase 0 gate MET for both cases** (30 Nov, 21:05): NetZero regenerated, with the run folder's period-end rule,
   solves to 54,575,413.129 against 54,575,413.099 published (+5.4e-10; nic6, 961 s). Details below and phase0.md.
 - Phase 0 gate, BAU: MET with patch 31: 47,007,789.776 vs 47,007,790.077 published (-6.4e-9; BarHomogeneous=1,
