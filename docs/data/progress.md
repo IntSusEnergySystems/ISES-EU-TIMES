@@ -221,6 +221,11 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 21:55: read (batch): Switzerland's services space heat (dummies 0.1-0.3 PJ in hospitals, schools, retail,
+  restaurants): its heaters are the template's 2015 fleet, every one at its availability cap (AFA 0.15), short of
+  the 2019 need (the building processes' consumption of NR_ES-*-SPHEAT, from Switzerland's service floor area); fix:
+  heaters scaled to 1.01 x that need from the building tables (floor area x specific heat), as heaters.scale for the
+  households; Switzerland has no JRC-IDEES nor Eurostat (SFOE not yet fetched).
 - 11 Dec 21:28: batch, part 1 (not yet regenerated): Finland's machine-drive fuel caps, Lithuania's centralised
   electricity share and the PHEV charging links after the calibration years (uc_rebase.csv; section 119, test).
   Next in the batch: Ireland's interconnection, Swiss services' heat, France's coke-oven gas, clinker (IS, PT),
