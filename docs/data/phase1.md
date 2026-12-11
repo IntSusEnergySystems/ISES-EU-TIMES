@@ -2308,7 +2308,9 @@ The forty-ninth fast case (`JRC_BAU_v5_fast-20261204-163317`, section 112): the 
 cheap end, 0.97 x the share: Germany, Denmark, the Netherlands, the UK at 0.92-0.95; France and Romania under the
 petrol cap (6.5 %, the blending's reach; Eurostat 7.3 and 6.9 %); Sweden, Norway and Finland need the HVO the 2019
 stock lacks (0.35-0.72). The 2019 floor is now Eurostat's share itself (`BIO_MARGIN_BY_YEAR`: 1.0 in 2019, 0.97 in
-2020 and 2023), with the 1.03 ceiling: in the fiftieth regeneration.
+2020 and 2023), with the 1.03 ceiling: in the fiftieth regeneration. Its fast case (`JRC_BAU_v5_fast-20261211-121442`):
+gate 341 -> 344 of 532 (fast); transport bioenergy 14 -> 17 of 23 (Germany 0.95 -> 0.98, France and Romania 0.94 ->
+0.97); no new UC slack.
 
 ## 113. A BAU full solve that solved NetZero's data (the cluster backend's shared case copy)
 
