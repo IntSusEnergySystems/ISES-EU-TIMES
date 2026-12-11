@@ -2096,3 +2096,25 @@ def test_no_steel_gas_plants_without_furnaces():
     assert bound[2:6] == ["UP", "NCAP_BND", "2019", G.PLANTS] and set(bound[6:]) == {"0"} and set(option[6:]) == {"5"}
     book = json.loads((G.V5 / G.BOOK / "_workbook.json").read_text())
     assert [s["csv"] for s in book["sheets"]].count(G.SHEET) == 1 and any(s["csv"] == "INS.csv" for s in book["sheets"])
+
+
+def test_calibration_years_free_of_structural_shares(tmp_path):
+    """The fifty-second BAU's UC slack in 2019-2023 besides the UK's fleet: Finland's 2001-era caps on the fossil share
+    of industry's machine drive (S_ICHM 8 %: the 2019 balance gives 17 %), Lithuania's minimum share of centralised
+    electricity in industry (2023) and the plug-in hybrids' charging links (2020). They apply after the calibration
+    years now (model/v5/uc_rebase.csv, skip_until; docs/data/phase1.md section 119)."""
+    import csv
+    from datapipe.veda import run_folder
+    rules = {r["uc"]: r for r in csv.DictReader(open(run_folder.UC_REBASE, newline="", encoding="utf-8"))}
+    for uc in ("S_ICHM", "S_INFM", "S_INMM", "S_IOIM"):
+        assert rules[uc]["action"] == "skip_until:2023" and rules[uc]["regions"] == "FI"
+    assert rules["TUC_MINSHAREOFCENELCININDELC"]["regions"] == "LT"
+    assert rules["UC_TRABATCHGSTN_LNKTO_EVS_PIH"]["action"] == "skip_until:2020"
+    assert all(r["reason"].strip() == r["reason"] and r["reason"] for r in rules.values())
+    dd = tmp_path / "output.dd"
+    dd.write_text("SET UC_R_EACH\n/\n'FI'.'S_ICHM'\n'LT'.'TUC_MINSHAREOFCENELCININDELC'\n"
+                  "'DE'.'TUC_MINSHAREOFCENELCININDELC'\n/;\n")
+    got = run_folder.skip_start_year(dd, [2019, 2020, 2023, 2025, 2030])
+    assert "'FI'.'S_ICHM'.'2025'" in got and "'FI'.'S_ICHM'.'2023'" not in got
+    assert "'LT'.'TUC_MINSHAREOFCENELCININDELC'.'2025'" in got
+    assert not any("'DE'.'TUC_MINSHAREOFCENELCININDELC'" in g for g in got)                    # Lithuania only

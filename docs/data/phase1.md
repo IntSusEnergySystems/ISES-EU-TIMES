@@ -2458,3 +2458,15 @@ built in BAU), gate 351 of 532 (an equally optimal 2019). Its NetZero (`JRC_NetZ
 Norway's dummy gas gone (energy dummies 9,516 -> 3,872, the BAU's 3,874); UC slack 9,884. NetZero's own left: Ireland's
 interconnection target in 2050-2060 (0.9), calcined alumina from 2025 (EL, NL, SE, UK), Czechia's domestic aviation
 (2030-2060).
+
+## 119. Structural shares after the calibration years (batch, part 1)
+
+The fifty-second BAU's UC slack in 2019-2023, apart from the UK's vehicle fleet (open: its transport on Eurostat):
+Finland's caps on the fossil share (LPG, light fuel oil, gas) of industry's machine drive (Scen_UC-IND's FI sheet,
+2001 values: chemicals 8 %, non-ferrous 8 %, non-metallic minerals 38 %, others 9 %; the 2019 balance gives chemicals
+17 %: S_ICHM 0.9 and S_INMM 0.2 units of slack), Lithuania's minimum share of centralised electricity in industry's
+electricity (2023: 0.4-0.5) and the plug-in hybrids' charging links (2020: 0.1-0.2 in seven or eight regions). Like
+the policy targets of section 24, they now apply after the calibration years (model/v5/uc_rebase.csv, skip_until):
+Finland's four caps from 2025 (Finland only), Lithuania's share from 2025 (Lithuania only), the charging links from
+2023. (The other industries' cap names the non-ferrous processes, INFMCH*: a template slip, kept.) Test
+`test_calibration_years_free_of_structural_shares`. With the batch's other fixes in the next regeneration.
