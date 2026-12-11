@@ -2417,3 +2417,17 @@ any RCAP_BND puts it in (TIMES-OS `prepret`: OPTION PRC_RCAP < RCAP_BND), as Sce
 for the existing power plants (2,762 RCAP_BND in the DD). `nuclear.retirable` adds to Scen_ZIETASSUMPTIONS' INS an
 insert table: RCAP_BND LO 0 in 2019 for EUNUCLIFEEXT and LOWAF_EUNUCLIFEEXT (it bounds nothing). Test
 `test_nuclear_life_extensions_may_retire`. In the fifty-first regeneration (BAU and NetZero).
+
+## 117. NetZero's industry structure floors from 2030
+
+Scen_UC-IND's structure constraints (TUC_Istruc_*) keep each route's share of an industry's output at least a
+fraction of its base share (0.9 x in 2025, 0.85 x in 2050). BAU follows the template's mix and never meets them;
+NetZero restructures, and three took UC slack in the fiftieth NetZero (on the BAU's base year): the primary aluminium
+(TUC_Istruc_ALU-HHE, 2.5: eight countries, 2025-2060), the inert anodes (ALU-ANO, 1.1: CH and UK, 2035-2060) and the
+mechanical pulp (PUP-MEC, 2.7: ten countries, 2050). The published NetZero never kept them: its UC slack was free
+(section 14 priced it at 2222). Decision: from 2030 these three floors bound nothing in NetZero (their output
+coefficient UC_COMPRD 0 in 2030 and 2050, every region), through a sheet (`NZ_Structure`) of Scen_Z_DAC_Limit, a
+scenario only NetZero reads and after Scen_UC-IND (`datapipe/build/netzero.py`, in the build's order); the template's
+floors hold until 2025 (interpolated to 0 in 2026-2029), and BAU keeps all of them. A policy case that wants the
+template's industrial structure kept can drop the sheet. Test `test_netzero_structure_floors_from_2030`. In the
+fifty-first NetZero (regenerated alone: the fifty-first BAU's 2019 is unchanged by it).

@@ -216,6 +216,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 15:32: decided: NetZero's three structure floors (primary aluminium, inert anodes, mechanical pulp) bound
+  nothing from 2030 (section 117, `netzero.py`, test); BAU keeps them. NetZero regenerated alone with sections 116-117
+  (the fifty-first BAU's base year is unchanged); its solve follows the fifty-first BAU's.
 - 11 Dec 14:40: NetZero's largest slack left: the industry structure floors TUC_ISTRUC_PUP-MEC (mechanical pulp share,
   2050, ten countries) and ALU-HHE (primary aluminium share of alumina, 2025-60, eight; Germany 0.19 -> 0.16): BAU
   follows the template's mix, NetZero restructures. The published NetZero ignored them (its UC slack was free; priced

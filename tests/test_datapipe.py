@@ -2052,3 +2052,27 @@ def test_agriculture_uk_norway_on_a_proxy():
     assert d["NO"] == pytest.approx(e.loc["NO"].sum(), rel=1e-3)                  # 13.6 PJ, no biomass
     assert d["UK"] == pytest.approx(e.loc["UK"].sum(), rel=0.02)
     assert "CH" not in d.index and agr.PROXY == {"UK": "FR", "NO": "SE"}
+
+
+def test_netzero_structure_floors_from_2030():
+    """NetZero took UC slack on three industry structure floors (primary aluminium 2025-2060, inert anodes 2035-2060,
+    mechanical pulp 2050) that the published NetZero never kept (its UC slack was free): from 2030 their output
+    coefficient is 0 in a sheet of Scen_Z_DAC_Limit, a scenario only NetZero reads, after Scen_UC-IND; BAU keeps them
+    (datapipe/build/netzero.py, docs/data/phase1.md section 117)"""
+    import csv
+    import json
+    from datapipe.build import netzero as Z
+    rows = list(csv.reader(open(Z.V5 / Z.BOOK / Z.SHEET, newline="", encoding="utf-8")))
+    head = next(r for r in rows if r and r[0] == "UC_N")
+    body = [r for r in rows[rows.index(head) + 1:] if r and r[0]]
+    assert {(r[0], r[1], r[2]) for r in body} == {(uc, c, str(y)) for uc, c in Z.RELAX.items() for y in Z.YEARS}
+    assert all(v == "0" for r in body for v in r[3:]) and {"DE", "SE", "UK", "CH"} <= set(head)
+    book = json.loads((Z.V5 / Z.BOOK / "_workbook.json").read_text())
+    assert any(s["csv"] == Z.SHEET for s in book["sheets"])
+    # a scenario of NetZero's list only, read after Scen_UC-IND
+    import re
+    bau = (Z.ROOT / "TIMES-OS-models/JRC-EU-TIMES/JRC_BAU").glob("*.run")
+    nz = (Z.ROOT / "TIMES-OS-models/JRC-EU-TIMES/JRC_NetZero").glob("*.run")
+    scen = lambda p: re.findall(r"(?im)^\$BATINCLUDE\s+(\S+)\.dd", next(p).read_text(errors="ignore").lower())
+    nz, bau = scen(nz), scen(bau)
+    assert "z_dac_limit" in nz and "z_dac_limit" not in bau and nz.index("z_dac_limit") > nz.index("uc-ind")

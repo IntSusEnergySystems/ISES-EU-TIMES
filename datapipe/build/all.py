@@ -15,7 +15,7 @@ import importlib
 import sys
 import time
 
-ORDER = ["settings", "sup", "biomass", "elc", "agr", "rsd", "outside", "heaters", "com", "dwellings", "shares", "ind", "cement", "paper", "tra", "demand", "loadcurve", "trade", "extratrade", "prices", "powerplants", "nuclear", "blending", "legacy"]
+ORDER = ["settings", "sup", "biomass", "elc", "agr", "rsd", "outside", "heaters", "com", "dwellings", "shares", "ind", "cement", "paper", "tra", "demand", "loadcurve", "trade", "extratrade", "prices", "powerplants", "nuclear", "blending", "netzero", "legacy"]
 ARGS = {"settings": []}                       # the others take --write
 
 
