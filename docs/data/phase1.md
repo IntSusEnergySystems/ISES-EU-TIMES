@@ -2388,5 +2388,8 @@ rest small. The ssh logins' `xauth` "error in locking authority file" came from 
 - The 6,819 pickles moved to `/scratch/ulg/thermlab/squoilin/TIMES/cache/xl2times` (not deleted: the next runs reuse
   them): the home at 195k files.
 
-Open, for the user: `miniforge3` (271k entries) is most of the home's quota; `conda clean --all` (the package cache)
-would free much of it. The fiftieth regeneration restarted.
+`miniforge3` (271k entries) is most of the home's quota. With the user's approval (11 Dec), `conda clean --all`
+was tried: its dry run finds nothing to remove (no unused package, tarball, index cache, temp or log file): the 588
+packages of `pkgs` (3.5 GB, 132k entries) all serve the base installation and the `pypsa-eur` environment (126k
+entries). Freeing more would mean removing that environment or the package store itself (`--force-pkgs-dirs`): the
+user's decision. Our runs no longer write to the home. The fiftieth regeneration restarted.
