@@ -221,6 +221,12 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 22:55: read (batch): Norway's dummy crude steel (0.11 Mt) is forced coal: its corridor's industry solids LO
+  (INDFINSOLID 24.2 PJ in 2019: min(previous solve, FC_IND_E + TI_BF_E), the latter with its ferro-alloy reductants,
+  which the model has no solid-fuel user for) makes the finishing mills produce 0.63 Mt of steel against a demand of
+  0.51, on dummy crude steel, and a cyclone smelter burn 3.1 PJ. Fix to decide with the batch: the industry solids'
+  LO capped at what the modelled processes need, or the LO side relaxed for industry (section 78: industry's
+  calibration is in its coefficients); either moves the gate's industry cells, so it goes with a fast-case test.
 - 11 Dec 22:30: batch, part 2 (not yet regenerated): the kilns at least 1.01 x the clinker (Portugal's dummy clinker;
   section 120, test). Iceland's cement demand (no kiln since 2012) and the clinker share above 1 left for the IND port.
 - 11 Dec 21:55: read (batch): Switzerland's services space heat (dummies 0.1-0.3 PJ in hospitals, schools, retail,
