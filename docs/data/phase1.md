@@ -2435,3 +2435,9 @@ scenario only NetZero reads and after Scen_UC-IND (`datapipe/build/netzero.py`, 
 floors hold until 2025 (interpolated to 0 in 2026-2029), and BAU keeps all of them. A policy case that wants the
 template's industrial structure kept can drop the sheet. Test `test_netzero_structure_floors_from_2030`. In the
 fifty-first NetZero (regenerated alone: the fifty-first BAU's 2019 is unchanged by it).
+
+The fifty-first NetZero (`JRC_NetZero_v5-20261211-162719`, sections 116-117, on the fifty-first BAU's base year):
+42,126,948 (42,196,046); UC slack 39,216 -> 9,900: the nuclear, aluminium and pulp slack gone. Its own left: Ireland's
+interconnection target in 2050-2060 (UC_INTERCONN_INV_MS_15PCT, 0.9) and dummies: Norway's ELCBFT in 2050-2060 (2.3),
+calcined alumina (EL, NL, SE, UK), Czechia's domestic aviation (2030-2060), Malta's navigation (2035-2060); the rest is
+the BAU's 2019-2023 (gate 349 of 532, the BAU's).
