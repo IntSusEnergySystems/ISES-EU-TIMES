@@ -221,6 +221,11 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 21:25: read (offline, for the next batch): the UK's LPG/CNG vehicle slack is a fleet mismatch: its car
+  output's marginal value is at the penalty (2,240), the LPG and CNG caps bind at the slack price; the caps come from
+  `tra.fuel_shares(build())` (the template's stock: CNG share 0, LPG 0.09 %) while the model runs other UK stocks
+  (LPG cars at their AF limit, some CNG). The fix is the open item "the UK's, Norway's, Switzerland's and Iceland's
+  transport on Eurostat" (their fleets and the caps from one source).
 - 11 Dec 20:55: read: the "calcined alumina" dummies (MALCAL) are aluminium for the finishing plants: Sweden's
   smelters give 0.025 of its 0.12 Mt (JRC-IDEES: 120 kt primary, no secondary), the Netherlands' routes 0.23 of 0.26;
   the route stocks against JRC-IDEES's outputs, for the IND port (section 106's overrides to check in the recomputed
