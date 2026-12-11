@@ -217,7 +217,10 @@ or under `timeout`.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
 - 11 Dec 11:15: resumed after a pause (4 Dec 17:40 - 11 Dec; the heartbeat cron ended after its 7 days): section 114
-  committed, the fiftieth BAU and NetZero (FIXBOH=2019, SKIP_SOLVE=1) regenerations started.
+  committed, the fiftieth BAU and NetZero (FIXBOH=2019, SKIP_SOLVE=1) regenerations started (sections 110-114; the
+  2019 biofuel floor at the share). Watchers: tmp/s110/after_regen.sh 50 (case_s50, the fast case on nic6) and
+  tmp/s110/netzero_fixboh.sh (the BAU full solve on nic5 read into tmp/JRC_BAU_v5_s50_*, then NetZero on its result
+  folder, read into tmp/JRC_NetZero_v5_s50_*).
 - 4 Dec 17:40: NetZero's 2019 drifts from BAU's (foresight within the corridor; its 2019 UC slack): NetZero now on
   the BAU's base year, TIMES's FIXBOH (run_folder --fixboh, studio run --env TIMES_POINTS=..., v5_full.sh FIXBOH and
   SKIP_SOLVE; section 114, test). Fiftieth BAU and NetZero regenerating from one commit; NetZero solved after the
