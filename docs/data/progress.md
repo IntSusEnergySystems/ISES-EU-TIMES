@@ -216,6 +216,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 14:10: the fiftieth BAU against Eurostat for the other calibration years (the gate covers 2019-2023):
+  2020 165 of 534 cells within 5 % (transport 12 of 72: the model has no COVID year, Eurostat's transport -28 %),
+  2023 123 of 539; 2019 349 of 532 (industry 49 of 139, its gap 479 TWh; the other sectors 73-84 %). Next big items:
+  the 2020-2023 milestones on their statistics, industry's coefficients (the IND port, D11), NetZero clean.
 - 11 Dec 13:26: fiftieth full solve: 37,430,516, gate 349 of 532 (best; 344), UC slack 12,673. NetZero on its base
   year (FIXBOH 2019) running on nic5 (`JRC_NetZero_v5-20261211-130901`).
 - 11 Dec 12:30: fiftieth fast case: gate 344 of 532 (341), transport bioenergy 17 of 23 (14). The fiftieth BAU full
