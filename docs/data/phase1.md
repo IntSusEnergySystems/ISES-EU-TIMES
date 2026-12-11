@@ -2397,3 +2397,11 @@ user's decision. Our runs no longer write to the home. The fiftieth regeneration
 The fiftieth full solve (`JRC_BAU_v5-20261211-121311`, nic5; sections 110-115): 37,430,516, gate 349 of 532 cells
 within 5 % (the best; the forty-ninth 344), discounted dummies energy 3,874, materials 1,033, demand 6,418, UC slack
 12,673. Results in data/JRC_BAU_v5_s50. NetZero on its base year (FIXBOH 2019): `JRC_NetZero_v5-20261211-130901`.
+
+NetZero on the BAU's base year (section 114; TIMES_POINTS = the fiftieth BAU's result folder on nic5): solved,
+42,196,046; its 2019 is the BAU's (gate 349 of 532, the same cells; its 2019 slack the BAU's own: Finland's shares,
+the UK's LPG vehicles). Its own 2019 slack is gone (the OCGT twins, Switzerland's centralised electricity; the
+primary-aluminium floors now from 2025): UC slack 45,115 -> 39,216; dummies energy 9,023, materials 1,425, demand
+6,981. NetZero's own left: the nuclear life extensions 2050-2060 (six countries), the mechanical-pulp share in 2050
+(ten), the primary aluminium (eight, 2025-2060) and the inert anodes (CH, UK, 2035-2060), Ireland's interconnection
+(2050-2060), Norway's ELCBFT in 2060, calcined alumina (EL, NL, SE, UK).
