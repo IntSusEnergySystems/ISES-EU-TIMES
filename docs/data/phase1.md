@@ -2452,3 +2452,9 @@ order) adds a sheet to Scen_ZIETASSUMPTIONS (BAU and NetZero, after the SubRES):
 (option 5), for EUSTIIS* in the regions whose blast furnaces have no stock in the recalculated IIS (16: BG, CH, CY,
 DK, EE, EL, HR, IE, IS, LT, LU, LV, MT, NO, PT, SI); existing plants keep their stock. Test
 `test_no_steel_gas_plants_without_furnaces`. In the fifty-second regeneration (BAU and NetZero).
+
+The fifty-second BAU (`JRC_BAU_v5-20261211-183651`): 37,419,349, the fifty-first's exactly (no steel-gas plant was
+built in BAU), gate 351 of 532 (an equally optimal 2019). Its NetZero (`JRC_NetZero_v5-20261211-193229`): 42,127,398,
+Norway's dummy gas gone (energy dummies 9,516 -> 3,872, the BAU's 3,874); UC slack 9,884. NetZero's own left: Ireland's
+interconnection target in 2050-2060 (0.9), calcined alumina from 2025 (EL, NL, SE, UK), Czechia's domestic aviation
+(2030-2060).

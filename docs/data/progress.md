@@ -216,6 +216,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 20:45: fifty-second NetZero: 42,127,398, Norway's dummy gas gone (energy dummies = the BAU's); UC slack
+  9,884. Its own left: Ireland's interconnection 2050-60, calcined alumina 2025-50, Czechia's domestic aviation.
 - 11 Dec 19:56: fifty-second BAU full solve: 37,419,349, the fifty-first's objective exactly (section 118 changes
   nothing in BAU: no steel-gas plant was built there); gate 351 of 532 (an equally optimal 2019, 349 before). NetZero
   on it running (`JRC_NetZero_v5-20261211-193229`).
