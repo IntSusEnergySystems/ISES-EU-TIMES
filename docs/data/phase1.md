@@ -2418,6 +2418,10 @@ for the existing power plants (2,762 RCAP_BND in the DD). `nuclear.retirable` ad
 insert table: RCAP_BND LO 0 in 2019 for EUNUCLIFEEXT and LOWAF_EUNUCLIFEEXT (it bounds nothing). Test
 `test_nuclear_life_extensions_may_retire`. In the fifty-first regeneration (BAU and NetZero).
 
+The fifty-first full solve (`JRC_BAU_v5-20261211-152005`): 37,419,349 (37,430,516), the nuclear slack gone: UC slack
+12,673 -> 6,979, all of it in 2019-2023 (Finland's chemicals and minerals shares, the UK's LPG vehicles, Lithuania's
+centralised electricity in 2023, the EV charging links in 2020); gate 349 of 532.
+
 ## 117. NetZero's industry structure floors from 2030
 
 Scen_UC-IND's structure constraints (TUC_Istruc_*) keep each route's share of an industry's output at least a
