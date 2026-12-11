@@ -221,6 +221,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 23:38: the experiment: Norway's dummy crude steel gone, the gate (344) and industry (47 of 139) unmoved:
+  the industry solids' base-year LO dropped (section 121, test). Batch (sections 119-121) regenerating as the
+  fifty-third (BAU and NetZero); Switzerland's services heat and the UK's transport next.
 - 11 Dec 23:25: experiment `JRC_BAU_v5_fast_indlo` (the industry solids' LO dropped in 2019, all regions) running on
   nic6, against the fifty-second fast case (344 of 532). France's coke-oven gas (0.5 PJ: no Eurostat line, its
   template uses above its ovens' output) and Czechia's domestic aviation (2030+, < 0.1) left for later.

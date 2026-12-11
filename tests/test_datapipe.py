@@ -2134,3 +2134,25 @@ def test_kilns_cover_the_clinker():
         assert (v(("ICMDRYPRD00", "STOCK", "-"), c) or 0.0) >= C.KILN_MARGIN * v(("ICMFINPRO00", "STOCK", "-"), c) * k - 1e-6, c
     assert not v(("ICMDRYPRD00", "STOCK", "-"), "IS")
     assert C.kilns(rows)[1] == {}                                       # once
+
+
+def test_industry_solids_without_a_floor():
+    """The corridor's industry solids LO (min(B, FC_IND_E + TI_BF_E)) took Eurostat's ferro-alloy reductants in
+    Norway (24.2 PJ), which the model has no solid-fuel user for: its finishing mills over-produced steel on dummy crude
+    steel to burn them. Dropped in every region, the fast case's gate and industry cells did not move: the base-year LO
+    of INDFINSOLID is 0 (calibration.NO_LO, drop_lo; docs/data/phase1.md section 121)"""
+    import csv
+    import pandas as pd
+    from datapipe.build import calibration as c
+    written = list(csv.reader(open(c.TARGET / c.SHEET, newline="", encoding="utf-8")))
+    assert c.drop_lo(written)[1] == 0                                    # done, and once
+    lo = [r[b + 5] for b in c.blocks(written) for r in written[4:]
+          if len(r) > b + 7 and r[b + 3] == "COM_BNDPRD" and r[b + 4] == "LO" and r[b + 2] == "INDFINSOLID"]
+    assert lo and all(v in ("0", "") for v in lo)
+    rows = list(csv.reader(open(c.SOURCE / c.SHEET)))
+    out, _ = c.rewrite_on_base_year(rows, pd.Series({("NO", "INDFINSOLID"): 30.0, ("NO", "TRAFINOIL"): 100.0}), 2019,
+                                    regions={"NO"})
+    for b in c.blocks(out):
+        for r in out[4:]:
+            if len(r) > b + 7 and r[b] == "NO" and r[b + 3] == "COM_BNDPRD" and r[b + 4] == "LO" and r[b + 5]:
+                assert (r[b + 5] == "0") == (r[b + 2] == "INDFINSOLID"), r[b + 2]

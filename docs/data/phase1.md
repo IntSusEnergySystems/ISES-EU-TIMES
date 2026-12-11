@@ -2482,3 +2482,15 @@ ash or pozzolana in practice): moving it to clinker kept the template's cement e
 port. Iceland (no kiln: its cement works closed in 2012) keeps its dummy: its cement demand (0.14 Mt, the template's)
 should be 0, which the base-year demand table and demand.py's projection must both take (the IND port). Test
 `test_kilns_cover_the_clinker`. With the batch.
+
+## 121. Industry's solid fuels without a floor in the base year (batch, part 3)
+
+Norway's 2019 dummy crude steel (0.11 Mt) was forced coal: the corridor's LO on industry's solids (INDFINSOLID: min
+of the previous solve and FC_IND_E + TI_BF_E, 24.2 PJ) took Eurostat's ferro-alloy reductants, which the model has
+no solid-fuel user for; to burn the coal, its finishing mills made 0.63 Mt of steel for a demand of 0.51 (on dummy
+crude steel) and a cyclone smelter burned 3.1 PJ. Experiment `JRC_BAU_v5_fast_indlo` (the 2019 LO dropped in every
+region) on the fifty-second fast case: the dummy crude steel gone (materials' dummies 789 -> 590), the gate's cells
+344 -> 344, industry's 47 -> 47 of 139 (its gap 470 -> 471 TWh): the floor bound nothing else. Industry's calibration
+is in its coefficients (section 78). `calibration.NO_LO` (INDFINSOLID): its base-year LO is 0 in every region, in
+`rewrite_on_base_year` for the next re-base and, through `calibration --drop-lo`, in the corridor as written (35
+rows); the later columns keep the template's path. Test `test_industry_solids_without_a_floor`. With the batch.

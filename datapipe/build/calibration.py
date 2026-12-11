@@ -168,6 +168,12 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
     return out
 
 
+# aggregates with no LO side in the base year (section 121): the industry solids' LO, min(B, FC_IND_E + TI_BF_E), took
+# Eurostat's ferro-alloy reductants in Norway (24.2 PJ), which the model has no solid-fuel user for: its finishing
+# mills made 0.63 Mt of steel for a demand of 0.51, on dummy crude steel, to burn it; dropped in every region, the
+# fast case's gate and industry cells did not move (experiment JRC_BAU_v5_fast_indlo): industry's calibration is in its
+# coefficients (section 78). The later columns keep the template's path.
+NO_LO: set = {"INDFINSOLID"}
 UP_ON_STATS: set = set()   # aggregates whose UP side is anchored on Eurostat alone: none since the households'
                            # heaters are on their useful heat (heaters.py; section 70), which RSDBIO's cap did by hand
 
@@ -207,7 +213,24 @@ def rewrite_on_base_year(rows: list[list[str]], base: pd.Series, year: int, band
                     continue
                 f = (band[0] if lo else band[1]) if j == b + 5 else float(out[0][j])
                 r[j] = repr(f * v + (0.0 if lo else 0.1))
+            if lo and r[b + 2].upper() in NO_LO and r[b + 5] not in ("", None):
+                r[b + 5] = "0"
             n += 1
+    return out, n
+
+
+def drop_lo(rows: list[list[str]], names: set = NO_LO) -> tuple[list[list[str]], int]:
+    """the corridor sheet with the base-year LO of the aggregates `names` at 0 (no floor), the rest as it is; rows
+    changed (a rerun changes none)"""
+    out = [list(r) for r in rows]
+    n = 0
+    for b in blocks(out):
+        for r in out[4:]:
+            if len(r) <= b + 7 or r[b + 3] != "COM_BNDPRD" or r[b + 4] != "LO" or r[b + 2].upper() not in names:
+                continue
+            if r[b + 5] not in ("", None, "0"):
+                r[b + 5] = "0"
+                n += 1
     return out, n
 
 
@@ -434,7 +457,14 @@ def main(argv=None):
     p.add_argument("--year", type=int, default=2019)
     p.add_argument("--write", action="store_true")
     p.add_argument("--biofuel", action="store_true", help="write Biofuel_Calibration alone (no solved case needed)")
+    p.add_argument("--drop-lo", action="store_true", help="the written corridor without the base-year LO of NO_LO")
     a = p.parse_args(argv)
+    if a.drop_lo:
+        out, n = drop_lo(list(csv.reader(open(TARGET / SHEET, newline="", encoding="utf-8"))))
+        with open(TARGET / SHEET, "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows(out)
+        print(f"{SHEET}: {n} base-year LO of {sorted(NO_LO)} dropped")
+        return
     if a.biofuel:
         print(f"-> {write_biofuel()}")
         return
