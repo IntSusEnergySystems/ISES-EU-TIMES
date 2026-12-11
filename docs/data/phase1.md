@@ -2494,3 +2494,10 @@ region) on the fifty-second fast case: the dummy crude steel gone (materials' du
 is in its coefficients (section 78). `calibration.NO_LO` (INDFINSOLID): its base-year LO is 0 in every region, in
 `rewrite_on_base_year` for the next re-base and, through `calibration --drop-lo`, in the corridor as written (35
 rows); the later columns keep the template's path. Test `test_industry_solids_without_a_floor`. With the batch.
+
+The fifty-third fast case (`JRC_BAU_v5_fast-20261212-002104`, sections 119-121): the gate's cells 344 -> 346 of 531
+(fast), UC slack 4,422 -> 2,414 (Finland's shares, Lithuania's centralised electricity gone; left: the UK's LPG and
+CNG vehicles, Belgium's chemical pulp, two car size shares), Norway's dummy crude steel gone. Portugal's dummy clinker
+stays (0.12 Mt): its kilns now have the room (4.31 Mt, section 120) but their process heat (ICMPRC) burns coal, and
+the corridor's industry solids UP for Portugal is 1.38 PJ (max of the solve and Eurostat, which counts the kilns'
+petroleum coke as oil): the cement heat's fuel mix is for the IND port.
