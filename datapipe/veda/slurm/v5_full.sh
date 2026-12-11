@@ -44,7 +44,8 @@ cat > "$OUT/job.sbatch" <<EOF
 #SBATCH --time=0-03:00:00
 cd $REMOTE
 module load releases/2023b Python/3.11.5-GCCcore-13.2.0
-export TMPDIR=$REMOTE/tmp XL2TIMES_WORKERS=8
+# the workbook cache on scratch, not in the home (its 200k-file quota filled on 11 Dec 2026: docs/data/phase1.md section 115)
+export TMPDIR=$REMOTE/tmp XL2TIMES_WORKERS=8 XL2TIMES_CACHE=$REMOTE/cache/xl2times
 rm -rf v5/$CASE/dd
 /usr/bin/time -v xl2times-venv/bin/xl2times \$(cat v5/$CASE/books.txt) --regions AT,BE,BG,CH,CY,CZ,DE,DK,EE,EL,ES,FI,FR,HR,HU,IE,IS,IT,LT,LU,LV,MT,NL,NO,PL,PT,RO,SE,SI,SK,UK --include_dummy_imports --dd --output_dir v5/$CASE/dd
 EOF

@@ -2371,3 +2371,20 @@ periods up to a year fixed to an earlier run's solution, LPOINT), which TIMES-OS
 The BAU and NetZero must come from the same model (one commit): NetZero is regenerated with FIXBOH=2019 and
 SKIP_SOLVE=1 beside the BAU, and solved on the BAU's result folder once the BAU's full solve is done. Test
 `test_netzero_on_the_bau_base_year`. First with the fiftieth regeneration (sections 110-113).
+
+## 115. nic5's home over its file quota (the xl2times cache)
+
+The fiftieth regeneration's xl2times jobs (BAU 11500300, NetZero) failed on nic5 after 40 s: "Disk quota exceeded"
+writing a pickle in `~/.cache/xl2times`. The home has a quota of 200k files (210k hard, no grace) and held 202k:
+`miniforge3` 271k entries (files and folders), `gams38.2` 15k, `my_env` 10k, the xl2times cache 6.8k (one pickle per
+workbook version, since the first regenerations; the fork kept it in the home, `Path.home()/.cache/xl2times`), the
+rest small. The ssh logins' `xauth` "error in locking authority file" came from the same quota.
+
+- The fork (bb4d1c9): `XL2TIMES_CACHE` names the cache folder (the home's by default); test
+  `test_cache_dir_from_environment`.
+- `v5_full.sh`'s job: `XL2TIMES_CACHE=$REMOTE/cache/xl2times` (scratch).
+- The 6,819 pickles moved to `/scratch/ulg/thermlab/squoilin/TIMES/cache/xl2times` (not deleted: the next runs reuse
+  them): the home at 195k files.
+
+Open, for the user: `miniforge3` (271k entries) is most of the home's quota; `conda clean --all` (the package cache)
+would free much of it. The fiftieth regeneration restarted.
