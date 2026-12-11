@@ -1,0 +1,3 @@
+description = "Experiment: the corridor's industry solids LO (INDFINSOLID, 2019-2020) dropped in every region: Norway's dummy crude steel came from it (forced coal); does industry's gate hold? (phase1.md section 121)"
+base = "JRC_BAU_v5_fast"
+overrides = ["scenarios/JRC_BAU_v5_fast_indlo/overrides.csv"]
