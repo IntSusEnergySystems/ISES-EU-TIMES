@@ -2393,3 +2393,7 @@ was tried: its dry run finds nothing to remove (no unused package, tarball, inde
 packages of `pkgs` (3.5 GB, 132k entries) all serve the base installation and the `pypsa-eur` environment (126k
 entries). Freeing more would mean removing that environment or the package store itself (`--force-pkgs-dirs`): the
 user's decision. Our runs no longer write to the home. The fiftieth regeneration restarted.
+
+The fiftieth full solve (`JRC_BAU_v5-20261211-121311`, nic5; sections 110-115): 37,430,516, gate 349 of 532 cells
+within 5 % (the best; the forty-ninth 344), discounted dummies energy 3,874, materials 1,033, demand 6,418, UC slack
+12,673. Results in data/JRC_BAU_v5_s50. NetZero on its base year (FIXBOH 2019): `JRC_NetZero_v5-20261211-130901`.
