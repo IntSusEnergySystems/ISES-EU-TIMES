@@ -2118,3 +2118,19 @@ def test_calibration_years_free_of_structural_shares(tmp_path):
     assert "'FI'.'S_ICHM'.'2025'" in got and "'FI'.'S_ICHM'.'2023'" not in got
     assert "'LT'.'TUC_MINSHAREOFCENELCININDELC'.'2025'" in got
     assert not any("'DE'.'TUC_MINSHAREOFCENELCININDELC'" in g for g in got)                    # Lithuania only
+
+
+def test_kilns_cover_the_clinker():
+    """The kilns (ICMDRYPRD00) were sized 1:1 on the cement output, short where the clinker share exceeds 1 after the
+    slag cap: Portugal 1.028 t per t, 0.12 Mt of dummy clinker in 2019. They now give at least 1.01 x the existing
+    cement's clinker; a country without kilns keeps none (Iceland; datapipe/build/cement.py, phase1.md section 120)"""
+    import csv
+    from datapipe.build import cement as C
+    rows = list(csv.reader(open(C.ICM, newline="", encoding="utf-8")))
+    head, t = C._table(rows)
+    v = lambda key, c: C._value(t[key], head, c)
+    for c in ("PT", "DE", "ES", "IE"):
+        k = v(("ICMFINPRO00", "INPUT", "MCMCLK"), c) or v(("ICMFINPRO00", "INPUT", "MCMCLK"), "2010")
+        assert (v(("ICMDRYPRD00", "STOCK", "-"), c) or 0.0) >= C.KILN_MARGIN * v(("ICMFINPRO00", "STOCK", "-"), c) * k - 1e-6, c
+    assert not v(("ICMDRYPRD00", "STOCK", "-"), "IS")
+    assert C.kilns(rows)[1] == {}                                       # once

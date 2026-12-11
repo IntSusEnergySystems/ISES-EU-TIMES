@@ -221,6 +221,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 22:30: batch, part 2 (not yet regenerated): the kilns at least 1.01 x the clinker (Portugal's dummy clinker;
+  section 120, test). Iceland's cement demand (no kiln since 2012) and the clinker share above 1 left for the IND port.
 - 11 Dec 21:55: read (batch): Switzerland's services space heat (dummies 0.1-0.3 PJ in hospitals, schools, retail,
   restaurants): its heaters are the template's 2015 fleet, every one at its availability cap (AFA 0.15), short of
   the 2019 need (the building processes' consumption of NR_ES-*-SPHEAT, from Switzerland's service floor area); fix:

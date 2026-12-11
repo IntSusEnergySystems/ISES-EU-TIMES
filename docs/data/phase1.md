@@ -2470,3 +2470,15 @@ the policy targets of section 24, they now apply after the calibration years (mo
 Finland's four caps from 2025 (Finland only), Lithuania's share from 2025 (Lithuania only), the charging links from
 2023. (The other industries' cap names the non-ferrous processes, INFMCH*: a template slip, kept.) Test
 `test_calibration_years_free_of_structural_shares`. With the batch's other fixes in the next regeneration.
+
+## 120. The kilns cover the clinker (batch, part 2)
+
+Portugal's 2019 dummy clinker (IMPMATZ MCMCLK, 0.12 Mt): its kilns (ICMDRYPRD00) were sized 1:1 on the cement output
+(4.15 Mt), and after section 54's slag cap (no blast furnace, so no slag) its cement takes 1.028 t of clinker per
+tonne: the slag share moved to clinker. `cement.kilns` sets each country's dry-kiln stock to at least 1.01 x the
+existing cement's clinker (less the wet kilns'): Portugal 4.15 -> 4.31 Mt; 13 more countries whose share is 1.0 (no
+blast furnace) get the 1 % headroom. A clinker share above 1 is not physical (the slag's place goes to limestone, fly
+ash or pozzolana in practice): moving it to clinker kept the template's cement energy; the share itself is for the IND
+port. Iceland (no kiln: its cement works closed in 2012) keeps its dummy: its cement demand (0.14 Mt, the template's)
+should be 0, which the base-year demand table and demand.py's projection must both take (the IND port). Test
+`test_kilns_cover_the_clinker`. With the batch.

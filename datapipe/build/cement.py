@@ -83,10 +83,45 @@ def rewrite(icm: list[list[str]], supply: dict, margin: float = MARGIN) -> tuple
     return out, changed
 
 
+# the kilns at least KILN_MARGIN x the existing cement's clinker (section 120): sized 1:1 on the cement output, they were
+# short where the clinker share exceeds 1 after the slag cap (Portugal 1.028 t per t: kilns 4.15 Mt against a need of
+# 4.26, 0.12 Mt of dummy clinker in 2019); a country without kilns keeps none (Iceland: no cement made since 2012, its
+# demand for the IND port)
+KILN_MARGIN = 1.01
+
+
+def kilns(icm: list[list[str]], margin: float = KILN_MARGIN) -> tuple[list[list[str]], dict]:
+    """ICMDRYPRD00's stock at least margin x (the cement stock x its clinker share) less the wet kilns' stock, in the
+    countries that have kilns; country -> (stock before, after)"""
+    out = [list(r) for r in icm]
+    head, t = _table(out)
+    prod, clk, dry = t[("ICMFINPRO00", "STOCK", "-")], t[("ICMFINPRO00", "INPUT", "MCMCLK")], t[("ICMDRYPRD00", "STOCK", "-")]
+    wet = t.get(("ICMWETPRD00", "STOCK", "-"))
+    changed = {}
+    for c in countries(head):
+        p, k, d = _value(prod, head, c), _value(clk, head, c), _value(dry, head, c)
+        w = _value(wet, head, c) or 0.0 if wet is not None else 0.0
+        if k is None:
+            k = _value(clk, head, "2010")
+        if not p or not k or not (d or w):
+            continue
+        need = margin * p * k - w
+        if (d or 0.0) < need - 1e-9:
+            j = head.index(c)
+            while len(dry) <= j:
+                dry.append("")
+            dry[j] = repr(float(need))
+            changed[c] = (d or 0.0, need)
+    return out, changed
+
+
 def write_v5() -> dict:
     iis = list(csv.reader(open(IIS, newline="", encoding="utf-8")))
     icm = list(csv.reader(open(ICM, newline="", encoding="utf-8")))
     out, changed = rewrite(icm, slag_supply(iis))
+    out, raised = kilns(out)
+    print(f"{ICM.name}: kilns raised to {KILN_MARGIN} x the clinker in " + ", ".join(f"{c} {a:.2f} -> {b:.2f}"
+                                                                                for c, (a, b) in raised.items()))
     with open(ICM, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     print(f"{ICM.name}: the existing cement's slag share capped by the furnaces' slag in {len(changed)} countries")
