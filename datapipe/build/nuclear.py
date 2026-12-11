@@ -113,8 +113,28 @@ def extension_steps(rows: list[list[str]]) -> tuple[list[list[str]], int]:
     return out[:head_i + 1] + new + out[end:], n
 
 
+# the life-extension retrofits may retire early (section 116): with their 20 years, those bought in the 2040s outlived
+# the fleet's licence path (AU_NUC_CAPLifeExt at 0 from 2052 in Bulgaria, falling in France): UC slack in 2050-2060
+# (BAU: BG, FR, SK; NetZero: six countries). Any RCAP_BND puts a process in PRC_RCAP (TIMES prepret: OPTION PRC_RCAP <
+# RCAP_BND), as Scen_zscaling's Retirement_control does for the existing power plants; LO 0 bounds nothing
+RETIRABLE = "EUNUCLIFEEXT,LOWAF_EUNUCLIFEEXT"
+
+
+def retirable(rows: list[list[str]]) -> list[list[str]]:
+    """INS with an insert table, after its title rows, giving the life-extension retrofits an RCAP_BND (LO 0 in 2019):
+    early retirement allowed; once, a rerun leaves it"""
+    if any(RETIRABLE in r for r in rows):
+        return [list(r) for r in rows]
+    w = max(len(r) for r in rows)
+    pad = lambda r: r + [""] * (w - len(r))
+    table = [pad(["", "~TFM_INS"]), pad(["", "TimeSlice", "LimType", "Attribute", "Year", "AllRegions", "Pset_PN"]),
+             pad(["", "", "LO", "RCAP_BND", "2019", "0", RETIRABLE]), pad([])]
+    return [list(r) for r in rows[:2]] + table + [list(r) for r in rows[2:]]
+
+
 def write_v5() -> int:
     out, n = extension_steps(list(csv.reader(open(VEDA / EXTENSION, newline="", encoding="utf-8"))))
+    out = retirable(out)
     _write(EXTENSION, out)
     print(f"{EXTENSION.name}: {n} steps in the reactors' life-extension path")
     dates, total = plans(), 0

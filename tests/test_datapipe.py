@@ -1905,6 +1905,22 @@ def test_steel_other_solids_on_eurostat():
         assert float(rows[row - 1][column_index_from_string(col) - 1]) == pytest.approx(v, rel=1e-9), cell
 
 
+def test_nuclear_life_extensions_may_retire():
+    """The life-extension retrofits (EUNUCLIFEEXT, 20 years) bought in the 2040s outlived the fleet's licence path
+    (AU_NUC_CAPLifeExt: 0 from 2052 in Bulgaria, falling to a few GW in France): UC slack in 2050-2060 in BAU (BG, FR,
+    SK) and NetZero (six countries). An RCAP_BND (LO 0) puts them in PRC_RCAP, so they may retire early
+    (datapipe/build/nuclear.py, docs/data/phase1.md section 116)"""
+    import csv
+    from datapipe.build import nuclear as N
+    rows = list(csv.reader(open(N.V5 / N.EXTENSION, newline="", encoding="utf-8")))
+    i = next(i for i, r in enumerate(rows) if N.RETIRABLE in r)
+    head = rows[i - 1]
+    assert rows[i - 2][1] == "~TFM_INS" and rows[i][head.index("Attribute")] == "RCAP_BND"
+    assert rows[i][head.index("LimType")] == "LO" and rows[i][head.index("AllRegions")] == "0"
+    assert N.retirable(rows) == rows                                   # once
+    assert any("AU_NUC_CAPLIFEEXT" == c.strip().upper() for r in rows for c in r)  # the path's table is still there
+
+
 def test_nuclear_extension_path_in_steps():
     """AU_NUC_CAPLifeExt bounds the existing reactors and their retrofits by the fleet's retirement path: France's path
     gives each fall's year before and year, Bulgaria's, Romania's and Slovenia's one point per level, which the

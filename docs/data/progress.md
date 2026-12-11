@@ -216,6 +216,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 14:24: the nuclear life-extension retrofits may retire early (RCAP_BND puts them in PRC_RCAP): their 20
+  years outlived the licence path, UC slack 2050-60 (section 116, test). Fifty-first BAU and NetZero (FIXBOH)
+  regenerating.
 - 11 Dec 14:21: NetZero on the BAU's base year (FIXBOH) solved: 42,196,046, its 2019 the BAU's (gate 349), UC slack
   45,115 -> 39,216; its own 2019 slack gone. Left: nuclear 2050-60, mechanical pulp 2050, primary aluminium and inert
   anodes 2025-60, Ireland's interconnection, Norway's ELCBFT 2060, calcined alumina (section 114).

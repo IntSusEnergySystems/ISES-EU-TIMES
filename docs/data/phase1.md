@@ -2405,3 +2405,15 @@ primary-aluminium floors now from 2025): UC slack 45,115 -> 39,216; dummies ener
 6,981. NetZero's own left: the nuclear life extensions 2050-2060 (six countries), the mechanical-pulp share in 2050
 (ten), the primary aluminium (eight, 2025-2060) and the inert anodes (CH, UK, 2035-2060), Ireland's interconnection
 (2050-2060), Norway's ELCBFT in 2060, calcined alumina (EL, NL, SE, UK).
+
+## 116. The nuclear life extensions may retire early
+
+AU_NUC_CAPLifeExt bounds the existing reactors and their life-extension retrofits (EUNUCLIFEEXT, 20 years) by the
+fleet's licence path (section 102): Bulgaria 1.91 GW to 2047, 0.95 to 2051, 0 from 2052; France 63 GW falling to 6
+GW by 2055. The model bought retrofits until the 2040s (France 8.6 GW in 2040; Czechia, Slovakia, Romania, Bulgaria
+2040-2060), and without early retirement their capacity outlived the path: UC slack in 2060 in BAU (BG, FR, SK,
+2.3) and in 2050-2060 in NetZero (six countries, 3.8). TIMES lets a process retire early when it is in PRC_RCAP, which
+any RCAP_BND puts it in (TIMES-OS `prepret`: OPTION PRC_RCAP < RCAP_BND), as Scen_zscaling's Retirement_control does
+for the existing power plants (2,762 RCAP_BND in the DD). `nuclear.retirable` adds to Scen_ZIETASSUMPTIONS' INS an
+insert table: RCAP_BND LO 0 in 2019 for EUNUCLIFEEXT and LOWAF_EUNUCLIFEEXT (it bounds nothing). Test
+`test_nuclear_life_extensions_may_retire`. In the fifty-first regeneration (BAU and NetZero).
