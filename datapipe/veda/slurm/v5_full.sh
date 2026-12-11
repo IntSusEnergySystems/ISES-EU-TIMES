@@ -57,5 +57,9 @@ ssh $H "grep -q SUCCESS $REMOTE/v5/$CASE/xl2times.log" || { echo "$CASE v5: job 
 mkdir -p "$OUT/dd"
 rsync -a $H:$REMOTE/v5/$CASE/dd/{output.dd,ts.dd,milestonyr.dd} "$OUT/dd/"
 rm -rf "$OUT/case"
-heavy "v5-case-$CASE" "$PY -m datapipe.veda.run_folder '$OUT/dd' '$REF' '$OUT/case' > /dev/null"
+# FIXBOH=<year>: the run file fixes the periods up to <year> to an earlier run's solution (NetZero on its BAU's base
+# year), solved later with `studio run <case>_v5 --on <backend> --env TIMES_POINTS=<the BAU run's result folder>`;
+# SKIP_SOLVE=1: the run folder only (docs/data/phase1.md section 114)
+heavy "v5-case-$CASE" "$PY -m datapipe.veda.run_folder '$OUT/dd' '$REF' '$OUT/case' ${FIXBOH:+--fixboh $FIXBOH} > /dev/null"
+if [ -n "${SKIP_SOLVE:-}" ]; then echo "$CASE v5: run folder ready ($OUT/case), solve skipped (SKIP_SOLVE)"; exit 0; fi
 ./studio.sh run ${CASE}_v5 --on ${SOLVE_ON:-nic5} 2>&1 | tail -1 | cut -c1-160

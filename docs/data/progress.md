@@ -216,6 +216,12 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 11 Dec 11:15: resumed after a pause (4 Dec 17:40 - 11 Dec; the heartbeat cron ended after its 7 days): section 114
+  committed, the fiftieth BAU and NetZero (FIXBOH=2019, SKIP_SOLVE=1) regenerations started.
+- 4 Dec 17:40: NetZero's 2019 drifts from BAU's (foresight within the corridor; its 2019 UC slack): NetZero now on
+  the BAU's base year, TIMES's FIXBOH (run_folder --fixboh, studio run --env TIMES_POINTS=..., v5_full.sh FIXBOH and
+  SKIP_SOLVE; section 114, test). Fiftieth BAU and NetZero regenerating from one commit; NetZero solved after the
+  BAU's full solve, on its result folder.
 - 4 Dec 17:33: forty-ninth full solve (sections 110-112): 37,429,929, gate 344 of 532 (best; 337), dummies energy
   3,874 (7,848), materials 1,033 (4,212), demand 6,421, UC slack 12,726.
 - 4 Dec 17:13: NetZero full solve (sections 104-111): 42,214,654.298873, the forty-eighth "BAU"'s objective exactly

@@ -103,3 +103,19 @@ cat > /dev/null
     assert dest == ["nic5:/scratch/x/studio/cases/JRC_BAU_v5-1/case/", "nic5:/scratch/x/studio/cases/JRC_NetZero_v5-1/case/"]
     jobs = [c for c in calls if "cat > /scratch/x/studio/runs/" in c]
     assert len(jobs) == 2
+
+
+def test_netzero_on_the_bau_base_year(tmp_path):
+    """NetZero's foresight moved its 2019 within the calibration corridor (industry's fuels: Finland's bioenergy 42 TWh
+    against BAU's 34) and took UC slack there (primary aluminium, the OCGT twins, centralised electricity). Its run file
+    now fixes 2019 to the BAU run's solution (TIMES's FIXBOH, LPOINT), solved with that run's result folder in
+    TIMES_POINTS (studio run --env); docs/data/phase1.md section 114"""
+    from datapipe.veda import run_folder as R
+    from studio import runs
+    body = "$SET RUN_NAME 'case'\r\nSET MILESTONYR /2019 2020/\r\n"
+    out = R.fixboh_lines(body, 2019, "case", "\r\n")
+    assert out.splitlines()[1:3] == ["$SET FIXBOH 2019", "$SET LPOINT case"]
+    assert R.fixboh_lines(out, 2019, "case", "\r\n") == out                    # once, on a rebuild
+    rec = runs.start("JRC_BAU_v5", "nic5", env={"TIMES_POINTS": "/scratch/x/studio/runs/R/case"}, dry=True)
+    assert "TIMES_POINTS=/scratch/x/studio/runs/R/case" in rec["dry_run_env"]["STUDIO_ENV"]
+    assert rec["env"]["TIMES_POINTS"] == "/scratch/x/studio/runs/R/case"

@@ -6,7 +6,7 @@
                                               a new scenario derived from another, with a CSV of parameter overrides
   build <scenario> [--force]                  its run folder (cases/<name>/; the bases first)
   check <scenario> [--json] [--only <id,...>] the pre-run checks: what will make it infeasible, or use dummies/penalties
-  run <scenario> --on <backend> [--option k=v ...] [--solver s] [--cpus n] [--time d-hh:mm:ss] [--dry-run]
+  run <scenario> --on <backend> [--option k=v ...] [--env K=v ...] [--solver s] [--cpus n] [--time d-hh:mm:ss] [--dry-run]
   batch <scenario> ... --on <backend>         start several
   runs [--refresh]                            the runs, newest first
   status <run>                                state, stage, last line of the solver's log, verdict
@@ -64,7 +64,8 @@ def _check(a):
 
 
 def _run(a):
-    r = runs.start(a.scenario, a.on, a.option, a.solver, a.cpus, a.time, dry=a.dry_run)
+    r = runs.start(a.scenario, a.on, a.option, a.solver, a.cpus, a.time, dry=a.dry_run,
+                   env=dict(e.split("=", 1) for e in a.env))
     if a.dry_run:
         print(json.dumps(r, indent=1))
     else:
@@ -132,6 +133,9 @@ def main(argv=None) -> int:
     x.add_argument("--only"); x.set_defaults(f=_check)
     x = sub.add_parser("run"); x.add_argument("scenario"); x.add_argument("--on", required=True)
     x.add_argument("--option", action="append", default=[], help="a solver option name=value (repeat)")
+    x.add_argument("--env", action="append", default=[],
+                   help="an environment variable NAME=value for the run, over the scenario's (repeat): e.g. "
+                        "TIMES_POINTS=<an earlier run's result folder> for a case with FIXBOH")
     x.add_argument("--solver", help="another solver than the scenario's (its options are then not used)")
     x.add_argument("--cpus", type=int); x.add_argument("--time"); x.add_argument("--dry-run", action="store_true")
     x.set_defaults(f=_run)

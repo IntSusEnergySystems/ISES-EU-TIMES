@@ -251,7 +251,18 @@ def bound_conflicts(dds: list[Path], milestones: list[int]) -> list[str]:
     return out
 
 
-def main(out: str, ref: str, dst: str) -> Path:
+def fixboh_lines(body: str, year: int, point: str, nl: str = "\n") -> str:
+    """the run file with its periods up to `year` fixed to an earlier run's solution: `$SET FIXBOH <year>` and `$SET
+    LPOINT <point>` after RUN_NAME (TIMES; TIMES-OS reads the point `<point>_p.parquet` where TIMES looks, or in
+    TIMES_POINTS). A policy case (NetZero) keeps the reference case's calibrated base year: free, its foresight moved
+    2019 within the calibration corridor and took UC slack there (docs/data/phase1.md section 114)"""
+    body = re.sub(r"(?im)^\$SET\s+(FIXBOH|LPOINT)\b.*\r?\n", "", body)
+    m = re.search(r"(?im)^\$SET RUN_NAME [^\r\n]*", body)
+    lines = f"$SET FIXBOH {year}{nl}$SET LPOINT {point}{nl}"
+    return body[:m.end()] + nl + lines.rstrip("\r\n") + body[m.end():] if m else lines + body
+
+
+def main(out: str, ref: str, dst: str, fixboh: int | None = None, point: str = "case") -> Path:
     out_p, ref_p, d = Path(out), Path(ref), Path(dst)
     d.mkdir(parents=True, exist_ok=True)
     dds = [f for f in ("ts.dd", "output.dd") if (out_p / f).exists()]
@@ -313,6 +324,8 @@ def main(out: str, ref: str, dst: str) -> Path:
             raise SystemExit(f"{d}: {len(bad)} bounds with LO above UP, the model would be infeasible "
                              f"(bound_conflicts.log): {bad[0]}")
     body = re.sub(r"(\$SET RUN_NAME ')[^']*(')", lambda m: m.group(1) + name + m.group(2), body)
+    if fixboh:
+        body = fixboh_lines(body, int(fixboh), point, nl)
     with (d / f"{name}.run").open("w", newline="") as f:
         f.write(body)
     for opt in ref_p.glob("*.opt"):
@@ -322,4 +335,6 @@ def main(out: str, ref: str, dst: str) -> Path:
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    a = sys.argv[1:]
+    fix = a[a.index("--fixboh") + 1] if "--fixboh" in a else None        # run_folder <out> <ref> <dst> [--fixboh <year>]
+    main(*[x for i, x in enumerate(a) if x != "--fixboh" and (i == 0 or a[i - 1] != "--fixboh")][:3], fixboh=fix)

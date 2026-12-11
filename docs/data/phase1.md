@@ -2348,3 +2348,26 @@ materials 1,033 (4,212), demand 6,421, UC slack 12,726. Left in 2019: the high-q
 services' space heat, France's coke-oven gas, clinker (IS, PT), calcined alumina (NL, SE, UK), Norway's crude steel;
 UC slack: the nuclear life extensions in 2060 (BG, FR, SK), Finland's chemicals and minerals shares, the UK's LPG
 vehicles, Lithuania's centralised electricity (2023). Results kept in data/JRC_BAU_v5_s49.
+
+## 114. NetZero on the BAU's base year (FIXBOH)
+
+NetZero's 2019 is not BAU's: with foresight, NetZero moves within the calibration corridor where 2019 is free (the
+corridor's bands, the share UCs' ranges) to prepare its later periods. Against the forty-ninth BAU (2019, TWh):
+Finland's industry bioenergy 42.2 against 34.3 and gas 4.1 against 11.3, Italy's industry oil 25.7 against 19.8,
+France's industry coal 43.8 against 49.5; and its 2019 took UC slack the BAU does not (primary aluminium in eight
+countries, the OCGT twins of Germany, the Netherlands, Poland and Romania, Switzerland's centralised electricity).
+NetZero's demand elasticities (COM_ELAST, COM_STEP, COM_VOC in its DD) are inactive: its run file has no TIMESED. A
+policy case must leave the calibrated base year as the reference case solved it; TIMES does it with FIXBOH (the
+periods up to a year fixed to an earlier run's solution, LPOINT), which TIMES-OS implements (the earlier run's
+`<run>_p.parquet`, every variable's level and marginal: 15.2 million rows for the forty-ninth BAU; `TIMES_POINTS` or
+`--points` for its folder).
+
+- `run_folder.py --fixboh <year>`: `$SET FIXBOH <year>` and `$SET LPOINT case` after RUN_NAME (the BAU's run is also
+  named `case`: its point is `case_p.parquet` in its result folder);
+- `studio run <scenario> --on <backend> --env NAME=value`: the run's own environment over the scenario's (for
+  TIMES_POINTS=<NIC6_ROOT>/studio/runs/<BAU run>/case on the same cluster);
+- `v5_full.sh`: FIXBOH=<year> builds the run folder with it, SKIP_SOLVE=1 stops before the solve.
+
+The BAU and NetZero must come from the same model (one commit): NetZero is regenerated with FIXBOH=2019 and
+SKIP_SOLVE=1 beside the BAU, and solved on the BAU's result folder once the BAU's full solve is done. Test
+`test_netzero_on_the_bau_base_year`. First with the fiftieth regeneration (sections 110-113).

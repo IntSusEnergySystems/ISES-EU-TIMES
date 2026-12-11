@@ -82,10 +82,11 @@ def fields(out: str) -> dict:
 
 
 def start(name: str, on: str, options: list | None = None, solver: str | None = None, cpus: int | None = None,
-          time: str | None = None, dry: bool = False) -> dict:
+          time: str | None = None, dry: bool = False, env: dict | None = None) -> dict:
     s = scenarios.load(name)
     case_dir = scenarios.build(s)
     st = s.solve_settings()
+    st["env"] = {**st["env"], **(env or {})}                 # the run's own (studio run --env), over the scenario's
     if solver and solver != st["solver"]:
         st["solver"], st["options"] = solver, []          # the scenario's options are for its own solver
     opts = list(st["options"]) + list(options or [])
