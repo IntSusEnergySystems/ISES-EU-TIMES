@@ -216,7 +216,7 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
-- 11 Dec 11:45: both fiftieth xl2times jobs failed: nic5's home over its 200k-file quota (the xl2times cache, 6.8k
+- 11 Dec 11:31: both fiftieth xl2times jobs failed: nic5's home over its 200k-file quota (the xl2times cache, 6.8k
   pickles, on top of miniforge3's 271k entries). The cache now on scratch (fork XL2TIMES_CACHE, v5_full.sh; the
   pickles moved, home 195k files; section 115). Both regenerations restarted.
 - 11 Dec 11:15: resumed after a pause (4 Dec 17:40 - 11 Dec; the heartbeat cron ended after its 7 days): section 114
