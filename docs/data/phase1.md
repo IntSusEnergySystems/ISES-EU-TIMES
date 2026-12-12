@@ -2882,3 +2882,6 @@ nothing counted twice); on the fifty-sixth BAU's 2023 the UC's sum is the gate's
 (households 106.7 TWh against the gate's 105.2; services 30.8 against 36.9, inside the band's 15 %). Test. The
 fifty-seventh full solve, already running, keeps the old UC (its slack a penalty on top of the solution); the corrected
 one goes into the fifty-eighth regeneration.
+Checked through xl2times on AT, BE, NO: UC_FLO +1 on RSDAHT/RSDGHT of R_ES-SH-*_ELC02, _ELC04, _ELC05, _ELC06 ... in
+2023 and 2025 (the three-region build needs up to 8 GB here: at 7 GB it was OOM-killed once, run through
+scripts/capped.sh --mem 8G).
