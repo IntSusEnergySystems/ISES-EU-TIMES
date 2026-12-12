@@ -2283,3 +2283,25 @@ def test_capacity_types_and_eurostat():
     assert e[("DE", 2023, "Hydro")] == pytest.approx((4566 + 1040) / 1000)
     w = C.eurostat_capacity({2019: 2019}).set_index(["region", "type"])["eurostat_gw"]
     assert w[("DE", "Wind")] == pytest.approx(60.742) and ("DE", "Wind onshore") not in w.index
+
+
+def test_solar_and_wind_generation_on_eurostat():
+    """the model built almost no PV or wind before 2030 (2023: 148 GW of PV against Eurostat's 247): each country's
+    solar and wind generation is held to 0.95-1.05 x Eurostat's gross production in 2023 and 2025 (on 2024's; D12),
+    as UC tables in Wind.csv's layout, nothing after 2025 (datapipe/build/generation.py; docs/data/phase1.md 127)"""
+    import csv
+    from datapipe.build import all as A, generation as G
+    assert A.ORDER.index("generation") > A.ORDER.index("settings") and G.YEARS == {2023: 2023, 2025: 2024}
+    p = G.production()
+    assert p.at[("PV", "DE"), 2023] == pytest.approx(64299 * 0.0036) and p.at[("PV", "DE"), 2025] == pytest.approx(75379 * 0.0036)
+    rows = list(csv.reader(open(G.V5 / G.BOOK / G.SHEET, newline="", encoding="utf-8")))
+    tags = [r[2] for r in rows if len(r) > 2 and r[2].startswith("~UC_T")]
+    assert tags == ["~UC_T: UC_RHSRT~LO"] * 2 + ["~UC_T: UC_RHSRT~UP"] * 2
+    head = next(r for r in rows if r and r[0] == "UC_N")
+    pv = {r[2]: r for r in rows if r and r[0] == "UC_CAL_GENPV"}
+    up = {r[2]: r for r in rows if r and r[0] == "UC_CAL_GENPVUP"}
+    assert pv["2023"][1] == "EEPP_PV,ECHP_PV,EUPVSOL*" and pv["2023"][3] == "1" and pv["2023"][4] == "1" and pv["2025"][4] == ""
+    assert float(pv["2025"][head.index("DE")]) == pytest.approx(0.95 * 75379 * 0.0036, rel=1e-6)
+    assert float(up["2023"][head.index("DE")]) == pytest.approx(1.05 * 64299 * 0.0036, rel=1e-6)
+    assert pv["2023"][head.index("CH")] == "" and pv["2023"][head.index("UK")] == ""          # no statistics
+    assert "2019" not in pv and "2030" not in pv

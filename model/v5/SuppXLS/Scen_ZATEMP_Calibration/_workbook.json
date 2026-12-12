@@ -48,6 +48,10 @@
   {
    "title": "Biofuel Calibration",
    "csv": "Biofuel_Calibration.csv"
+  },
+  {
+   "title": "Generation Calibration",
+   "csv": "Generation_Calibration.csv"
   }
  ]
 }

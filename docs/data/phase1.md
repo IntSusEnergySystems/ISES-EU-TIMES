@@ -2689,8 +2689,13 @@ type from the main input or the name) with Eurostat's net maximum electrical cap
 
 Next batch (with the fifty-fifth's results; D12's correctness where it matters most for 2023 and 2025):
 
-1. solar PV, onshore and offshore wind held to Eurostat's capacity in 2023 and 2025 (on 2024), each country
-   (a capacity UC over the type's processes, 0.95-1.05 x, from 2030 free);
+1. solar PV and wind held to Eurostat in 2023 and 2025 (on 2024), each country: built (`datapipe/build/generation.py`,
+   in the build's order after the trade, test), on their generation rather than their capacity: Eurostat's
+   capacities are year-end (Germany's 91 GW of PV in 2024 made 75 TWh, 9.5 % of the hours, the model's PV 11.8 %),
+   and the energy balance is what the calibration holds; UC_CAL_GENPV/WIN 0.95-1.05 x Eurostat's gross production
+   (nrg_bal_peh GEP, RA420 and RA300), nothing after 2025; the 2019 stock produces less than every cap (checked), so
+   only the floors can take slack (where a potential, AU_ELC_WONCAP_*, is short). Not in the fifty-fifth regeneration
+   (assembled before), in the next;
 2. the thermal fleet's new capacity in 2023 and 2025 capped by history's additions, and the existing fleet's
    retirements checked against Eurostat (the stock's lifetimes, or a capacity floor where plants ran longer);
 3. then the heat pumps' and electric cars' stocks of 2023 (JRC-IDEES 2023) the same way, and the weather step
