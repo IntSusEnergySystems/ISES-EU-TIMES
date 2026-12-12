@@ -2529,3 +2529,8 @@ against the cap's 0.09 % (and some CNG against a cap of 0): its car demand's mar
 As the gasoline floor already is there (TUC_TRA_CAR-GSL), the LPG and CNG caps apply from 2023 in CH, IS, NO and UK
 (uc_rebase.csv: TUC_TRA_*-LPG, TUC_TRA_*-CNG, skip_until:2020). Their fleets on Eurostat (the open item) would let
 the caps be re-based as the EU-27's. Test `test_vehicle_fuel_caps_outside_jrc_idees_from_2023`. With batch 2.
+
+Batch 2 (sections 122-123), the fifty-fourth full solve (`JRC_BAU_v5-20261212-045244`): 37,408,333, UC slack 2,521 ->
+333 (the UK's LPG/CNG caps gone; left: Belgium's chemical pulp, small car size shares, Bulgaria's copper routes),
+dummies energy 3,874, materials 809, demand 6,329 (the 2019 high-quality paper, Swiss services' heat, France's
+coke-oven gas, clinker in Iceland and Portugal: the IND port and Switzerland's statistics); gate 348 of 532.

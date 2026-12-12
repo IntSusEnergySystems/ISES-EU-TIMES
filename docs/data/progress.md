@@ -221,6 +221,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 05:56: fifty-fourth full solve: 37,408,333, UC slack 333 (2,521), gate 348 of 532. NetZero on it running
+  (`JRC_NetZero_v5-20261212-054823`).
 - 12 Dec 05:10: fifty-fourth fast case (sections 122-123): UC slack 2,414 -> 226 (the UK's LPG/CNG caps gone; left:
   Belgium's chemical pulp, the car size shares of Malta and Romania, Bulgaria's copper routes, all < 0.1), gate
   345 of 531. The fifty-fourth BAU full solve running; NetZero follows.
