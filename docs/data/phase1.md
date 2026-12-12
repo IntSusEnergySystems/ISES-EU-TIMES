@@ -2501,3 +2501,8 @@ CNG vehicles, Belgium's chemical pulp, two car size shares), Norway's dummy crud
 stays (0.12 Mt): its kilns now have the room (4.31 Mt, section 120) but their process heat (ICMPRC) burns coal, and
 the corridor's industry solids UP for Portugal is 1.38 PJ (max of the solve and Eurostat, which counts the kilns'
 petroleum coke as oil): the cement heat's fuel mix is for the IND port.
+
+The fifty-third full solve (`JRC_BAU_v5-20261212-001935`): 37,411,135 (37,419,349), UC slack 6,979 -> 2,521 (only the
+UK's vehicle fleet and small car size and pulp shares left), materials' dummies 1,017 -> 809, demand 6,418 -> 6,332;
+gate 348 of 532 (the fifty-first 349; the fifty-second's 351 was an equally optimal 2019: a cell or two is within the
+degeneracy).

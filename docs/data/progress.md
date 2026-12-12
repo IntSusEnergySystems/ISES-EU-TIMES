@@ -221,6 +221,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 01:26: fifty-third full solve: 37,411,135, UC slack 2,521 (6,979), gate 348 of 532; NetZero on it running
+  (`JRC_NetZero_v5-20261212-012512`).
 - 12 Dec 00:30: fifty-third fast case (sections 119-121): gate 346 of 531 (344), UC slack 4,422 -> 2,414, Norway's
   crude steel gone. Portugal's clinker stays: its kilns' heat burns coal under a 1.38 PJ solids cap (Eurostat counts
   its petroleum coke as oil): the IND port. The fifty-third BAU full solve running; NetZero follows.
