@@ -2781,3 +2781,8 @@ France's 2019 power or biomass (the next batch moves the power fleet; to read on
 the old stock: Romania's 2025 import floor (10.1: 0.85 x 2024's imports together with 0.85 x its exports, both at the
 floor; its interconnectors carry 31 PJ each way; Romania's 2024 transit is beyond the model's timeslices), the rest
 below 0.2.
+
+The fifty-fifth NetZero (`JRC_NetZero_v5-20261212-123337`, on the BAU's 2019 by FIXBOH): 44,149,580, of which the same
+2.35 M of old-stock slack (fixed with the BAU's 2019); its own UC slack is below 0.1 (TUC_ISTRUC_RIR-CYC in Norway
+2050-2060, ALU-ANO in Switzerland and the UK 2025); dummies the BAU's, plus Malta's navigation and Czechia's domestic
+aviation after 2030 (below 0.1). Gate: 2019 348 of 532, 2023 135 of 532, 2025 against 2024 118 of 538.
