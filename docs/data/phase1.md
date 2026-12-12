@@ -2915,3 +2915,22 @@ case: 350, 133, 120). The households' ambient heat 0.87 x Eurostat in 2023 and 2
 electricity is 1.21 x (22 cells). Cells within 5 % by sector, 2019 / 2023 / 2025: agriculture 44 / 17 / 14, services
 85 / 33 / 22, industry 50 / 32 / 29, households 118 / 49 / 48, transport 52 / 11 / 9. Next reads: transport (its oil
 0.92 x in 2023, gas 0.54 x), agriculture, the services' 2025 electricity, industry's oil (0.61 x).
+
+## 137. Transport's oil and agriculture's mix in 2023 and 2025
+
+Transport, the gate's weakest sector (11 of 77 cells within 5 % in 2023, 9 of 81 in 2025, the fifty-eighth fast case):
+its road energy 0.83-0.94 x Eurostat's in 2023 (Germany 0.93, Poland 0.83, Belgium 0.80; aviation 1.03-1.19): the road
+demands follow the energy's change since 2019 (section 124) and the model's vehicles of 2020-2025 are more efficient
+than the fleet history kept. Road activity from JRC-IDEES 2023 instead (passenger-km, tonne-km by vehicle type) would
+not do it alone: it differs from the energy index both ways (Germany's cars 0.957 against 0.879, Italy's 0.92 against
+1.044). Transport's oil is held in the milestone corridor (TRAFINOIL in Corridor_Milestones, 0.95-1.05 x the range
+between Eurostat and the model's 2019 times the change, from the fifty-seventh BAU's 2019): TRADST, TRAGSL*, TRAJTK,
+TRALPG and TRAFINOIL have FX balances, so the floor is burnt by the older vehicles, not dumped.
+
+Agriculture's carriers were within 1 % of Eurostat in total but 17 of 53 cells within 5 % in 2023 (14 of 55 in 2025):
+its shares (FLO_SHAR LO of the demand technology's end uses and of the two multi-fuel end uses' fuels, 2019's,
+extrapolated with option 15) kept 2019's mix. agr.py now adds the shares of 2023 (JRC-IDEES 2023 reconciled with
+Eurostat 2023) and 2025 (JRC-IDEES 2023 reconciled with Eurostat 2024) as FLO_SHAR LO points (AGR_Shares_Milestones,
+Scen_ZATEMP_Calibration, 44 rows; Norway on its proxy, the UK (no Eurostat after 2019), Switzerland and Iceland keep their 2019 shares). Both
+checked through xl2times on AT, BE, NO (Austria's electricity share of low-enthalpy heat 0.31 in 2019, 0.41 in 2023,
+0.40 in 2025; TRAFINOIL 297-345 PJ in 2023); test. For the fifty-ninth regeneration.

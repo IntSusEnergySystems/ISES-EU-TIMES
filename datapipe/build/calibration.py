@@ -514,7 +514,11 @@ def annual(year: int = 2019) -> Path:
 # model's 2019 times Eurostat's change since 2019 (the corridor's base-year anchoring, section 35). Industry's oil is
 # not (INDHFO, INDLFO ... are LO balances: a floor could be met by dumping).
 MS_SHEET, MS_TITLE = "Corridor_Milestones.csv", "Corridor Milestones"
-MS_AGG = {"INDFINGAS": ("IND", "GAS", ("LO", "UP")), "INDFINSOLID": ("IND", "SOLID", ("LO", "UP"))}
+MS_AGG = {"INDFINGAS": ("IND", "GAS", ("LO", "UP")), "INDFINSOLID": ("IND", "SOLID", ("LO", "UP")),
+          "TRAFINOIL": ("TRA", "OIL", ("LO", "UP"))}
+# (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
+# x Eurostat in 2023; TRADST, TRAGSL*, TRAJTK, TRALPG and TRAFINOIL have FX balances: a floor is burnt by older vehicles,
+# not dumped)
 # (the solids' floor is 0, as in the base year (NO_LO): the corridor's own LO, interpolated between 2019 and 2030, rose
 # above the new cap where the solids fell: Estonia's 0.32 PJ against 0.21 in 2023, Hungary's 5.0 against 1.9 in 2025;
 # the fifty-seventh NetZero's run folder stopped on them, section 133)

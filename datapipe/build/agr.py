@@ -101,16 +101,17 @@ def reconcile(d: pd.DataFrame, e: pd.DataFrame) -> pd.DataFrame:
 
 
 def from_jrc_idees(year: int, path: Path = ROOT / "data" / "sources" / "jrc_idees" / "tertiary.parquet",
-                   eurostat: bool = True):
+                   eurostat: bool = True, eurostat_year: int | None = None):
     """(demand PJ by country, end-use energy: output × country, fuel energy: {group: commodity × country}) of a year,
-    the fuels reconciled with Eurostat's (`reconcile`) unless `eurostat` is False"""
+    the fuels reconciled with Eurostat's (`reconcile`; of `eurostat_year`, default the same year) unless `eurostat`
+    is False"""
     d = pd.read_parquet(path)
     d = d[(d["sheet"] == "AGR_fec") & (d["year"] == year) & d["code"].str.startswith("FEC.")]
     parts = d["code"].str.split(".")
     d = d.assign(use=parts.str[6], fuel=parts.str[-1])
     d = d[d["country"].str.len() == 2]                      # the countries (not the EU aggregate)
     if eurostat:
-        e = eurostat_agriculture(year)
+        e = eurostat_agriculture(eurostat_year or year)
         # (the proxy's solar, geothermal and ambient heat are not borrowed: nothing says the country has them)
         proxies = [d[(d["country"] == src) & d["fuel"].isin(list(AGR_CARRIER))].assign(country=c)
                    for c, src in PROXY.items() if c in e.index]
@@ -200,6 +201,56 @@ def write_v5(year: int = 2019) -> Path:
     return vedatable.write(TEMPLATE.name, [("AGR.csv", tag, 0), ("AGR.csv", tag, 1)], [(tag, t1), (tag, t2)])
 
 
+# the shares in the calibration years after 2019 (D12; docs/data/phase1.md section 137): the 2019 shares, extrapolated
+# (option 15), kept 2019's fuel mix while history's moved (the fifty-eighth fast case: agriculture's carriers within 1
+# % of Eurostat in total but 17 of 53 cells within 5 % in 2023, 14 of 55 in 2025): the end-use and fuel shares of 2023
+# (JRC-IDEES 2023 reconciled with Eurostat 2023) and of 2025 (JRC-IDEES 2023 reconciled with Eurostat 2024), as
+# FLO_SHAR LO at those years in an insert sheet of Scen_ZATEMP_Calibration
+MS_BOOK = ROOT / "model" / "v5" / "SuppXLS" / "Scen_ZATEMP_Calibration"
+MS_SHEET, MS_TITLE = "AGR_Shares_Milestones.csv", "AGR Shares Milestones"
+
+
+def milestone_rows(years: dict | None = None) -> tuple[list[list[str]], int]:
+    """the insert table: FLO_SHAR LO of the demand technology's end uses and the two multi-fuel end uses' fuels in the
+    calibration years after 2019; values set"""
+    from datapipe.build.settings import CALIBRATION
+    years = years or {m: s for m, s in CALIBRATION.items() if m > 2019}
+    rows, n, regions = [], 0, None
+    for m, s in sorted(years.items()):
+        demand, uses, fuels = from_jrc_idees(min(s, 2023), eurostat_year=s)
+        shares = end_use_shares(uses)
+        t1, t2 = _fill_tables(demand, shares, fuel_shares(fuels, shares))
+        regions = regions or [c for c in t1.columns if len(c) == 2 and c.isupper() and c in demand.index]
+        val = lambda r, c: repr(round(float(r[c]), 6)) if c in r.index and str(r[c]).strip() not in ("", "nan") else ""
+        for _, r in t1.iterrows():
+            if r["Attribute"] != "Demand" and r["Comm-IN"] in shares.index:
+                rows.append(["", "", "LO", "FLO_SHAR", str(m), "AGR_Agr_For_Fis-Tech", r["Comm-IN"], *[val(r, c) for c in regions]])
+                n += 1
+        tech = None
+        for _, r in t2.iterrows():
+            if r["TechName"]:
+                tech = r["TechName"] if r["Comm-OUT"] in GROUP_OUTPUT.values() else None
+                continue
+            if tech and r["Comm-IN"]:
+                rows.append(["", "", "LO", "FLO_SHAR", str(m), tech, r["Comm-IN"], *[val(r, c) for c in regions]])
+                n += 1
+    head = [["", "~TFM_INS"], ["", "TimeSlice", "LimType", "Attribute", "Year", "Pset_PN", "Cset_CN", *regions]]
+    return head + rows, n
+
+
+def write_milestones() -> Path:
+    import json
+    rows, n = milestone_rows()
+    with open(MS_BOOK / MS_SHEET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(rows)
+    book = json.loads((MS_BOOK / "_workbook.json").read_text())
+    if not any(s["csv"] == MS_SHEET for s in book["sheets"]):
+        book["sheets"].append({"title": MS_TITLE, "csv": MS_SHEET})
+        (MS_BOOK / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
+    print(f"{MS_SHEET}: {n} agriculture shares in the calibration years")
+    return MS_BOOK / MS_SHEET
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--year", type=int, default=2019)
@@ -207,6 +258,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.write:
         print(f"-> {write_v5(a.year)}")
+        write_milestones()
         return
     demand, uses, fuels = from_jrc_idees(a.year)
     s = end_use_shares(uses)

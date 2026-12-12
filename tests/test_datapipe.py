@@ -2469,3 +2469,23 @@ def test_services_heat_per_floor_area_on_eurostat():
     assert vals[("2023", "NR_ES-OF-WatHeat")] == "" and rows[2][3] == "INPUT" and n == 2
     sheet = list(csv.reader(open(S.V5 / S.BOOK / S.SHEET, newline="", encoding="utf-8")))
     assert sheet[1][:7] == ["", "TimeSlice", "LimType", "Attribute", "Year", "Pset_PN", "Cset_CN"] and len(sheet) == 2 + 6 * 2 * 2
+
+
+def test_agriculture_shares_and_transport_oil_in_the_calibration_years():
+    """agriculture kept 2019's fuel mix (17 of 53 cells within 5 % in 2023): FLO_SHAR LO of its end uses and its two
+    multi-fuel end uses' fuels in 2023 (JRC-IDEES 2023 on Eurostat 2023) and 2025 (on Eurostat 2024); transport's oil
+    (TRAFINOIL, FX balances) held in the milestone corridor (datapipe/build/agr.py, calibration.py; section 137)"""
+    import csv
+    from datapipe.build import agr, calibration as c
+    rows = list(csv.reader(open(agr.MS_BOOK / agr.MS_SHEET, newline="", encoding="utf-8")))
+    head = rows[1]
+    body = rows[2:]
+    assert {r[4] for r in body} == {"2023", "2025"} and {r[3] for r in body} == {"FLO_SHAR"} and {r[2] for r in body} == {"LO"}
+    assert {r[5] for r in body} == {"AGR_Agr_For_Fis-Tech", "AGR_Low_Ent_Het-Tech", "AGR_Spe_Het_Use-Tech"}
+    at = head.index("AT")
+    end_uses = [float(r[at]) for r in body if r[4] == "2023" and r[5] == "AGR_Agr_For_Fis-Tech" and r[at]]
+    assert sum(end_uses) == pytest.approx(0.999, abs=1e-3)
+    assert "CH" not in head and "UK" not in head and "NO" in head    # no Eurostat for the UK after 2019; Norway's proxy
+    assert c.MS_AGG["TRAFINOIL"] == ("TRA", "OIL", ("LO", "UP"))
+    ms = list(csv.reader(open(c.TARGET / c.MS_SHEET, newline="", encoding="utf-8")))
+    assert any(r[5] == "TRAFINOIL" and r[2] == "LO" and r[4] == "2025" for r in ms[2:])

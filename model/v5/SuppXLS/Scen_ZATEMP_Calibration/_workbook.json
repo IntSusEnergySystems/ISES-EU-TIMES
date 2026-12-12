@@ -68,6 +68,10 @@
   {
    "title": "Services Heat Calibration",
    "csv": "ServicesHeat_Calibration.csv"
+  },
+  {
+   "title": "AGR Shares Milestones",
+   "csv": "AGR_Shares_Milestones.csv"
   }
  ]
 }
