@@ -221,6 +221,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 09:58: fast case rerun on the fixed run folder: gate 2019 348 of 531, 2023 143 of 536, 2025 vs 2024 131 of
+  545 (54th: 348, 123, 57). The old dwelling stock's slack (442 units) remains: UCR_OldStock's 2020 point migrates into
+  the base period 2019-2021 (exactly one year of demolition); a constant on a fixed stock, the BAU full solve runs on;
+  rule UCR_OLDSTOCK-* skip_start_year added for the next regeneration (section 128, test).
 - 12 Dec 09:45: the first D12 fast case (2019-2025) showed 442 units of UC slack on the old dwelling stock (2.35 M)
   and 2019 households 5-13 % lower: 12 million dwelling retrofits (START 2020-2021) were built in 2019, since the base
   period now runs to 2021 and the base-year bound stopped at START 2019. Fixed (bound up to the base period's end,
