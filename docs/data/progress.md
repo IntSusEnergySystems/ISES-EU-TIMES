@@ -221,6 +221,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 14:20: fast case rerun with the wind potentials from 2030: their slack gone (UC slack 52 k); gate 346,
+  136, 124. Fifty-sixth BAU full solve running on nic5, NetZero after it.
 - 12 Dec 14:13: fifty-sixth fast case read (section 130): the old-stock slack gone, transport electricity on Eurostat
   (74 TWh vs 70), PV 202 GW (148), wind on history; gate 348, 138, 125. Next batch (built, tested): wind potentials
   from 2030, wind band 0.85-1.15, industry gas held to Eurostat in 2023/2025 (Corridor_Milestones). Fast case rerun

@@ -2817,3 +2817,7 @@ value and the model's 2019 times Eurostat's change since 2019 (the corridor's ba
 solids capped (no floor: Norway's ferro-alloy reductants, section 121). Industry's oil is left: INDHFO, INDLFO ... have
 LO balances, a floor could be met by dumping. Transport's oil (0.91 x, 0.86 x) also: the road demands follow the
 energy's change since 2019 while the model's new cars are more efficient than the fleet history kept (to read).
+
+The rerun (`JRC_BAU_v5_fast25-20261212-140822`, the run folder with the wind potentials from 2030): their slack is gone
+(UC slack 51.6 k discounted, 85.3 k before); left: Romania's import floor, the wind cap (2.6) and Iceland's wind floor
+(0.1), which the band and the 0.5 PJ threshold remove in the next regeneration. Gate 346, 136, 124 (348, 138, 125).
