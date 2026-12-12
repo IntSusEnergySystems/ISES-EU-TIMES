@@ -2905,3 +2905,13 @@ For the fifty-eighth regeneration, with the heat pumps' explicit ambient heat (s
 The fifty-seventh NetZero (`JRC_NetZero_v5-20261212-174733`, on the BAU's 2019): 43,930,586, its UC slack the
 BAU's (the heat-pump floor's 450, fixed in section 134; Romania's import floor) and below 0.1 of its own; gate 2019 346
 of 532, 2023 129 of 533, 2025 against 2024 117 of 535.
+
+## 136. The fifty-eighth fast case
+
+`JRC_BAU_v5_fast25-20261212-190111` (sections 134-135): UC slack 41 k discounted (the fifty-seventh fast case's 1.92 M,
+the heat-pump floor, gone); gate 2019 349 of 531, 2023 142 of 542, 2025 against 2024 122 of 547 (the fifty-seventh fast
+case: 350, 133, 120). The households' ambient heat 0.87 x Eurostat in 2023 and 2025 (0.73, 0.70), their gas 1.04 and
+1.03; the services in 2023: oil 1.12 x (1.31), electricity 1.09 (1.18), 33 cells within 5 % (25); in 2025 their
+electricity is 1.21 x (22 cells). Cells within 5 % by sector, 2019 / 2023 / 2025: agriculture 44 / 17 / 14, services
+85 / 33 / 22, industry 50 / 32 / 29, households 118 / 49 / 48, transport 52 / 11 / 9. Next reads: transport (its oil
+0.92 x in 2023, gas 0.54 x), agriculture, the services' 2025 electricity, industry's oil (0.61 x).
