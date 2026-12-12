@@ -2533,4 +2533,11 @@ the caps be re-based as the EU-27's. Test `test_vehicle_fuel_caps_outside_jrc_id
 Batch 2 (sections 122-123), the fifty-fourth full solve (`JRC_BAU_v5-20261212-045244`): 37,408,333, UC slack 2,521 ->
 333 (the UK's LPG/CNG caps gone; left: Belgium's chemical pulp, small car size shares, Bulgaria's copper routes),
 dummies energy 3,874, materials 809, demand 6,329 (the 2019 high-quality paper, Swiss services' heat, France's
-coke-oven gas, clinker in Iceland and Portugal: the IND port and Switzerland's statistics); gate 348 of 532.
+coke-oven gas, clinker in Iceland and Portugal: the IND port and Switzerland's statistics); gate 348 of 532. Its NetZero
+(`JRC_NetZero_v5-20261212-054823`, on its base year): 42,082,467, UC slack 5,215 -> 577 (Ireland's target gone; left:
+Malta's and Romania's small cars in 2019, and four below 0.05), its dummies the BAU's 2019 ones and Latvia's
+industrial heat in 2023.
+
+Where the penalties stand after batches 1-2 (sections 119-123): BAU UC slack 6,979 -> 333, NetZero 39,216 -> 577;
+the dummies left (about 11,000 discounted in each) are the 2019 industry items of the IND port (the high-quality
+paper's pulp, Iceland's cement, Portugal's cement heat, France's coke-oven gas) and Switzerland's services heat.
