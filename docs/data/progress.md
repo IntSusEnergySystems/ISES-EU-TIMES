@@ -227,6 +227,11 @@ or under `timeout`.
   year-keyed builder (demands, corridor sheets, biofuel band, trade bounds) moved to 2019/2023/2025, fast cases
   `JRC_BAU_v5_fast` (2019, 2023) and `JRC_BAU_v5_fast25` (2019, 2023, 2025), the gate's 2025 against 2024, then the
   fifty-fifth regeneration (BAU and NetZero). Next: the 2020-2024 investments on history.
+- 12 Dec 08:50: D12 implemented (section 126): the milestones without 2020 (periods 2019-2021, 2022-2024, 2025-2027),
+  `settings.CALIBRATION` read by every year-keyed builder, demands of 2023 and 2025 (on 2024) from Eurostat's change,
+  corridor caps and trade bounds on 2019/2023/2025, the biofuel blend two-sided in all three (the blenders' floors and
+  the EU biofuel targets from 2030: 2023's transport bioenergy was 1.2-1.8 x Eurostat), the gate's 2025 against 2024
+  (54th BAU's baseline: 57 of 549 cells). Fifty-fifth regeneration next, fast case `JRC_BAU_v5_fast25`.
 - 12 Dec 07:52: the 2020/2023 calibration, step 1: each demand's 2020 and 2023 on its balance line's change in Eurostat
   (section 124): on a 2019-2023 fast case the cells within 5 % 2020 177 -> 189, 2023 117 -> 143, no new slack;
   adopted, fifty-fifth regeneration. The households' weather (section 125) built but not used: the model's households

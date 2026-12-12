@@ -471,8 +471,9 @@ def test_tra_parameters_close_on_jrc_idees():
 
 
 def test_settings_base_year_2019():
-    """The updated model's SysSettings: start year 2019 and the D10 milestones as a ~Milestoneyears list made active,
-    the template's own lists left in place."""
+    """The updated model's SysSettings: start year 2019 and the milestones of D10 and D12 (2019, 2023, 2025, 2030 ...;
+    no 2020) as a ~Milestoneyears list made active, the template's own lists left in place; the calibration years held
+    to their statistics, 2025 to 2024's (docs/data/phase1.md section 126)."""
     import csv
     from datapipe.build import settings
     rows = settings.time_periods(list(csv.reader(open(settings.SOURCE / "TimePeriods.csv", newline=""))))
@@ -486,6 +487,9 @@ def test_settings_base_year_2019():
     col = rows[i + 1].index(settings.NAME)
     assert [int(r[col]) for r in rows[i + 2:] if len(r) > col and r[col]] == settings.MILESTONES
     assert "msy10_2060" in rows[i + 1]
+    assert settings.MILESTONES[:3] == [2019, 2023, 2025] and 2020 not in settings.MILESTONES
+    assert settings.CALIBRATION == {2019: 2019, 2023: 2023, 2025: 2024}
+    assert set(settings.CALIBRATION) <= set(settings.MILESTONES)
 
 
 def test_uc_slack_has_a_price():
@@ -989,7 +993,9 @@ def test_heat_and_gas_calibration_on_2019_2023():
     v = c.heat_gas()
     assert abs(float(ind[head.index("2019")]) - 1.05 * v[("DE", "IND", "HEAT", 2019)]) < 1e-9
     assert rsd[head.index("2019")] == "" and float(rsd[head.index("2023")]) > 0
-    assert head[8:13] == ["2019", "2020", "2023", "", ""]
+    assert head[8:13] == ["2019", "2023", "2025", "", ""]                      # D12: 2025 on 2024's statistics
+    assert v[("DE", "IND", "HEAT", 2025)] == pytest.approx(c.heat_gas(years=(2024,))[("DE", "IND", "HEAT", 2024)])
+    assert float(ind[head.index("2025")]) == pytest.approx(1.05 * v[("DE", "IND", "HEAT", 2025)])
 
 
 def test_corridor_floors_under_the_annual_statistics():
@@ -1215,6 +1221,8 @@ def test_biofuel_blend_calibrated_on_eurostat():
     from datapipe.build import calibration as c
     s = c.biofuel_shares()
     assert 0.045 < s.at[("DSL", "DE"), 2019] < 0.06 and 0.06 < s.at[("GSL", "FR"), 2019] < 0.09
+    assert list(s.columns) == [2019, 2023, 2025]                              # D12: 2025 on Eurostat's 2024
+    assert s.at[("DSL", "SE"), 2025] == pytest.approx(c.biofuel_shares(years=(2024,)).at[("DSL", "SE"), 2024])
     toy = pd.DataFrame({2019: [0.05, 0.04]}, index=pd.MultiIndex.from_tuples([("DSL", "AT"), ("GSL", "AT")]))
     rows = c.biofuel_sheet(toy, ["AT", "CH"])
     head = next(r for r in rows if "UC_N" in r)
@@ -1252,15 +1260,34 @@ def test_biofuel_blend_two_sided_in_2019():
     assert float(up["UC_CAL_BIOUPGSL"][5]) == pytest.approx(-1.03 * 0.004)
     sheet = list(csv.reader(open(c.TARGET / c.BIO_SHEET, newline="", encoding="utf-8")))
     assert any(len(r) > 5 and r[5] == "~UC_T: UC_FLO~2019~UP" for r in sheet)
-    # the floors from 2020 in the overlay; a rerun leaves them
+    # (D12, section 126) two-sided in 2023 and 2025 too, whose transport bioenergy was 1.2-1.8 x Eurostat's: no cap
+    # where the share is a reporting gap (Greece's diesel 0 in 2023) or missing (the UK after 2019), the floor on the
+    # last share reported
+    tag = None
+    by = {}
+    for r in sheet:
+        if len(r) > 5 and r[5].startswith("~UC_T"):
+            tag = r[5]
+        elif len(r) > 4 and r[2] in ("UC_CAL_BIODSL", "UC_CAL_BIOUPDSL") and r[4] != "GREENCERT-FIN":
+            by[tag] = r
+    hs = next(r for r in sheet if "UC_N" in r)
+    assert {"~UC_T: UC_FLO~2023~UP", "~UC_T: UC_FLO~2025~UP", "~UC_T: UC_FLO~2025~LO"} <= set(by)
+    assert by["~UC_T: UC_FLO~2023~UP"][hs.index("EL")] == "" and by["~UC_T: UC_FLO~2023~UP"][hs.index("UK")] == ""
+    assert float(by["~UC_T: UC_FLO~2023~LO"][hs.index("UK")]) == pytest.approx(float(by["~UC_T: UC_FLO~2019~LO"][hs.index("UK")]) * 0.97)
+    gaps = c.fill_gaps(pd.DataFrame({2019: [0.05, 0.0, 0.04], 2023: [0.0, 0.0, float("nan")], 2025: [0.06, 0.0, 0.03]}))
+    assert gaps[2023].tolist() == [0.05, 0.0, 0.04] and gaps[2025].tolist() == [0.06, 0.0, 0.03]
+    # the template's floors from 2030 in the overlay (0 in the start year and in 2025); a rerun leaves them
     v5 = list(csv.reader(open(B.V5 / B.SHEET, newline="", encoding="utf-8")))
-    again, moved = B.floors_from_2020(v5)
+    again, moved = B.floors_from_2030(v5)
     assert moved == [] and again == v5
-    _, moved = B.floors_from_2020(list(csv.reader(open(B.VEDA / B.SHEET, newline="", encoding="utf-8"))))
+    _, moved = B.floors_from_2030(list(csv.reader(open(B.VEDA / B.SHEET, newline="", encoding="utf-8"))))
     assert [(t, com) for t, com, _ in moved] == [("BLDGSLSP95", "BIOETBE"), ("BLDGSLSP95", "BIOETHA"), ("BLDDSL", "BIOEMHV")]
-    head = next(r for r in v5 if "TechName" in r and "LO~2020" in r)
+    head = next(r for r in v5 if "TechName" in r and "LO~2030" in r)
     etbe = next(r for r in v5 if len(r) > 5 and r[5] == "BIOETBE")
-    assert etbe[head.index("LO")] == "0" and float(etbe[head.index("LO~2020")]) == pytest.approx(0.0762, abs=1e-4)
+    assert etbe[head.index("LO")] == "0" and etbe[head.index("LO~2025")] == "0" and etbe[head.index("LO~2020")] == ""
+    assert float(etbe[head.index("LO~2030")]) == pytest.approx(0.0762, abs=1e-4)
+    rules = {r["uc"]: r["action"] for r in csv.DictReader(open(B.ROOT / "model" / "v5" / "uc_rebase.csv", encoding="utf-8"))}
+    assert rules["TUC_EU-BIOFUELTARGET*"] == "skip_until:2025"                    # the EU targets from 2030
 
 
 def test_base_year_keeps_new_industry_units_out(tmp_path):
@@ -1456,7 +1483,8 @@ def test_wood_potential_where_no_wood_is_traded():
 
 def test_electricity_trade_calibrated_on_2019_2023():
     """the trade calibration of the 2010 base year (2010-2014 statistics) dropped, each country's imports and exports
-    bounded on Eurostat 2019, 2020 and 2023 (datapipe/build/trade.py), the imports out of the residual-load method
+    bounded on Eurostat in the calibration years (2019, 2023, and 2025 on 2024's since D12; datapipe/build/trade.py),
+    the imports out of the residual-load method
     (model/v5/uc_rebase.csv UC_VAR4_IMP): priced, it had blocked the trade (docs/data/phase1.md section 74)"""
     import csv
     from datapipe.build import trade as T
@@ -1471,7 +1499,8 @@ def test_electricity_trade_calibrated_on_2019_2023():
     lo = next(i for i, r in enumerate(rows) if r and r[0] == "UCE_CAL-IMP-MIN")
     assert rows[lo][4] == "UC_IRE-I" and rows[lo][7] == "1" and rows[lo + 1][6:9] == ["0", "", "1"]   # option 1
     de = head.index("DE")
-    assert [r[6] for r in rows[lo + 2:lo + 5]] == ["2019", "2020", "2023"]
+    assert [r[6] for r in rows[lo + 2:lo + 5]] == ["2019", "2023", "2025"]
+    assert f.at[("DE", "IMP"), 2025] == pytest.approx(T.flows(years=(2024,)).at[("DE", "IMP"), 2024])
     assert float(rows[lo + 2][de]) == pytest.approx(T.LOW * f.at[("DE", "IMP"), 2019])
     up = next(i for i, r in enumerate(rows) if r and r[0] == "UCE_CAL-EXP-MAX")
     assert float(rows[up + 2][de]) == pytest.approx(T.HIGH * f.at[("DE", "EXP"), 2019] + T.PLUS)
@@ -1596,10 +1625,13 @@ def test_appliances_outside_jrc_idees_and_their_projection():
     app = D.appliance_demands()
     pr = list(csv.reader(open(D.TARGET / "Projection.csv", newline="", encoding="utf-8")))
     hp = next(r for r in pr if "UK" in r and "NO" in r)
-    ix = D.milestone_index()                    # 2020 on Eurostat's change since 2019 where it has one (section 124)
+    ix = D.milestone_index()        # 2023 and 2025 on Eurostat's change since 2019 where it has one (sections 124, 126)
     for c in ("CH", "NO", "IS", "UK", "DE"):
         p20 = next(float(r[hp.index(c)]) for r in pr if len(r) > 4 and r[3] == "2020" and r[4] == "RLIG")
-        assert p20 / (app[(c, "RLIG")] * ix.get((c, "RLIG", 2020), 1.0)) == pytest.approx(1.0, abs=0.02), c
+        assert p20 / app[(c, "RLIG")] == pytest.approx(1.0, abs=0.02), c            # the projection through 2019's
+        if (c, "RLIG", 2023) in ix:
+            p23 = next(float(r[hp.index(c)]) for r in pr if len(r) > 4 and r[3] == "2023" and r[4] == "RLIG")
+            assert p23 == pytest.approx(app[(c, "RLIG")] * ix[(c, "RLIG", 2023)], rel=1e-6), c
 
 
 def test_water_heaters_and_cookers_outside_jrc_idees_both_ways():
@@ -2180,28 +2212,35 @@ def test_vehicle_fuel_caps_outside_jrc_idees_from_2023(tmp_path):
 
 def test_milestone_demands_on_eurostat():
     """The 2016 Reference's path through 2019 had no COVID year nor energy crisis (2020's transport 1.12 x Eurostat,
-    2023's industry 1.05): each demand's 2020 and 2023 values are its 2019 base times its balance line's change in
-    Eurostat, 2023 in a row of its own; without a statistic (the UK after 2019) the projection stays, 2023 between 2020
-    and 2025 (datapipe/build/demand.py milestones; docs/data/phase1.md section 124)"""
+    2023's industry 1.05): each demand's value in the calibration years after 2019 (D12: 2023, and 2025 on 2024's) is
+    its 2019 base times its balance line's change in Eurostat, 2023 in a row of its own, 2025 in the projection's;
+    without a statistic (the UK after 2019) the projection stays, 2023 between 2020 and 2025 (datapipe/build/demand.py
+    milestones; docs/data/phase1.md sections 124, 126)"""
     import pandas as pd
     from datapipe.build import demand as D
+    assert D.MILESTONES == {2023: 2023, 2025: 2024}
     rows = [[], ["~TFM_DINS"], ["TimeSlice", "LimType", "Attribute", "Year", "Cset_CN", "DE", "UK"],
-            ["", "", "COM_PROJ", "2020", "TCar", "100", "50"], ["", "", "COM_PROJ", "2025", "TCar", "110", "60"]]
+            ["", "", "COM_PROJ", "2020", "TCar", "100", "50"], ["", "", "COM_PROJ", "2025", "TCar", "110", "60"],
+            ["", "", "COM_PROJ", "2030", "TCar", "120", "70"]]
     base = pd.Series({("DE", "TCAR"): 90.0, ("UK", "TCAR"): 48.0})
-    out, n = D.milestones(rows, base, {("DE", "TCar", 2020): 0.9, ("DE", "TCar", 2023): 0.95})
+    out, n = D.milestones(rows, base, {("DE", "TCar", 2023): 0.95, ("DE", "TCar", 2025): 0.97})
     get = lambda y: next(r for r in out if len(r) > 4 and r[3] == y and r[4] == "TCar")
-    assert n == 2 and float(get("2020")[5]) == pytest.approx(81.0) and float(get("2023")[5]) == pytest.approx(85.5)
-    assert float(get("2020")[6]) == 50 and float(get("2023")[6]) == pytest.approx(50 + 10 * 3 / 5)    # the UK
-    assert float(get("2025")[5]) == 110                                                                 # unchanged
+    assert n == 2 and float(get("2023")[5]) == pytest.approx(85.5) and float(get("2025")[5]) == pytest.approx(87.3)
+    assert float(get("2020")[5]) == 100 and float(get("2030")[5]) == 120                   # the projection's
+    assert float(get("2023")[6]) == pytest.approx(50 + 10 * 3 / 5) and float(get("2025")[6]) == 60    # the UK
+    assert sum(1 for r in out if len(r) > 4 and r[4] == "TCar") == 4
     ix = D.milestone_index()
-    assert 0.3 <= ix[("DE", "TAvi_Pas_Intra-EU", 2020)] < 0.6 and ("UK", "TCar", 2020) not in ix
-    assert 0.85 < ix[("DE", "TCar", 2020)] < 0.95
+    assert ("UK", "TCar", 2023) not in ix and 0.85 < ix[("DE", "TCar", 2023)] < 1.0
+    # 2025 is 2024's change since 2019
+    assert ix[("DE", "TCar", 2025)] == pytest.approx(D.milestone_index(years={2024: 2024})[("DE", "TCar", 2024)])
+    assert 0.3 <= D.milestone_index(years=(2020,))[("DE", "TAvi_Pas_Intra-EU", 2020)] < 0.6
 
 
 def test_household_heat_on_the_years_weather():
     """The households' weather adjustment (Adj_*-SpHeat's efficiency: the heaters' output into the dwellings' need)
-    kept 2019's in every later year, so 2020 and 2023 heated as 2019 (households 0.95 x Eurostat in both): in 2020 and
-    2023 it is 2019's x HDD 2019 / HDD of the year, back to 2019's in 2025 (datapipe/build/weather.py; section 125)"""
+    kept 2019's in every later year, so 2020 and 2023 heated as 2019 (households 0.95 x Eurostat in both): in the
+    calibration years after 2019 it is 2019's x HDD 2019 / HDD of the year (2025: 2024's), back to 2019's in 2030
+    (datapipe/build/weather.py; sections 125, 126)"""
     import csv
     from datapipe.build import weather as W
     # (built, not in the build's order: the households were already below Eurostat in 2020 and 2023 without it)
@@ -2210,6 +2249,19 @@ def test_household_heat_on_the_years_weather():
     rows = W.sheet(eff, hdd)[0]
     head = rows[1]
     get = lambda y, c: float(next(r for r in rows if len(r) > 4 and r[4] == str(y))[head.index(c)])
-    assert get(2020, "DE") == pytest.approx(eff["DE"] * hdd.at["DE", 2019] / hdd.at["DE", 2020], rel=1e-5)
     assert get(2023, "FR") == pytest.approx(eff["FR"] * hdd.at["FR", 2019] / hdd.at["FR", 2023], rel=1e-5)
-    assert get(2025, "DE") == pytest.approx(eff["DE"], rel=1e-5) and rows[2][3] == "EFF" and rows[2][5] == "Adj_*-SpHeat"
+    # (D12) 2025 on 2024's weather, as on 2024's statistics; back to 2019's in 2030
+    assert get(2025, "DE") == pytest.approx(eff["DE"] * hdd.at["DE", 2019] / hdd.at["DE", 2024], rel=1e-5)
+    assert get(2030, "DE") == pytest.approx(eff["DE"], rel=1e-5) and rows[2][3] == "EFF" and rows[2][5] == "Adj_*-SpHeat"
+
+
+def test_gate_holds_2025_to_2024():
+    """Decision D12 (docs/data/phase1.md section 126): the model's 2025 is compared with Eurostat's 2024 until 2025 is
+    published (datapipe.validate, column stat_year), industry in 2024's old blast-furnace convention too; --own-years
+    compares each milestone with its own year only"""
+    from datapipe import validate as v
+    assert v.held_years() == {2025: 2024} and v.held_years(own=True) == {}
+    a = v.industry_old_convention([2025], {2025: 2024})
+    b = v.industry_old_convention([2024])
+    assert a["year"].unique().tolist() == [2025] and len(a) == len(b)
+    assert a["eurostat_twh"].sum() == pytest.approx(b["eurostat_twh"].sum())

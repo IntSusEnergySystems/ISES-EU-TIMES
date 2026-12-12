@@ -2601,8 +2601,11 @@ Decided with the user (12 Dec 2026), after sections 124-125 and a discussion of 
 - **2020 is dropped as a milestone** (decision D10 revised): on its actuals (COVID: road transport -15 %, aviation
   -55 %) it distorts what the model optimises in that period (investments put off, growth limits on a low base);
   set on a trend between 2019 and 2023 it would be a year that never was. Kept, it would only serve the accounting of
-  2020-2021, at 8-10 % more LP; the 2023 period now covers those years at 2023's levels (cumulative emissions of
-  2020-2022 approximate).
+  2020-2021, at 8-10 % more LP. The periods' boundaries stay halfway between milestones (xl2times, as Veda and
+  TIMES's ALTOBJ): 2019 covers 2019-2021, 2023 2022-2024, 2025 2025-2027, then 2028-2032 and so on; 2020-2021 count
+  at 2019's levels (the EU's greenhouse gases of 2020-2021 were about 0.92 x 2019's, 2023's 0.86 x: either
+  approximation is off by about 7 %). The investments of 2020-2024 all fall in the 2023 period (the base period
+  builds nothing new, section 17), which is where history's are compared and fixed.
 
 Milestones: 2019, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 (9 periods, BAU and NetZero; NetZero on the BAU's
 2019 by FIXBOH, section 114). Phase 1's gate: 2019 and 2023 within a few % by sector, fuel and country; 2025 against
@@ -2622,3 +2625,32 @@ The year-keyed pieces follow: settings (milestones), the demands (section 124: 2
 electricity trade bounds (trade.py, extratrade.py), the weather step (section 125, still out of the build). Next,
 for correctness where it matters most for 2023 and 2025: the investments of 2020-2024 fixed to history (the power
 fleet's capacity, then heaters and vehicles), which also removes the households' drift of section 125.
+
+Implemented (12 Dec, before the fifty-fifth regeneration; tests):
+
+- `datapipe/build/settings.py`: MILESTONES 2019, 2023, 2025, 2030 ... 2060 (list msy9_2019), and CALIBRATION
+  `{2019: 2019, 2023: 2023, 2025: 2024}`, the one place that says which statistics' year each calibration milestone is
+  held to (2025: 2025 there, and a rebuild, once Eurostat publishes 2025); every year-keyed builder reads it;
+- the demands (`demand.py`): 2023 (new row) and 2025 (the projection's row) on each demand's balance line's change
+  since 2019, 2025 on 2024's: 2,517 values; the projection's 2020 row stays (a data point between two milestones that
+  have their own values: unused);
+- the corridor (`calibration.py --annual`, no solved case needed): Heat_ and Gas_Calibration's caps on 2019, 2023 and
+  2025 (on 2024; 140 and 175 rows), the corridor's floors reconciled with them (10 more lowered; those lowered for
+  2020 stay lower: a floor only loosens);
+- the biofuel blend two-sided (0.97-1.03 x Eurostat's share) in 2023 and 2025 as in 2019: the 2023 transport
+  bioenergy was 1.2-1.8 x Eurostat's (Germany 61 TWh against 35) under the template's blending floors and the EU
+  targets, which history already contains: the blenders' floors now from 2030 (`blending.py`: LO 0 in the start year and
+  2025, the value in 2030) and the EU biofuel targets too (`uc_rebase.csv`: TUC_EU-BIOFUELTARGET* skip_until:2025,
+  the 2020 target and the 2030Bis sheet's _1 to _4). Where Eurostat's share is a reporting gap (Greece's and
+  Croatia's diesel 0 in 2023-2024) or missing (the UK after 2019) there is no cap and the floor is the last share
+  reported (`fill_gaps`); Switzerland has none;
+- the electricity trade bounds (`trade.py`, `extratrade.py`) on 2019, 2023 and 2025 (2024's flows);
+- the weather step (`weather.py`, still out of the build): 2023 on 2023's degree days, 2025 on 2024's, 2019's from 2030;
+- the gate (`datapipe.validate`): a milestone held to another year's statistics is compared with them (column
+  stat_year; `--own-years` to compare with its own year only). The fifty-fourth BAU's 2025 against Eurostat 2024 (the
+  baseline): 57 of 549 cells within 5 %;
+- the fast cases: `JRC_BAU_v5_fast` and `JRC_NetZero_v5_fast` cut to 2019 and 2023, `JRC_BAU_v5_fast25` to 2019, 2023
+  and 2025; `fast_debug.sh` and the watchers write the gate's tables of 2019, 2023 and 2025. The 2020 experiments
+  (`JRC_BAU_v5_fast23*`, section 124) are removed (in the history).
+
+The UC rules with `skip_until:2020` keep their meaning (from 2023, the milestone after 2019).

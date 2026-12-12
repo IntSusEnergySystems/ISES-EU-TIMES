@@ -9,7 +9,8 @@ from Tunisia (no line yet), Spain 23.7 PJ from Algeria from 2025; Romania's trad
 74) took 11.3 PJ of slack.
 
 Here every (region, partner, direction) is set to Eurostat's flow (nrg_ti_eh imports and nrg_te_eh exports by
-partner, E7000, GWh -> PJ) in 2019, 2020 and 2023, and 2025 to 2024's; a flow Eurostat does not have is 0. The
+partner, E7000, GWh -> PJ) in the calibration years (decision D12: 2019, 2023, and 2025 on 2024's;
+datapipe.build.settings.CALIBRATION); a flow Eurostat does not have is 0. The
 partners with a flow of 0.1 TWh in one of those years but no process get one (in SubRes_41, with its availability):
 Montenegro (Italy's cable, 2019), Morocco's exports to Spain, the exports to Turkey, Moldova, Ukraine (Hungary,
 Poland, Romania), Andorra and Liechtenstein. Russia and Belarus are 0 from 2025 (Finland stopped in 2022, the Baltic
@@ -25,6 +26,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from datapipe.build.settings import CALIBRATION
+
 ROOT = Path(__file__).resolve().parents[2]
 VEDA, V5 = ROOT / "model" / "veda", ROOT / "model" / "v5"
 EUROSTAT = ROOT / "data" / "sources" / "eurostat"
@@ -39,7 +42,7 @@ CODE = {"DZ": "AG"}                                       # Eurostat's partner -
 NAME = {"RU": "Russia", "BY": "Belarus", "UA": "Ukraine", "MD": "Moldova", "TR": "Turkey", "TN": "Tunisia",
         "AG": "Algeria", "MA": "Morocco", "AL": "Albania", "BA": "Bosnia and Herzegovina", "MK": "North Macedonia",
         "RS": "Serbia", "ME": "Montenegro", "AD": "Andorra", "LI": "Liechtenstein", "XK": "Kosovo", "GE": "Georgia"}
-YEARS = {2019: 2019, 2020: 2020, 2023: 2023, 2025: 2024}  # model year -> Eurostat year
+YEARS = dict(CALIBRATION)                                 # model year -> Eurostat year
 CUT, CUT_FROM = ("RU", "BY"), 2025
 MIN_PJ = 0.36                                             # 0.1 TWh: a partner without a process gets one above it
 AGGREGATES = {"TOTAL", "NSP", "EUR_OTH", "EX_SU_OTH", "AFR_OTH", "AME_OTH", "ASI_OTH", "ASI_NME_OTH", "OCE_OTH"}

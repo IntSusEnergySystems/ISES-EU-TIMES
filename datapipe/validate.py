@@ -19,7 +19,9 @@ furnaces, the template being built on it; item B1 of the plan): since the 2019 m
 transformation and energy-sector use, and FC_IND_E alone made the steel countries' industry coal look 2-4 times the
 statistic (France 42 TWh against 10; 44 in the old convention). industry_old_convention takes datapipe.build.ind's
 balance (B_101800, steel gases with Coal as below); ambient heat, which the old codes lack, stays from FC_IND_E.
-Only the countries in both, and only the years in both (the model's periods), are compared.
+Only the countries in both, and only the years in both (the model's periods), are compared; a milestone held to
+another year's statistics (decision D12: 2025 on Eurostat's 2024 until 2025 is published,
+datapipe.build.settings.CALIBRATION) is compared with that year's (the column stat_year), unless --own-years.
 """
 import argparse
 import sys
@@ -141,12 +143,19 @@ def old_carrier(product: str) -> str | None:
     return OLD_CARRIER.get(product)
 
 
-def industry_old_convention(years) -> pd.DataFrame:
-    """region, year, sector Industry, carrier, Eurostat TWh in the old blast-furnace convention (ind.balance)"""
+def held_years(own: bool = False) -> dict:
+    """milestone -> the statistics' year it is compared with, where they differ (D12: {2025: 2024}); {} with own"""
+    from datapipe.build.settings import CALIBRATION
+    return {} if own else {m: s for m, s in CALIBRATION.items() if m != s}
+
+
+def industry_old_convention(years, held: dict | None = None) -> pd.DataFrame:
+    """region, year, sector Industry, carrier, Eurostat TWh in the old blast-furnace convention (ind.balance); a year
+    of `held` takes its statistics' year's"""
     from datapipe.build.ind import balance
     rows = []
     for y in years:
-        b = balance(int(y)).xs("B_101800", level="indic")
+        b = balance(int((held or {}).get(int(y), y))).xs("B_101800", level="indic")
         for (product, geo), v in b.items():
             c = old_carrier(str(product))
             if c:
@@ -155,9 +164,11 @@ def industry_old_convention(years) -> pd.DataFrame:
     return out.groupby(["region", "year", "sector", "carrier"], as_index=False)["eurostat_twh"].sum()
 
 
-def compare(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -> pd.DataFrame:
+def compare(scenario: str, data: Path = ROOT / "data", carriers: bool = False, held: dict | None = None) -> pd.DataFrame:
     """One row per region, year and sector (and 'All' for the five together), or per region, year, sector and carrier
-    (--carriers): model and Eurostat TWh, ratio."""
+    (--carriers): model and Eurostat TWh, ratio, and the statistics' year (`held`: milestone -> year, by default
+    held_years(): 2025 on 2024)."""
+    held = held_years() if held is None else held
     d = data / scenario
     eurostat = data / "sources" / "eurostat" / "nrg_bal_c.parquet"
     for f in (d / "flows.parquet", d / "names.parquet", eurostat):
@@ -172,20 +183,25 @@ def compare(scenario: str, data: Path = ROOT / "data", carriers: bool = False) -
                                  sum(e.value * k.sign) / {TJ_PER_TWH} AS eurostat_twh
                           FROM read_parquet('{eurostat}') e JOIN codes k USING (nrg_bal) JOIN products p USING (siec)
                           WHERE e.unit = 'TJ' AND e.value IS NOT NULL GROUP BY ALL""").df()
+    if held:
+        stat = pd.concat([stat[~stat["year"].isin(list(held))],
+                          *[stat[stat["year"] == s].assign(year=m) for m, s in held.items()]], ignore_index=True)
     if carriers:
         keys = ["region", "year", "sector", "carrier"]
-        old = industry_old_convention(sorted(set(model["year"]) & set(stat["year"])))
+        old = industry_old_convention(sorted(set(model["year"]) & set(stat["year"])), held)
         replaced = (stat["sector"] == "Industry") & stat["carrier"].isin(set(old["carrier"]))
         stat = pd.concat([stat[~replaced], old], ignore_index=True)
         cmp = model.merge(stat, on=keys, how="outer").dropna(subset=["region"])
         cmp = cmp[cmp["region"].isin(set(model["region"]) & set(stat["region"]))
                   & cmp["year"].isin(set(model["year"]) & set(stat["year"]))].fillna({"model_twh": 0.0, "eurostat_twh": 0.0})
         cmp["ratio"] = cmp["model_twh"] / cmp["eurostat_twh"].where(cmp["eurostat_twh"] != 0)
+        cmp["stat_year"] = cmp["year"].map(lambda y: held.get(int(y), int(y)))
         return cmp.sort_values(keys).reset_index(drop=True)
     cmp = model.merge(stat.drop(columns="carrier"), on=["region", "year", "sector"])
     total = cmp.groupby(["region", "year"], as_index=False)[["model_twh", "eurostat_twh"]].sum().assign(sector="All")
     out = pd.concat([cmp, total], ignore_index=True).sort_values(["region", "year", "sector"])
     out["ratio"] = out["model_twh"] / out["eurostat_twh"].where(out["eurostat_twh"] != 0)
+    out["stat_year"] = out["year"].map(lambda y: held.get(int(y), int(y)))
     return out.reset_index(drop=True)
 
 
@@ -230,8 +246,10 @@ def main(argv=None):
     ap.add_argument("--year", type=int, help="this year only (with --carriers: the gap table)")
     ap.add_argument("--out", help="CSV of all rows (region, year, sector)")
     ap.add_argument("--md", help="Markdown summary (printed if not given)")
+    ap.add_argument("--own-years", action="store_true", help="each milestone against its own year's statistics only "
+                    "(default: as datapipe.build.settings.CALIBRATION, 2025 against 2024)")
     a = ap.parse_args(argv)
-    rel = compare(a.scenario, carriers=a.carriers)
+    rel = compare(a.scenario, carriers=a.carriers, held=held_years(a.own_years))
     if a.year:
         rel = rel[rel["year"] == a.year]
     if a.carriers:

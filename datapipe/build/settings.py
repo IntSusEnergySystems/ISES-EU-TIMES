@@ -1,7 +1,11 @@
-"""SysSettings of the updated model (decisions D1, D10 of docs/data/plan.md): start year 2019 and the milestone years
-2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060, as a ~Milestoneyears list ("msy10_2019") made active
-(the xl2times fork reads such lists; TIMES puts the period boundaries halfway between milestones). Written into the
-overlay's copy of SysSettings/TimePeriods.csv.
+"""SysSettings of the updated model (decisions D1, D10 and D12 of docs/data/plan.md): start year 2019 and the
+milestone years 2019, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060, as a ~Milestoneyears list ("msy9_2019") made
+active (the xl2times fork reads such lists; TIMES puts the period boundaries halfway between milestones: 2019 covers
+2019-2021, 2023 2022-2024, 2025 2025-2027). Written into the overlay's copy of SysSettings/TimePeriods.csv.
+
+CALIBRATION (D12) is the one place that says which milestones are held to statistics and to which year's: 2019 and
+2023 to their own (JRC-IDEES and Eurostat), 2025 to Eurostat's 2024 until its 2025 balance is published (then 2025:
+2025 here, and a rebuild). The builders keyed on years (demand, calibration, trade, extratrade, weather) read it.
 
 The UC slack: Veda gives every user constraint a dummy import, IMPDUCZ, whose flows enter the UC with -1/+1; the
 settings price the other dummies (ACTCOST of IMPNRGZ, IMPMATZ 2222, IMPDEMZ 5555) but not this one, so every UC could
@@ -20,8 +24,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "model" / "veda" / "SysSettings"
 TARGET = ROOT / "model" / "v5" / "SysSettings"
 START = 2019
-MILESTONES = [2019, 2020, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060]
-NAME = "msy10_2019"
+MILESTONES = [2019, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060]
+NAME = "msy9_2019"
+CALIBRATION = {2019: 2019, 2023: 2023, 2025: 2024}       # milestone -> the statistics' year it is held to (D12)
 UC_SLACK_COST = 2222                     # MEUR per unit of violation, as the energy dummy IMPNRGZ
 
 

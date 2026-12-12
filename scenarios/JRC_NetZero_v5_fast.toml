@@ -1,6 +1,6 @@
-description = "Debugging only: JRC_NetZero_v5 cut to its first periods (2019, 2020) by datapipe/veda/fast_case.py, same DD files. Shows the base year's dummy imports and slack in a fraction of the full solve; what binds only after 2020 is out of its sight (docs/data/phase1.md section 71)."
+description = "Debugging only: JRC_NetZero_v5 cut to its base year and its detailed check (2019, 2023; decision D12) by datapipe/veda/fast_case.py, same DD files. Shows the calibration years' dummy imports and slack in a fraction of the full solve; what binds only after 2023 is out of its sight (docs/data/phase1.md sections 71, 126)."
 base = "JRC_NetZero_v5"
-builder = ["datapipe/veda/fast_case.py", "{base_dir}", "{case_dir}", "--years", "2019,2020"]
+builder = ["datapipe/veda/fast_case.py", "{base_dir}", "{case_dir}", "--years", "2019,2023"]
 
 [solve]
 cpus = 16

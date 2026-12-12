@@ -2,8 +2,8 @@
 
 Most of phase 1's problems are in the base year (2019): dummy imports where a stock falls short, a floor above a cap,
 a calibration bound that binds. A full solve (31 regions, ten periods to 2060) takes about an hour of a 40-core job
-after its queue; the same model cut to 2019 and 2020 is a tenth of the LP, solves in four minutes on 16 cores, and
-shows the base year's dummies and slack as the full solve does. The years after the cut do not exist for it: what
+after its queue; the same model cut to 2019 and the next milestone (2020 until decision D12, 2023 since) is a tenth
+of the LP, solves in four minutes on 16 cores, and shows the base year's dummies and slack as the full solve does. The years after the cut do not exist for it: what
 binds only later (the 2030 targets, the policies, the investments) is out of its sight, so a fast case is for the
 base year only, and a full solve stays the measure of a change.
 
@@ -16,7 +16,7 @@ The cut:
   (the first fast solve: 51 units of car-share slack and 29 of coal slack that the full solve does not have);
 - the other DD files are linked unchanged (output.dd is copied without those rows when there are any).
 
-    .venv/bin/python datapipe/veda/fast_case.py <case folder> <new folder> [--years 2019,2020]
+    .venv/bin/python datapipe/veda/fast_case.py <case folder> <new folder> [--years 2019,2023]
 """
 import argparse
 import re
@@ -120,7 +120,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("case")
     p.add_argument("dst")
-    p.add_argument("--years", default="2019,2020")
+    p.add_argument("--years", default="2019,2023")
     a = p.parse_args(argv)
     d = make(Path(a.case), Path(a.dst), [int(y) for y in a.years.split(",")])
     print(f"{d}: {a.years}; {(d / 'fast_case.log').read_text().splitlines()[0]}")

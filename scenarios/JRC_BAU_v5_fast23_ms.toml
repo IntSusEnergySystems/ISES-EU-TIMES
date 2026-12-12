@@ -1,3 +1,0 @@
-description = "Experiment: the 2020 and 2023 demands on Eurostat's change since 2019 (demand.py milestones), on the 2019-2023 fast case (phase1.md section 124)"
-base = "JRC_BAU_v5_fast23"
-overrides = ["scenarios/JRC_BAU_v5_fast23_ms/overrides.csv"]

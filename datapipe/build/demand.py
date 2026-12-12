@@ -23,6 +23,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from datapipe.build.settings import CALIBRATION
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "model" / "veda" / "SuppXLS" / "Scen_20_Demand_REF2016"
 TARGET = ROOT / "model" / "v5" / "SuppXLS" / "Scen_20_Demand_REF2016"
@@ -114,12 +116,13 @@ def agriculture_demands(year: int = START, path: Path = ROOT / "data" / "sources
     return s
 
 
-# the calibration years after the base year on their statistics (section 124): the 2016 Reference's path through
-# 2019 has no COVID year nor energy crisis (the 2020 transport 1.12 x Eurostat, 2023's industry 1.05, its households
-# 0.95; 162 and 123 of the gate's cells within 5 %). Each demand's 2020 and 2023 values are its 2019 base times the
-# change of its sector's (or subsector's, or end use's) final energy in Eurostat's balances, and 2023 gets a row of
-# its own (it was interpolated between 2020 and 2025); 2025 on keep the projection.
-MILESTONES = (2020, 2023)
+# the calibration years after the base year on their statistics (section 124; D12, section 126): the 2016 Reference's
+# path through 2019 has no COVID year nor energy crisis (the 2020 transport 1.12 x Eurostat, 2023's industry 1.05, its
+# households 0.95; 162 and 123 of the gate's cells within 5 %). Each demand's value in 2023 and 2025 is its 2019 base
+# times the change of its sector's (or subsector's, or end use's) final energy in Eurostat's balances since 2019, 2025
+# on 2024's until 2025 is published (datapipe.build.settings.CALIBRATION); 2023 gets a row of its own (the projection
+# has 2020 and 2025); 2030 on keep the projection.
+MILESTONES = {m: s for m, s in CALIBRATION.items() if m > START}          # milestone -> the statistics' year
 MILESTONE_BAL = {
     "AGR_Agr_For_Fis": ("FC_OTH_AF_E", "TOTAL"),
     "IIS": ("FC_IND_IS_E", "TOTAL"),
@@ -144,9 +147,11 @@ MILESTONE_CLIP = (0.3, 1.6)                     # outside: a break, not a change
 
 
 def milestone_index(years=MILESTONES, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> dict:
-    """(country, demand, year) -> Eurostat's final energy of the demand's balance line in `year` over 2019"""
+    """(country, demand, milestone) -> Eurostat's final energy of the demand's balance line in the milestone's
+    statistics year over 2019 (`years`: milestone -> year, or the years themselves)"""
+    years = dict(years) if isinstance(years, dict) else {int(y): int(y) for y in years}
     d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value", "unit"])
-    d = d[(d["unit"] == "TJ") & d["time"].astype(int).isin((START, *years))]
+    d = d[(d["unit"] == "TJ") & d["time"].astype(int).isin((START, *years.values()))]
     v = d.groupby(["nrg_bal", "siec", "geo", d["time"].astype(int)])["value"].sum(min_count=1)
     out = {}
     for dem, (bals, siec) in MILESTONE_BAL.items():
@@ -156,44 +161,59 @@ def milestone_index(years=MILESTONES, path: Path = ROOT / "data" / "sources" / "
             b0 = get(START)
             if b0 <= 0:
                 continue
-            for y in years:
+            for m, y in years.items():
                 r = get(y) / b0
                 if r > 0 and MILESTONE_CLIP[0] <= r <= MILESTONE_CLIP[1]:
-                    out[(geo, dem, y)] = r
+                    out[(geo, dem, m)] = r
     return out
 
 
+def _between(points: list[tuple[int, float]], y: int) -> float | None:
+    """a projection's value in year y: interpolated between its years around y, the nearest one outside them"""
+    if not points:
+        return None
+    points = sorted(points)
+    if y <= points[0][0]:
+        return points[0][1]
+    for (a, va), (b, vb) in zip(points, points[1:]):
+        if a <= y <= b:
+            return va + (vb - va) * (y - a) / (b - a)
+    return points[-1][1]
+
+
 def milestones(rows: list[list[str]], base: pd.Series, index: dict, years=MILESTONES) -> tuple[list[list[str]], int]:
-    """the Projection rows with each demand's 2020 on base_2019 x its index, and a 2023 row on base_2019 x its index
-    (the projection interpolated between 2020 and 2025 where the index or the base is missing); values set"""
+    """the Projection rows with each demand's value in each milestone of `years` (2023, 2025) on base_2019 x its
+    index: in the projection's row of that year (2025) or in a new row (2023); where the index or the base is missing
+    the new row takes the projection interpolated between its years (2020 and 2025) and an existing row stays; the
+    number of values set"""
     h = next(i for i, r in enumerate(rows) if "Cset_CN" in r)
     head = rows[h]
     col = {v: j for j, v in enumerate(head)}
     yj, cj = col["Year"], col["Cset_CN"]
     countries = [v for v in head if len(v) == 2 and v.isupper()]
     out, n = [list(r) for r in rows], 0
-    by = {(r[cj], r[yj]): r for r in out[h + 1:] if len(r) > cj and r[cj] and r[yj]}
-    num = lambda r, c: float(r[col[c]]) if r is not None and r[col[c]] != "" else None
+    by = {(r[cj], int(float(r[yj]))): r for r in out[h + 1:] if len(r) > cj and r[cj] and r[yj]}
+    num = lambda r, c: float(r[col[c]]) if r is not None and len(r) > col[c] and r[col[c]] != "" else None
     new_rows = []
     for dem in sorted({k[0] for k in by}):
-        r20, r25 = by.get((dem, "2020")), by.get((dem, "2025"))
-        if r20 is None:
-            continue
-        old20 = {c: num(r20, c) for c in countries}
+        mine = sorted((y, r) for (d, y), r in by.items() if d == dem)
+        proj = {c: [(y, num(r, c)) for y, r in mine if num(r, c) is not None] for c in countries}
         for y in years:
-            r = r20 if y == 2020 else (by.get((dem, str(y))) or list(r20))
-            if y != 2020 and (dem, str(y)) not in by:
+            r = by.get((dem, y))
+            new = r is None
+            if new:
+                r = list(max((x for x in mine if x[0] < y), default=mine[0], key=lambda x: x[0])[1])
                 r[yj] = str(y)
                 new_rows.append(r)
             for c in countries:
-                k = index.get((c, dem, y))
-                b = base.get((c, dem.upper()))
-                if k is not None and b is not None and old20[c] is not None:
+                if not proj[c]:
+                    continue
+                k, b = index.get((c, dem, y)), base.get((c, dem.upper()))
+                if k is not None and b is not None:
                     r[col[c]] = repr(float(b * k))
                     n += 1
-                elif y != 2020 and old20[c] is not None:
-                    o25 = num(r25, c)
-                    r[col[c]] = repr(float(old20[c] + ((o25 if o25 is not None else old20[c]) - old20[c]) * (y - 2020) / 5))
+                elif new:
+                    r[col[c]] = repr(float(_between(proj[c], y)))
     return out + new_rows, n
 
 
@@ -209,7 +229,7 @@ def write_v5(dd: Path = BASE_DD) -> Path:
     mbase = pd.concat([mbase[~mbase.index.isin(app.index)], app])
     mbase = pd.concat([mbase[~mbase.index.isin(agri.index)], agri])
     out, n = milestones(out, mbase, milestone_index())
-    print(f"Projection.csv: {n} demands of 2020 and 2023 on their statistics' change since 2019")
+    print(f"Projection.csv: {n} demands of {' and '.join(map(str, MILESTONES))} on their statistics' change since 2019")
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / "Projection.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(out)

@@ -32,15 +32,18 @@ the path relative to the base year; matching the base year to statistics is the 
 anchors it on the model's own base year B (the aggregates' 2019 production in the last solve, data/JRC_BAU_v5,
 without the dummy imports): the 2015 column becomes 2019 with a band 0.9-1.1 B (room for the base year to move as
 the templates are fixed), the 2030 and 2050 columns the template's factors times B, the UP side + 0.1 PJ; the floors
-of RSD/COM gas and heat scaled down where their path exceeds 0.9 x Eurostat in 2020 or 2023, the years of the annual
-caps (section 33: a floor above a cap on the same COM_BNDPRD made the model infeasible). The LO side is anchored on
+of RSD/COM gas and heat scaled down where their path exceeds 0.9 x Eurostat in 2023 or 2025 (on 2024's; decision
+D12: datapipe.build.settings.CALIBRATION), the years of the annual caps (section 33: a floor above a cap on the same COM_BNDPRD made the model infeasible). The LO side is anchored on
 min(B, Eurostat 2019) and the UP side on max(B, Eurostat 2019) (section 35): re-based on B alone, the corridor kept
 each solve's base-year shortfall (Romania's services bio capped at 0.21 PJ, Eurostat 4.3, the boilers idle and the
 heat imported as a dummy). To be
 rerun when the base year changes much (it reads a solved case: not in datapipe.build.all). final_energy (Eurostat in
 the old definitions) stays for the comparison.
 
-    .venv/bin/python -m datapipe.build.calibration [--year 2019] [--write]
+    .venv/bin/python -m datapipe.build.calibration [--year 2019] [--write | --annual | --biofuel]
+
+--annual rewrites what does not need a solved case: the heat and gas caps and the biofuel band of the calibration
+years, and the floors of the corridor already written reconciled with them (section 126).
 """
 import argparse
 import csv
@@ -50,6 +53,8 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+
+from datapipe.build.settings import CALIBRATION
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "model" / "veda" / "SuppXLS" / "Scen_ZATEMP_Calibration"
@@ -235,25 +240,33 @@ def drop_lo(rows: list[list[str]], names: set = NO_LO) -> tuple[list[list[str]],
 
 
 HEAT_SHEET, GAS_SHEET = "Heat_Calibration.csv", "Gas_Calibration.csv"
-CAL_YEARS = {"2010": 2019, "2011": 2020, "2012": 2023, "2013": None, "2014": None}
+CAL_YEARS = {"2010": 2019, "2011": 2023, "2012": 2025, "2013": None, "2014": None}     # template column -> milestone
 SECTOR_BAL = {"IND": "FC_IND_E", "RSD": "FC_OTH_HH_E", "COM": "FC_OTH_CP_E", "AGR": "FC_OTH_AF_E", "TRA": "FC_TRA_E"}
 
 
-def heat_gas(years=(2019, 2020, 2023), path: Path = EUROSTAT) -> pd.Series:
-    """PJ by (country, sector, HEAT|GAS, year): Eurostat's final consumption of derived heat (H8000) and of gas
-    (natural gas and manufactured gases, the old balances' "Gas") by sector"""
+def _years(years) -> dict:
+    """milestone -> the statistics' year it is held to: a mapping as it is (CALIBRATION), years as themselves"""
+    return dict(years) if isinstance(years, dict) else {int(y): int(y) for y in years}
+
+
+def heat_gas(years=CALIBRATION, path: Path = EUROSTAT) -> pd.Series:
+    """PJ by (country, sector, HEAT|GAS, milestone): Eurostat's final consumption of derived heat (H8000) and of gas
+    (natural gas and manufactured gases, the old balances' "Gas") by sector, in the year each milestone is held to
+    (`years`: milestone -> year, D12's 2025 on 2024; or a list of years)"""
+    stat = {s: m for m, s in _years(years).items()}
     d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
-    d = d[d["time"].astype(int).isin(years) & d["nrg_bal"].isin(SECTOR_BAL.values())
+    d = d[d["time"].astype(int).isin(stat) & d["nrg_bal"].isin(SECTOR_BAL.values())
           & d["siec"].isin(["H8000", "G3000", "C0350-0370"])]
     inv = {v: k for k, v in SECTOR_BAL.items()}
     d = d.assign(sector=d["nrg_bal"].map(inv), kind=d["siec"].map(lambda x: "HEAT" if x == "H8000" else "GAS"),
-                 year=d["time"].astype(int))
+                 year=d["time"].astype(int).map(stat))
     return d.groupby(["geo", "sector", "kind", "year"])["value"].sum(min_count=1).dropna() / 1000
 
 
 def rewrite_annual(rows: list[list[str]], values: pd.Series, kind: str, skip_base: set) -> tuple[list[list[str]], int]:
-    """the 2010-2014 calibration bounds (1.05 x Eurostat, Heat_ or Gas_Calibration) as 2019, 2020 and 2023 bounds
-    from Eurostat (2013 and 2014 emptied); the base year 2019 only for the sectors not in `skip_base`"""
+    """the 2010-2014 calibration bounds (1.05 x Eurostat, Heat_ or Gas_Calibration) as 2019, 2023 and 2025 bounds
+    from Eurostat (`values` by milestone: 2025 on 2024's; 2013 and 2014 emptied); the base year 2019 only for the
+    sectors not in `skip_base`"""
     out = [list(r) for r in rows]
     i = next(k for k, r in enumerate(out) if "Region" in r and "2010" in r)
     head = out[i]
@@ -294,7 +307,7 @@ def reconcile_floors(rows: list[list[str]], values: pd.Series, years: dict, rati
     """the corridor's floors (COM_BNDPRD LO of RSD/COM gas and heat) scaled down, per region, so that their path stays
     at or below `ratio` times Eurostat in the years of the annual calibration (`years`: kind -> sector -> years),
     whose caps are 1.05 times Eurostat on the same aggregates: a floor from the model's own base year above the
-    statistics of 2020 or 2023 (the gas crisis) made the model infeasible"""
+    statistics of 2020 or 2023 (the gas crisis) made the model infeasible (2023 and 2025 since D12)"""
     out, n = [list(r) for r in rows], 0
     for b in blocks(out):
         cols = [(j, int(out[3][j])) for j in (b + 5, b + 6, b + 7) if out[3][j].strip().isdigit()]
@@ -316,20 +329,23 @@ def reconcile_floors(rows: list[list[str]], values: pd.Series, years: dict, rati
     return out, n
 
 
-BIO_SHEET, BIO_YEARS, BIO_MARGIN = "Biofuel_Calibration.csv", (2019, 2020, 2023), 0.97
+BIO_SHEET, BIO_YEARS, BIO_MARGIN = "Biofuel_Calibration.csv", CALIBRATION, 0.97
 # what the model's blending can reach: in 2019 the diesel blend is FAME only (the HVO and Fischer-Tropsch plants are
 # not in the base year's stock; the fourteenth solve topped at 8.6 % in Finland, Norway and Sweden, whose 2019 diesel
-# had 12-25 % with HVO), the petrol blend stays at E10's 6.7 % (energy) in 2019 and 2020 and reaches 13.6 % in 2023
-BIO_CAP = {("DSL", 2019): 0.085, ("GSL", 2019): 0.065, ("GSL", 2020): 0.065, ("GSL", 2023): 0.13}
+# had 12-25 % with HVO), the petrol blend stays at E10's 6.7 % (energy) in 2019 and reaches 13.6 % in 2023
+BIO_CAP = {("DSL", 2019): 0.085, ("GSL", 2019): 0.065, ("GSL", 2023): 0.13, ("GSL", 2025): 0.13}
 BLENDS = {"DSL": ("BLDDSL", "TRADST", ["R5220B", "R5220P"], ["O4671XR5220B"]),
           "GSL": ("BLDGSLSP95", "TRAGSLSP95", ["R5210B", "R5210P"], ["O4652XR5210B"])}
 
 
 def biofuel_shares(years=BIO_YEARS, path: Path = EUROSTAT) -> pd.DataFrame:
-    """(blend, country) x year: Eurostat's biofuel share of transport's diesel (biodiesel over biodiesel and fossil gas
-    oil, the maritime bunkers' gas oil included: the model's bunkers burn its transport diesel) and petrol"""
+    """(blend, country) x milestone: Eurostat's biofuel share of transport's diesel (biodiesel over biodiesel and
+    fossil gas oil, the maritime bunkers' gas oil included: the model's bunkers burn its transport diesel) and petrol,
+    in the year each milestone is held to (`years`, as heat_gas)"""
+    stat = {s: m for m, s in _years(years).items()}
     d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
-    d = d[d["time"].astype(int).isin(years) & d["nrg_bal"].isin(["FC_TRA_E", "INTMARB"])]
+    d = d[d["time"].astype(int).isin(stat) & d["nrg_bal"].isin(["FC_TRA_E", "INTMARB"])]
+    d = d.assign(time=d["time"].astype(int).map(stat))
     v = d.groupby(["nrg_bal", "siec", "geo", "time"])["value"].sum()
     out = {}
     for blend, (_, _, bio, fossil) in BLENDS.items():
@@ -345,6 +361,13 @@ def biofuel_shares(years=BIO_YEARS, path: Path = EUROSTAT) -> pd.DataFrame:
     return s.unstack("year")
 
 
+def fill_gaps(shares: pd.DataFrame) -> pd.DataFrame:
+    """the shares with a 0 or a missing value after a positive share replaced by the last positive one (along the
+    milestones); a blend never reported positive keeps its 0"""
+    s = shares.sort_index(axis=1)
+    return s.mask(s <= 0).ffill(axis=1).where(lambda x: x.notna(), s)
+
+
 def capped(shares: pd.DataFrame, caps: dict = BIO_CAP) -> pd.DataFrame:
     """the shares at most what the model's blending can reach (BIO_CAP, by blend and year)"""
     out = shares.copy()
@@ -355,13 +378,15 @@ def capped(shares: pd.DataFrame, caps: dict = BIO_CAP) -> pd.DataFrame:
     return out
 
 
-# the 2019 blend two-sided (section 112): the template's floors (bio-ETBE at least 7.6 % of the petrol blend's mass in
+# the blend two-sided (section 112): the template's floors (bio-ETBE at least 7.6 % of the petrol blend's mass in
 # every country, the model counting the whole ETBE as biofuel) and the E5 wall's cheap ethanol made 9 % of the petrol
-# blend bio everywhere: Italy's 29.7 PJ against Eurostat's 1.3, Germany's 66.3 against 30.1. In 2019 the blend is also
-# at most BIO_UPPER x Eurostat's share (the template's floors start in 2020, datapipe/build/blending.py); 2020 and
-# 2023 keep the floor only (Eurostat's 2023 shows 0 for Greece's and Croatia's diesel: reporting gaps under the EU
-# targets)
-BIO_UPPER, BIO_UP_YEARS = 1.03, (2019,)
+# blend bio everywhere: Italy's 29.7 PJ against Eurostat's 1.3, Germany's 66.3 against 30.1. The blend is also at most
+# BIO_UPPER x Eurostat's share, in 2019 and (D12, section 126) in 2023 and 2025, whose transport bioenergy was 1.2-1.8 x
+# Eurostat's under the template's floors and the EU targets (both from 2030 now: datapipe/build/blending.py,
+# model/v5/uc_rebase.csv). A share of 0 after a positive one (Greece's and Croatia's diesel in 2023-2024) is a
+# reporting gap and a missing one a country Eurostat no longer covers (the UK after 2019): no cap, and the floor on the
+# last share reported (fill_gaps)
+BIO_UPPER, BIO_UP_YEARS = 1.03, (2019, 2023, 2025)
 # the 2019 floor on Eurostat's share itself: at 0.97 the blend sat at the band's cheap end and the gate's transport
 # bioenergy at 0.92-0.95 in Germany, Denmark, the Netherlands and the UK (the forty-ninth fast case)
 BIO_MARGIN_BY_YEAR = {2019: 1.0}
@@ -371,8 +396,8 @@ def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_
                   upper: pd.DataFrame | None = None, up: float = BIO_UPPER) -> list[list[str]]:
     """Scen_ZATEMP_Calibration's Biofuel_Calibration: for each blend and year of `shares`, UC_CAL_BIO<blend> (each
     region): the blender's green certificates (its biofuel, PJ) at least `margin` x the share times its output of the
-    blend; RHS 0 in 2019, 2020 and 2023 only (option 1: no extrapolation), the EU targets taking over from 2020; and for
-    each year of `upper` (Eurostat's shares, uncapped), UC_CAL_BIOUP<blend>: at most `up` x the share"""
+    blend; RHS 0 in the calibration years only (option 1: no extrapolation), the EU targets taking over from 2030;
+    and for each year of `upper` (Eurostat's shares, uncapped), UC_CAL_BIOUP<blend>: at most `up` x the share"""
     rows = [["", "", "~UC_SETS: R_E: AllRegions"], []]
     tables = [(y, "LO", "UC_CAL_BIO", shares, BIO_MARGIN_BY_YEAR.get(y, margin) if margin == BIO_MARGIN else margin)
               for y in shares.columns]
@@ -398,8 +423,9 @@ def write_biofuel(regions: list[str] | None = None) -> Path:
         head = next(r for r in rows if "UC_N" in r)
         regions = head[head.index("CSET_CN") + 1:head.index("UC_RHSRT")]
     shares = biofuel_shares()
+    upper = shares[[y for y in BIO_UP_YEARS if y in shares.columns]]
     with open(TARGET / BIO_SHEET, "w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh).writerows(biofuel_sheet(capped(shares), regions, upper=shares[list(BIO_UP_YEARS)]))
+        csv.writer(fh).writerows(biofuel_sheet(capped(fill_gaps(shares)), regions, upper=upper.where(upper > 0)))
     book = json.loads((TARGET / "_workbook.json").read_text())
     if not any(s["csv"] == BIO_SHEET for s in book["sheets"]):
         book["sheets"].append({"title": "Biofuel Calibration", "csv": BIO_SHEET})
@@ -427,28 +453,55 @@ def _read() -> list[list[str]]:
     return list(csv.reader(open(SOURCE / SHEET, newline="", encoding="utf-8")))
 
 
+SKIPS = {"HEAT": {"RSD", "COM", "AGR"}, "GAS": {"RSD", "COM", "TRA", "AGR", "IND"}}   # no base-year cap (sections 31-33)
+
+
+def _floor_years(year: int = 2019) -> dict:
+    """kind -> sector -> the milestones whose annual caps the corridor's floors must stay under"""
+    return {kind: {s: [y for y in CAL_YEARS.values() if y and not (y == year and s in skip)] for s in SECTOR_BAL}
+            for kind, skip in SKIPS.items()}
+
+
+def write_annual(hg: pd.Series) -> None:
+    """Heat_ and Gas_Calibration from the template on `hg` (heat_gas)"""
+    for sheet, kind in ((HEAT_SHEET, "HEAT"), (GAS_SHEET, "GAS")):
+        rows = list(csv.reader(open(SOURCE / sheet, newline="", encoding="utf-8")))
+        out, n = rewrite_annual(rows, hg, kind, SKIPS[kind])
+        with open(TARGET / sheet, "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows(out)
+        print(f"{sheet}: {n} rows as {'/'.join(str(y) for y in CAL_YEARS.values() if y)} bounds from Eurostat")
+
+
 def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
     base = model_base_year(case, year)
     out, n = rewrite_on_base_year(_read(), base, year, regions=set(base.index.get_level_values("region")),
                                   stats=final_energy(year))
     hg = heat_gas()
-    skips = {"HEAT": {"RSD", "COM", "AGR"}, "GAS": {"RSD", "COM", "TRA", "AGR", "IND"}}
-    years = {kind: {s: [y for y in CAL_YEARS.values() if y and not (y == year and s in skip)] for s in SECTOR_BAL}
-             for kind, skip in skips.items()}
-    out, m = reconcile_floors(out, hg, years)
+    out, m = reconcile_floors(out, hg, _floor_years(year))
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
     shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
-    print(f"{n} bounds rows re-based on the base year {year} of {case}; {m} floors lowered under the 2020/2023 statistics")
-    for sheet, kind, skip in ((HEAT_SHEET, "HEAT", skips["HEAT"]), (GAS_SHEET, "GAS", skips["GAS"])):
-        rows = list(csv.reader(open(SOURCE / sheet, newline="", encoding="utf-8")))
-        out, n = rewrite_annual(rows, hg, kind, skip)
-        with open(TARGET / sheet, "w", newline="", encoding="utf-8") as fh:
-            csv.writer(fh).writerows(out)
-        print(f"{sheet}: {n} rows as 2019/2020/2023 bounds from Eurostat")
+    print(f"{n} bounds rows re-based on the base year {year} of {case}; {m} floors lowered under the annual statistics")
+    write_annual(hg)
     write_biofuel(sorted(set(base.index.get_level_values("region"))))
-    print(f"{BIO_SHEET}: the 2019-2023 biofuel blend from Eurostat")
+    print(f"{BIO_SHEET}: the biofuel blend of {sorted(BIO_YEARS)} from Eurostat")
+    return TARGET
+
+
+def annual(year: int = 2019) -> Path:
+    """the calibration years' sheets without a solved case (D12, section 126): the heat and gas caps and the biofuel
+    band rewritten, and the floors of the corridor already written (on the base year of an earlier solve) reconciled
+    with the caps; floors already lowered for other years stay lowered (they only loosen)"""
+    hg = heat_gas()
+    rows = list(csv.reader(open(TARGET / SHEET, newline="", encoding="utf-8")))
+    out, m = reconcile_floors(rows, hg, _floor_years(year))
+    with open(TARGET / SHEET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(out)
+    print(f"{SHEET}: {m} floors lowered under the annual statistics")
+    write_annual(hg)
+    write_biofuel()
+    print(f"{BIO_SHEET}: the biofuel blend of {sorted(BIO_YEARS)} from Eurostat")
     return TARGET
 
 
@@ -457,6 +510,7 @@ def main(argv=None):
     p.add_argument("--year", type=int, default=2019)
     p.add_argument("--write", action="store_true")
     p.add_argument("--biofuel", action="store_true", help="write Biofuel_Calibration alone (no solved case needed)")
+    p.add_argument("--annual", action="store_true", help="the calibration years' sheets alone (no solved case needed)")
     p.add_argument("--drop-lo", action="store_true", help="the written corridor without the base-year LO of NO_LO")
     a = p.parse_args(argv)
     if a.drop_lo:
@@ -467,6 +521,9 @@ def main(argv=None):
         return
     if a.biofuel:
         print(f"-> {write_biofuel()}")
+        return
+    if a.annual:
+        print(f"-> {annual(a.year)}")
         return
     if a.write:
         print(f"-> {write_v5(a.year)}")

@@ -1,11 +1,12 @@
-"""Electricity trade calibrated on 2019-2023 (docs/data/phase1.md section 74).
+"""Electricity trade calibrated on 2019-2025 (docs/data/phase1.md sections 74, 126).
 
 Scen_ZATEMP_Calibration's ELC_Trade_calib bounded each country's yearly electricity imports and exports (UC_IRE on the
 links TB*, GI* and the external IMPELC-*/EXPELC-*, commodities ELCHIG and GN1) by 0.95-1.05 x its 2010-2014
 statistics, with a 2020 point; v5 dropped those UCs with the 2010 base year (model/v5/uc_rebase.csv). The sheet is
-rewritten here on Eurostat's 2019, 2020 and 2023 imports and exports of electricity (nrg_bal_c IMP/EXP E7000, TJ ->
-PJ): UCE_CAL-IMP-MIN/-MAX and UCE_CAL-EXP-MIN/-MAX, LO `LOW` x and UP `HIGH` x the year's flow (+ `PLUS` PJ, for
-the small flows), interpolation option 1 (no value after 2023: the scenarios trade freely). Switzerland has no
+rewritten here on Eurostat's imports and exports of electricity (nrg_bal_c IMP/EXP E7000, TJ -> PJ) in the
+calibration years (decision D12: 2019, 2023, and 2025 on 2024's; datapipe.build.settings.CALIBRATION):
+UCE_CAL-IMP-MIN/-MAX and UCE_CAL-EXP-MIN/-MAX, LO `LOW` x and UP `HIGH` x the year's flow (+ `PLUS` PJ, for the small
+flows), interpolation option 1 (no value after 2025: the scenarios trade freely). Switzerland has no
 Eurostat balance and keeps no bound, as in the original sheet.
 
     .venv/bin/python -m datapipe.build.trade [--write]
@@ -17,19 +18,25 @@ from pathlib import Path
 
 import pandas as pd
 
+from datapipe.build.settings import CALIBRATION
+
 ROOT = Path(__file__).resolve().parents[2]
 SHEET = Path("SuppXLS") / "Scen_ZATEMP_Calibration" / "ELC_Trade_calib.csv"
 TARGET = ROOT / "model" / "v5" / SHEET
 EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
 REGIONS = "AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK UK".split()
-YEARS, LOW, HIGH, PLUS = (2019, 2020, 2023), 0.85, 1.15, 0.5
+YEARS, LOW, HIGH, PLUS = tuple(CALIBRATION), 0.85, 1.15, 0.5           # milestones; their statistics' year: CALIBRATION
 UCS = {"IMP": ("UC_IRE-I", "TB*,GI*,IMPELC-*"), "EXP": ("UC_IRE-E", "TB*,GI*,EXPELC-*")}
 
 
-def flows(years=YEARS, path: Path = EUROSTAT) -> pd.DataFrame:
-    """(country, IMP|EXP) x year -> PJ of electricity traded"""
+def flows(years=CALIBRATION, path: Path = EUROSTAT) -> pd.DataFrame:
+    """(country, IMP|EXP) x milestone -> PJ of electricity traded in the year it is held to (`years`: milestone ->
+    year, or the years themselves)"""
+    m = dict(years) if isinstance(years, dict) else {int(y): int(y) for y in years}
+    stat = {s: k for k, s in m.items()}
     d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
-    d = d[(d["siec"] == "E7000") & d["nrg_bal"].isin(list(UCS)) & d["time"].astype(int).isin(list(years))]
+    d = d[(d["siec"] == "E7000") & d["nrg_bal"].isin(list(UCS)) & d["time"].astype(int).isin(list(stat))]
+    d = d.assign(time=d["time"].astype(int).map(stat))
     t = d.pivot_table(index=["geo", "nrg_bal"], columns="time", values="value") / 1000
     t.columns = [int(c) for c in t.columns]
     return t
