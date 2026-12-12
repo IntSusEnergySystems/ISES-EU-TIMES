@@ -2322,3 +2322,23 @@ def test_existing_fleet_kept_through_the_calibration_years():
           if len(r) > head.index("Pset_CI") and r[head.index("Attribute")] == "RCAP_BND" and r[head.index("LimType")] == "FX"}
     assert fx["-ELCSOL,-ELCWIN,-ELCCOH,-ELCCOL"] == "2000,2025" and fx["ELCCOH,ELCCOL"] == "2000,2020"
     assert fx["ELCSOL,ELCWIN"] == "2000,2030" and "-ELCSOL,-ELCWIN" not in fx
+
+
+def test_road_electricity_on_eurostat():
+    """the model's electric cars and vans took off from 2020 (road electricity 74 TWh in 2023 against Eurostat's 19):
+    each country's road vehicles' electricity (TRAELC and TRAELC_EV into TRA_CAR/LCV/BUS/MOP/MOT/HDT_*, rail outside)
+    within 0.95-1.05 x Eurostat's FC_TRA_ROAD_E in 2023 and 2025 (on 2024's; D12), nothing after 2025
+    (datapipe/build/roadelc.py; docs/data/phase1.md section 127)"""
+    import csv
+    from datapipe.build import all as A, roadelc as R
+    assert "roadelc" in A.ORDER and R.YEARS == {2023: 2023, 2025: 2024}
+    e = R.road_electricity()
+    assert e.at["DE", 2023] == pytest.approx(4.52 * 3.6, abs=0.05) and e.at["DE", 2025] == pytest.approx(5.91 * 3.6, abs=0.05)
+    rows = list(csv.reader(open(R.V5 / R.BOOK / R.SHEET, newline="", encoding="utf-8")))
+    head = next(r for r in rows if r and r[0] == "UC_N")
+    lo = {r[3]: r for r in rows if r and r[0] == "UC_CAL_ROADELC"}
+    up = {r[3]: r for r in rows if r and r[0] == "UC_CAL_ROADELCUP"}
+    assert lo["2023"][1] == R.VEHICLES and "TRA_RAI" not in lo["2023"][1] and lo["2023"][2] == "TRAELC,TRAELC_EV"
+    assert float(lo["2023"][head.index("DE")]) == pytest.approx(0.95 * e.at["DE", 2023], rel=1e-6)
+    assert float(up["2025"][head.index("DE")]) == pytest.approx(1.05 * e.at["DE", 2025] + R.PLUS, rel=1e-6)
+    assert lo["2023"][head.index("UK")] == "" and lo["2023"][head.index("CH")] == "" and set(lo) == {"2023", "2025"}

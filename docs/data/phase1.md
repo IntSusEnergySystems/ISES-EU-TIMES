@@ -2705,5 +2705,11 @@ Next batch (with the fifty-fifth's results; D12's correctness where it matters m
    applies from 2023). No CAP_BND below the stock in 2023-2025 (checked: the coal plants' 2030 phase-out bounds, and
    the district-heat stock outside the rule). Scen_zscaling's Retirement_control has the same rule but neither case
    reads it. In the next regeneration with item 1;
-3. then the heat pumps' and electric cars' stocks of 2023 (JRC-IDEES 2023) the same way, and the weather step
-   (section 125).
+3. road transport's electricity held to Eurostat in 2023 and 2025 (on 2024): built (`datapipe/build/roadelc.py`,
+   test). The fifty-fourth's 2023 gate has transport electricity at 141 TWh against Eurostat's 70: rail is right
+   (71), the road vehicles took 74 TWh against 19 (new battery cars 45, electric vans 28; Germany 13.3 against 4.5,
+   Italy 8.3 against 0.8, the UK 10.7), 117 in 2025 against 2024's 25. UC_CAL_ROADELC/UP: the vehicles' electricity
+   (TRAELC and TRAELC_EV into TRA_CAR/LCV/BUS/MOP/MOT/HDT_*) 0.95-1.05 x FC_TRA_ROAD_E (UP + 0.05 PJ), nothing after
+   2025; no bound where Eurostat has none (Switzerland, the UK after 2019: DESNZ for the UK later);
+4. then the households' heat pumps (ambient heat 99 TWh in 2023 against Eurostat's 126, 0 of 18 cells within 5 %;
+   services 41 against 63) and the weather step (section 125).
