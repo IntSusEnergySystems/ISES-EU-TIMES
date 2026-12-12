@@ -221,12 +221,6 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
-- 12 Dec 08:23: **decision D12 (user): calibration years 2019 (detailed base), 2023 (detailed check: JRC-IDEES and
-  Eurostat), 2025 on Eurostat's 2024 totals until 2025 is published; 2020 dropped as a milestone** (9 periods; plan.md
-  D10/D12, phase1.md section 126). The fifty-fifth regeneration (with 2020) stopped. Doing: the milestones and every
-  year-keyed builder (demands, corridor sheets, biofuel band, trade bounds) moved to 2019/2023/2025, fast cases
-  `JRC_BAU_v5_fast` (2019, 2023) and `JRC_BAU_v5_fast25` (2019, 2023, 2025), the gate's 2025 against 2024, then the
-  fifty-fifth regeneration (BAU and NetZero). Next: the 2020-2024 investments on history.
 - 12 Dec 08:44: fifty-fifth regeneration running (the first with D12; xl2times jobs 11505304 BAU, 11505303
   NetZero on nic5; watchers: the fast case `JRC_BAU_v5_fast25` after the BAU's, then the full solve and NetZero on its
   2019). Meanwhile (section 127, `datapipe/capacity.py`): the model builds almost no PV or wind before 2030 (2023: PV
@@ -237,6 +231,12 @@ or under `timeout`.
   corridor caps and trade bounds on 2019/2023/2025, the biofuel blend two-sided in all three (the blenders' floors and
   the EU biofuel targets from 2030: 2023's transport bioenergy was 1.2-1.8 x Eurostat), the gate's 2025 against 2024
   (54th BAU's baseline: 57 of 549 cells). Fifty-fifth regeneration next, fast case `JRC_BAU_v5_fast25`.
+- 12 Dec 08:23: **decision D12 (user): calibration years 2019 (detailed base), 2023 (detailed check: JRC-IDEES and
+  Eurostat), 2025 on Eurostat's 2024 totals until 2025 is published; 2020 dropped as a milestone** (9 periods; plan.md
+  D10/D12, phase1.md section 126). The fifty-fifth regeneration (with 2020) stopped. Doing: the milestones and every
+  year-keyed builder (demands, corridor sheets, biofuel band, trade bounds) moved to 2019/2023/2025, fast cases
+  `JRC_BAU_v5_fast` (2019, 2023) and `JRC_BAU_v5_fast25` (2019, 2023, 2025), the gate's 2025 against 2024, then the
+  fifty-fifth regeneration (BAU and NetZero). Next: the 2020-2024 investments on history.
 - 12 Dec 07:52: the 2020/2023 calibration, step 1: each demand's 2020 and 2023 on its balance line's change in Eurostat
   (section 124): on a 2019-2023 fast case the cells within 5 % 2020 177 -> 189, 2023 117 -> 143, no new slack;
   adopted, fifty-fifth regeneration. The households' weather (section 125) built but not used: the model's households
