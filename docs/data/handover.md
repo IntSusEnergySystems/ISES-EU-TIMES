@@ -22,15 +22,15 @@ builders of `datapipe/build/` (`all.py` runs them in order), read by the xl2time
 2019-2021, 2022-2024, 2025-2027, then 5 years. `datapipe/build/settings.py` CALIBRATION `{2019: 2019, 2023: 2023,
 2025: 2024}` says which statistics' year each calibration milestone is held to.
 
-The last full solves (12 Dec 2026; the fifty-ninth NetZero in section 6 when in):
+The last full solves (12 Dec 2026; s59, the latest, is the model as committed):
 
-| | BAU s58 `JRC_BAU_v5-20261212-185928` | NetZero s58 `JRC_NetZero_v5-20261212-200318` | BAU s59 `JRC_BAU_v5-20261212-205449` |
-|---|--:|--:|--:|
-| objective (MEUR, discounted) | 37,272,218 | 41,758,544 | 37,305,572 |
-| UC slack (discounted) | 41 k | 41 k | 41 k |
-| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 346 of 532 | 346 of 532 | 346 of 532 |
-| 2023 | 138 of 536 | 123 of 536 | 158 of 533 |
-| 2025 (against Eurostat 2024) | 114 of 540 | 108 of 538 | 136 of 540 |
+| | BAU s59 `JRC_BAU_v5-20261212-205449` | NetZero s59 `JRC_NetZero_v5-20261212-220321` | BAU s58 | NetZero s58 |
+|---|--:|--:|--:|--:|
+| objective (MEUR, discounted) | 37,305,572 | 41,790,294 | 37,272,218 | 41,758,544 |
+| UC slack (discounted) | 41 k | 41 k | 41 k | 41 k |
+| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 346 of 532 | 346 of 532 | 346 of 532 | 346 of 532 |
+| 2023 | 158 of 533 | 149 of 533 | 138 of 536 | 123 of 536 |
+| 2025 (against Eurostat 2024) | 136 of 540 | 135 of 538 | 114 of 540 | 108 of 538 |
 
 The UC slack left is Romania's 2025 import floor (10.1 units) and items below 0.1; the dummies (~110 k discounted) are
 2019's IND items and Switzerland's services heat (section 4). s59 has sections 136-137 (transport's oil, agriculture's
@@ -133,6 +133,15 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 - Freeze a case before the next regeneration overwrites it (case_s<N>, registry repointed; the scripts do it).
 - progress.md timestamps from `date`, newest entries first.
 
-## 6. The last results
+## 6. The last results (12 Dec 2026, 23:24)
 
-(Filled in when the fifty-eighth NetZero and the fifty-ninth cycle are read.)
+- The fifty-ninth cycle (sections 136-137 on top of everything before) is the state of the committed model: BAU
+  37,305,572, NetZero 41,790,294 (on the BAU's 2019 by FIXBOH); the fast case `JRC_BAU_v5_fast25-20261212-205630`
+  349 / 159 / 144 cells within 5 % (2019 / 2023 / 2025), the full BAU 346 / 158 / 136, NetZero 346 / 149 / 135.
+- Results on disk: data/JRC_BAU_v5 and data/JRC_NetZero_v5 (s59, the dashboard's), data/JRC_BAU_v5_s55 ... _s59 (the
+  BAU of each cycle), tmp/JRC_{BAU,NetZero}_v5_s<N>_{diagnose.md,gate_<year>.csv}, tmp/fast_debug_s<N>.log; run
+  folders tmp/v5/JRC_{BAU,NetZero}/case_s<N>; the runs' registry runs/registry/*.json.
+- Progress over the day (2023 / 2025 cells of the full BAU): 123 / 57 (s54, before D12) -> 135 / 123 (s55) -> 139 / 130
+  (s56) -> 132 / 122 (s57, the heat-pump floor's slack) -> 138 / 114 (s58) -> 158 / 136 (s59); 2019 stays at 346-348:
+  the remaining 2019 gaps are template issues (the IND port, D11, and the non-EU countries' statistics).
+- Nothing is running: the heartbeat was stopped after this read (the user's wrap-up); the clusters have no job of ours.

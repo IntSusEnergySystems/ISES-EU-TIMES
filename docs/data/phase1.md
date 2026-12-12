@@ -2962,3 +2962,7 @@ The fifty-eighth NetZero (`JRC_NetZero_v5-20261212-200318`): 41,758,544, UC slac
 UC slack 41 k, gate 2019 346 of 532, 2023 158 of 533, 2025 against 2024 136 of 540 (the fifty-eighth: 346, 138, 114). Both
 fetched by hand at 4 GB (the watchers' 6 GB + 3 GB margin waited: ~7 GB free with a desktop session open); the
 fifty-ninth NetZero (`JRC_NetZero_v5-20261212-220321`) submitted on its 2019.
+
+The fifty-ninth NetZero (`JRC_NetZero_v5-20261212-220321`, on the fifty-ninth BAU's 2019): 41,790,294, UC slack 41 k (the
+BAU's), gate 2019 346 of 532, 2023 149 of 533, 2025 against 2024 135 of 538. The last run of the autonomous phase
+(12 Dec 2026); the handover is docs/data/handover.md.
