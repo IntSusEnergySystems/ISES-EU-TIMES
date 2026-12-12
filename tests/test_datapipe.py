@@ -2394,12 +2394,12 @@ def test_industry_gas_held_in_the_calibration_years():
     assert b[("DE", "INDFINGAS", "LO", 2023)] == pytest.approx(0.95 * 90.0)                 # min(110 x 0.9, 90)
     assert b[("DE", "INDFINGAS", "UP", 2023)] == pytest.approx(1.05 * 99.0)                 # max(99, 90)
     assert b[("DE", "INDFINSOLID", "UP", 2023)] == pytest.approx(1.05 * 40.0)
-    assert ("DE", "INDFINSOLID", "LO", 2023) not in b and ("DE", "INDFINSOLID", "UP", 2025) not in b
+    assert b[("DE", "INDFINSOLID", "LO", 2023)] == 0.0 and ("DE", "INDFINSOLID", "UP", 2025) not in b   # section 133
     assert not any(k[1] == "RSDGAS" for k in b) and not any(k[3] == 2019 for k in b)
     rows = list(csv.reader(open(c.TARGET / c.MS_SHEET, newline="", encoding="utf-8")))
     head = rows[1]
     de = {(r[2], r[4], r[5]): r[head.index("DE")] for r in rows[2:]}
-    assert float(de[("LO", "2023", "INDFINGAS")]) > 0 and ("LO", "2023", "INDFINSOLID") not in de
+    assert float(de[("LO", "2023", "INDFINGAS")]) > 0 and float(de[("LO", "2023", "INDFINSOLID")]) == 0.0
     assert "UK" not in head and "CH" not in head                                            # no statistics after 2019
 
 

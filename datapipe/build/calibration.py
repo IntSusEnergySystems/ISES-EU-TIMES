@@ -514,7 +514,10 @@ def annual(year: int = 2019) -> Path:
 # model's 2019 times Eurostat's change since 2019 (the corridor's base-year anchoring, section 35). Industry's oil is
 # not (INDHFO, INDLFO ... are LO balances: a floor could be met by dumping).
 MS_SHEET, MS_TITLE = "Corridor_Milestones.csv", "Corridor Milestones"
-MS_AGG = {"INDFINGAS": ("IND", "GAS", ("LO", "UP")), "INDFINSOLID": ("IND", "SOLID", ("UP",))}
+MS_AGG = {"INDFINGAS": ("IND", "GAS", ("LO", "UP")), "INDFINSOLID": ("IND", "SOLID", ("LO", "UP"))}
+# (the solids' floor is 0, as in the base year (NO_LO): the corridor's own LO, interpolated between 2019 and 2030, rose
+# above the new cap where the solids fell: Estonia's 0.32 PJ against 0.21 in 2023, Hungary's 5.0 against 1.9 in 2025;
+# the fifty-seventh NetZero's run folder stopped on them, section 133)
 MS_BAND = (0.95, 1.05)
 
 
@@ -533,7 +536,10 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
                 continue
             path = float(b) * float(e) / float(s0)
             for lim in lims:
-                out[(g, com, lim, m)] = MS_BAND[0] * min(path, e) if lim == "LO" else MS_BAND[1] * max(path, e)
+                if lim == "LO":
+                    out[(g, com, lim, m)] = 0.0 if com in NO_LO else MS_BAND[0] * min(path, e)
+                else:
+                    out[(g, com, lim, m)] = MS_BAND[1] * max(path, e)
     return out
 
 

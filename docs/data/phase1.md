@@ -2853,3 +2853,12 @@ states' estimate, and the heat delivered displaces the households' gas (their ga
 to watch). Its layout (a heat row with the right-hand sides and an electricity row with -1 per year, as the
 effort-sharing sheet's extra rows) and the industry corridor's insert table checked first through xl2times on three
 regions (AT, BE, NO; `datapipe/veda/build_v5.sh`).
+
+## 133. The industry solids' floor in the calibration years
+
+The fifty-seventh regeneration's NetZero run folder stopped before its solve (the run folder's check, section 33):
+three bounds with LO above UP, all industry solids (COM_BNDPRD INDFINSOLID: Estonia 2023 LO 0.32 > UP 0.21, 2025 0.48 >
+0.04, Hungary 2025 5.0 > 1.9). Corridor_Milestones (section 130) capped the solids in 2023 and 2025 but left their floor
+to the corridor, interpolated between 2019 (0, section 121) and 2030; where the solids fell faster than that path, the
+floor rose above the new cap. The solids' floor is now written too, at 0 in the calibration years as in the base year
+(NO_LO; test). The BAU's xl2times job (on the same sheets) was cancelled and both regenerations restarted.

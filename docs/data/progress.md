@@ -221,6 +221,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 15:58: the fifty-seventh NetZero run folder stopped on 3 bounds with LO > UP (industry solids: the
+  corridor's interpolated floor above the new 2023/2025 cap; section 133): their floor 0 in the calibration years (test);
+  BAU's xl2times cancelled, both regenerations restarted (fifty-seventh, second start).
 - 12 Dec 15:11: fifty-seventh regeneration started (BAU and NetZero; sections 130-132: wind potentials from 2030
   and the high-wind class on history, wind band 0.85-1.15, industry's gas held, the heat pumps); watchers as before.
   Fifty-sixth NetZero still solving (case frozen in case_s56).
