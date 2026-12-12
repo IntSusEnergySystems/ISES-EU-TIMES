@@ -2934,3 +2934,10 @@ Eurostat 2023) and 2025 (JRC-IDEES 2023 reconciled with Eurostat 2024) as FLO_SH
 Scen_ZATEMP_Calibration, 44 rows; Norway on its proxy, the UK (no Eurostat after 2019), Switzerland and Iceland keep their 2019 shares). Both
 checked through xl2times on AT, BE, NO (Austria's electricity share of low-enthalpy heat 0.31 in 2019, 0.41 in 2023,
 0.40 in 2025; TRAFINOIL 297-345 PJ in 2023); test. For the fifty-ninth regeneration.
+
+The fifty-eighth BAU (`JRC_BAU_v5-20261212-185928`, sections 134-135): objective 37,272,218, UC slack 41 k discounted
+(Romania's import floor and below-0.1 items); gate 2019 346 of 532, 2023 138 of 536, 2025 against 2024 114 of 540. Against
+the fifty-seventh by sector (2023; 2025): services 29 (23); 19 (24), industry 31 (31); 23 (27), households 49 (48); 47
+(46), transport 12 (13); 11 (11), agriculture unchanged: 2023's services gained, 2025's lost (their electricity 1.21 x
+on the fast case: the services' heat pumps held to 2024's ambient heat with less heat to deliver, section 135) and
+industry's 2025 lost four: to read on the fifty-ninth.

@@ -221,6 +221,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 20:04: fifty-eighth BAU read: 37,272,218, UC slack 41 k, gate 346, 138, 114 (2025's services and
+  industry lost cells: to read). Fifty-eighth NetZero submitted 20:03 (case frozen in case_s58); fifty-ninth
+  regeneration started (section 137: transport's oil, agriculture's shares) with its watchers.
 - 12 Dec 19:55: transport's oil in the milestone corridor and agriculture's shares in 2023/2025 (section 137,
   checked on three regions, tests); for the fifty-ninth regeneration, started once the fifty-eighth NetZero is submitted
   (its run folder must not be overwritten before).
