@@ -2587,3 +2587,38 @@ direction being right (Sweden's mild 2020: 1.16 -> 1.07). Something else lowers 
 2020 (Eurostat's stayed level: COVID kept people at home in a mild year): the model's own 2020-2023 investments in
 heaters and retrofits, which are history now and not fixed to it. The module stays, out of the build's order, until
 those are; test `test_household_heat_on_the_years_weather` (on its sheet as computed).
+
+## 126. The calibration years (decision D12): 2019, 2023, and 2025 on 2024
+
+Decided with the user (12 Dec 2026), after sections 124-125 and a discussion of what each calibration year is worth:
+
+- **2019** stays the detailed base year (JRC-IDEES and Eurostat; decision D1).
+- **2023** is the detailed check: JRC-IDEES (our copy, the 2023 edition, runs to 2023: end uses, industry's processes
+  and production, vehicle fleets) and Eurostat (29 countries).
+- **2025** is held to Eurostat's 2024 totals (sector x fuel x country; as complete as 2023's, 29 countries, 154,367
+  values, but without JRC-IDEES detail and one revision younger) until Eurostat's 2025 balance is published (expected
+  around February 2027); then to 2025's own.
+- **2020 is dropped as a milestone** (decision D10 revised): on its actuals (COVID: road transport -15 %, aviation
+  -55 %) it distorts what the model optimises in that period (investments put off, growth limits on a low base);
+  set on a trend between 2019 and 2023 it would be a year that never was. Kept, it would only serve the accounting of
+  2020-2021, at 8-10 % more LP; the 2023 period now covers those years at 2023's levels (cumulative emissions of
+  2020-2022 approximate).
+
+Milestones: 2019, 2023, 2025, 2030, 2035, 2040, 2045, 2050, 2060 (9 periods, BAU and NetZero; NetZero on the BAU's
+2019 by FIXBOH, section 114). Phase 1's gate: 2019 and 2023 within a few % by sector, fuel and country; 2025 against
+2024's totals.
+
+Computation and correctness, balanced:
+
+- one period less (about 10 % of the LP);
+- the fast loop on two cases: `JRC_BAU_v5_fast` (2019 and 2023: the base and the detailed check, the everyday case)
+  and `JRC_BAU_v5_fast25` (2019, 2023, 2025: the 2025 target), each 15-25 minutes on nic6, with experiments as
+  overrides on them (no xl2times); the full solves (9 periods, about an hour, then NetZero on them) once per batch of
+  fixes;
+- the gate's table for 2019, 2023 and 2025 (the model's 2025 against Eurostat's 2024: `validate --stat-year`).
+
+The year-keyed pieces follow: settings (milestones), the demands (section 124: 2023 on 2023's change since 2019,
+2025 on 2024's), the calibration corridor's heat and gas sheets and the biofuel band (2019, 2023, 2025 on 2024), the
+electricity trade bounds (trade.py, extratrade.py), the weather step (section 125, still out of the build). Next,
+for correctness where it matters most for 2023 and 2025: the investments of 2020-2024 fixed to history (the power
+fleet's capacity, then heaters and vehicles), which also removes the households' drift of section 125.

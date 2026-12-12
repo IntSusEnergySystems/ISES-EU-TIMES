@@ -14,7 +14,7 @@ The route is the plan's phases (`docs/data/plan.md` section 4):
 | Phase | Content | Done when | Status |
 |---|---|---|---|
 | 0 | workbooks as text, xl2times regenerates the published model, pipeline skeleton, validation | regenerated BAU and NetZero = published DD content and objective; `snakemake data` from nothing | **gate met** 30 Nov: BAU −6.4e-9, NetZero +5.4e-10 (below) |
-| 1 (`docs/data/phase1.md`) | base year 2019 (B1-B8), milestones 2020-2023/24 calibrated, driver-based demands (C1-C3), prices (G1), 2030/2040/2050 policy (H2, H3, H5, H6) → scenarios v5 BAU and NetZero | 2019-2023 within a few % of statistics by sector, fuel, country; checks clean; solved without dummies or penalties | started: template anatomy; SUP builder reproduces the template (1 template bug found) |
+| 1 (`docs/data/phase1.md`) | base year 2019 (B1-B8), milestones 2023 (detailed) and 2025 (on 2024's totals) calibrated (D12), driver-based demands (C1-C3), prices (G1), 2030/2040/2050 policy (H2, H3, H5, H6) → scenarios v5 BAU and NetZero | 2019 and 2023 within a few % of statistics by sector, fuel, country, 2025 against 2024's totals (D12); checks clean; solved without dummies or penalties | started: template anatomy; SUP builder reproduces the template (1 template bug found) |
 | 2 | technologies (D1-D9), potentials (E1-E5), trade and grid (G3, G4), transport standards (H4), other UCs (H7) | each change run and explained | to do |
 | 3 | time resolution and VRES integration (F1-F3) | strategy to be decided | to do |
 
@@ -221,6 +221,12 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 08:25: **decision D12 (user): calibration years 2019 (detailed base), 2023 (detailed check: JRC-IDEES and
+  Eurostat), 2025 on Eurostat's 2024 totals until 2025 is published; 2020 dropped as a milestone** (9 periods; plan.md
+  D10/D12, phase1.md section 126). The fifty-fifth regeneration (with 2020) stopped. Doing: the milestones and every
+  year-keyed builder (demands, corridor sheets, biofuel band, trade bounds) moved to 2019/2023/2025, fast cases
+  `JRC_BAU_v5_fast` (2019, 2023) and `JRC_BAU_v5_fast25` (2019, 2023, 2025), the gate's 2025 against 2024, then the
+  fifty-fifth regeneration (BAU and NetZero). Next: the 2020-2024 investments on history.
 - 12 Dec 07:52: the 2020/2023 calibration, step 1: each demand's 2020 and 2023 on its balance line's change in Eurostat
   (section 124): on a 2019-2023 fast case the cells within 5 % 2020 177 -> 189, 2023 117 -> 143, no new slack;
   adopted, fifty-fifth regeneration. The households' weather (section 125) built but not used: the model's households
