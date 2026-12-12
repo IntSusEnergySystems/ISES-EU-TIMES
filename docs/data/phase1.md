@@ -2712,7 +2712,12 @@ Next batch (with the fifty-fifth's results; D12's correctness where it matters m
    (TRAELC and TRAELC_EV into TRA_CAR/LCV/BUS/MOP/MOT/HDT_*) 0.95-1.05 x FC_TRA_ROAD_E (UP + 0.05 PJ), nothing after
    2025; no bound where Eurostat has none (Switzerland, the UK after 2019: DESNZ for the UK later);
 4. then the households' heat pumps (ambient heat 99 TWh in 2023 against Eurostat's 126, 0 of 18 cells within 5 %;
-   services 41 against 63) and the weather step (section 125).
+   services 41 against 63) and the weather step (section 125). On the D12 fast case (section 128): households 108
+   against 126 in 2023 (France 34 against 46, Italy 3.6 against 9.6, Poland 2.4 against 6.8, Austria 1.8 against
+   4.4; Spain 5.2 against 2.7), 104 against 136 in 2025 (on 2024); services 44 against 63 and 38 against 67. Design:
+   a band on ambient heat as the gate counts it (the electric heaters' heat output minus their electricity, Eurostat's
+   RA600 in FC_OTH_HH_E and FC_OTH_CP_E), a UC with UC_FLO +1 on the heat-pump processes' SPHEAT/WATHEAT outputs and -1
+   on their electricity input, 2023 and 2025 (on 2024), the heat-pump set the processes with an efficiency above 1.
 
 ## 128. The base period runs to 2021: its investment bound follows (fifty-fifth regeneration)
 
