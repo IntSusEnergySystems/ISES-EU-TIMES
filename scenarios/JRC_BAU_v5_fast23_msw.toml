@@ -1,0 +1,3 @@
+description = "Experiment: the 2020 and 2023 demands on Eurostat (section 124) and the households' space heat on the year's degree days (section 125), on the 2019-2023 fast case"
+base = "JRC_BAU_v5_fast23"
+overrides = ["scenarios/JRC_BAU_v5_fast23_msw/overrides.csv"]

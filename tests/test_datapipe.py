@@ -1596,9 +1596,10 @@ def test_appliances_outside_jrc_idees_and_their_projection():
     app = D.appliance_demands()
     pr = list(csv.reader(open(D.TARGET / "Projection.csv", newline="", encoding="utf-8")))
     hp = next(r for r in pr if "UK" in r and "NO" in r)
+    ix = D.milestone_index()                    # 2020 on Eurostat's change since 2019 where it has one (section 124)
     for c in ("CH", "NO", "IS", "UK", "DE"):
         p20 = next(float(r[hp.index(c)]) for r in pr if len(r) > 4 and r[3] == "2020" and r[4] == "RLIG")
-        assert p20 / app[(c, "RLIG")] == pytest.approx(1.0, abs=0.02), c
+        assert p20 / (app[(c, "RLIG")] * ix.get((c, "RLIG", 2020), 1.0)) == pytest.approx(1.0, abs=0.02), c
 
 
 def test_water_heaters_and_cookers_outside_jrc_idees_both_ways():
@@ -2175,3 +2176,40 @@ def test_vehicle_fuel_caps_outside_jrc_idees_from_2023(tmp_path):
     assert "'UK'.'TUC_TRA_CAR-LPG'.'2023'" in got and "'UK'.'TUC_TRA_CAR-LPG'.'2020'" not in got
     assert "'UK'.'TUC_TRA_BUS-CNG'.'2025'" in got
     assert not any("'DE'." in g for g in got)                                     # the EU-27 keep theirs
+
+
+def test_milestone_demands_on_eurostat():
+    """The 2016 Reference's path through 2019 had no COVID year nor energy crisis (2020's transport 1.12 x Eurostat,
+    2023's industry 1.05): each demand's 2020 and 2023 values are its 2019 base times its balance line's change in
+    Eurostat, 2023 in a row of its own; without a statistic (the UK after 2019) the projection stays, 2023 between 2020
+    and 2025 (datapipe/build/demand.py milestones; docs/data/phase1.md section 124)"""
+    import pandas as pd
+    from datapipe.build import demand as D
+    rows = [[], ["~TFM_DINS"], ["TimeSlice", "LimType", "Attribute", "Year", "Cset_CN", "DE", "UK"],
+            ["", "", "COM_PROJ", "2020", "TCar", "100", "50"], ["", "", "COM_PROJ", "2025", "TCar", "110", "60"]]
+    base = pd.Series({("DE", "TCAR"): 90.0, ("UK", "TCAR"): 48.0})
+    out, n = D.milestones(rows, base, {("DE", "TCar", 2020): 0.9, ("DE", "TCar", 2023): 0.95})
+    get = lambda y: next(r for r in out if len(r) > 4 and r[3] == y and r[4] == "TCar")
+    assert n == 2 and float(get("2020")[5]) == pytest.approx(81.0) and float(get("2023")[5]) == pytest.approx(85.5)
+    assert float(get("2020")[6]) == 50 and float(get("2023")[6]) == pytest.approx(50 + 10 * 3 / 5)    # the UK
+    assert float(get("2025")[5]) == 110                                                                 # unchanged
+    ix = D.milestone_index()
+    assert 0.3 <= ix[("DE", "TAvi_Pas_Intra-EU", 2020)] < 0.6 and ("UK", "TCar", 2020) not in ix
+    assert 0.85 < ix[("DE", "TCar", 2020)] < 0.95
+
+
+def test_household_heat_on_the_years_weather():
+    """The households' weather adjustment (Adj_*-SpHeat's efficiency: the heaters' output into the dwellings' need)
+    kept 2019's in every later year, so 2020 and 2023 heated as 2019 (households 0.95 x Eurostat in both): in 2020 and
+    2023 it is 2019's x HDD 2019 / HDD of the year, back to 2019's in 2025 (datapipe/build/weather.py; section 125)"""
+    import csv
+    from datapipe.build import weather as W
+    # (built, not in the build's order: the households were already below Eurostat in 2020 and 2023 without it)
+    eff = W.base_efficiency(list(csv.reader(open(W.V5 / W.HEAT, newline="", encoding="utf-8"))))
+    hdd = W.hdd()
+    rows = W.sheet(eff, hdd)[0]
+    head = rows[1]
+    get = lambda y, c: float(next(r for r in rows if len(r) > 4 and r[4] == str(y))[head.index(c)])
+    assert get(2020, "DE") == pytest.approx(eff["DE"] * hdd.at["DE", 2019] / hdd.at["DE", 2020], rel=1e-5)
+    assert get(2023, "FR") == pytest.approx(eff["FR"] * hdd.at["FR", 2019] / hdd.at["FR", 2023], rel=1e-5)
+    assert get(2025, "DE") == pytest.approx(eff["DE"], rel=1e-5) and rows[2][3] == "EFF" and rows[2][5] == "Adj_*-SpHeat"

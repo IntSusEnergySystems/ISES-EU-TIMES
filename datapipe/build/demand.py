@@ -114,6 +114,89 @@ def agriculture_demands(year: int = START, path: Path = ROOT / "data" / "sources
     return s
 
 
+# the calibration years after the base year on their statistics (section 124): the 2016 Reference's path through
+# 2019 has no COVID year nor energy crisis (the 2020 transport 1.12 x Eurostat, 2023's industry 1.05, its households
+# 0.95; 162 and 123 of the gate's cells within 5 %). Each demand's 2020 and 2023 values are its 2019 base times the
+# change of its sector's (or subsector's, or end use's) final energy in Eurostat's balances, and 2023 gets a row of
+# its own (it was interpolated between 2020 and 2025); 2025 on keep the projection.
+MILESTONES = (2020, 2023)
+MILESTONE_BAL = {
+    "AGR_Agr_For_Fis": ("FC_OTH_AF_E", "TOTAL"),
+    "IIS": ("FC_IND_IS_E", "TOTAL"),
+    **{d: ("FC_IND_NMM_E", "TOTAL") for d in ("ICM", "ILM", "IGF", "IGH", "INM")},
+    **{d: ("FC_IND_CPC_E", "TOTAL") for d in ("ICH", "IAM", "ICL")},
+    **{d: ("FC_IND_NFM_E", "TOTAL") for d in ("IAL", "ICU", "INF")},
+    **{d: ("FC_IND_PPP_E", "TOTAL") for d in ("IPH", "IPL")},
+    "IOI": ("FC_IND_E", "TOTAL"), "NEU": ("FC_NE", "TOTAL"),
+    **{d: ("FC_TRA_ROAD_E", "TOTAL") for d in ("TCar", "TBus", "TMop", "TMot", "TLCV", "THDT")},
+    **{d: ("FC_TRA_RAIL_E", "TOTAL") for d in ("TRai_Frt", "TRai_Pas_Conv", "TRai_Pas_Hspd", "TRai_Pas_Metro")},
+    "TAvi_Pas_Dom": ("FC_TRA_DAVI_E", "TOTAL"),
+    **{d: ("INTAVI", "TOTAL") for d in ("TAvi_Frt_Extra-EU", "TAvi_Frt_Intra-EU", "TAvi_Pas_Extra-EU", "TAvi_Pas_Intra-EU")},
+    "TNav": (("FC_TRA_DNAVI_E", "INTMARB"), "TOTAL"),
+    **{d: ("FC_OTH_HH_E", "E7000") for d in ("RCDR", "RCWA", "RDWA", "RLIG", "ROEL", "RREF")},
+    **{d: ("FC_OTH_CP_E", "E7000") for d in ("NR_BuildLight", "NR_BuildTech", "NR_ICTM", "NR_Refrig", "NR_StLight",
+                                             "NR_Vent")},
+}
+# the milestones' 2019 base: the latest regenerated case's COM_PROJ of 2019 (the base-year workbooks as last built:
+# BASE_DD, the base-year build of 30 Nov, differs for INF in 11 countries and the services' electric uses in 3)
+MILESTONE_BASE = ROOT / "tmp" / "v5" / "JRC_BAU" / "case" / "output.dd"
+MILESTONE_CLIP = (0.3, 1.6)                     # outside: a break, not a change (aviation 2020: 0.4-0.45)
+
+
+def milestone_index(years=MILESTONES, path: Path = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet") -> dict:
+    """(country, demand, year) -> Eurostat's final energy of the demand's balance line in `year` over 2019"""
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value", "unit"])
+    d = d[(d["unit"] == "TJ") & d["time"].astype(int).isin((START, *years))]
+    v = d.groupby(["nrg_bal", "siec", "geo", d["time"].astype(int)])["value"].sum(min_count=1)
+    out = {}
+    for dem, (bals, siec) in MILESTONE_BAL.items():
+        bals = bals if isinstance(bals, tuple) else (bals,)
+        for geo in d["geo"].unique():
+            get = lambda y: sum(float(v.get((b, siec, geo, y), 0.0) or 0.0) for b in bals)
+            b0 = get(START)
+            if b0 <= 0:
+                continue
+            for y in years:
+                r = get(y) / b0
+                if r > 0 and MILESTONE_CLIP[0] <= r <= MILESTONE_CLIP[1]:
+                    out[(geo, dem, y)] = r
+    return out
+
+
+def milestones(rows: list[list[str]], base: pd.Series, index: dict, years=MILESTONES) -> tuple[list[list[str]], int]:
+    """the Projection rows with each demand's 2020 on base_2019 x its index, and a 2023 row on base_2019 x its index
+    (the projection interpolated between 2020 and 2025 where the index or the base is missing); values set"""
+    h = next(i for i, r in enumerate(rows) if "Cset_CN" in r)
+    head = rows[h]
+    col = {v: j for j, v in enumerate(head)}
+    yj, cj = col["Year"], col["Cset_CN"]
+    countries = [v for v in head if len(v) == 2 and v.isupper()]
+    out, n = [list(r) for r in rows], 0
+    by = {(r[cj], r[yj]): r for r in out[h + 1:] if len(r) > cj and r[cj] and r[yj]}
+    num = lambda r, c: float(r[col[c]]) if r is not None and r[col[c]] != "" else None
+    new_rows = []
+    for dem in sorted({k[0] for k in by}):
+        r20, r25 = by.get((dem, "2020")), by.get((dem, "2025"))
+        if r20 is None:
+            continue
+        old20 = {c: num(r20, c) for c in countries}
+        for y in years:
+            r = r20 if y == 2020 else (by.get((dem, str(y))) or list(r20))
+            if y != 2020 and (dem, str(y)) not in by:
+                r[yj] = str(y)
+                new_rows.append(r)
+            for c in countries:
+                k = index.get((c, dem, y))
+                b = base.get((c, dem.upper()))
+                if k is not None and b is not None and old20[c] is not None:
+                    r[col[c]] = repr(float(b * k))
+                    n += 1
+                elif y != 2020 and old20[c] is not None:
+                    o25 = num(r25, c)
+                    r[col[c]] = repr(float(old20[c] + ((o25 if o25 is not None else old20[c]) - old20[c]) * (y - 2020) / 5))
+    return out + new_rows, n
+
+
 def write_v5(dd: Path = BASE_DD) -> Path:
     rows = list(csv.reader(open(SOURCE / "Projection.csv", newline="", encoding="utf-8")))
     base = base_demands(dd)
@@ -122,6 +205,11 @@ def write_v5(dd: Path = BASE_DD) -> Path:
     agri = agriculture_demands()
     base = pd.concat([base[~base.index.isin(agri.index)], agri])
     out, factors = rescale(rows, base)
+    mbase = base_demands(MILESTONE_BASE) if MILESTONE_BASE.exists() else base
+    mbase = pd.concat([mbase[~mbase.index.isin(app.index)], app])
+    mbase = pd.concat([mbase[~mbase.index.isin(agri.index)], agri])
+    out, n = milestones(out, mbase, milestone_index())
+    print(f"Projection.csv: {n} demands of 2020 and 2023 on their statistics' change since 2019")
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / "Projection.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(out)

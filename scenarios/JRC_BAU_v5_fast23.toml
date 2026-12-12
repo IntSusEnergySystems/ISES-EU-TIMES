@@ -1,0 +1,7 @@
+description = "Debugging only: JRC_BAU_v5 cut to 2019, 2020 and 2023 by datapipe/veda/fast_case.py: the calibration years (the gate's 2019-2023) in a fraction of the full solve (docs/data/phase1.md section 124)."
+base = "JRC_BAU_v5"
+builder = ["datapipe/veda/fast_case.py", "{base_dir}", "{case_dir}", "--years", "2019,2020,2023"]
+
+[solve]
+cpus = 16
+time = "0-01:30:00"

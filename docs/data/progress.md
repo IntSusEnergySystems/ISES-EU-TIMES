@@ -221,6 +221,11 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 07:52: the 2020/2023 calibration, step 1: each demand's 2020 and 2023 on its balance line's change in Eurostat
+  (section 124): on a 2019-2023 fast case the cells within 5 % 2020 177 -> 189, 2023 117 -> 143, no new slack;
+  adopted, fifty-fifth regeneration. The households' weather (section 125) built but not used: the model's households
+  fall from 2019 to 2020 on their own (its 2020-2023 investments, not fixed to history), and a milder year deepened it.
+  Next: the 2020-2023 investments on history (power fleet, heaters, cars), then the weather.
 - 12 Dec 07:11: fifty-fourth NetZero: 42,082,467, UC slack 577 (5,215; Ireland's target gone). After batches 1-2:
   BAU UC slack 333, NetZero 577; the dummies left are the IND port's 2019 items and Switzerland's services heat. Next:
   the 2020-2023 milestones on their statistics (gate 165 and 123 cells), then the IND port.

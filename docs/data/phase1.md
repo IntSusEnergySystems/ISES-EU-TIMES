@@ -2541,3 +2541,49 @@ industrial heat in 2023.
 Where the penalties stand after batches 1-2 (sections 119-123): BAU UC slack 6,979 -> 333, NetZero 39,216 -> 577;
 the dummies left (about 11,000 discounted in each) are the 2019 industry items of the IND port (the high-quality
 paper's pulp, Iceland's cement, Portugal's cement heat, France's coke-oven gas) and Switzerland's services heat.
+
+## 124. The 2020 and 2023 demands on their statistics
+
+The gate covers 2019-2023, and the fifty-fourth BAU had 162 of its 2020 cells within 5 % and 123 of 2023's (2019:
+348): its demands after 2019 were the 2016 Reference's path rescaled through 2019 (`demand.rescale`), with no COVID
+year and no energy crisis, and 2023 was interpolated between the 2020 and 2025 rows. The sector totals (country x
+sector, model over Eurostat, median): 2020 transport 1.115, households 0.952, services 0.968, industry 0.972; 2023
+industry 1.050, transport 0.945, households 0.953.
+
+`demand.milestones`: each demand of the Projection sheet gets in 2020 and 2023 its 2019 value times the change of its
+balance line in Eurostat (nrg_bal_c, year over 2019; `MILESTONE_BAL`): road vehicles on FC_TRA_ROAD_E, rail on
+FC_TRA_RAIL_E, domestic aviation on FC_TRA_DAVI_E, international on INTAVI, navigation on FC_TRA_DNAVI_E + INTMARB;
+iron and steel on FC_IND_IS_E, the non-metallic minerals (cement, lime, glass, other) on FC_IND_NMM_E, chemicals and
+ammonia on FC_IND_CPC_E, the non-ferrous on FC_IND_NFM_E, paper on FC_IND_PPP_E, other industries on FC_IND_E,
+non-energy use on FC_NE; the households' and services' electric end uses on their electricity (E7000);
+agriculture on FC_OTH_AF_E. A change outside 0.3-1.6 is taken for a break (aviation fell to 0.4-0.45 in 2020); 2023
+gets a row of its own; where Eurostat has no value (the UK after 2019) the projection stays, 2023 between 2020 and
+2025; 2025 on keep the projection. The 2019 base is the latest regenerated case's (its COM_PROJ of 2019), the
+base-year build of 30 Nov (BASE_DD) being out of date for INF and some services' electric uses. Germany's cars 0.92
+in 2020 and 0.88 in 2023, its intra-EU aviation 0.43 in 2020.
+
+Experiments on a 2019-2023 fast case (`JRC_BAU_v5_fast23`: the fifty-fourth cut to 2019, 2020 and 2023), cells within
+5 %:
+
+| case | 2019 | 2020 | 2023 |
+|:---|--:|--:|--:|
+| reference (`JRC_BAU_v5_fast23`) | 348 | 177 | 117 |
+| the demands on Eurostat (`_fast23_ms`) | 347 | 189 | 143 |
+| and the households' weather (`_fast23_msw`, section 125) | 347 | 184 | 137 |
+
+The demands' gain is in transport (2020: 15 -> 21), services, industry (2023: 20 -> 29) and agriculture (2023: 10 ->
+17); no new UC slack. Test `test_milestone_demands_on_eurostat`. Adopted; in the fifty-fifth regeneration. The 2025 row
+keeps the projection, from which 2023 now rebounds (Germany's cars +16 % in two years): the driver-based projection
+(C1-C3, D3) is the fix.
+
+## 125. The households' weather in 2020 and 2023: built, not used yet
+
+TechHeat-RES's adjustment processes (Adj_*-SpHeat, ACT_EFF: the heaters' output into the dwellings' need) carry
+2019's weather into every later year. `datapipe/build/weather.py` writes their efficiency in 2020 and 2023 as 2019's
+x HDD 2019 / HDD of the year (Eurostat nrg_chdd_a), 2019's again in 2025 (Germany 1.077 -> 1.100 and 1.132; France
+1.041 -> 1.147 and 1.143). On the fast case it lowered the households' cells (2020: 59 -> 57, 2023: 52 -> 47): the
+model's households were already below Eurostat in 2020 and 2023 with 2019's weather (median 0.97 and 0.95), the
+direction being right (Sweden's mild 2020: 1.16 -> 1.07). Something else lowers the model's households from 2019 to
+2020 (Eurostat's stayed level: COVID kept people at home in a mild year): the model's own 2020-2023 investments in
+heaters and retrofits, which are history now and not fixed to it. The module stays, out of the build's order, until
+those are; test `test_household_heat_on_the_years_weather` (on its sheet as computed).
