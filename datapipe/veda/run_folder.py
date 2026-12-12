@@ -15,9 +15,12 @@ from pathlib import Path
 NEW_INDUSTRY = re.compile(r"^I(IS|AL|CU|NF|AM|CL|CH|CM|LM|GF|GH|NM|OI|PP)[A-Z0-9-]*?(0[1-9]|[1-9][0-9])$", re.I)
 
 
-def base_year_bounds(dd: Path, start: int) -> list[str]:
+def base_year_bounds(dd: Path, start: int, end: int | None = None) -> list[str]:
     """NCAP_BND(r, start, p, UP) = 0 for every technology (a process with an investment cost) whose NCAP_START is at or
-    before the start year: new technologies (the SubRES ones, START 2011...) come in the period after the base year, as
+    before the base period's end (`end`, default the start year: TIMES lets a process invest in the period that holds
+    its START, and since decision D12 the base period 2019 runs to 2021, halfway to 2023: the first D12 fast case built
+    12 million dwelling retrofits of START 2020-2021 in 2019, against the old stock's paths; docs/data/phase1.md
+    section 128): new technologies (the SubRES ones, START 2011...) come in the period after the base year, as
     in the published model (base year 2010, START 2011, first periods 2010, 2012). With the base year moved to 2019
     they could be built in 2019 itself, and were: 936 base-year investments in the first v5 solve, among them
     28 %-efficient LPG stoves burning a surplus of refinery LPG. The base year is its stocks (PRC_RESID, NCAP_PASTI to
@@ -50,7 +53,7 @@ def base_year_bounds(dd: Path, start: int) -> list[str]:
                 m = re.match(r"'([^']+)'\.'([^']+)'\.", line)
                 if m and NEW_INDUSTRY.match(m.group(2)):
                     industry.add((m.group(1), m.group(2)))
-    keys = {(r, p) for (r, p), y in start_of.items() if y <= start and (r, p) in cost} | industry
+    keys = {(r, p) for (r, p), y in start_of.items() if y <= (end or start) and (r, p) in cost} | industry
     return [f"'{r}'.'{start}'.'{p}'.'UP' 0" for r, p in sorted(keys)]
 
 
@@ -297,7 +300,8 @@ def main(out: str, ref: str, dst: str, fixboh: int | None = None, point: str = "
         ref_years = re.findall(r"\d{4}", own.group(1))
         if years and ref_years and years[0] != ref_years[0]:
             body = re.sub(r"(?im)^(\s*SET\s+MILESTONYR\s*/)[^/]*(/\s*;?)", lambda m: m.group(1) + ",".join(years) + m.group(2), body)
-            bnd = base_year_bounds(d / "output.dd", int(years[0]))
+            end = (int(years[0]) + int(years[1])) // 2 if len(years) > 1 else int(years[0])   # TIMES's period end
+            bnd = base_year_bounds(d / "output.dd", int(years[0]), end)
             past = past_investments(d / "output.dd", int(years[0]))
             each = skip_start_year(d / "output.dd", [int(y) for y in years])
             if bnd or past or each:

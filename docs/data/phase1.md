@@ -2713,3 +2713,21 @@ Next batch (with the fifty-fifth's results; D12's correctness where it matters m
    2025; no bound where Eurostat has none (Switzerland, the UK after 2019: DESNZ for the UK later);
 4. then the households' heat pumps (ambient heat 99 TWh in 2023 against Eurostat's 126, 0 of 18 cells within 5 %;
    services 41 against 63) and the weather step (section 125).
+
+## 128. The base period runs to 2021: its investment bound follows (fifty-fifth regeneration)
+
+The first fast case on the D12 milestones (`JRC_BAU_v5_fast25`, 2019, 2023, 2025; the fifty-fifth regeneration) took
+442 units of UC slack (2.35 M discounted) on the old dwelling stock's paths (UCR_OldStock-Flat, -SDetH, -DetH, -DetH-70,
+FX every second year, 2019 in all 31 regions), and the households' 2019 energy fell (Germany's heating oil 139 -> 124
+TWh, the UK's electricity 104 -> 90, France's 157 -> 147; 2019's gate 348 -> 330 of 532). It had built 12 million
+dwelling retrofits in 2019 (FLTPRE69-M, DETPRE45-M, SDEPRE45-M ...: START 2020-2021). TIMES lets a process invest in the
+period that holds its START, and the base period 2019 now runs to 2021 (halfway to 2023, section 126); the run folder's
+base-year rule (section 17) bounded new capacity in 2019 only for the technologies with START up to 2019. It now
+bounds those with START up to the base period's end (`run_folder.base_year_bounds(dd, start, end)`, end = halfway to
+the second milestone; test): 5,844 more bounds in BAU (30,145 -> 35,989). The processes without an investment cost
+stay free (accounting devices: the gas network's TU_GASNAT ...).
+
+The full BAU solve already submitted on the old run folder was cancelled; both run folders were rebuilt from the same
+DD (no new xl2times) and BAU resubmitted (`JRC_BAU_v5-20261212-093746`, nic5), the fast case rerun. The first fast
+case's other notes: 2023 at 140 of 537 cells within 5 %, 2025 against 2024 at 127 of 545 (the fifty-fourth: 123 and
+57); Romania's electricity import floor in 2025 (UCE_CAL-IMP-MIN, 0.85 x 2024's) took 10.1 units of slack.

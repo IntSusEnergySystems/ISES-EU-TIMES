@@ -2342,3 +2342,17 @@ def test_road_electricity_on_eurostat():
     assert float(lo["2023"][head.index("DE")]) == pytest.approx(0.95 * e.at["DE", 2023], rel=1e-6)
     assert float(up["2025"][head.index("DE")]) == pytest.approx(1.05 * e.at["DE", 2025] + R.PLUS, rel=1e-6)
     assert lo["2023"][head.index("UK")] == "" and lo["2023"][head.index("CH")] == "" and set(lo) == {"2023", "2025"}
+
+
+def test_base_period_bounds_cover_its_end(tmp_path):
+    """TIMES lets a process invest in the period that holds its START; since D12 the base period 2019 runs to 2021
+    (halfway to 2023), and the first D12 fast case built 12 million dwelling retrofits of START 2020-2021 in 2019 (UC
+    slack on the old stock's paths in 31 regions): the base-year rule bounds every technology with a START up to the
+    base period's end (datapipe/veda/run_folder.py base_year_bounds; docs/data/phase1.md section 128)"""
+    from datapipe.veda import run_folder
+    dd = tmp_path / "output.dd"
+    dd.write_text("PARAMETER\nNCAP_START ' '/\n'FR'.'RETRO20' 2020\n'FR'.'RETRO21' 2021\n'FR'.'TECH22' 2022\n/;\n"
+                  "PARAMETER\nNCAP_COST ' '/\n'FR'.'2019'.'RETRO20'.'EUR10' 1\n'FR'.'2019'.'RETRO21'.'EUR10' 1\n"
+                  "'FR'.'2019'.'TECH22'.'EUR10' 1\n/;\nSET TOP\n/\n/;\n")
+    assert run_folder.base_year_bounds(dd, 2019) == []                                  # the start year alone
+    assert sorted(run_folder.base_year_bounds(dd, 2019, 2021)) == ["'FR'.'2019'.'RETRO20'.'UP' 0", "'FR'.'2019'.'RETRO21'.'UP' 0"]
