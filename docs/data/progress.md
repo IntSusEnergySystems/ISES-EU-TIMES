@@ -221,6 +221,12 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 09:45: the first D12 fast case (2019-2025) showed 442 units of UC slack on the old dwelling stock (2.35 M)
+  and 2019 households 5-13 % lower: 12 million dwelling retrofits (START 2020-2021) were built in 2019, since the base
+  period now runs to 2021 and the base-year bound stopped at START 2019. Fixed (bound up to the base period's end,
+  section 128, test); the full BAU solve on the old run folder cancelled, both run folders rebuilt from the same DD,
+  BAU resubmitted (`JRC_BAU_v5-20261212-093746`, nic5 job 11505748), fast case rerunning on nic6, NetZero watcher
+  restarted (it solves NetZero on the new BAU's 2019). Before the fix: 2023 140 of 537, 2025 vs 2024 127 of 545.
 - 12 Dec 09:26: fifty-fifth BAU regenerated (D12 milestones); full solve `JRC_BAU_v5-20261212-092139` on nic5
   (job 11505730), fast case `JRC_BAU_v5_fast25-20261212-092323` on nic6 (C02 ok, C03 3 cells 0.0 short); NetZero's
   xl2times still running.
