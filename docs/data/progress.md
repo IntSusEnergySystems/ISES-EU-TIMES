@@ -221,6 +221,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 09:26: fifty-fifth BAU regenerated (D12 milestones); full solve `JRC_BAU_v5-20261212-092139` on nic5
+  (job 11505730), fast case `JRC_BAU_v5_fast25-20261212-092323` on nic6 (C02 ok, C03 3 cells 0.0 short); NetZero's
+  xl2times still running.
 - 12 Dec 08:57: next batch ready (section 127; built, tested, committed, not in the fifty-fifth): (1) solar and wind
   generation 0.95-1.05 x Eurostat in 2023/2025 (`generation.py`); (2) the existing non-coal power fleet without early
   retirement through 2025 (`retirement.py`: the template allowed it from 2021, the model retired Germany's gas CHP and
