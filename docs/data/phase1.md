@@ -2866,3 +2866,19 @@ floor rose above the new cap. The solids' floor is now written too, at 0 in the 
 The fifty-sixth NetZero (`JRC_NetZero_v5-20261212-144835`, on the BAU's 2019): 42,050,234; its UC slack the BAU's
 (Romania's import floor, the wind cap and Luxembourg's potentials, all removed or explained by sections 130-131) and
 below 0.1 of its own; gate 2019 346 of 532, 2023 134 of 536, 2025 against 2024 116 of 538.
+
+## 134. The fifty-seventh fast case: the heat pumps' band misses the new heat pumps
+
+`JRC_BAU_v5_fast25-20261212-165101` (sections 130-133): gate 2019 350 of 531, 2023 133 of 538, 2025 against 2024 120
+of 542 (the fifty-sixth fast case: 348, 138, 125). The wind potentials' and the wind cap's slack are gone; industry's gas
+0.82 x Eurostat in 2023 (0.77) and 0.81 in 2025, its coal 0.88 (1.08), industry 31 cells within 5 % in 2023 (25); its
+oil stays 0.61 (no floor: section 130). But the households' heat-pump floor took 450 units of slack in 23 regions
+(1.9 M discounted): UC_CAL_AMBRSD counted the heat-pump families active in the fifty-sixth BAU, which are the existing
+stock (R_ES-SH-*_ELC-HPA, -HPG: fixed capacity); the heat pumps the model builds (R_ES-SH-*_ELC02, _ELC04 to _ELC11:
+air-to-air, air-to-water, ground, groundwater, some reversible) take their ambient heat as an explicit input (RSDAHT,
+RSDGHT; the services' COMAHT, COMGHT), which the gate counts as the carrier Ambient heat, and were not in the UC. The UC
+now adds +1 on those inputs over every process of the sector (R_ES-*, C_ES-*; the stock families have no such input:
+nothing counted twice); on the fifty-sixth BAU's 2023 the UC's sum is the gate's ambient heat within 1.5 TWh a country
+(households 106.7 TWh against the gate's 105.2; services 30.8 against 36.9, inside the band's 15 %). Test. The
+fifty-seventh full solve, already running, keeps the old UC (its slack a penalty on top of the solution); the corrected
+one goes into the fifty-eighth regeneration.

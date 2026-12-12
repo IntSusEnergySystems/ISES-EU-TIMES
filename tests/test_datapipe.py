@@ -2439,7 +2439,10 @@ def test_heat_pumps_on_eurostat_ambient_heat():
     head = next(r for r in rows if r and r[0] == "UC_N")
     rsd = [r for r in rows if r and r[0] == "UC_CAL_AMBRSD"]
     assert [(r[2], r[3], r[4]) for r in rsd] == [("R_ES-*-SPHEAT", "2023", "1"), ("RSDELC", "2023", "-1"),
-                                                 ("R_ES-*-SPHEAT", "2025", "1"), ("RSDELC", "2025", "-1")]
+                                                 ("RSDAHT,RSDGHT", "2023", "1"),
+                                                 ("R_ES-*-SPHEAT", "2025", "1"), ("RSDELC", "2025", "-1"),
+                                                 ("RSDAHT,RSDGHT", "2025", "1")]
+    assert rsd[2][1] == "R_ES-*"                     # the new heat pumps' explicit ambient heat (section 134)
     assert float(rsd[0][head.index("FR")]) == pytest.approx(0.85 * e.at[("RSD", "FR"), 2023], rel=1e-6)
     assert rsd[1][head.index("FR")] == "" and rsd[0][head.index("SE")] == ""          # Sweden reports none
     up = [r for r in rows if r and r[0] == "UC_CAL_AMBCOMUP"]

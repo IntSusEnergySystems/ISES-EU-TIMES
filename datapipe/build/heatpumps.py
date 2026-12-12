@@ -8,7 +8,12 @@ against 46, Italy 3.6 against 9.6, Poland 2.4 against 6.8), 93 in 2025 against 2
 air and ground, COP 2.6-3.2; the services' C_ES-SH-*_ELC, _ELC02, _ELC03, the existing mixed stock and the new heat
 pumps, 1.1-3.7: the families with an efficiency above 1 in the fifty-sixth BAU) is held within `LOW`-`HIGH` x Eurostat's
 in 2023 and 2025 (on 2024's; D12, datapipe.build.settings.CALIBRATION): a UC per sector, UC_FLO +1 on their space-heat
-output and -1 on their electricity (UC_CAL_AMB<RSD|COM> LO and UC_CAL_AMB<RSD|COM>UP), interpolation option 1. The band
+output and -1 on their electricity, and +1 on the ambient heat the new heat pumps take as an input (RSDAHT,
+RSDGHT, COMAHT, COMGHT: R_ES-SH-*_ELC02, _ELC04-_ELC11, the services' _ELC04-_ELC08; the stock families have none, so
+nothing is counted twice; without them the fifty-seventh fast case's floor could only be met by the stock and took 450
+units of slack, section 134) (UC_CAL_AMB<RSD|COM> LO and UC_CAL_AMB<RSD|COM>UP), interpolation option 1. On the
+fifty-sixth BAU's 2023 the sum is the gate's ambient heat within 1.5 TWh a country (households 106.7 against 105.2;
+the services 30.8 against 36.9). The band
 is wider than the others': Eurostat's ambient heat is the member states' estimate (Sweden reports none), and the heat
 the pumps deliver displaces the households' gas. No bound below `MIN_PJ` or without Eurostat (Switzerland, the UK).
 
@@ -31,6 +36,8 @@ SHEET, TITLE = "AmbientHeat_Calibration.csv", "Ambient Heat Calibration"
 EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
 SECTORS = {"RSD": ("FC_OTH_HH_E", "R_ES-SH-*_ELC-HP*", "R_ES-*-SPHEAT", "RSDELC"),
            "COM": ("FC_OTH_CP_E", "C_ES-SH-*_ELC,C_ES-SH-*_ELC02,C_ES-SH-*_ELC03", "NR_ES-*-SPHEAT", "COMELC")}
+# the new heat pumps take their ambient heat as an explicit input (section 134): every process of the sector
+EXPLICIT = {"RSD": ("R_ES-*", "RSDAHT,RSDGHT"), "COM": ("C_ES-*", "COMAHT,COMGHT")}
 YEARS = {m: s for m, s in CALIBRATION.items() if m > START}          # milestone -> the statistics' year
 LOW, HIGH, MIN_PJ = 0.85, 1.15, 0.5
 REGIONS = "AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK UK".split()
@@ -64,6 +71,7 @@ def sheet(e: pd.DataFrame, regions=REGIONS) -> list[list[str]]:
                     vals.append(repr(round(float(k * v), 6)) if pd.notna(v) and v >= MIN_PJ else "")
                 rows.append([name, procs, heat, str(y), "1", "1" if i == 0 else "", *vals])
                 rows.append([name, procs, elc, str(y), "-1", "", *[""] * len(regions)])
+                rows.append([name, *EXPLICIT[s], str(y), "1", "", *[""] * len(regions)])
             rows.append([])
     return rows
 
