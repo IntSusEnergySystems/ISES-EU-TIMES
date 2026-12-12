@@ -2447,3 +2447,25 @@ def test_heat_pumps_on_eurostat_ambient_heat():
     assert rsd[1][head.index("FR")] == "" and rsd[0][head.index("SE")] == ""          # Sweden reports none
     up = [r for r in rows if r and r[0] == "UC_CAL_AMBCOMUP"]
     assert up[0][1] == "C_ES-SH-*_ELC,C_ES-SH-*_ELC02,C_ES-SH-*_ELC03" and up[1][2] == "COMELC"
+
+
+def test_services_heat_per_floor_area_on_eurostat():
+    """the services' heat followed their 2019 intensity while Eurostat's services' fuels fell from 2019 to 2023 (Germany
+    0.83): each building type's space and water heat per floor area in 2023 and 2025 (on 2024's) is 2019's times
+    Eurostat's change over the floor area's growth (datapipe/build/services_heat.py; docs/data/phase1.md section 135)"""
+    import csv
+    from datapipe.build import all as A, services_heat as S
+    assert A.ORDER.index("services_heat") > A.ORDER.index("dwellings")
+    ix = S.thermal_index()
+    assert ix[("DE", 2023)] == pytest.approx(0.83, abs=0.01) and ("UK", 2023) not in ix
+    toy = [["", "Attribute", "Year", "CSET_CN", "DE"], ["", "COM_PROJ", "2019", "NR_Offic", "100"],
+           ["", "COM_PROJ", "2060", "NR_Offic", "141"]]
+    g = S.floor_growth(toy)
+    assert g[("DE", "NR_Offic", 2023)] == pytest.approx(1.04) and g[("DE", "NR_Offic", 2025)] == pytest.approx(1.06)
+    rows, n = S.sheet({("DE", "NRBLDG-OFFIC", "NR_ES-OF-SPHEAT"): 0.3}, {("DE", 2023): 0.832, ("DE", 2025): 0.5}, g)
+    vals = {(r[4], r[6]): r[7] for r in rows[2:]}
+    assert float(vals[("2023", "NR_ES-OF-SpHeat")]) == pytest.approx(0.3 * 0.832 / 1.04)
+    assert float(vals[("2025", "NR_ES-OF-SpHeat")]) == pytest.approx(0.3 * 0.6)                 # clipped at 0.6
+    assert vals[("2023", "NR_ES-OF-WatHeat")] == "" and rows[2][3] == "INPUT" and n == 2
+    sheet = list(csv.reader(open(S.V5 / S.BOOK / S.SHEET, newline="", encoding="utf-8")))
+    assert sheet[1][:7] == ["", "TimeSlice", "LimType", "Attribute", "Year", "Pset_PN", "Cset_CN"] and len(sheet) == 2 + 6 * 2 * 2

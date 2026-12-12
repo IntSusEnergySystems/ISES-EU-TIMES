@@ -221,6 +221,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 18:08: fifty-seventh BAU read: 39,268,236 (1.92 M of it the heat-pump floor's slack, fixed), gate 346,
+  132, 122, no wind slack after 2025. The services' heat per floor area on Eurostat's change in 2023/2025 (section
+  135, checked on three regions, test). 144 tests pass. Fifty-eighth regeneration next (sections 134-135).
 - 12 Dec 17:12: fifty-seventh fast case read (section 134): gate 350, 133, 120; wind slack gone; industry gas
   0.82 (0.77), coal 0.88 (1.08); the heat-pump floor took 450 units of slack: it missed the new heat pumps' explicit
   ambient input (RSDAHT/RSDGHT), now added (test), for the fifty-eighth. Fifty-seventh full BAU solving.

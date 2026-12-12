@@ -2885,3 +2885,19 @@ one goes into the fifty-eighth regeneration.
 Checked through xl2times on AT, BE, NO: UC_FLO +1 on RSDAHT/RSDGHT of R_ES-SH-*_ELC02, _ELC04, _ELC05, _ELC06 ... in
 2023 and 2025 (the three-region build needs up to 8 GB here: at 7 GB it was OOM-killed once, run through
 scripts/capped.sh --mem 8G).
+
+## 135. The services' heat per floor area in 2023 and 2025
+
+The services were 1.05 x Eurostat in the fifty-fifth's 2023 and 1.09 x in 2025 (section 129), their oil 1.31 x and
+their electricity 1.18 x in the fifty-seventh's 2023, 23 of 107 cells within 5 %: their heat follows their buildings,
+whose floor area follows the 2016 projection (ServBldg_Projection, 2019 -> 2060) at 2019's heat per floor area (VDA_FLOP
+of NRbldg-<type>'s NR_ES-<type>-SpHeat and -WatHeat, 2019 and 2050, option 5), while Eurostat's services' fuels and
+heat (FC_OTH_CP_E without electricity) fell from 2019 to 2023: Germany 0.83, France 0.85, Italy 0.81, the Netherlands
+0.82, Belgium 0.81 (the energy crisis's savings, milder winters; Spain 1.04). A lower floor area would not do (the stock
+runs at AF FX 1: its heat follows its capacity). `datapipe/build/services_heat.py` (after dwellings in the build's
+order; test): each building type's space and water heat per floor area in 2023 and 2025 (on 2024's) = 2019's (from
+the last regenerated case's DD) x Eurostat's change since 2019 / the floor area's growth on the projection (Germany
+0.83 / 1.024), clipped to 0.6-1.3, an insert sheet of Scen_ZATEMP_Calibration (INPUT at 2023 and 2025, 696 values; the
+2050 value and the option stay). Checked through xl2times on AT, BE, NO: VDA_FLOP of Austria's offices 0.396 (2019),
+0.314 (2023), 0.331 (2025), 0.269 (2050). Countries without Eurostat (Switzerland, the UK) keep the template's path.
+For the fifty-eighth regeneration, with the heat pumps' explicit ambient heat (section 134).
