@@ -2901,3 +2901,7 @@ the last regenerated case's DD) x Eurostat's change since 2019 / the floor area'
 2050 value and the option stay). Checked through xl2times on AT, BE, NO: VDA_FLOP of Austria's offices 0.396 (2019),
 0.314 (2023), 0.331 (2025), 0.269 (2050). Countries without Eurostat (Switzerland, the UK) keep the template's path.
 For the fifty-eighth regeneration, with the heat pumps' explicit ambient heat (section 134).
+
+The fifty-seventh NetZero (`JRC_NetZero_v5-20261212-174733`, on the BAU's 2019): 43,930,586, its UC slack the
+BAU's (the heat-pump floor's 450, fixed in section 134; Romania's import floor) and below 0.1 of its own; gate 2019 346
+of 532, 2023 129 of 533, 2025 against 2024 117 of 535.
