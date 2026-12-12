@@ -2305,3 +2305,20 @@ def test_solar_and_wind_generation_on_eurostat():
     assert float(up["2023"][head.index("DE")]) == pytest.approx(1.05 * 64299 * 0.0036, rel=1e-6)
     assert pv["2023"][head.index("CH")] == "" and pv["2023"][head.index("UK")] == ""          # no statistics
     assert "2019" not in pv and "2030" not in pv
+
+
+def test_existing_fleet_kept_through_the_calibration_years():
+    """the existing non-coal power and CHP plants retired early from 2023 (their retirement fixed at 0 only over
+    2000-2020): Germany's gas CHP combined cycles 11.8 -> 2.2 GW in 2023, 19 GW of new ones built; now none retires
+    before 2030 except coal and lignite (datapipe/build/retirement.py; docs/data/phase1.md section 127)"""
+    import csv
+    from datapipe.build import all as A, retirement as R
+    assert A.ORDER.index("retirement") > A.ORDER.index("powerplants")
+    rows = list(csv.reader(open(R.V5 / R.SHEET, newline="", encoding="utf-8")))
+    again, n = R.rows_v5(rows)
+    assert n == 0 and again == rows                                               # a rerun changes nothing
+    head = next(r for r in rows if "Pset_CI" in r)
+    fx = {r[head.index("Pset_CI")]: r[head.index("Year")] for r in rows[rows.index(head) + 1:]
+          if len(r) > head.index("Pset_CI") and r[head.index("Attribute")] == "RCAP_BND" and r[head.index("LimType")] == "FX"}
+    assert fx["-ELCSOL,-ELCWIN,-ELCCOH,-ELCCOL"] == "2000,2025" and fx["ELCCOH,ELCCOL"] == "2000,2020"
+    assert fx["ELCSOL,ELCWIN"] == "2000,2030" and "-ELCSOL,-ELCWIN" not in fx

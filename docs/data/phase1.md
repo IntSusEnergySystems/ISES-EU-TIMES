@@ -2696,7 +2696,14 @@ Next batch (with the fifty-fifth's results; D12's correctness where it matters m
    (nrg_bal_peh GEP, RA420 and RA300), nothing after 2025; the 2019 stock produces less than every cap (checked), so
    only the floors can take slack (where a potential, AU_ELC_WONCAP_*, is short). Not in the fifty-fifth regeneration
    (assembled before), in the next;
-2. the thermal fleet's new capacity in 2023 and 2025 capped by history's additions, and the existing fleet's
-   retirements checked against Eurostat (the stock's lifetimes, or a capacity floor where plants ran longer);
+2. the existing thermal fleet kept through the calibration years: built (`datapipe/build/retirement.py`, test). The
+   stock does not age out (its technical life is 200 years); the model retired it early to save its fixed costs
+   (VAR_SCAP: 9.6 of Germany's 11.8 GW of gas CHP combined cycles in 2023, all by 2030) and built new combined cycles,
+   because Scen_Power_from_JRC-IDEES-2015's Retirements fixed early retirement at 0 only over 2000-2020 (option 1),
+   which with the published milestones covered every calibration year. Now 2000-2025 for the non-coal plants; coal and
+   lignite (ELCCOH, ELCCOL) keep 2000-2020 (they did retire: Germany's 53 GW in 2019, 36 in 2024; the coal cap
+   applies from 2023). No CAP_BND below the stock in 2023-2025 (checked: the coal plants' 2030 phase-out bounds, and
+   the district-heat stock outside the rule). Scen_zscaling's Retirement_control has the same rule but neither case
+   reads it. In the next regeneration with item 1;
 3. then the heat pumps' and electric cars' stocks of 2023 (JRC-IDEES 2023) the same way, and the weather step
    (section 125).
