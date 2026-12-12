@@ -221,6 +221,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 15:11: heat pumps held to Eurostat's ambient heat in 2023/2025 (section 132, test); the fifty-seventh
+  batch checked through xl2times on AT, BE, NO (the heat-pump UC's +1/-1 rows, industry's gas bounds, the potentials'
+  and the old stock's periods); 143 tests pass. Fifty-seventh regeneration next (sections 130-132).
 - 12 Dec 15:00: fifty-sixth BAU read (section 131): 37,434,323, UC slack 120 k (the wind potentials, their
   rule not in it yet), gate 346, 139, 130. Norway's potential after 2025 below history: the high-wind class from 2030
   raised to what history built (test). Next regeneration (57th) batch: sections 130-131. Fifty-sixth NetZero solving

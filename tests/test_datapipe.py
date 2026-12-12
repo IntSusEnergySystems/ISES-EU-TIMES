@@ -2423,3 +2423,24 @@ def test_high_wind_potential_covers_history():
     import pandas as pd
     out, n = P.wind_potential_history(toy, pd.DataFrame(), {"NO": 5.0})
     assert n == 1 and out[1][5] == "0.6" and float(out[2][5]) == pytest.approx(1.15 * 5.0) and out[3][5] == "1.2"
+
+
+def test_heat_pumps_on_eurostat_ambient_heat():
+    """the buildings' ambient heat (the gate's: the electric heaters' heat beyond their electricity, Eurostat's RA600)
+    was 92 TWh in the households' 2023 against 126: a UC per sector, UC_FLO +1 on the heat-pump families' space heat and
+    -1 on their electricity, within 0.85-1.15 x Eurostat in 2023 and 2025 (on 2024's) (datapipe/build/heatpumps.py;
+    docs/data/phase1.md section 132)"""
+    import csv
+    from datapipe.build import all as A, heatpumps as H
+    assert "heatpumps" in A.ORDER and H.YEARS == {2023: 2023, 2025: 2024}
+    e = H.ambient()
+    assert e.at[("RSD", "FR"), 2023] == pytest.approx(46.33 * 3.6, abs=0.1)
+    rows = list(csv.reader(open(H.V5 / H.BOOK / H.SHEET, newline="", encoding="utf-8")))
+    head = next(r for r in rows if r and r[0] == "UC_N")
+    rsd = [r for r in rows if r and r[0] == "UC_CAL_AMBRSD"]
+    assert [(r[2], r[3], r[4]) for r in rsd] == [("R_ES-*-SPHEAT", "2023", "1"), ("RSDELC", "2023", "-1"),
+                                                 ("R_ES-*-SPHEAT", "2025", "1"), ("RSDELC", "2025", "-1")]
+    assert float(rsd[0][head.index("FR")]) == pytest.approx(0.85 * e.at[("RSD", "FR"), 2023], rel=1e-6)
+    assert rsd[1][head.index("FR")] == "" and rsd[0][head.index("SE")] == ""          # Sweden reports none
+    up = [r for r in rows if r and r[0] == "UC_CAL_AMBCOMUP"]
+    assert up[0][1] == "C_ES-SH-*_ELC,C_ES-SH-*_ELC02,C_ES-SH-*_ELC03" and up[1][2] == "COMELC"

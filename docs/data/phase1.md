@@ -2835,3 +2835,21 @@ half the fleet alive in the year), the fleet outside JRC-IDEES on the sheet's ow
 wind_potential_history, test): 15 values (Norway 1.2 -> 5.2 GW, Finland 2.2 -> 8.2, Sweden 8.8 -> 14.1, Lithuania,
 Estonia, Croatia ...). With the rules of section 130 (potentials from 2030, wind's band, industry's gas) this goes into
 the fifty-seventh regeneration.
+
+## 132. The buildings' heat pumps on Eurostat's ambient heat
+
+The gate counts the buildings' ambient heat as Eurostat does (RA600: what heat pumps take from the air or the ground),
+the model's as its electric space heaters' heat beyond their electricity (`validate.ambient_heat`). On the fifty-sixth
+fast case: the households' 92 TWh in 2023 against Eurostat's 126 (France 34 against 46, Italy 3.6 against 9.6, Poland
+2.4 against 6.8, Austria 1.8 against 4.4), 93 in 2025 against 2024's 136; the services' 44 against 63 and 38 against 67:
+the heat-pump fleet of 2020-2024 did not follow history. The families with an efficiency above 1 in the fifty-sixth BAU:
+the households' R_ES-SH-*_ELC-HPA and -HPG (air and ground, COP 2.6 and 3.2); the services' C_ES-SH-*_ELC (the existing
+stock, 1.1-1.3), _ELC02 (up to 1.2) and _ELC03 (2.5-3.7); the water heaters and the households' resistance heaters stay
+below 1. `datapipe/build/heatpumps.py` (in the build's order, test): per sector a UC with UC_FLO +1 on these families'
+space heat (R_ES-*-SPHEAT, NR_ES-*-SPHEAT) and -1 on their electricity (RSDELC, COMELC), the gate's ambient heat,
+within 0.85-1.15 x Eurostat in 2023 and 2025 (on 2024's), nothing after 2025 (option 1), none below 0.5 PJ or without
+Eurostat (Sweden reports none; Switzerland, the UK). Wider than the other bands: Eurostat's ambient heat is the member
+states' estimate, and the heat delivered displaces the households' gas (their gas cells, 20 of 22 within 5 % in 2023,
+to watch). Its layout (a heat row with the right-hand sides and an electricity row with -1 per year, as the
+effort-sharing sheet's extra rows) and the industry corridor's insert table checked first through xl2times on three
+regions (AT, BE, NO; `datapipe/veda/build_v5.sh`).
