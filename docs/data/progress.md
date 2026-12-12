@@ -221,6 +221,11 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 03:35: read: Switzerland's services heat is not a capacity shortfall: in every country the services'
+  heaters give exactly their buildings' need (NCAP_PASTI x the space-heat INPUT, Building_stock; a 1.01 floor would
+  have scaled every country's), and in Switzerland some cannot run (geothermal in hospitals and sport buildings: the
+  COMGEO supply); the shortfall (6 % in hospitals, about 1 PJ in all) needs Switzerland's statistics (SFOE, not
+  fetched): parked. Next: the UK's transport on Eurostat (its fleet and the fuel caps from one source).
 - 12 Dec 03:01: batch 2, part 1: Ireland out of the interconnection target, as its sheet's note says (NetZero's
   last own slack; section 122, test). Next in batch 2: Switzerland's services heat, the UK's transport on Eurostat.
 - 12 Dec 02:48: fifty-third NetZero (on its base year): 42,118,749; its own slack left:
