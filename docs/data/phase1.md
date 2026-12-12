@@ -2862,3 +2862,7 @@ three bounds with LO above UP, all industry solids (COM_BNDPRD INDFINSOLID: Esto
 to the corridor, interpolated between 2019 (0, section 121) and 2030; where the solids fell faster than that path, the
 floor rose above the new cap. The solids' floor is now written too, at 0 in the calibration years as in the base year
 (NO_LO; test). The BAU's xl2times job (on the same sheets) was cancelled and both regenerations restarted.
+
+The fifty-sixth NetZero (`JRC_NetZero_v5-20261212-144835`, on the BAU's 2019): 42,050,234; its UC slack the BAU's
+(Romania's import floor, the wind cap and Luxembourg's potentials, all removed or explained by sections 130-131) and
+below 0.1 of its own; gate 2019 346 of 532, 2023 134 of 536, 2025 against 2024 116 of 538.
