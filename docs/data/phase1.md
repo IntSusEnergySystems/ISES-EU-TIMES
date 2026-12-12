@@ -2654,3 +2654,44 @@ Implemented (12 Dec, before the fifty-fifth regeneration; tests):
   (`JRC_BAU_v5_fast23*`, section 124) are removed (in the history).
 
 The UC rules with `skip_until:2020` keep their meaning (from 2023, the milestone after 2019).
+
+## 127. The power fleet of 2020-2024 against Eurostat's capacities (analysis; the next batch)
+
+With 2023 and 2025 on their statistics (section 126), the power sector's capacity is what the model chose to build from
+2020. `datapipe/capacity.py` (test) compares the model's capacity by type (VAR_Cap of the power and CHP generators, GW;
+type from the main input or the name) with Eurostat's net maximum electrical capacity of all operators (nrg_inf_epc,
+2025 on 2024's). The fifty-fourth BAU (still with 2020; 28 countries):
+
+| GW, model / Eurostat | 2019 | 2023 | 2025 (on 2024) |
+|---|--:|--:|--:|
+| Solar PV | 110 / 116 | 148 / 247 | 159 / 307 |
+| Wind onshore (2019: with offshore where Eurostat has no split) | 167 / 109 | 160 / 202 | 161 / 212 |
+| Wind offshore | 4.5 / 2.5 | 12 / 19 | 12 / 21 |
+| Gas | 253 / 155 | 196 / 168 | 219 / 164 |
+| Coal | 184 / 112 | 127 / 93 | 115 / 77 |
+| Oil | 68 / 26 | 33 / 26 | 32 / 23 |
+| Nuclear | 101 / 110 | 96 / 101 | 98 / 97 |
+| Hydro (without pure pumped storage) | 135 / 163 | 150 / 167 | 156 / 165 |
+| Bio and waste | 39 / 26 | 33 / 30 | 37 / 30 |
+
+(country, type) cells above 0.5 GW within 10 %: 48 of 151 in 2019, 29 of 159 in 2023, 27 of 163 in 2025.
+
+- The model builds almost no solar or wind before 2030: Germany's PV stays at 44 GW (Eurostat 76 in 2023, 91 in
+  2024), the Netherlands' at 7 (22), Poland's at 1.2 (15); Sweden's onshore wind at 8.5 (16). New wind and PV are
+  not the cheapest choice for 2020-2024 at the template's costs, and nothing holds the fleet to history.
+- Its thermal fleet retires with the stock's lifetimes and is replaced by new gas: Germany's gas CHP falls from 22 GW
+  (2019) to 2 in 2023 while 19 GW of new combined cycles and 4 of open cycles are built (Eurostat: 33 -> 38 GW of gas
+  in all). The 2019 thermal fleet itself (JRC-IDEES PowerGen) is above Eurostat's: coal 184 against 112, oil 68 against
+  26 (Italy 17 against 3, France 14 against 4).
+- Eurostat's per-fuel thermal capacities have reporting gaps (Czechia's and Italy's coal 0, Belgium's gas 0 in 2019,
+  some countries' 2019 wind split): the thermal comparison is read country by country, with the combustible fuels'
+  total (CF) as the check; solar and wind are complete.
+
+Next batch (with the fifty-fifth's results; D12's correctness where it matters most for 2023 and 2025):
+
+1. solar PV, onshore and offshore wind held to Eurostat's capacity in 2023 and 2025 (on 2024), each country
+   (a capacity UC over the type's processes, 0.95-1.05 x, from 2030 free);
+2. the thermal fleet's new capacity in 2023 and 2025 capped by history's additions, and the existing fleet's
+   retirements checked against Eurostat (the stock's lifetimes, or a capacity floor where plants ran longer);
+3. then the heat pumps' and electric cars' stocks of 2023 (JRC-IDEES 2023) the same way, and the weather step
+   (section 125).

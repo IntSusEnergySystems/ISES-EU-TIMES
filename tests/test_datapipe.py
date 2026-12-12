@@ -2265,3 +2265,21 @@ def test_gate_holds_2025_to_2024():
     b = v.industry_old_convention([2024])
     assert a["year"].unique().tolist() == [2025] and len(a) == len(b)
     assert a["eurostat_twh"].sum() == pytest.approx(b["eurostat_twh"].sum())
+
+
+def test_capacity_types_and_eurostat():
+    """the power fleet against Eurostat's capacities (datapipe/capacity.py, docs/data/phase1.md section 127): a
+    generator's type from its main input or its name, resource supplies and gas deliveries out, Eurostat's net
+    capacity of all operators in GW, 2025 on 2024's (D12), wind as one type before Eurostat's split"""
+    from datapipe import capacity as C
+    assert C.kind("EEPP_PV", "ELCSOL") == "Solar PV" and C.kind("EEPP_CSP", "ELCSOL") == "Solar thermal"
+    assert C.kind("EEPP_WINDOFF", "ELCWIN") == "Wind offshore" and C.kind("EUWINONH01", "ELCWIN") == "Wind onshore"
+    assert C.kind("ENDE_ISAR-2_KKI2_00", None) == "Nuclear" and C.kind("ELCWIN00", "RENWIN") is None
+    assert C.kind("ECHP_NATURALGAS_CCGT", "ELCGAS") == "Gas" and C.kind("ECHP_LIGNITE_THERMAL", "ELCCOL") == "Coal"
+    assert C.kind("CHPAUTOGENBLQ00", "INDBLQ") == "Bio and waste" and C.kind("EEPP_HFO_THERMAL", "ELCHFO") == "Oil"
+    assert C.kind("EEHP_DISTHEATING", "ELCGAS") is None
+    e = C.eurostat_capacity({2023: 2023, 2025: 2024}).set_index(["region", "year", "type"])["eurostat_gw"]
+    assert e[("DE", 2025, "Solar PV")] == pytest.approx(91.204) and e[("DE", 2023, "Wind onshore")] == pytest.approx(60.965)
+    assert e[("DE", 2023, "Hydro")] == pytest.approx((4566 + 1040) / 1000)
+    w = C.eurostat_capacity({2019: 2019}).set_index(["region", "type"])["eurostat_gw"]
+    assert w[("DE", "Wind")] == pytest.approx(60.742) and ("DE", "Wind onshore") not in w.index
