@@ -2161,3 +2161,17 @@ def test_industry_solids_without_a_floor():
         for r in out[4:]:
             if len(r) > b + 7 and r[b] == "NO" and r[b + 3] == "COM_BNDPRD" and r[b + 4] == "LO" and r[b + 5]:
                 assert (r[b + 5] == "0") == (r[b + 2] == "INDFINSOLID"), r[b + 2]
+
+
+def test_vehicle_fuel_caps_outside_jrc_idees_from_2023(tmp_path):
+    """The LPG and CNG shares of cars, buses and vans are capped at their 2011 values in the countries JRC-IDEES lacks
+    (tra.py re-bases the EU-27's on the 2019 fleet): the UK's template fleet gives exactly its 2019 car demand at full
+    availability, with 0.21 % LPG against the cap's 0.09 %: 1.2 units of UC slack in 2019. As the gasoline floor
+    there, these caps apply from 2023 in CH, IS, NO and UK (uc_rebase.csv; docs/data/phase1.md section 123)"""
+    from datapipe.veda import run_folder
+    dd = tmp_path / "output.dd"
+    dd.write_text("SET UC_R_EACH\n/\n'UK'.'TUC_TRA_CAR-LPG'\n'UK'.'TUC_TRA_BUS-CNG'\n'DE'.'TUC_TRA_CAR-LPG'\n/;\n")
+    got = run_folder.skip_start_year(dd, [2019, 2020, 2023, 2025])
+    assert "'UK'.'TUC_TRA_CAR-LPG'.'2023'" in got and "'UK'.'TUC_TRA_CAR-LPG'.'2020'" not in got
+    assert "'UK'.'TUC_TRA_BUS-CNG'.'2025'" in got
+    assert not any("'DE'." in g for g in got)                                     # the EU-27 keep theirs

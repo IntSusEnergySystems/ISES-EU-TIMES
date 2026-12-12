@@ -221,6 +221,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 04:01: batch 2, part 2: the UK's LPG/CNG slack: tra.build has no stock outside JRC-IDEES, so the UK's,
+  Norway's, Switzerland's and Iceland's fuel caps stay at 2011 against fleets that run at their limit; the caps apply
+  from 2023 there (uc_rebase, as the gasoline floor; section 123, test). Batch 2 (122-123) regenerating.
 - 12 Dec 03:28: read: Switzerland's services heat is not a capacity shortfall: in every country the services'
   heaters give exactly their buildings' need (NCAP_PASTI x the space-heat INPUT, Building_stock; a 1.01 floor would
   have scaled every country's), and in Switzerland some cannot run (geothermal in hospitals and sport buildings: the

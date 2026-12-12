@@ -2517,3 +2517,15 @@ Ireland was in its ~UC_SETS region list; section 102 then moved its link column 
 and its whole requirement was slack), which made a template slip a live requirement. `trade.OUTSIDE_TARGET`:
 Ireland is taken out of the list, as the note says (BAU and NetZero; its column stays, unused). Raising the links'
 potentials is phase 2's grid item (G3, G4). Test: `test_interconnection_target_reaches_ireland` (section 102's) extended.
+
+## 123. The vehicle fuel caps outside JRC-IDEES from 2023 (batch 2, part 2)
+
+The UK's UC slack in 2019 (TUC_TRA_CAR-LPG 0.8, BUS-LPG 0.3, LCV-LPG 0.1, CAR-CNG): the caps on the LPG and CNG
+shares of cars, buses and vans (Scen_UC_TRA, 2011 values x 1.02) are re-based on the 2019 fleet by tra.py
+(`rewrite_fuel_uc`) only where JRC-IDEES gives the fleet: for the UK, Norway, Switzerland and Iceland `tra.build`
+has no stock, their shares are 0 and their caps stay the template's 2011 values. The UK's template fleet gives
+exactly its 2019 car demand (647) at full availability, so every car runs at its limit, LPG at 0.21 % of the output
+against the cap's 0.09 % (and some CNG against a cap of 0): its car demand's marginal value was the slack's price.
+As the gasoline floor already is there (TUC_TRA_CAR-GSL), the LPG and CNG caps apply from 2023 in CH, IS, NO and UK
+(uc_rebase.csv: TUC_TRA_*-LPG, TUC_TRA_*-CNG, skip_until:2020). Their fleets on Eurostat (the open item) would let
+the caps be re-based as the EU-27's. Test `test_vehicle_fuel_caps_outside_jrc_idees_from_2023`. With batch 2.
