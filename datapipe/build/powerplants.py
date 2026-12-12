@@ -185,9 +185,11 @@ def write_v5() -> Path:
     shutil.copy2(HYDRO.parent / "_workbook.json", target / "_workbook.json")
     print(f"{HYDRO.name}: {n} pumped-storage potentials raised to the existing capacity")
     out, n = wind_potential_existing(list(csv.reader(open(WIND, newline="", encoding="utf-8"))), values)
+    out, m = wind_potential_history(out, values, eurostat_onshore())
     with open(target / WIND.name, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh, lineterminator="\n").writerows(out)
-    print(f"{WIND.name}: {n} onshore wind potentials raised to half the existing fleet")
+    print(f"{WIND.name}: {n} onshore wind potentials raised to half the existing fleet, {m} high-wind ones from 2030 "
+          "to what history built by 2024")
     out, n = geothermal_potential(list(csv.reader(open(GEOTH, newline="", encoding="utf-8"))), geothermal_production())
     with open(target / GEOTH.name, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
@@ -395,6 +397,77 @@ def wind_potential_existing(rows: list[list[str]], values: pd.DataFrame,
                     r[j] = repr(need)
                     n += 1
     return out, n
+
+
+HISTORY_CLASS, HISTORY_MARGIN = "AU_ELC_WONCAP_H", 1.15
+
+
+def sheet_existing_onshore(rows: list[list[str]]) -> dict:
+    """country -> the sheet's own existing onshore wind (its "2020 IDEES and ENTSOE" EEPP_windON row, GW): the
+    countries outside JRC-IDEES (Norway, Switzerland, the UK, Iceland)"""
+    head = None
+    for r in rows:
+        cells = [c.strip() for c in r]
+        if "AT" in cells and "NO" in cells and "UC_N" not in cells:
+            head = cells
+        elif head is not None and "EEPP_windON" in cells:
+            out = {}
+            for j, c in enumerate(head):
+                if len(c) == 2 and c.isupper() and j < len(cells) and cells[j]:
+                    try:
+                        out[c] = float(cells[j])
+                    except ValueError:
+                        pass
+            return out
+    return {}
+
+
+def wind_potential_history(rows: list[list[str]], values: pd.DataFrame, onshore_2024: dict,
+                           margin: float = HISTORY_MARGIN) -> tuple[list[list[str]], int]:
+    """the high-wind onshore class's potential (AU_ELC_WONCAP_H: new units + 0.5 x the existing stock) from 2030 at
+    least `margin` x (what history built beyond the existing fleet by 2024, Eurostat's onshore capacity minus the stock
+    alive in 2025, + half the stock alive in the year): the calibration years hold wind to its generation (section 127)
+    and their new turbines outlive 2025: Norway's 2030 potential (1.2 GW of the class) took 3.6 units of slack in the
+    fifty-sixth BAU (Eurostat: 5.1 GW in 2024; docs/data/phase1.md section 131)"""
+    outside = sheet_existing_onshore(rows)
+    out, n, head, block = [list(r) for r in rows], 0, None, None
+    for r in out:
+        if "UC_N" in r and "Year" in r:
+            head = r
+            continue
+        if head is None or len(r) <= head.index("Pset_PN"):
+            continue
+        name = r[head.index("UC_N")].strip()
+        if name:
+            block = name if name == HISTORY_CLASS else None
+        pset, year = r[head.index("Pset_PN")].strip(), r[head.index("Year")].strip()
+        if block is None or not year.isdigit() or int(year) < 2030 or not pset.upper().startswith("EUWINONH"):
+            continue
+        alive_y, alive_25 = onshore_alive(values, int(year)), onshore_alive(values, 2025)
+        for j, c in enumerate(head):
+            if c not in onshore_2024 or j >= len(r) or not r[j].strip():
+                continue
+            try:
+                v = float(r[j])
+            except ValueError:
+                continue
+            stock_y = alive_y.get(c, outside.get(c, 0.0))
+            stock_25 = alive_25.get(c, outside.get(c, 0.0))
+            need = round(margin * (max(onshore_2024[c] - stock_25, 0.0) + 0.5 * stock_y), 6)
+            if v < need:
+                r[j] = repr(need)
+                n += 1
+    return out, n
+
+
+def eurostat_onshore(year: int = 2024) -> dict:
+    """country -> Eurostat's onshore wind capacity (GW; all wind where Eurostat has no split)"""
+    from datapipe.capacity import eurostat_capacity
+    e = eurostat_capacity({year: year})
+    on = e[e["type"] == "Wind onshore"].set_index("region")["eurostat_gw"].to_dict()
+    for g, v in e[e["type"] == "Wind"].set_index("region")["eurostat_gw"].items():
+        on.setdefault(g, v)
+    return on
 
 
 def lowaf_life(rows: list[list[str]], life: str = "1") -> tuple[list[list[str]], int]:

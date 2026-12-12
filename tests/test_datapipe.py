@@ -2401,3 +2401,25 @@ def test_industry_gas_held_in_the_calibration_years():
     de = {(r[2], r[4], r[5]): r[head.index("DE")] for r in rows[2:]}
     assert float(de[("LO", "2023", "INDFINGAS")]) > 0 and ("LO", "2023", "INDFINSOLID") not in de
     assert "UK" not in head and "CH" not in head                                            # no statistics after 2019
+
+
+def test_high_wind_potential_covers_history():
+    """the calibration years hold wind to its generation and their turbines outlive 2025: Norway's high-wind onshore
+    potential (1.2 GW in 2030) took 3.6 units of slack in the fifty-sixth BAU (Eurostat: 5.1 GW in 2024). From 2030 it is
+    at least 1.15 x (what history built beyond the existing fleet, + half the fleet alive), the countries outside
+    JRC-IDEES on the sheet's own existing fleet (datapipe/build/powerplants.py; docs/data/phase1.md section 131)"""
+    import csv
+    from datapipe.build import powerplants as P
+    rows = list(csv.reader(open(P.ROOT / "model" / "v5" / "SuppXLS" / "Scen_UC_ElcPot" / "Wind.csv", newline="", encoding="utf-8")))
+    head = next(r for r in rows if "UC_N" in r and "Year" in r)
+    h30 = next(r for r in rows if len(r) > 2 and r[1] == "EUWINONH*" and r[2] == "2030")
+    on = P.eurostat_onshore()
+    outside = P.sheet_existing_onshore(list(csv.reader(open(P.WIND, newline="", encoding="utf-8"))))
+    assert outside["NO"] == pytest.approx(1.1)
+    assert float(h30[head.index("NO")]) == pytest.approx(1.15 * (on["NO"] - 1.1 + 0.5 * 1.1), rel=1e-5)
+    assert float(h30[head.index("DE")]) >= 15.0                                 # Germany's template value kept
+    toy = [["UC_N", "Pset_PN", "Year", "UC_CAP", "x", "NO"], ["AU_ELC_WONCAP_H", "EUWINONH*", "2020", "1", "15", "0.6"],
+           ["", "EUWINONH*", "2030", "", "", "1.2"], ["AU_ELC_WONCAP_M", "EUWINONM*", "2030", "1", "", "1.2"]]
+    import pandas as pd
+    out, n = P.wind_potential_history(toy, pd.DataFrame(), {"NO": 5.0})
+    assert n == 1 and out[1][5] == "0.6" and float(out[2][5]) == pytest.approx(1.15 * 5.0) and out[3][5] == "1.2"

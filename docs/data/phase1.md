@@ -2821,3 +2821,17 @@ energy's change since 2019 while the model's new cars are more efficient than th
 The rerun (`JRC_BAU_v5_fast25-20261212-140822`, the run folder with the wind potentials from 2030): their slack is gone
 (UC slack 51.6 k discounted, 85.3 k before); left: Romania's import floor, the wind cap (2.6) and Iceland's wind floor
 (0.1), which the band and the 0.5 PJ threshold remove in the next regeneration. Gate 346, 136, 124 (348, 138, 125).
+
+## 131. The fifty-sixth BAU; the wind potentials after 2025
+
+`JRC_BAU_v5-20261212-135216` (the batch of section 127 and the old-stock rule): objective 37,434,323 (the fifty-fifth
+39,494,076 with the old stock's 2.35 M); UC slack 120 k discounted; gate 2019 346 of 532, 2023 139 of 537, 2025 against
+2024 130 of 543 (the fifty-fifth: 348, 135, 123). Its UC slack is the wind potentials' (the rule of section 130 is not
+in it): in 2023 and 2025 as the fast case showed, and after 2025 in Norway (AU_ELC_WONCAP_H 3.6 in 2030, 0.9 in 2035)
+and Luxembourg (0.05): the turbines the calibration years build outlive 2025 and the class's 2030 potential (Norway's
+1.2 GW, a 2010s projection) is below history (Eurostat: 5.1 GW of onshore wind in 2024). powerplants.py now raises
+the high-wind class's potential from 2030 to at least 1.15 x (what history built beyond the existing fleet by 2024 +
+half the fleet alive in the year), the fleet outside JRC-IDEES on the sheet's own ENTSO-E row (Norway 1.1 GW;
+wind_potential_history, test): 15 values (Norway 1.2 -> 5.2 GW, Finland 2.2 -> 8.2, Sweden 8.8 -> 14.1, Lithuania,
+Estonia, Croatia ...). With the rules of section 130 (potentials from 2030, wind's band, industry's gas) this goes into
+the fifty-seventh regeneration.

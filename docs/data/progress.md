@@ -221,6 +221,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 15:00: fifty-sixth BAU read (section 131): 37,434,323, UC slack 120 k (the wind potentials, their
+  rule not in it yet), gate 346, 139, 130. Norway's potential after 2025 below history: the high-wind class from 2030
+  raised to what history built (test). Next regeneration (57th) batch: sections 130-131. Fifty-sixth NetZero solving
+  (`JRC_NetZero_v5-20261212-144835`).
 - 12 Dec 14:20: fast case rerun with the wind potentials from 2030: their slack gone (UC slack 52 k); gate 346,
   136, 124. Fifty-sixth BAU full solve running on nic5, NetZero after it.
 - 12 Dec 14:13: fifty-sixth fast case read (section 130): the old-stock slack gone, transport electricity on Eurostat
