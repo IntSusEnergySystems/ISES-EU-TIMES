@@ -2731,3 +2731,13 @@ The full BAU solve already submitted on the old run folder was cancelled; both r
 DD (no new xl2times) and BAU resubmitted (`JRC_BAU_v5-20261212-093746`, nic5), the fast case rerun. The first fast
 case's other notes: 2023 at 140 of 537 cells within 5 %, 2025 against 2024 at 127 of 545 (the fifty-fourth: 123 and
 57); Romania's electricity import floor in 2025 (UCE_CAL-IMP-MIN, 0.85 x 2024's) took 10.1 units of slack.
+
+The rerun fast case (`JRC_BAU_v5_fast25-20261212-093859`, the fixed run folder): no retrofit in 2019, the households
+back (2019's gate 348 of 531; 2023 143 of 536; 2025 against 2024 131 of 545), but the old stock's slack unchanged to
+the decimal (206.3, 144.8, 68.3, 22.6): it was not the retrofits. UCR_OldStock-* fix the old dwellings (UC_RHSRT FX)
+every second year (2018, 2020 ...) with no interpolation option, and TIMES migrates such a point into the period that
+holds it: the base period 2019-2021 took 2020's value, one year of demolition below the 2019 stock (before D12 the base
+period was 2019 alone and held no point: the UC was off). The slack is a constant on a fixed stock (no other
+decision moves), so the BAU full solve on that run folder runs on. For the next regeneration: UCR_OLDSTOCK-*
+skip_start_year in `uc_rebase.csv` (from 2023; test). Romania's 2025 import floor slack (10.1) stays: its 2024 imports
+(53.8 PJ, 0.85 x = 45.7) are beyond what its interconnectors carry in the model.

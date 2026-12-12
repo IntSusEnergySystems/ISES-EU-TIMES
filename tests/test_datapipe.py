@@ -2356,3 +2356,16 @@ def test_base_period_bounds_cover_its_end(tmp_path):
                   "'FR'.'2019'.'TECH22'.'EUR10' 1\n/;\nSET TOP\n/\n/;\n")
     assert run_folder.base_year_bounds(dd, 2019) == []                                  # the start year alone
     assert sorted(run_folder.base_year_bounds(dd, 2019, 2021)) == ["'FR'.'2019'.'RETRO20'.'UP' 0", "'FR'.'2019'.'RETRO21'.'UP' 0"]
+
+
+def test_old_dwelling_paths_start_after_the_base_period():
+    """UCR_OldStock-* fix the old dwellings every second year (2018, 2020 ...) without an interpolation option, and
+    TIMES migrates a point into the period that holds it: the base period 2019-2021 (D12) took 2020's value, one year of
+    demolition below the stock (442 units of UC slack in 31 regions); they now apply from 2023 (uc_rebase.csv;
+    docs/data/phase1.md section 128)"""
+    import csv
+    from datapipe.veda import run_folder
+    rules = [r for r in csv.DictReader(open(run_folder.UC_REBASE, newline="", encoding="utf-8"))]
+    rule = next(r for r in rules if r["uc"] == "UCR_OLDSTOCK-*")
+    assert rule["action"] == "skip_start_year" and not rule["regions"]
+    assert run_folder._rule("UCR_OLDSTOCK-FLAT", {r["uc"].upper() for r in rules}) == "UCR_OLDSTOCK-*"
