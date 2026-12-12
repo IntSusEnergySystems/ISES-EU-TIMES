@@ -2941,3 +2941,11 @@ the fifty-seventh by sector (2023; 2025): services 29 (23); 19 (24), industry 31
 (46), transport 12 (13); 11 (11), agriculture unchanged: 2023's services gained, 2025's lost (their electricity 1.21 x
 on the fast case: the services' heat pumps held to 2024's ambient heat with less heat to deliver, section 135) and
 industry's 2025 lost four: to read on the fifty-ninth.
+
+The fifty-ninth fast case (`JRC_BAU_v5_fast25-20261212-205630`, section 137): gate 2019 349 of 531, 2023 159 of 538,
+2025 against 2024 144 of 543 (the fifty-eighth fast case: 349, 142, 122); UC slack 41 k (Romania's import floor, items
+below 0.1). Agriculture 38 cells within 5 % in 2023 and 38 in 2025 (17, 14): its shares of 2023/2025 work. Transport 13
+and 12 (11, 9): its oil 0.92 and 0.88 x Eurostat in total (the TRAFINOIL band holds the corridor's aggregate, whose
+definition, with the maritime bunkers' diesel and without their fuel oil, differs from the gate's transport oil), its
+bioenergy 1.20 and 1.52 x (new: to read), its gas 0.53 and 0.37 (CNG and LNG vehicles, the gas pipelines'
+compressors out of the gate since section 108).

@@ -223,6 +223,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 21:13: fifty-ninth fast case read: gate 349, 159, 144 (best so far; agriculture 38/38 cells, was
+  17/14); transport's bioenergy 1.2-1.5 x Eurostat (new, to read). Fifty-ninth BAU full and fifty-eighth NetZero solving.
 - 12 Dec 20:55: wrap-up requested by the user: handover written (docs/data/handover.md); the watchers and the
   cycle launcher versioned (datapipe/veda/slurm/regen_pair.sh, after_regen.sh, netzero_on_bau.sh). Waiting for the
   fifty-eighth NetZero and the fifty-ninth cycle, then the heartbeat stops.
