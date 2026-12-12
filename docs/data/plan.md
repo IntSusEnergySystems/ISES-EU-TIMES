@@ -3,7 +3,7 @@
 Status: plan (28 November 2026). Prototype downloads already in place: `datapipe/eurostat.py` (8 Eurostat
 datasets, 2010-2024/25), `scripts/data_inventory.py` (inventory of the model's inputs). Decisions are marked
 **[D#]** and gathered in section 7; all were taken on 28 November 2026: **base year 2019** with milestones 2020,
-2023 and every 5 years to 2050 (+2060), **rebuild from the Veda workbooks** (xl2times), **own driver-based demand
+2023 and every 5 years to 2050 (+2060; revised by D12 on 12 December: 2019, 2023, 2025, then every 5 years, 2020 dropped), **rebuild from the Veda workbooks** (xl2times), **own driver-based demand
 projections**, **technology-data + DEA**, fuel prices from futures then the EU Reference Scenario 2020, **BAU = laws
 in force**, JRC's hurdle rates kept for now.
 

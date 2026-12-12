@@ -91,7 +91,7 @@ and no marginals: fine for the energy balances and costs shown in the dashboard;
 | `reference/veda/` | the Veda workbooks used for reference (`SysSettings`...), one CSV per sheet (`scripts/xlsx2csv.py`) |
 | `model/veda/` | all 154 Veda workbooks of the model as CSV, one file per sheet (the model's inputs in git: `docs/data/phase0.md`) |
 | `datapipe/`, `Snakefile` | the data pipeline: fetchers (Eurostat, pypsa-wal's downloads), the workbooks → DD chain (`datapipe/veda/`), the validation against statistics (`docs/data/plan.md`, `docs/data/phase0.md`) |
-| `docs/data/` | the data plan, phase 0's notes and its running log (`progress.md`: the current state and next step), the input inventory, the validation pages |
+| `docs/data/` | the data plan, phase 0's and phase 1's notes, the running log (`progress.md`: the current state and next step), the handover (`handover.md`), the input inventory, the validation pages |
 | `veda-model/`, `xl2times/` | submodules: our forks of the Veda workbooks repository and of xl2times (with the Veda-fidelity commits) |
 | `TIMES-OS-models/` | submodule: our fork of [kanors-emr/TIMES-OS-models](https://github.com/kanors-emr/TIMES-OS-models) (the published DD files; only `JRC-EU-TIMES/` is used) |
 | `.venv/` | local Python environment of the dashboard (on the large disk) |
@@ -137,7 +137,7 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 6. **Dashboard** with overview, Sankey, results explorer, inputs explorer and code look-up.
 7. **Corrected cases** v2-v4 (section 4) and the **studio** (section 8): scenarios, pre-run checks, runs on any
    backend, units in TWh at the edges.
-8. **Data plan** (`docs/data/plan.md`): every input reviewed, sources and versions, decisions D1-D10 taken.
+8. **Data plan** (`docs/data/plan.md`): every input reviewed, sources and versions, decisions D1-D12 taken (handover of the autonomous run: `docs/data/handover.md`).
 9. **Phase 0 of the plan** (`docs/data/phase0.md`): the workbooks as CSV in `model/veda/`, regenerated into DD files
    by a patched xl2times (`datapipe/veda/regenerate.sh`), compared value by value with the published ones (AT, BE,
    NO: 143,410 of 143,467 values the same, none different; full model 99.9 %); the pipeline skeleton

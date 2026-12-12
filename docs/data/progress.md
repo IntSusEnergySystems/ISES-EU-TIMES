@@ -52,6 +52,8 @@ or under `timeout`.
 
 ## Now
 
+- **Handover (12 Dec 2026, end of the autonomous run): `docs/data/handover.md`** — where it stands, how to run a
+  cycle (`datapipe/veda/slurm/regen_pair.sh <N>`), the calibration of 2023/2025, the open items in order of value.
 - **Standing rule (CÉCI administrators, 3-4 Dec 2026): few ssh connections to the clusters.** Every ssh to nic5/nic6
   is multiplexed (`ControlMaster auto`, `ControlPath ~/.ssh/cm-%r@%h:%p`, `ControlPersist 10m` in `~/.ssh/config` for
   gwceci, nic5, nic6; the scripts check it: `require_mux`); a job is polled at most every 5 minutes (xl2times and
@@ -221,6 +223,9 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 20:55: wrap-up requested by the user: handover written (docs/data/handover.md); the watchers and the
+  cycle launcher versioned (datapipe/veda/slurm/regen_pair.sh, after_regen.sh, netzero_on_bau.sh). Waiting for the
+  fifty-eighth NetZero and the fifty-ninth cycle, then the heartbeat stops.
 - 12 Dec 20:04: fifty-eighth BAU read: 37,272,218, UC slack 41 k, gate 346, 138, 114 (2025's services and
   industry lost cells: to read). Fifty-eighth NetZero submitted 20:03 (case frozen in case_s58); fifty-ninth
   regeneration started (section 137: transport's oil, agriculture's shares) with its watchers.
