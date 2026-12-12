@@ -56,6 +56,10 @@
   {
    "title": "Road Electricity Calibration",
    "csv": "RoadElectricity_Calibration.csv"
+  },
+  {
+   "title": "Corridor Milestones",
+   "csv": "Corridor_Milestones.csv"
   }
  ]
 }

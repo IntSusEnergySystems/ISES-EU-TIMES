@@ -2786,3 +2786,34 @@ The fifty-fifth NetZero (`JRC_NetZero_v5-20261212-123337`, on the BAU's 2019 by 
 2.35 M of old-stock slack (fixed with the BAU's 2019); its own UC slack is below 0.1 (TUC_ISTRUC_RIR-CYC in Norway
 2050-2060, ALU-ANO in Switzerland and the UK 2025); dummies the BAU's, plus Malta's navigation and Czechia's domestic
 aviation after 2030 (below 0.1). Gate: 2019 348 of 532, 2023 135 of 532, 2025 against 2024 118 of 538.
+
+## 130. The fifty-sixth fast case: the batch at work; wind potentials, wind's weather, industry's gas
+
+`JRC_BAU_v5_fast25-20261212-135403` (the fifty-sixth regeneration: the batch of section 127 and the old-stock rule):
+UC slack 85 k discounted (the old stock's 2.35 M gone); gate 2019 348 of 531, 2023 138 of 542, 2025 against 2024 125
+of 549 (more cells above 1 TWh). What the batch did, in 2023 (2025 on 2024's):
+
+- road electricity: transport electricity 74 TWh against Eurostat's 70 (fifty-fifth: 122), 81 against 78;
+- PV and wind: PV 202 GW against Eurostat's 247 (148 before; its generation is Eurostat's, the model's load factor
+  higher), onshore wind 196 against 202, offshore 31 against 19 (see below);
+- the kept fleet: gas capacity 297 GW (the 2019 stock, 252, kept, and new plants for adequacy now that more of the
+  generation is variable), oil 68 (Eurostat 26: the stock, idle).
+
+New slack: (1) the potentials of new wind (AU_ELC_WOFCAP_H 7.4: Norway 3.0, France 1.0, Finland, Croatia, Poland;
+AU_ELC_WONCAP_* 0.5 in Croatia, Luxembourg, Greece): the generation floor makes the model build what history built,
+beyond the template's 2010s potential paths; they now apply from 2030 (uc_rebase.csv: AU_ELC_WONCAP_*, AU_ELC_WOFCAP_*
+skip_until:2025; test), the calibration years being held by their generation; (2) the wind cap (UC_CAL_GENWINUP 2.6:
+Romania 1.8, Belgium 0.6, Bulgaria 0.2 in 2025): their existing fleet, which cannot curtail, makes an average year's
+wind, more than 1.05 x 2024's (a low-wind year): wind's band is now 0.85-1.15 (weather, +-10 %), PV's stays 0.95-1.05,
+and no band below 0.5 PJ (Iceland's wind: 0.1 of floor slack). The fast case is rerun with the run folder's part
+(the potentials from 2030), the band in the next regeneration.
+
+Industry's carriers (2023; 2025): gas 0.77 x Eurostat (0.72), oil 0.63 (0.59), coal 1.08 (1.08), the rest within
+4 %: the model switched fuels with 2022-2023's prices as history did not (Germany 143 TWh of gas against 198). The
+corridor held nothing in those years (interpolated between 2019's narrow band and 2030's wide one). Corridor_Milestones
+(`calibration.py --milestones <case>`, from the fifty-fifth's 2019; test): industry's gas (INDFINGAS: INDGAS, INDCOG,
+the steel gases; their balances are FX, so a floor is burnt, not dumped) within 0.95-1.05 x the range between Eurostat's
+value and the model's 2019 times Eurostat's change since 2019 (the corridor's base-year anchoring, section 35), its
+solids capped (no floor: Norway's ferro-alloy reductants, section 121). Industry's oil is left: INDHFO, INDLFO ... have
+LO balances, a floor could be met by dumping. Transport's oil (0.91 x, 0.86 x) also: the road demands follow the
+energy's change since 2019 while the model's new cars are more efficient than the fleet history kept (to read).

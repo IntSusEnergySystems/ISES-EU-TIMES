@@ -505,12 +505,71 @@ def annual(year: int = 2019) -> Path:
     return TARGET
 
 
+# the corridor in the calibration years after 2019 (D12; section 130): interpolated between 2019's narrow band and
+# 2030's wide one, it held nothing, and the fifty-sixth fast case's industry burned 0.77 x Eurostat's gas in 2023 and
+# 0.72 x 2024's in 2025, coal 1.08 x (2019: 0.98 and 0.88): the model switched fuels with 2022-2023's prices as
+# history did not (Germany 143 TWh of gas against 198). Industry's gas (INDGAS, INDCOG, ... aggregated in INDFINGAS,
+# their balances FX: a floor is burnt, not dumped) is held both ways, its solids (INDFINSOLID) capped (their floor
+# took Norway's ferro-alloy reductants, section 121), within MS_BAND x the range between Eurostat's value and the
+# model's 2019 times Eurostat's change since 2019 (the corridor's base-year anchoring, section 35). Industry's oil is
+# not (INDHFO, INDLFO ... are LO balances: a floor could be met by dumping).
+MS_SHEET, MS_TITLE = "Corridor_Milestones.csv", "Corridor Milestones"
+MS_AGG = {"INDFINGAS": ("IND", "GAS", ("LO", "UP")), "INDFINSOLID": ("IND", "SOLID", ("UP",))}
+MS_BAND = (0.95, 1.05)
+
+
+def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
+    """(region, commodity, lim, milestone) -> PJ: `base` the model's 2019 aggregates ((region, commodity) -> PJ),
+    `stats` milestone -> final_energy of its statistics' year (2019 included)"""
+    out = {}
+    for (g, com), b in base.items():
+        if com not in MS_AGG:
+            continue
+        sector, group, lims = MS_AGG[com]
+        s0 = stats[start].get((g, sector, group))
+        for m, s in stats.items():
+            e = s.get((g, sector, group))
+            if m <= start or e is None or s0 is None or s0 <= 0 or e <= 0:
+                continue
+            path = float(b) * float(e) / float(s0)
+            for lim in lims:
+                out[(g, com, lim, m)] = MS_BAND[0] * min(path, e) if lim == "LO" else MS_BAND[1] * max(path, e)
+    return out
+
+
+def milestone_sheet(bounds: dict) -> list[list[str]]:
+    """an insert table: COM_BNDPRD of the MS_AGG aggregates in the milestones, the regions in columns"""
+    regions = sorted({g for g, _, _, _ in bounds})
+    rows = [["", "~TFM_INS"], ["", "TimeSlice", "LimType", "Attribute", "Year", "Cset_CN", *regions]]
+    for com, (_, _, lims) in MS_AGG.items():
+        for lim in lims:
+            for m in sorted({m for _, c, l, m in bounds if c == com and l == lim}):
+                rows.append(["", "ANNUAL", lim, "COM_BNDPRD", str(m), com,
+                             *[repr(round(float(bounds[(g, com, lim, m)]), 6)) if (g, com, lim, m) in bounds else ""
+                               for g in regions]])
+    return rows
+
+
+def write_milestones(case: str = "JRC_BAU_v5", year: int = 2019) -> Path:
+    """Corridor_Milestones from a solved case's 2019 and Eurostat (the calibration years: CALIBRATION)"""
+    base = model_base_year(case, year)
+    stats = {m: final_energy(s) for m, s in CALIBRATION.items()}
+    with open(TARGET / MS_SHEET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(milestone_sheet(milestone_bounds(base, stats, year)))
+    book = json.loads((TARGET / "_workbook.json").read_text())
+    if not any(s["csv"] == MS_SHEET for s in book["sheets"]):
+        book["sheets"].append({"title": MS_TITLE, "csv": MS_SHEET})
+        (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
+    return TARGET / MS_SHEET
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--year", type=int, default=2019)
     p.add_argument("--write", action="store_true")
     p.add_argument("--biofuel", action="store_true", help="write Biofuel_Calibration alone (no solved case needed)")
     p.add_argument("--annual", action="store_true", help="the calibration years' sheets alone (no solved case needed)")
+    p.add_argument("--milestones", metavar="CASE", help="Corridor_Milestones from a solved case's base year (data/CASE)")
     p.add_argument("--drop-lo", action="store_true", help="the written corridor without the base-year LO of NO_LO")
     a = p.parse_args(argv)
     if a.drop_lo:
@@ -524,6 +583,9 @@ def main(argv=None):
         return
     if a.annual:
         print(f"-> {annual(a.year)}")
+        return
+    if a.milestones:
+        print(f"-> {write_milestones(a.milestones, a.year)}")
         return
     if a.write:
         print(f"-> {write_v5(a.year)}")

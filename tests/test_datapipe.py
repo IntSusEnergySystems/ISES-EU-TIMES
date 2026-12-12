@@ -2305,6 +2305,13 @@ def test_solar_and_wind_generation_on_eurostat():
     assert float(up["2023"][head.index("DE")]) == pytest.approx(1.05 * 64299 * 0.0036, rel=1e-6)
     assert pv["2023"][head.index("CH")] == "" and pv["2023"][head.index("UK")] == ""          # no statistics
     assert "2019" not in pv and "2030" not in pv
+    # (section 130) wind within 0.85-1.15 (weather), nothing below 0.5 PJ (Iceland's wind); its potentials from 2030
+    win = {r[2]: r for r in rows if r and r[0] == "UC_CAL_GENWINUP"}
+    assert float(win["2025"][head.index("RO")]) == pytest.approx(1.15 * p.at[("WIN", "RO"), 2025], rel=1e-6)
+    assert win["2023"][head.index("IS")] == "" and G.BANDS["WIN"] == (0.85, 1.15)
+    from datapipe.veda import run_folder
+    rules = {r["uc"]: r["action"] for r in csv.DictReader(open(run_folder.UC_REBASE, newline="", encoding="utf-8"))}
+    assert rules["AU_ELC_WONCAP_*"] == rules["AU_ELC_WOFCAP_*"] == "skip_until:2025"
 
 
 def test_existing_fleet_kept_through_the_calibration_years():
@@ -2369,3 +2376,28 @@ def test_old_dwelling_paths_start_after_the_base_period():
     rule = next(r for r in rules if r["uc"] == "UCR_OLDSTOCK-*")
     assert rule["action"] == "skip_start_year" and not rule["regions"]
     assert run_folder._rule("UCR_OLDSTOCK-FLAT", {r["uc"].upper() for r in rules}) == "UCR_OLDSTOCK-*"
+
+
+def test_industry_gas_held_in_the_calibration_years():
+    """the corridor held nothing in 2023 and 2025 (interpolated toward 2030's wide band): industry burned 0.77 x
+    Eurostat's gas in 2023 and 0.72 x 2024's in 2025. Industry's gas (INDFINGAS) within 0.95-1.05 x the range between
+    Eurostat's value and the model's 2019 times Eurostat's change, its solids capped (datapipe/build/calibration.py
+    milestone_bounds; docs/data/phase1.md section 130)"""
+    import csv
+    import pandas as pd
+    from datapipe.build import calibration as c
+    base = pd.Series({("DE", "INDFINGAS"): 110.0, ("DE", "INDFINSOLID"): 50.0, ("DE", "RSDGAS"): 9.0})
+    stats = {2019: pd.Series({("DE", "IND", "GAS"): 100.0, ("DE", "IND", "SOLID"): 50.0}),
+             2023: pd.Series({("DE", "IND", "GAS"): 90.0, ("DE", "IND", "SOLID"): 40.0}),
+             2025: pd.Series({("DE", "IND", "GAS"): 80.0})}
+    b = c.milestone_bounds(base, stats)
+    assert b[("DE", "INDFINGAS", "LO", 2023)] == pytest.approx(0.95 * 90.0)                 # min(110 x 0.9, 90)
+    assert b[("DE", "INDFINGAS", "UP", 2023)] == pytest.approx(1.05 * 99.0)                 # max(99, 90)
+    assert b[("DE", "INDFINSOLID", "UP", 2023)] == pytest.approx(1.05 * 40.0)
+    assert ("DE", "INDFINSOLID", "LO", 2023) not in b and ("DE", "INDFINSOLID", "UP", 2025) not in b
+    assert not any(k[1] == "RSDGAS" for k in b) and not any(k[3] == 2019 for k in b)
+    rows = list(csv.reader(open(c.TARGET / c.MS_SHEET, newline="", encoding="utf-8")))
+    head = rows[1]
+    de = {(r[2], r[4], r[5]): r[head.index("DE")] for r in rows[2:]}
+    assert float(de[("LO", "2023", "INDFINGAS")]) > 0 and ("LO", "2023", "INDFINSOLID") not in de
+    assert "UK" not in head and "CH" not in head                                            # no statistics after 2019
