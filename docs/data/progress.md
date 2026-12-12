@@ -221,6 +221,8 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 03:01: batch 2, part 1: Ireland out of the interconnection target, as its sheet's note says (NetZero's
+  last own slack; section 122, test). Next in batch 2: Switzerland's services heat, the UK's transport on Eurostat.
 - 12 Dec 02:48: fifty-third NetZero (on its base year): 42,118,749; its own slack left:
   Ireland's interconnection 2050-60 (0.9); the rest is the BAU's (the UK's vehicle fleet, small shares).
 - 12 Dec 01:26: fifty-third full solve: 37,411,135, UC slack 2,521 (6,979), gate 348 of 532; NetZero on it running

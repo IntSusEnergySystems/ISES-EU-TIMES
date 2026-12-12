@@ -1953,6 +1953,11 @@ def test_interconnection_target_reaches_ireland():
     assert head[k - 1] == "UK" and float(out[5][k]) == pytest.approx(0.5333, abs=1e-4)
     assert "IE" not in head[k + 1:] and out[5][k + 1] == ""
     assert T.interconnection_target(out)[1] == []                                     # rerunning moves nothing
+    # Ireland out of the target's regions, as the sheet's note says (islands and non-EU; NetZero's Irish wind took it
+    # past its links' potential: slack in 2050-2060; section 122)
+    sets = next(c for r in out for c in r if c.strip().startswith("~UC_SETS:") and "R_E:" in c)
+    regs = [g.strip() for g in sets.split("R_E:")[1].split(",")]
+    assert "IE" not in regs and "DE" in regs and "UK" in regs and len(regs) == 25
 
 
 def test_steel_share_floors_follow_the_routes():

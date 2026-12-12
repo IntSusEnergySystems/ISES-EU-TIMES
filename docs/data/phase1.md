@@ -2506,3 +2506,14 @@ The fifty-third full solve (`JRC_BAU_v5-20261212-001935`): 37,411,135 (37,419,34
 UK's vehicle fleet and small car size and pulp shares left), materials' dummies 1,017 -> 809, demand 6,418 -> 6,332;
 gate 348 of 532 (the fifty-first 349; the fifty-second's 351 was an equally optimal 2019: a cell or two is within the
 degeneracy).
+
+## 122. Ireland out of the interconnection target (batch 2, part 1)
+
+The fifty-third NetZero's own UC slack: Ireland's interconnection target in 2050-2060 (UC_Interconn_INV_MS_15pct,
+0.9): 0.533 x its two links' capacity at least 0.15 x its generating capacity from 2050, and NetZero's Irish wind
+took the requirement past what the links may reach (FR-IE 1.66 GW and IE-UK 2.82 GW from 2045, the grid scenario's
+investment caps). The sheet's own note says the target is "without CY, MT, IE, IS, CH, NO" (islands and non-EU), but
+Ireland was in its ~UC_SETS region list; section 102 then moved its link column into the table (it had sat outside,
+and its whole requirement was slack), which made a template slip a live requirement. `trade.OUTSIDE_TARGET`:
+Ireland is taken out of the list, as the note says (BAU and NetZero; its column stays, unused). Raising the links'
+potentials is phase 2's grid item (G3, G4). Test: `test_interconnection_target_reaches_ireland` (section 102's) extended.

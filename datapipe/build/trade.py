@@ -65,6 +65,12 @@ def sheet(f: pd.DataFrame, regions=REGIONS) -> list[list[str]]:
 INTERCONNECTION = Path("SuppXLS") / "Scen_X-YesGrid_MaxINV" / "MS_15_by_2030_regulation.csv"
 
 
+# the regions the sheet's own note leaves out of the target ("without CY, MT, IE, IS, CH, NO": islands and non-EU),
+# of which Ireland was nevertheless in its ~UC_SETS list: NetZero's Irish wind took the target past its two links'
+# potential (FR-IE 1.66, IE-UK 2.82 GW from 2045): UC slack in 2050-2060 (section 122)
+OUTSIDE_TARGET = ("IE",)
+
+
 def interconnection_target(rows: list[list[str]]) -> tuple[list[list[str]], list[str]]:
     """UC_Interconn_INV_MS_15pct (each country's interconnectors, weighted, at least 0.1 x its generating capacity from
     2030, 0.15 from 2050) with the region columns that sat past an empty header cell moved into the table: Ireland's
@@ -89,6 +95,12 @@ def interconnection_target(rows: list[list[str]]) -> tuple[list[list[str]], list
             if len(r) > j:
                 r[k], r[j] = r[j], ""
         moved.append(head[k])
+    for r in out[:tag]:
+        for j, cell in enumerate(r):
+            if cell.strip().startswith("~UC_SETS:") and "R_E:" in cell:
+                pre, regs = cell.split("R_E:", 1)
+                keep = [g.strip() for g in regs.split(",") if g.strip() and g.strip() not in OUTSIDE_TARGET]
+                r[j] = f"{pre}R_E: {','.join(keep)}"
     return out, moved
 
 
