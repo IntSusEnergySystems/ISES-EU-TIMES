@@ -83,8 +83,11 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 4. Open items, in order of value
 
-1. **The fifty-ninth regeneration's results** (transport's oil, agriculture's shares): read them (section 6), keep or
-   adjust the two bands.
+1. **E85 and the transport-oil floor** (found on the fifty-ninth fast case, phase1.md section 137): the new TRAFINOIL
+   floor is met with E85 (TRAGSLE85, a member of the aggregate, 85 % ethanol): Germany's transport bioenergy 2.46 x
+   Eurostat in 2025, Poland's 2.2 x. Put the E85 blender (BLDGSLE85, TRAGSLE85) into the petrol biofuel band
+   (calibration.py BLENDS / biofuel_sheet), or cap E85 at history in 2023/2025, then rerun a cycle. Agriculture's
+   shares (also section 137) worked: 38 of 53 cells within 5 % in 2023 (17 before).
 2. **The 2025 services**: their electricity 1.21 x Eurostat's 2024 on the fifty-eighth fast case and 19 of 106 cells
    within 5 % (24 before section 135): the services' heat-pump band (0.85-1.15 x 2024's ambient heat) with less heat to
    deliver after the heat-intensity step; check the band against the lower heat, or widen it in 2025.

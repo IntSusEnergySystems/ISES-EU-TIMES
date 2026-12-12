@@ -2949,3 +2949,10 @@ and 12 (11, 9): its oil 0.92 and 0.88 x Eurostat in total (the TRAFINOIL band ho
 definition, with the maritime bunkers' diesel and without their fuel oil, differs from the gate's transport oil), its
 bioenergy 1.20 and 1.52 x (new: to read), its gas 0.53 and 0.37 (CNG and LNG vehicles, the gas pipelines'
 compressors out of the gate since section 108).
+
+Transport's bioenergy in the fifty-ninth fast case: Germany 74 TWh in 2025 against Eurostat's 30 (2.46 x), Poland 2.2 x,
+Italy 1.4 x. Germany's E85 blender (BLDGSLE85) took 6,166 kt of ethanol in 2025 (~165 PJ; none in the fifty-eighth):
+E85 (TRAGSLE85) is a member of TRAFINOIL, so the new transport-oil floor (section 137) is met by a fuel 85 % bio, and the
+biofuel band (Biofuel_Calibration, UC_CAL_BIO*) covers the SP95 and diesel blenders only (BLDGSLSP95, BLDDSL). The fix,
+for the next cycle (not made: the run ended here): the E85 blender in the petrol band (BLDGSLE85 and TRAGSLE85 in the
+UC_CAL_BIOGSL rows, or E85's activity capped at history in 2023/2025), or TRAGSLE85 out of the floor's aggregate.
