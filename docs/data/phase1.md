@@ -2956,3 +2956,9 @@ E85 (TRAGSLE85) is a member of TRAFINOIL, so the new transport-oil floor (sectio
 biofuel band (Biofuel_Calibration, UC_CAL_BIO*) covers the SP95 and diesel blenders only (BLDGSLSP95, BLDDSL). The fix,
 for the next cycle (not made: the run ended here): the E85 blender in the petrol band (BLDGSLE85 and TRAGSLE85 in the
 UC_CAL_BIOGSL rows, or E85's activity capped at history in 2023/2025), or TRAGSLE85 out of the floor's aggregate.
+
+The fifty-eighth NetZero (`JRC_NetZero_v5-20261212-200318`): 41,758,544, UC slack 41 k (the BAU's), gate 2019 346 of 532,
+2023 123 of 536, 2025 against 2024 108 of 538. The fifty-ninth BAU (`JRC_BAU_v5-20261212-205449`, section 137): 37,305,572,
+UC slack 41 k, gate 2019 346 of 532, 2023 158 of 533, 2025 against 2024 136 of 540 (the fifty-eighth: 346, 138, 114). Both
+fetched by hand at 4 GB (the watchers' 6 GB + 3 GB margin waited: ~7 GB free with a desktop session open); the
+fifty-ninth NetZero (`JRC_NetZero_v5-20261212-220321`) submitted on its 2019.

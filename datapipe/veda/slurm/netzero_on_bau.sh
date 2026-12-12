@@ -3,6 +3,8 @@
 # full solve (every 600 s), fetch and read it (diagnose, the gate's 2019/2023/2025 tables), keep a copy of its results
 # (data/JRC_BAU_v5_s<N>), then solve NetZero on the BAU's base year (FIXBOH 2019 in its run file; TIMES_POINTS = the BAU
 # run's result folder on nic5), freeze NetZero's case (case_s<N>) and read it.
+# (The fetches run at 4 GB: a fetch needs less, and with a desktop session open only ~7 GB are free, so 6 GB + the
+# 3 GB margin of scripts/capped.sh waited forever on 12 Dec 2026.)
 #
 #   datapipe/veda/slurm/netzero_on_bau.sh "<marker line in tmp/v5-JRC_BAU.log>" <N>
 set -u
@@ -18,7 +20,7 @@ st() { ./studio.sh status $1 2>/dev/null | awk '/^state/{print $2}'; }
 while :; do s=$(st $R); case $s in PENDING|RUNNING|"") sleep 600 ;; *) break ;; esac; done
 echo "$(date +%H:%M) $R $s"; ./studio.sh status $R | grep -i verdict
 [ "$s" = DONE ] || exit 1
-until scripts/capped.sh --wait --mem 6G --hours 1 fetch-s$N ./studio.sh fetch $R; do rc=$?; [ $rc -eq 3 ] || [ $rc -eq 4 ] || break; sleep 300; done
+until scripts/capped.sh --wait --mem 4G --hours 1 fetch-s$N ./studio.sh fetch $R; do rc=$?; [ $rc -eq 3 ] || [ $rc -eq 4 ] || break; sleep 300; done
 timeout 900 .venv/bin/python -m datapipe.diagnose JRC_BAU_v5 --md tmp/JRC_BAU_v5_s${N}_diagnose.md 2>&1 | sed -n 3p
 for Y in 2019 2023 2025; do echo "gate $Y: $(timeout 900 .venv/bin/python -m datapipe.validate JRC_BAU_v5 --carriers --year $Y --out tmp/JRC_BAU_v5_s${N}_gate_$Y.csv 2>/dev/null | tail -1)"; done
 rm -rf data/JRC_BAU_v5_s$N && cp -a data/JRC_BAU_v5 data/JRC_BAU_v5_s$N
@@ -35,6 +37,6 @@ PY
 while :; do s=$(st $Z); case $s in PENDING|RUNNING|"") sleep 600 ;; *) break ;; esac; done
 echo "$(date +%H:%M) $Z $s"; ./studio.sh status $Z | grep -i verdict
 [ "$s" = DONE ] || exit 1
-until scripts/capped.sh --wait --mem 6G --hours 1 fetch-nz$N ./studio.sh fetch $Z; do rc=$?; [ $rc -eq 3 ] || [ $rc -eq 4 ] || break; sleep 300; done
+until scripts/capped.sh --wait --mem 4G --hours 1 fetch-nz$N ./studio.sh fetch $Z; do rc=$?; [ $rc -eq 3 ] || [ $rc -eq 4 ] || break; sleep 300; done
 timeout 900 .venv/bin/python -m datapipe.diagnose JRC_NetZero_v5 --md tmp/JRC_NetZero_v5_s${N}_diagnose.md 2>&1 | sed -n 3p
 for Y in 2019 2023 2025; do echo "gate $Y: $(timeout 900 .venv/bin/python -m datapipe.validate JRC_NetZero_v5 --carriers --year $Y --out tmp/JRC_NetZero_v5_s${N}_gate_$Y.csv 2>/dev/null | tail -1)"; done
