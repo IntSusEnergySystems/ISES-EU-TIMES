@@ -221,6 +221,10 @@ or under `timeout`.
   1.05 x their fuel's 2019 useful heat (`heaters.py`, test; section 68). Twenty-fifth BAU regenerating.
 - 3 Dec 08:16: twenty-fifth v5 solve 38.10 M: households' mix near Eurostat, gate 195 of 545, but 2019 space
   heat short (heat pumps' stock below JRC-IDEES): heaters scaled both ways (section 69). Twenty-sixth BAU regenerating.
+- 12 Dec 13:02: fifty-fifth BAU read (section 129): objective 39,494,076 (2.35 M of it the old stock's constant
+  slack); gate 2019 348 of 532, 2023 135 of 537, 2025 vs 2024 123 of 544 (54th: 348, 123, 57); 2023/2025 industry
+  and transport short (0.91/0.88 of Eurostat: new efficient devices, the EVs); new dummy: Sweden's paper (France keeps
+  its wood in 2019; open). NetZero on its 2019 submitted 12:33 (`JRC_NetZero_v5-20261212-123337`, nic5).
 - 12 Dec 11:56: BAU full solve running on nic5 (started about 11:39; done about 12:45), then NetZero on its 2019.
 - 12 Dec 09:57: BAU full solve pending on nic5 (resources; expected start 10:26, done about 11:30), then NetZero.
 - 12 Dec 09:55: fast case rerun on the fixed run folder: gate 2019 348 of 531, 2023 143 of 536, 2025 vs 2024 131 of

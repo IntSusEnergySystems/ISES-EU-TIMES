@@ -2748,3 +2748,36 @@ decision moves), so the BAU full solve on that run folder runs on. For the next 
 skip_start_year in `uc_rebase.csv` (from 2023; test). Romania's 2025 import floor slack (10.1) stays for now: its 2024 imports
 (53.8 PJ, 0.85 x = 45.7, of which 10.8 fixed from Serbia, Ukraine and Moldova) are probably beyond what its
 interconnectors with Hungary and Bulgaria carry in the model (to check in the full solve).
+
+## 129. The fifty-fifth BAU: the first full solve on the D12 milestones
+
+`JRC_BAU_v5-20261212-093746` (nic5; run folder with the base-period bound of section 128): objective 39,494,076, of
+which 2.35 M the old dwelling stock's constant slack (section 128; out in the next regeneration). Not comparable with
+the fifty-fourth's 37,408,333 (other periods: the base period weighs three years). Gate, (country, sector, carrier)
+cells above 1 TWh within 5 % (countries with Eurostat's values; 2025 against 2024):
+
+| sector | 2019 | 2023 | 2025 | total model / Eurostat 2019 | 2023 | 2025 |
+|---|--:|--:|--:|--:|--:|--:|
+| Agriculture | 44 / 57 | 18 / 53 | 14 / 55 | 1.00 | 1.00 | 1.00 |
+| Commercial | 85 / 114 | 34 / 107 | 27 / 106 | 0.97 | 1.05 | 1.09 |
+| Industry | 49 / 142 | 25 / 135 | 27 / 136 | 0.97 | 0.91 | 0.88 |
+| Residential | 118 / 143 | 51 / 138 | 46 / 140 | 1.00 | 0.99 | 0.96 |
+| Transport | 52 / 75 | 7 / 77 | 9 / 81 | 0.99 | 0.92 | 0.88 |
+| all | 348 / 532 | 135 / 537 | 123 / 544 | | | |
+
+(the fifty-fourth: 348, 123 and 57; the totals' columns without the countries Eurostat lacks). The demands of 2023
+and 2025 follow Eurostat's change since 2019 (section 124), but the energy falls faster: the model's new devices
+are more efficient than the fleet that history kept, above all the electric cars and vans (road electricity 4 x
+Eurostat's, section 127: an electric car uses a third of a petrol car's energy), and industry's new units. The next
+batch (section 127: generation, retirement, road electricity; the old-stock rule) holds part of it; industry's and
+the services' carriers are the next reads.
+
+Dummies: as the fifty-fourth's (IND port items, Switzerland's services heat), plus paper demand in Sweden and Croatia
+(IPL 5.9 PJ in 2019) and small Swedish aluminium, chlorine and steel-scrap items (IMPDEMZ 96,743 discounted, the
+fifty-fourth 6,329). Sweden's pulp and paper ran at 0.38 of 2019's: its wood imports over TB_BIOWOO-G26 fell from 225
+to 154 PJ because France stopped exporting (46.6 PJ in the fifty-fourth): France burns more wood for power in 2019
+(ELCWOO00 153 -> 165 PJ) and its energy crops gave 42 PJ instead of 78 (bound 151, not binding). Open: the cause in
+France's 2019 power or biomass (the next batch moves the power fleet; to read on the fifty-sixth). UC slack besides
+the old stock: Romania's 2025 import floor (10.1: 0.85 x 2024's imports together with 0.85 x its exports, both at the
+floor; its interconnectors carry 31 PJ each way; Romania's 2024 transit is beyond the model's timeslices), the rest
+below 0.2.
