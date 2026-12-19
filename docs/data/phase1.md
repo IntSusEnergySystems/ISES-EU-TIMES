@@ -3028,4 +3028,32 @@ And re-basing the whole corridor on the fifty-ninth BAU's 2019 would have moved 
 pushed (one country's RSDHET 3 x): a loop. The corridor sheet keeps its committed anchors; only its TRAFINOIL rows take
 the new statistic (144 bounds).
 
-The batch goes into the sixtieth regeneration (`regen_pair.sh 60`); the results follow.
+The batch went into the sixtieth regeneration (`regen_pair.sh 60`, 19 Dec 10:02): **infeasible**. The fast case ended
+"the model was built, and GUROBI ended with INFEASIBLE", the BAU full solve OTHER_ERROR, NetZero UNSUPPORTED (FIXBOH on
+a BAU result that does not exist); the watchers' fetches read the fifty-ninth's results and printed its numbers. The
+bands were hard bounds on production (COM_BNDPRD), and the fifty-ninth fast case shows how far the model was from them:
+industry's oil at 0.2-0.6 x the floors in every country (France 45 PJ in 2023 against 140 and 23 against 128 in 2025,
+Ireland 0.4 against 15, Spain 21 against 90, Italy 37 against 126), because the existing oil-fired units are idle from
+2023 (IOIPRCLFO00 and the like: France's other industries burnt 52 PJ of light fuel oil in 2019, nothing in 2023) and
+the model builds other-fuel units; the services' oil at 0.6-0.9 x the floors in a dozen countries; the households' oil
+at 1.3-2.3 x the caps in the countries that had turned to LPG. What cannot take the oil back (a stock, a start date, a
+supply) is for Gurobi's feasibility relaxation of the fast case's matrix to say (`diag_feasrelax_fast_nic6.sbatch`).
+
+Two more findings of the read, before the sixty-first regeneration:
+
+7. **A floor on the production of a commodity that may be in surplus is met by throwing it away.** `datapipe.diagnose`
+   now lists the energy produced and not used in the calibration years too (it did for the base year only). The
+   fifty-ninth fast case: 185 PJ of RSDBIO in 2023 and 382 PJ in 2025 in 20 regions, produced at the corridor's floor
+   and not burnt (France 27 and 65 PJ above what its boilers took, Poland 39 and 53, Romania 23 and 41): bought biomass,
+   thrown away, in every solve since the corridor was re-based. The buildings' biomass is banded on what the sector's
+   processes take (UC_FLO 1 on RSDBIO into R_ES-*, COMBIO into C_ES-*: UC_CAL_RSDBIO and ...UP, within MS_BAND of the
+   path) and its production floor is 0 in the calibration years. Left as found: SUPCOA 262 PJ in 2023 (coal and coke
+   supplied and not used, 8 regions: forced mining and coke production upstream), GASBFG 230 (the steel works' gas,
+   flared), TRAELC_EV 108 (ES, IT, PT: the charging stations run at their capacity's full load, 63 PJ in Spain for a
+   few PJ into the cars).
+8. **The bands of the calibration years are user constraints since the sixtieth's failure** (`Corridor_Bands.csv`:
+   UC_COMPRD on each aggregate's production, in the road electricity sheet's layout; the insert table
+   Corridor_Milestones keeps only the production floors set to 0, which override the corridor's own interpolation).
+   An unreachable band is slack priced at 2222 MEUR a unit: visible in the diagnose, attributable, and the model solves
+   elsewhere. Checked through xl2times on AT, BE, NO: 72 UC_COMPRD rows, the UC_FLO rows of the biomass, the zero
+   floors as COM_BNDPRD. Into the sixty-first regeneration (15:20) with item 7.

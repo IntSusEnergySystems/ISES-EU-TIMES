@@ -52,6 +52,23 @@ or under `timeout`.
 
 ## Now
 
+- **19 Dec 2026 15:20: the sixty-first regeneration started** (`regen_pair.sh 61`): the sixtieth's batch with its bands as
+  user constraints (Corridor_Bands.csv: UC_COMPRD on the aggregate's production, slack priced like every UC), and the
+  buildings' biomass banded on what the boilers burn (its production floor had been met by throwing the fuel away: 382
+  PJ of RSDBIO in 2025 on the fifty-ninth fast case). To read first on the fast case: the UC slack by constraint (the
+  bands that cannot be met, and where), then the gate as for the sixtieth. Gurobi's feasibility relaxation of the
+  sixtieth fast case's matrix is queued on nic6 (`diag/diag_feasrelax_fast_nic6.sbatch`, job 201071, result
+  `diag/out_fast60.csv`): the conflict at least cost.
+- **19 Dec 2026 11:48: the sixtieth regeneration failed.** The fast case ended INFEASIBLE ("the model was built, and
+  GUROBI ended with INFEASIBLE"), the BAU full solve OTHER_ERROR, NetZero UNSUPPORTED (its FIXBOH points at the BAU's
+  result, which does not exist). The watchers' fetches then read the previous results and printed the fifty-ninth's
+  numbers (349 / 159 / 144 and 37,305,572): a failed run leaves data/<scenario> as it was. Cause: the new bands as hard
+  COM_BNDPRD bounds. On the fifty-ninth fast case industry's oil stood at 0.2-0.6 x the floors everywhere (France 23 PJ
+  in 2025 against 128, Ireland 0.4 against 15): the existing oil-fired units are idle from 2023 (IOIPRCLFO00, the
+  other industries' process heat: 52 PJ in 2019, none in 2023) and the model builds other-fuel units instead; whether
+  the stocks, the start dates or the supply cannot take the oil back is what the relaxation will say. The calibration
+  bands of the years after 2019 are user constraints since (a0c19be); a band that cannot be met is slack in the
+  diagnose instead of a model that does not solve. The failed cycle's run folders (case_s60) were deleted.
 - **19 Dec 2026 10:02: the sixtieth regeneration started** (`regen_pair.sh 60`; xl2times jobs on nic5, the watchers armed:
   the fast case `JRC_BAU_v5_fast25` on nic6 after the BAU's, the BAU full solve on nic5, NetZero on its 2019). The batch
   is docs/data/phase1.md section 138, read offline on the fifty-ninth results: E85 in the petrol biofuel band (it met the
