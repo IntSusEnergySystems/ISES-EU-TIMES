@@ -4,7 +4,8 @@ reading of each v5 solve (docs/data/phase1.md sections 12-18) in one report.
 1. the dummy imports (IMPNRGZ, IMPMATZ, IMPDEMZ: energy, materials, demands) by commodity, and their cost;
 2. the UC slack (IMPDUCZ: `<UC>-`, `<UC>_`) by user constraint;
 3. new capacity in the first period (the base year should be its stocks);
-4. energy produced and not used in the first period (a commodity balance's slack: forced or free production dumped);
+4. energy produced and not used in the first period (a commodity balance's slack: forced or free production dumped),
+   and in the calibration years after it, where a band's floor can be met that way (section 138);
 5. the objective.
 
     .venv/bin/python -m datapipe.diagnose <case> [--md <file.md>]
@@ -62,10 +63,11 @@ def base_year_investments(r: pd.DataFrame) -> pd.DataFrame:
     return g.sort_values("processes", ascending=False).reset_index().rename(columns={"process": "prefix"})
 
 
-def dumped(r: pd.DataFrame, names: pd.DataFrame | None = None, threshold: float = 1.0) -> pd.DataFrame:
-    """first-period commodity balances with a slack above `threshold` (production above use), energy only when the
-    names table tells the units"""
-    t = first_period(r)
+def dumped(r: pd.DataFrame, names: pd.DataFrame | None = None, threshold: float = 1.0, period: str | None = None
+           ) -> pd.DataFrame:
+    """commodity balances of `period` (the first by default) with a slack above `threshold` (production above use), energy
+    only when the names table tells the units"""
+    t = period or first_period(r)
     x = r[(r["attribute"] == "EQ_Combal") & (r["period"] == t) & (r["value"] > threshold)]
     if names is not None:
         energy = set(names[(names["kind"] == "commodity") & names["pj_per_unit"].notna()]["code"])
@@ -82,6 +84,13 @@ def costs(r: pd.DataFrame) -> dict:
     return out
 
 
+def later_periods(r: pd.DataFrame) -> list[str]:
+    """the calibration years after the base year that the case has (D12: 2023, 2025)"""
+    from datapipe.build.settings import MILESTONES
+    years = sorted(int(p) for p in r["period"].unique() if p.isdigit() and 1900 < int(p) < 2200)
+    return [str(y) for y in years[1:] if y in MILESTONES[:3]]
+
+
 def report(case: str, data: Path = ROOT / "data", top: int = 25) -> str:
     r = load(case, data)
     names_path = data / case / "names.parquet"
@@ -95,6 +104,9 @@ def report(case: str, data: Path = ROOT / "data", top: int = 25) -> str:
              "## UC slack (IMPDUCZ)", "", md(uc_slack(r)), "",
              f"## New capacity in the first period ({first_period(r)})", "", md(base_year_investments(r)), "",
              f"## Energy produced and not used in {first_period(r)}", "", md(dumped(r, names)), ""]
+    # (section 138) the calibration years' floors: energy produced and thrown away there is a floor met by dumping
+    for t in later_periods(r):
+        parts += [f"## Energy produced and not used in {t}", "", md(dumped(r, names, period=t).head(12)), ""]
     return "\n".join(parts)
 
 

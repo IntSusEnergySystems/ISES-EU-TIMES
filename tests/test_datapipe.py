@@ -675,7 +675,9 @@ def test_diagnose_reads_dummies_slack_and_base_year(tmp_path):
     rows = [("VAR_FOut", "R_ES-DH-SPCOOL", "IMPNRGZ", "2030", "RO", 3.0), ("VAR_FOut", "TBUNK", "IMPDEMZ", "2019", "Mt", 2.0),
             ("VAR_FOut", "UC_CO2_CARS-", "IMPDUCZ", "2019", "AT", 5.0), ("VAR_FOut", "UC_X_", "IMPDUCZ", "2020", "BE", 1.0),
             ("VAR_Ncap", "-", "C_ES-CK-HR_LPG01", "2019", "DE", 281.0), ("VAR_Ncap", "-", "C_ES-CK-HR_LPG01", "2020", "DE", 9.0),
-            ("EQ_Combal", "COMBIO", "-", "2019", "DE", 98.0), ("Cost_NPV", "-", "IMPNRGZ", "-", "RO", 7.0)]
+            ("EQ_Combal", "COMBIO", "-", "2019", "DE", 98.0), ("Cost_NPV", "-", "IMPNRGZ", "-", "RO", 7.0),
+            ("EQ_Combal", "RSDBIO", "-", "2023", "FR", 27.5), ("EQ_Combal", "RSDBIO", "-", "2025", "FR", 64.5),
+            ("EQ_Combal", "ELCHIG", "-", "2023", "DE", 400.0)]
     r = pd.DataFrame(rows, columns=["attribute", "commodity", "process", "period", "region", "value"])
     for c in ("vintage", "timeslice", "uc"):
         r[c] = "-"
@@ -691,6 +693,15 @@ def test_diagnose_reads_dummies_slack_and_base_year(tmp_path):
     assert list(b["prefix"]) == ["C_ES-CK-HR"] and b.iloc[0]["capacity"] == 281.0
     assert diagnose.dumped(r).iloc[0]["commodity"] == "COMBIO"
     assert diagnose.costs(r)["IMPNRGZ"] == 7.0
+    # the calibration years' surpluses (a floor on the production of a commodity that may be in surplus, met by
+    # throwing the energy away: RSDBIO in the fifty-ninth fast case, 382 PJ in 2025; section 138)
+    assert diagnose.later_periods(r) == ["2023", "2025"]
+    d23 = diagnose.dumped(r, period="2023")
+    assert list(d23["commodity"]) == ["ELCHIG", "RSDBIO"] and d23.iloc[1]["total"] == 27.5
+    assert list(diagnose.dumped(r, period="2025")["commodity"]) == ["RSDBIO"]
+    text = diagnose.report("case", tmp_path)
+    import re
+    assert "## Energy produced and not used in 2023" in text and re.search(r"\| RSDBIO\s+\|\s+64\.5 \|", text)
 
 
 def test_run_folder_empties_period_ends_of_other_periods(tmp_path):
