@@ -214,6 +214,11 @@ def aggregate_members(inputs) -> dict:
 # mills made 0.63 Mt of steel for a demand of 0.51, on dummy crude steel, to burn it; dropped in every region, the
 # fast case's gate and industry cells did not move (experiment JRC_BAU_v5_fast_indlo): industry's calibration is in its
 # coefficients (section 78). The later columns keep the template's path.
+# (section 138) the biomass of the buildings may be in surplus (its balance is LO): the corridor's floor on its production
+# in the calibration years was met by producing and throwing it away, not by burning it: 185 PJ of RSDBIO in 2023 and
+# 382 PJ in 2025 in the fifty-ninth fast case (France 27 and 65 PJ above what its boilers burnt, Poland 39 and 53,
+# Romania 23 and 41). There the production floor is 0 and the band is on the consumption (MS_UC, milestone_bounds); the
+# base year's floor stays (NO_LO is the solids' alone)
 NO_LO: set = {"INDFINSOLID"}
 UP_ON_STATS: set = set()   # aggregates whose UP side is anchored on Eurostat alone: none since the households'
                            # heaters are on their useful heat (heaters.py; section 70), which RSDBIO's cap did by hand
@@ -574,7 +579,14 @@ MS_AGG = {"INDGAS": ("IND", "GASNAT", ("LO", "UP")),             # natural gas a
           "TRAFINOIL": ("TRA", "OIL", ("LO", "UP")),             # the liquid transport fuels, the biofuels blended included
           "INDFINOIL": ("IND", "OIL", ("LO", "UP")),             # the carriers INDHFO, INDLFO ... alone could be dumped;
           "RSDFINOIL": ("RSD", "OIL", ("LO", "UP")),             # the aggregates are FX: burnt, not dumped
-          "COMFINOIL": ("COM", "OIL", ("LO", "UP"))}
+          "COMFINOIL": ("COM", "OIL", ("LO", "UP")),
+          "RSDBIO": ("RSD", "BIO", ("LO", "UP")),                 # capped on the production; the floor on the use (MS_UC)
+          "COMBIO": ("COM", "BIO", ("LO", "UP"))}
+# the aggregates that may be in surplus: their floor within MS_BAND of the path on what the sector's processes take
+# (UC_FLO 1 on the commodity into every process of the sector), as UC_CAL_RSDBIO and UC_CAL_RSDBIOUP (COM likewise), in a UC sheet
+# of the road electricity layout (Corridor_Use.csv)
+MS_UC = {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
+UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"
 # (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
 # x Eurostat in 2023)
 # (industry's oil: 0.62 x Eurostat in 2023 and 0.57 in 2025 on the fifty-ninth fast case, 0.2-0.6 x its own path in
@@ -604,7 +616,13 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
                 continue
             path = float(b) * float(e) / float(s0)
             for lim in lims:
-                out[(g, com, lim, m)] = (0.0 if com in NO_LO else MS_BAND[0] * path) if lim == "LO" else MS_BAND[1] * path
+                if lim == "UP":
+                    out[(g, com, "UP", m)] = MS_BAND[1] * path
+                elif com in MS_UC:                  # produced it may be in surplus: the floor on what is consumed
+                    out[(g, com, "LO", m)] = 0.0
+                    out[(g, com, "USE", m)] = MS_BAND[0] * path
+                else:
+                    out[(g, com, "LO", m)] = 0.0 if com in NO_LO else MS_BAND[0] * path
     return out
 
 
@@ -621,17 +639,40 @@ def milestone_sheet(bounds: dict) -> list[list[str]]:
     return rows
 
 
-def write_milestones(case: str = "JRC_BAU_v5", year: int = 2019) -> Path:
-    """Corridor_Milestones from a solved case's 2019 and Eurostat (the calibration years: CALIBRATION)"""
+def use_sheet(bounds: dict, regions: list[str]) -> list[list[str]]:
+    """the UC sheet of the aggregates that may be in surplus: for each, a LO and an UP table (the road electricity
+    sheet's layout): a row per milestone, UC_FLO 1 on the commodity into the sector's processes, the bounds in the region
+    columns, the interpolation option on the first row"""
+    rows = [["", "~UC_Sets: R_E: AllRegions"], []]
+    for com, (_, _, procs) in MS_UC.items():
+        for lim, suffix in (("LO", ""), ("UP", "UP")):
+            rows += [["", "", "", "", "", f"~UC_T: UC_RHSRT~{lim}"],
+                     ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_FLO", f"UC_RHSRT~{lim}~0", *regions]]
+            side = "USE" if lim == "LO" else lim                  # the consumption's floor: milestone_bounds
+            for i, m in enumerate(sorted({m for _, c, l, m in bounds if c == com and l == side})):
+                rows.append([f"UC_CAL_{com}{suffix}", procs, com, str(m), "1", "1" if i == 0 else "",
+                             *[repr(round(float(bounds[(g, com, side, m)]), 6)) if (g, com, side, m) in bounds else ""
+                               for g in regions]])
+            rows.append([])
+    return rows
+
+
+def write_milestones(case: str = "JRC_BAU_v5", year: int = 2019) -> list[Path]:
+    """Corridor_Milestones and Corridor_Use from a solved case's 2019 and Eurostat (the calibration years: CALIBRATION)"""
     base = model_base_year(case, year)
     stats = {m: final_energy(s) for m, s in CALIBRATION.items()}
+    bounds = milestone_bounds(base, stats, year)
+    regions = sorted({g for g, _, _, _ in bounds})
     with open(TARGET / MS_SHEET, "w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh, lineterminator="\n").writerows(milestone_sheet(milestone_bounds(base, stats, year)))
+        csv.writer(fh, lineterminator="\n").writerows(milestone_sheet(bounds))
+    with open(TARGET / UC_SHEET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(use_sheet(bounds, regions))
     book = json.loads((TARGET / "_workbook.json").read_text())
-    if not any(s["csv"] == MS_SHEET for s in book["sheets"]):
-        book["sheets"].append({"title": MS_TITLE, "csv": MS_SHEET})
-        (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
-    return TARGET / MS_SHEET
+    for name, title in ((MS_SHEET, MS_TITLE), (UC_SHEET, UC_TITLE)):
+        if not any(s["csv"] == name for s in book["sheets"]):
+            book["sheets"].append({"title": title, "csv": name})
+            (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
+    return [TARGET / MS_SHEET, TARGET / UC_SHEET]
 
 
 def main(argv=None):
@@ -656,7 +697,7 @@ def main(argv=None):
         print(f"-> {annual(a.year)}")
         return
     if a.milestones:
-        print(f"-> {write_milestones(a.milestones, a.year)}")
+        print("-> " + ", ".join(str(p) for p in write_milestones(a.milestones, a.year)))
         return
     if a.write:
         print(f"-> {write_v5(a.year)}")

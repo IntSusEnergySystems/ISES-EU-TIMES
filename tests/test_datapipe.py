@@ -2433,11 +2433,18 @@ def test_industry_gas_held_in_the_calibration_years():
     import csv
     import pandas as pd
     from datapipe.build import calibration as c
-    base = pd.Series({("DE", "INDGAS"): 110.0, ("DE", "INDFINSOLID"): 50.0, ("DE", "RSDGAS"): 9.0, ("DE", "RSDFINOIL"): 40.0})
-    stats = {2019: pd.Series({("DE", "IND", "GASNAT"): 100.0, ("DE", "IND", "SOLID"): 50.0, ("DE", "RSD", "OIL"): 40.0}),
-             2023: pd.Series({("DE", "IND", "GASNAT"): 90.0, ("DE", "IND", "SOLID"): 40.0, ("DE", "RSD", "OIL"): 34.0}),
+    base = pd.Series({("DE", "INDGAS"): 110.0, ("DE", "INDFINSOLID"): 50.0, ("DE", "RSDGAS"): 9.0, ("DE", "RSDFINOIL"): 40.0,
+                      ("DE", "RSDBIO"): 100.0})
+    stats = {2019: pd.Series({("DE", "IND", "GASNAT"): 100.0, ("DE", "IND", "SOLID"): 50.0, ("DE", "RSD", "OIL"): 40.0,
+                              ("DE", "RSD", "BIO"): 100.0}),
+             2023: pd.Series({("DE", "IND", "GASNAT"): 90.0, ("DE", "IND", "SOLID"): 40.0, ("DE", "RSD", "OIL"): 34.0,
+                              ("DE", "RSD", "BIO"): 90.0}),
              2025: pd.Series({("DE", "IND", "GASNAT"): 80.0})}
     b = c.milestone_bounds(base, stats)
+    # the buildings' biomass may be in surplus: no production floor (it was met by throwing the fuel away), the floor
+    # on what the sector's processes take, the cap on the production (section 138)
+    assert b[("DE", "RSDBIO", "LO", 2023)] == 0.0 and b[("DE", "RSDBIO", "USE", 2023)] == pytest.approx(0.98 * 90.0)
+    assert b[("DE", "RSDBIO", "UP", 2023)] == pytest.approx(1.03 * 90.0) and ("DE", "INDGAS", "USE", 2023) not in b
     assert b[("DE", "INDGAS", "LO", 2023)] == pytest.approx(0.98 * 99.0)                 # 110 x 0.9: the model's path
     assert b[("DE", "INDGAS", "UP", 2023)] == pytest.approx(1.03 * 99.0)                 # not 1.05 x max(99, 90)
     assert b[("DE", "INDFINSOLID", "UP", 2023)] == pytest.approx(1.03 * 40.0)
@@ -2454,10 +2461,11 @@ def test_industry_gas_held_in_the_calibration_years():
         for lim in lims:
             for y in ("2023", "2025"):
                 v = de.get((lim, y, com))
-                if com == "INDFINSOLID" and lim == "LO":
+                if lim == "LO" and (com == "INDFINSOLID" or com in c.MS_UC):
+                    assert v == "0.0"
                     continue
                 assert v is not None and float(v) > 0
-        if "LO" in lims and com != "INDFINSOLID":
+        if "LO" in lims and com not in ("INDFINSOLID", *c.MS_UC):
             assert float(de[("LO", "2023", com)]) < float(de[("UP", "2023", com)])
     assert "UK" not in head and "CH" not in head                                            # no statistics after 2019
     # the annual cap on industry's gas is gone: 1.05 x Eurostat's gas with the derived gases, it sat under the path's
@@ -2469,6 +2477,28 @@ def test_industry_gas_held_in_the_calibration_years():
     assert all(r[gas[gi].index(y)] == "" for r in ind for y in ("2019", "2023", "2025"))
     other = [r for r in gas[gi + 1:] if len(r) > 8 and r[2].strip() and r[2] != "INDGAS" and r[1] in head]
     assert sum(r[gas[gi].index("2023")].strip() != "" for r in other) > 20          # the other sectors keep theirs
+    use = list(csv.reader(open(c.TARGET / c.UC_SHEET, newline="", encoding="utf-8")))
+    uh = next(r for r in use if r and r[0] == "UC_N")
+    tags = [r[5] for r in use if len(r) > 5 and r[5].startswith("~UC_T")]
+    assert tags == ["~UC_T: UC_RHSRT~LO", "~UC_T: UC_RHSRT~UP"] * 2
+    lo = {r[3]: r for r in use if r and r[0] == "UC_CAL_RSDBIO"}
+    up = {r[3]: r for r in use if r and r[0] == "UC_CAL_RSDBIOUP"}
+    com = {r[3]: r for r in use if r and r[0] == "UC_CAL_COMBIO"}
+    assert lo["2023"][1:4] == ["R_ES-*", "RSDBIO", "2023"] and com["2023"][1:4] == ["C_ES-*", "COMBIO", "2023"]
+    assert float(lo["2023"][uh.index("FR")]) > 0 and float(up["2023"][uh.index("FR")]) > float(lo["2023"][uh.index("FR")])
+    assert lo["2025"][5] == "" and lo["2023"][5] == "1" and "UK" not in uh and "CH" not in uh     # no statistics after 2019
+    # on the path: Germany's 2019 biomass x Eurostat's change, as the cap of the milestone sheet
+    base = c.model_base_year("JRC_BAU_v5")
+    e23, e19 = c.final_energy(2023), c.final_energy(2019)
+    path = base[("DE", "RSDBIO")] * e23[("DE", "RSD", "BIO")] / e19[("DE", "RSD", "BIO")]
+    assert float(lo["2023"][uh.index("DE")]) == pytest.approx(0.98 * path, rel=1e-6)
+    assert float(up["2023"][uh.index("DE")]) == pytest.approx(1.03 * path, rel=1e-6)
+    bio = {(r[2], r[4]): r for r in rows[2:] if r[5] == "RSDBIO"}
+    assert float(bio[("LO", "2023")][head.index("DE")]) == 0.0                                   # no production floor
+    assert float(bio[("UP", "2023")][head.index("DE")]) == pytest.approx(1.03 * path, rel=1e-6)
+    assert c.MS_UC == {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
+    book = json.load(open(c.TARGET / "_workbook.json"))
+    assert any(s["csv"] == c.UC_SHEET for s in book["sheets"]) and any(s["csv"] == c.MS_SHEET for s in book["sheets"])
 
 
 def test_transport_oil_counts_the_biofuels_and_industry_oil_its_members(tmp_path):
