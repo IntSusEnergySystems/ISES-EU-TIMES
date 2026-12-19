@@ -52,6 +52,22 @@ or under `timeout`.
 
 ## Now
 
+- **19 Dec 2026 10:02: the sixtieth regeneration started** (`regen_pair.sh 60`; xl2times jobs on nic5, the watchers armed:
+  the fast case `JRC_BAU_v5_fast25` on nic6 after the BAU's, the BAU full solve on nic5, NetZero on its 2019). The batch
+  is docs/data/phase1.md section 138, read offline on the fifty-ninth results: E85 in the petrol biofuel band (it met the
+  transport-oil floor at 85 % bio: Germany's transport bioenergy 2.46 x Eurostat); the corridor's transport oil with the
+  biofuels blended; the milestone corridor on the model's own path, 0.98-1.03 (INDGAS replacing INDFINGAS, industry's
+  oil, the households' and the services' oil both ways) and industry's annual gas cap dropped (under that floor in nine
+  countries); the services' new appliances at the stock's 2019 intensity (SubRES_30's update rows still multiplied by the
+  2010 coefficients: 1.2-6.8 x the stock's electricity per unit, the sector's electricity 1.21 x Eurostat in 2025); the
+  households' and the services' electricity banded on Eurostat (UC_CAL_SELC*); Romania's transit floors at 0.5 x after
+  2019. 149 tests, the three-region check through xl2times passed. To read on the fast case: UC slack and dummies (a band
+  too tight shows there), "produced, not used" in 2023 (a floor met by boilers' heat thrown away), the gate's 2023/2025
+  cells of transport, the buildings' electricity and oil, industry's oil.
+- **Working notes (19 Dec): `calibration --write` copied the published sheet list over the overlay's** (every sheet the
+  other builders add to Scen_ZATEMP_Calibration was dropped; it copies only when the overlay has none now), and a re-base
+  of the corridor moves every anchor with the solve's 2019 (one country's RSDHET 3 x between the committed sheet and the
+  fifty-ninth BAU): re-base it only when the base year has moved on purpose, never within a batch that bands fuels on it.
 - **Handover (12 Dec 2026, end of the autonomous run): `docs/data/handover.md`** — where it stands, how to run a
   cycle (`datapipe/veda/slurm/regen_pair.sh <N>`), the calibration of 2023/2025, the open items in order of value.
 - **Standing rule (CÉCI administrators, 3-4 Dec 2026): few ssh connections to the clusters.** Every ssh to nic5/nic6
