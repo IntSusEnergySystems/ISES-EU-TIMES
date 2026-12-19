@@ -12,11 +12,12 @@ set -eo pipefail
 source /scratch/ulg/thermlab/squoilin/TIMES/nic6_env.sh
 ROOT=/scratch/ulg/thermlab/squoilin/TIMES
 RUN=${RUN:?the run id of the fast case}
-OUT=$ROOT/diag/${OUT:-out_fast}
+NAME=${OUT:-out_fast}
+OUT=$ROOT/diag/$NAME
 mkdir -p $ROOT/diag
 cd $TIMESOS
 rm -rf $OUT
-python TIMES.py run $ROOT/studio/cases/$RUN/${RUN%%-20*} --no-solve --jacobian --out $OUT > $ROOT/diag/jacobian_${OUT}.log 2>&1 || { tail -5 $ROOT/diag/jacobian_${OUT}.log; exit 1; }
+python TIMES.py run $ROOT/studio/cases/$RUN/${RUN%%-20*} --no-solve --jacobian --out $OUT > $ROOT/diag/jacobian_$NAME.log 2>&1 || { tail -5 $ROOT/diag/jacobian_$NAME.log; exit 1; }
 M=$(find $OUT -name "*.gdx" | head -1)
 echo "matrix: $M"
-python $ROOT/diag/feasrelax_19dec.py "$M" $ROOT/diag/${OUT}.csv --threads 40
+python $ROOT/diag/feasrelax_19dec.py "$M" $ROOT/diag/$NAME.csv --threads 40

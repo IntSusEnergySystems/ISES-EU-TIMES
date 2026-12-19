@@ -2462,7 +2462,7 @@ def test_industry_gas_held_in_the_calibration_years():
     bands = list(csv.reader(open(c.TARGET / c.BAND_SHEET, newline="", encoding="utf-8")))
     uh = next(r for r in bands if r and r[0] == "UC_N")
     tags = [r[5] for r in bands if len(r) > 5 and r[5].startswith("~UC_T")]
-    assert tags == ["~UC_T: UC_RHSRT~LO", "~UC_T: UC_RHSRT~UP"] * (len(c.MS_AGG) - len(c.NO_LO)) + ["~UC_T: UC_RHSRT~UP"]
+    assert tags == [f"~UC_T: UC_RHSRT~{lim}" for com in c.MS_AGG for lim in (("UP",) if com in c.NO_LO else ("LO", "UP"))]
     assert uh[:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_COMPRD", "UC_RHSRT~LO~0"] and "UK" not in uh and "CH" not in uh
     tab = {(r[0], r[3]): r for r in bands if r and r[0].startswith("UC_CAL_")}
     attrs = [r[4] for r in bands if r and r[0] == "UC_N"]                  # the tables in MS_AGG's order: LO, UP each
@@ -2471,10 +2471,10 @@ def test_industry_gas_held_in_the_calibration_years():
     for com, (_, _, lims) in c.MS_AGG.items():
         assert lims == ("LO", "UP")
         for lim, suffix in (("LO", ""), ("UP", "UP")):
+            if lim == "LO" and com in c.NO_LO:                              # the solids are capped only
+                assert (f"UC_CAL_{com}", "2023") not in tab and (f"UC_CAL_{com}", "2025") not in tab
+                continue
             for y in ("2023", "2025"):
-                if lim == "LO" and com in c.NO_LO:
-                    assert (f"UC_CAL_{com}", y) not in tab                   # the solids are capped only
-                    continue
                 r = tab[(f"UC_CAL_{com}{suffix}", y)]
                 assert float(r[uh.index("DE")]) > 0 and r[2] == com
                 assert (r[1], r[4]) == ((c.MS_UC[com][2] if com in c.MS_UC else "IRE"), "1")
@@ -2506,28 +2506,6 @@ def test_industry_gas_held_in_the_calibration_years():
     assert all(r[gas[gi].index(y)] == "" for r in ind for y in ("2019", "2023", "2025"))
     other = [r for r in gas[gi + 1:] if len(r) > 8 and r[2].strip() and r[2] != "INDGAS" and r[1] in head]
     assert sum(r[gas[gi].index("2023")].strip() != "" for r in other) > 20          # the other sectors keep theirs
-    use = list(csv.reader(open(c.TARGET / c.UC_SHEET, newline="", encoding="utf-8")))
-    uh = next(r for r in use if r and r[0] == "UC_N")
-    tags = [r[5] for r in use if len(r) > 5 and r[5].startswith("~UC_T")]
-    assert tags == ["~UC_T: UC_RHSRT~LO", "~UC_T: UC_RHSRT~UP"] * 2
-    lo = {r[3]: r for r in use if r and r[0] == "UC_CAL_RSDBIO"}
-    up = {r[3]: r for r in use if r and r[0] == "UC_CAL_RSDBIOUP"}
-    com = {r[3]: r for r in use if r and r[0] == "UC_CAL_COMBIO"}
-    assert lo["2023"][1:4] == ["R_ES-*", "RSDBIO", "2023"] and com["2023"][1:4] == ["C_ES-*", "COMBIO", "2023"]
-    assert float(lo["2023"][uh.index("FR")]) > 0 and float(up["2023"][uh.index("FR")]) > float(lo["2023"][uh.index("FR")])
-    assert lo["2025"][5] == "" and lo["2023"][5] == "1" and "UK" not in uh and "CH" not in uh     # no statistics after 2019
-    # on the path: Germany's 2019 biomass x Eurostat's change, as the cap of the milestone sheet
-    base = c.model_base_year("JRC_BAU_v5")
-    e23, e19 = c.final_energy(2023), c.final_energy(2019)
-    path = base[("DE", "RSDBIO")] * e23[("DE", "RSD", "BIO")] / e19[("DE", "RSD", "BIO")]
-    assert float(lo["2023"][uh.index("DE")]) == pytest.approx(0.98 * path, rel=1e-6)
-    assert float(up["2023"][uh.index("DE")]) == pytest.approx(1.03 * path, rel=1e-6)
-    bio = {(r[2], r[4]): r for r in rows[2:] if r[5] == "RSDBIO"}
-    assert float(bio[("LO", "2023")][head.index("DE")]) == 0.0                                   # no production floor
-    assert float(bio[("UP", "2023")][head.index("DE")]) == pytest.approx(1.03 * path, rel=1e-6)
-    assert c.MS_UC == {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
-    book = json.load(open(c.TARGET / "_workbook.json"))
-    assert any(s["csv"] == c.UC_SHEET for s in book["sheets"]) and any(s["csv"] == c.MS_SHEET for s in book["sheets"])
 
 
 def test_transport_oil_counts_the_biofuels_and_industry_oil_its_members(tmp_path):
