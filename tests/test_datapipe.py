@@ -2452,21 +2452,50 @@ def test_industry_gas_held_in_the_calibration_years():
     assert b[("DE", "RSDFINOIL", "LO", 2023)] == pytest.approx(0.98 * 34.0)              # section 138: both ways
     assert b[("DE", "RSDFINOIL", "UP", 2023)] == pytest.approx(1.03 * 34.0)
     assert not any(k[1] == "RSDGAS" for k in b) and not any(k[3] == 2019 for k in b)
+    # the bands are user constraints (the sixtieth regeneration was infeasible with them as hard bounds): UC_COMPRD on
+    # the aggregate's production, UC_FLO on what the sector takes for the biomass; the insert table keeps only the
+    # production floors at 0 that override the corridor's own interpolation
     rows = list(csv.reader(open(c.TARGET / c.MS_SHEET, newline="", encoding="utf-8")))
     head = rows[1]
-    de = {(r[2], r[4], r[5]): r[head.index("DE")] for r in rows[2:]}
-    assert float(de[("LO", "2023", "INDGAS")]) > 0 and float(de[("LO", "2023", "INDFINSOLID")]) == 0.0
-    assert {r[5] for r in rows[2:]} == set(c.MS_AGG) and "INDFINGAS" not in c.MS_AGG
+    assert {(r[2], r[4], r[5]) for r in rows[2:]} == {("LO", y, com) for com in ("COMBIO", "INDFINSOLID", "RSDBIO") for y in ("2023", "2025")}
+    assert all(float(r[head.index("DE")]) == 0.0 for r in rows[2:])
+    bands = list(csv.reader(open(c.TARGET / c.BAND_SHEET, newline="", encoding="utf-8")))
+    uh = next(r for r in bands if r and r[0] == "UC_N")
+    tags = [r[5] for r in bands if len(r) > 5 and r[5].startswith("~UC_T")]
+    assert tags == ["~UC_T: UC_RHSRT~LO", "~UC_T: UC_RHSRT~UP"] * (len(c.MS_AGG) - len(c.NO_LO)) + ["~UC_T: UC_RHSRT~UP"]
+    assert uh[:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_COMPRD", "UC_RHSRT~LO~0"] and "UK" not in uh and "CH" not in uh
+    tab = {(r[0], r[3]): r for r in bands if r and r[0].startswith("UC_CAL_")}
+    attrs = [r[4] for r in bands if r and r[0] == "UC_N"]                  # the tables in MS_AGG's order: LO, UP each
+    assert attrs == [a for com in c.MS_AGG for a in (("UC_COMPRD",) if com in c.NO_LO else
+                                                   ("UC_FLO", "UC_FLO") if com in c.MS_UC else ("UC_COMPRD", "UC_COMPRD"))]
     for com, (_, _, lims) in c.MS_AGG.items():
-        for lim in lims:
+        assert lims == ("LO", "UP")
+        for lim, suffix in (("LO", ""), ("UP", "UP")):
             for y in ("2023", "2025"):
-                v = de.get((lim, y, com))
-                if lim == "LO" and (com == "INDFINSOLID" or com in c.MS_UC):
-                    assert v == "0.0"
+                if lim == "LO" and com in c.NO_LO:
+                    assert (f"UC_CAL_{com}", y) not in tab                   # the solids are capped only
                     continue
-                assert v is not None and float(v) > 0
-        if "LO" in lims and com not in ("INDFINSOLID", *c.MS_UC):
-            assert float(de[("LO", "2023", com)]) < float(de[("UP", "2023", com)])
+                r = tab[(f"UC_CAL_{com}{suffix}", y)]
+                assert float(r[uh.index("DE")]) > 0 and r[2] == com
+                assert (r[1], r[4]) == ((c.MS_UC[com][2] if com in c.MS_UC else "IRE"), "1")
+            assert tab[(f"UC_CAL_{com}{suffix}", "2025")][5] == "" and tab[(f"UC_CAL_{com}{suffix}", "2023")][5] == "1"
+        if com not in ("INDFINSOLID", *c.MS_UC):
+            assert float(tab[(f"UC_CAL_{com}", "2023")][uh.index("DE")]) < float(tab[(f"UC_CAL_{com}UP", "2023")][uh.index("DE")])
+    lo, up = {r[3]: r for r in bands if r and r[0] == "UC_CAL_RSDBIO"}, {r[3]: r for r in bands if r and r[0] == "UC_CAL_RSDBIOUP"}
+    com = {r[3]: r for r in bands if r and r[0] == "UC_CAL_COMBIO"}
+    assert lo["2023"][1:4] == ["R_ES-*", "RSDBIO", "2023"] and com["2023"][1:4] == ["C_ES-*", "COMBIO", "2023"]
+    assert float(lo["2023"][uh.index("FR")]) > 0 and float(up["2023"][uh.index("FR")]) > float(lo["2023"][uh.index("FR")])
+    assert lo["2025"][5] == "" and lo["2023"][5] == "1" and "UK" not in uh and "CH" not in uh     # no statistics after 2019
+    # on the path: Germany's 2019 biomass x Eurostat's change
+    base = c.model_base_year("JRC_BAU_v5")
+    e23, e19 = c.final_energy(2023), c.final_energy(2019)
+    path = base[("DE", "RSDBIO")] * e23[("DE", "RSD", "BIO")] / e19[("DE", "RSD", "BIO")]
+    assert float(lo["2023"][uh.index("DE")]) == pytest.approx(0.98 * path, rel=1e-6)
+    assert float(up["2023"][uh.index("DE")]) == pytest.approx(1.03 * path, rel=1e-6)
+    assert c.MS_UC == {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
+    book = json.load(open(c.TARGET / "_workbook.json"))
+    listed = {sh["csv"] for sh in book["sheets"]}
+    assert {c.BAND_SHEET, c.MS_SHEET} <= listed and c.UC_SHEET not in listed
     assert "UK" not in head and "CH" not in head                                            # no statistics after 2019
     # the annual cap on industry's gas is gone: 1.05 x Eurostat's gas with the derived gases, it sat under the path's
     # floor in nine countries (Italy 428 PJ against 541), and the run folder stops on a floor above a cap
@@ -2703,5 +2732,5 @@ def test_agriculture_shares_and_transport_oil_in_the_calibration_years():
     assert sum(end_uses) == pytest.approx(0.999, abs=1e-3)
     assert "CH" not in head and "UK" not in head and "NO" in head    # no Eurostat for the UK after 2019; Norway's proxy
     assert c.MS_AGG["TRAFINOIL"] == ("TRA", "OIL", ("LO", "UP"))
-    ms = list(csv.reader(open(c.TARGET / c.MS_SHEET, newline="", encoding="utf-8")))
-    assert any(r[5] == "TRAFINOIL" and r[2] == "LO" and r[4] == "2025" for r in ms[2:])
+    bands = list(csv.reader(open(c.TARGET / c.BAND_SHEET, newline="", encoding="utf-8")))
+    assert any(len(r) > 3 and r[0] == "UC_CAL_TRAFINOIL" and r[3] == "2025" for r in bands)     # a band as a UC (section 138)

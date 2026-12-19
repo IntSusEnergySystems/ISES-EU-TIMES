@@ -583,10 +583,9 @@ MS_AGG = {"INDGAS": ("IND", "GASNAT", ("LO", "UP")),             # natural gas a
           "RSDBIO": ("RSD", "BIO", ("LO", "UP")),                 # capped on the production; the floor on the use (MS_UC)
           "COMBIO": ("COM", "BIO", ("LO", "UP"))}
 # the aggregates that may be in surplus: their floor within MS_BAND of the path on what the sector's processes take
-# (UC_FLO 1 on the commodity into every process of the sector), as UC_CAL_RSDBIO and UC_CAL_RSDBIOUP (COM likewise), in a UC sheet
-# of the road electricity layout (Corridor_Use.csv)
+# (UC_FLO 1 on the commodity into every process of the sector), in the bands sheet with the others
 MS_UC = {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
-UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"
+UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"      # (superseded by Corridor_Bands; unlisted from the workbook)
 # (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
 # x Eurostat in 2023)
 # (industry's oil: 0.62 x Eurostat in 2023 and 0.57 in 2025 on the fifty-ninth fast case, 0.2-0.6 x its own path in
@@ -627,28 +626,36 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
 
 
 def milestone_sheet(bounds: dict) -> list[list[str]]:
-    """an insert table: COM_BNDPRD of the MS_AGG aggregates in the milestones, the regions in columns"""
+    """the insert table that stays hard: the production floors set to 0 in the calibration years for the aggregates
+    that may be in surplus or have no floor (NO_LO, MS_UC), overriding the corridor's own interpolation there"""
     regions = sorted({g for g, _, _, _ in bounds})
     rows = [["", "~TFM_INS"], ["", "TimeSlice", "LimType", "Attribute", "Year", "Cset_CN", *regions]]
-    for com, (_, _, lims) in MS_AGG.items():
-        for lim in lims:
-            for m in sorted({m for _, c, l, m in bounds if c == com and l == lim}):
-                rows.append(["", "ANNUAL", lim, "COM_BNDPRD", str(m), com,
-                             *[repr(round(float(bounds[(g, com, lim, m)]), 6)) if (g, com, lim, m) in bounds else ""
-                               for g in regions]])
+    for com in sorted(NO_LO | set(MS_UC)):
+        for m in sorted({m for _, c, l, m in bounds if c == com and l == "LO"}):
+            rows.append(["", "ANNUAL", "LO", "COM_BNDPRD", str(m), com,
+                         *["0.0" if (g, com, "LO", m) in bounds else "" for g in regions]])
     return rows
 
 
-def use_sheet(bounds: dict, regions: list[str]) -> list[list[str]]:
-    """the UC sheet of the aggregates that may be in surplus: for each, a LO and an UP table (the road electricity
-    sheet's layout): a row per milestone, UC_FLO 1 on the commodity into the sector's processes, the bounds in the region
-    columns, the interpolation option on the first row"""
+# (the sixtieth regeneration was infeasible: the bands as hard bounds on production, COM_BNDPRD, asked for more than the
+# stocks, the start dates or the supply could deliver in some region. They are user constraints now, UC_COMPRD on the
+# aggregate's production (UC_FLO on what the sector takes for MS_UC), in Corridor_Bands.csv: an unreachable band is
+# priced slack in the diagnose (IMPDUCZ, 2222 MEUR a unit), visible and attributable, not a model that does not solve)
+BAND_SHEET, BAND_TITLE = "Corridor_Bands.csv", "Corridor Bands"
+
+
+def band_sheet(bounds: dict, regions: list[str]) -> list[list[str]]:
+    """the bands as UC tables (the road electricity sheet's layout): per aggregate a LO and an UP table, a row per
+    milestone, coefficient 1, the bounds in the region columns, the interpolation option on the first row"""
     rows = [["", "~UC_Sets: R_E: AllRegions"], []]
-    for com, (_, _, procs) in MS_UC.items():
-        for lim, suffix in (("LO", ""), ("UP", "UP")):
+    for com, (_, _, lims) in MS_AGG.items():
+        use = com in MS_UC
+        procs, attr = (MS_UC[com][2], "UC_FLO") if use else ("IRE", "UC_COMPRD")      # what is consumed / what is produced
+        for lim, side, suffix in (("LO", "USE" if use else "LO", ""), ("UP", "UP", "UP")):
+            if lim not in lims or (lim == "LO" and com in NO_LO):        # no floor for the solids: nothing to band
+                continue
             rows += [["", "", "", "", "", f"~UC_T: UC_RHSRT~{lim}"],
-                     ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_FLO", f"UC_RHSRT~{lim}~0", *regions]]
-            side = "USE" if lim == "LO" else lim                  # the consumption's floor: milestone_bounds
+                     ["UC_N", "Pset_PN", "Cset_CN", "Year", attr, f"UC_RHSRT~{lim}~0", *regions]]
             for i, m in enumerate(sorted({m for _, c, l, m in bounds if c == com and l == side})):
                 rows.append([f"UC_CAL_{com}{suffix}", procs, com, str(m), "1", "1" if i == 0 else "",
                              *[repr(round(float(bounds[(g, com, side, m)]), 6)) if (g, com, side, m) in bounds else ""
@@ -658,21 +665,24 @@ def use_sheet(bounds: dict, regions: list[str]) -> list[list[str]]:
 
 
 def write_milestones(case: str = "JRC_BAU_v5", year: int = 2019) -> list[Path]:
-    """Corridor_Milestones and Corridor_Use from a solved case's 2019 and Eurostat (the calibration years: CALIBRATION)"""
+    """Corridor_Milestones (the floors at 0) and Corridor_Bands (the bands as UCs) from a solved case's 2019 and
+    Eurostat (the calibration years: CALIBRATION)"""
     base = model_base_year(case, year)
     stats = {m: final_energy(s) for m, s in CALIBRATION.items()}
     bounds = milestone_bounds(base, stats, year)
     regions = sorted({g for g, _, _, _ in bounds})
     with open(TARGET / MS_SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh, lineterminator="\n").writerows(milestone_sheet(bounds))
-    with open(TARGET / UC_SHEET, "w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh, lineterminator="\n").writerows(use_sheet(bounds, regions))
+    with open(TARGET / BAND_SHEET, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(band_sheet(bounds, regions))
     book = json.loads((TARGET / "_workbook.json").read_text())
-    for name, title in ((MS_SHEET, MS_TITLE), (UC_SHEET, UC_TITLE)):
+    book["sheets"] = [sh for sh in book["sheets"] if sh["csv"] != UC_SHEET]              # Corridor_Use is gone
+    for name, title in ((MS_SHEET, MS_TITLE), (BAND_SHEET, BAND_TITLE)):
         if not any(s["csv"] == name for s in book["sheets"]):
             book["sheets"].append({"title": title, "csv": name})
-            (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
-    return [TARGET / MS_SHEET, TARGET / UC_SHEET]
+    (TARGET / "_workbook.json").write_text(json.dumps(book, indent=1) + "\n")
+    (TARGET / UC_SHEET).unlink(missing_ok=True)
+    return [TARGET / MS_SHEET, TARGET / BAND_SHEET]
 
 
 def main(argv=None):
