@@ -72,6 +72,10 @@
   {
    "title": "AGR Shares Milestones",
    "csv": "AGR_Shares_Milestones.csv"
+  },
+  {
+   "title": "Sector Electricity Calibration",
+   "csv": "SectorElectricity_Calibration.csv"
   }
  ]
 }

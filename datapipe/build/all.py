@@ -4,6 +4,7 @@ this rebuilds them all from the sources (data/sources) and the published templat
     .venv/bin/python -m datapipe.build.all [--only rsd,tra] [--skip demand]
 
 Order: the settings first; the base-year templates (SUP, ELC, AGR, RSD with its air conditioners, COM, IND, TRA);
+the services' new electricity uses on the recalculated COM template (appliances);
 then what reads them or runs after them: the demand projection (rescaled to the base year's demands, which it
 reads from a base-year DD: datapipe/veda/base_v5.sh), prices, the power fleet, the new nuclear units' dates, and the legacy rule on dead bounds,
 which works on top of the other builders' files. RSD, COM and IND recalculate their templates with LibreOffice
@@ -15,7 +16,7 @@ import importlib
 import sys
 import time
 
-ORDER = ["settings", "sup", "biomass", "elc", "agr", "rsd", "outside", "heaters", "com", "dwellings", "shares", "ind", "cement", "paper", "tra", "demand", "services_heat", "loadcurve", "trade", "extratrade", "generation", "roadelc", "heatpumps", "prices", "powerplants", "retirement", "nuclear", "steelgas", "blending", "netzero", "legacy"]
+ORDER = ["settings", "sup", "biomass", "elc", "agr", "rsd", "outside", "heaters", "com", "appliances", "dwellings", "shares", "ind", "cement", "paper", "tra", "demand", "services_heat", "loadcurve", "trade", "extratrade", "generation", "roadelc", "heatpumps", "sectorelc", "prices", "powerplants", "retirement", "nuclear", "steelgas", "blending", "netzero", "legacy"]
 ARGS = {"settings": []}                       # the others take --write
 
 

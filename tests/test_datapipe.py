@@ -1506,6 +1506,40 @@ def test_electricity_trade_calibrated_on_2019_2023():
     assert float(rows[up + 2][de]) == pytest.approx(T.HIGH * f.at[("DE", "EXP"), 2019] + T.PLUS)
     rules = {r["uc"]: r["action"] for r in csv.DictReader(open(T.ROOT / "model" / "v5" / "uc_rebase.csv", encoding="utf-8"))}
     assert rules["UC_VAR4_IMP"] == "drop" and not any(k.startswith("UCE_BASE") for k in rules)
+    # (section 138) Romania's transit: imports and exports both at their floors in 2025 with 10.1 units of UC slack in
+    # every solve since D12; its floors at LOW_TRANSIT x the flow, its caps as elsewhere
+    ro = head.index("RO")
+    assert float(rows[lo + 4][ro]) == pytest.approx(T.LOW_TRANSIT * f.at[("RO", "IMP"), 2025]) and T.TRANSIT == {"RO"}
+    assert float(rows[lo + 2][ro]) == pytest.approx(T.LOW * f.at[("RO", "IMP"), 2019])
+    exp = next(i for i, r in enumerate(rows) if r and r[0] == "UCE_CAL-EXP-MIN")
+    assert float(rows[exp + 4][ro]) == pytest.approx(T.LOW_TRANSIT * f.at[("RO", "EXP"), 2025])
+    assert float(rows[exp + 4][de]) == pytest.approx(T.LOW * f.at[("DE", "EXP"), 2025])
+
+
+def test_sector_electricity_on_eurostat():
+    """every carrier of the buildings had its band in 2023 and 2025 but electricity: the households stood at 0.80 x
+    Eurostat in Austria and 1.26 x in Cyprus (10 of 27 cells within 5 % in 2023), the services at 1.21 x in 2025. Each
+    country's RSDELC and COMELC consumed by the sector's processes (only they take these: the constraint is the gate's
+    figure) within 0.95-1.05 x Eurostat's in 2023 and 2025 (on 2024's; D12), nothing after 2025
+    (datapipe/build/sectorelc.py; docs/data/phase1.md section 138)"""
+    import csv
+    from datapipe.build import all as A, sectorelc as S
+    assert "sectorelc" in A.ORDER and S.YEARS == {2023: 2023, 2025: 2024}
+    e = S.electricity()
+    assert e.at[("RSD", "DE"), 2023] == pytest.approx(131.454 * 3.6, abs=0.1) and e.at[("COM", "DE"), 2025] == pytest.approx(120.77 * 3.6, abs=0.1)
+    rows = list(csv.reader(open(S.V5 / S.BOOK / S.SHEET, newline="", encoding="utf-8")))
+    head = next(r for r in rows if r and r[0] == "UC_N")
+    lo = {r[3]: r for r in rows if r and r[0] == "UC_CAL_SELCRSD"}
+    up = {r[3]: r for r in rows if r and r[0] == "UC_CAL_SELCRSDUP"}
+    assert lo["2023"][1] == S.SECTORS["RSD"][1] and "R_ES-*" in lo["2023"][1] and lo["2023"][2] == "RSDELC"
+    assert float(lo["2023"][head.index("DE")]) == pytest.approx(0.95 * e.at[("RSD", "DE"), 2023], rel=1e-6)
+    assert float(up["2025"][head.index("DE")]) == pytest.approx(1.05 * e.at[("RSD", "DE"), 2025] + S.PLUS, rel=1e-6)
+    assert lo["2023"][head.index("UK")] == "" and lo["2023"][head.index("CH")] == "" and set(lo) == {"2023", "2025"}
+    com = {r[3]: r for r in rows if r and r[0] == "UC_CAL_SELCCOM"}
+    assert com["2023"][1] == "C_ES-*,NRBLDG_*" and com["2023"][2] == "COMELC"
+    assert float(com["2023"][head.index("DE")]) == pytest.approx(0.95 * e.at[("COM", "DE"), 2023], rel=1e-6)
+    tags = [r[5] for r in rows if len(r) > 5 and r[5].startswith("~UC_T")]
+    assert tags == ["~UC_T: UC_RHSRT~LO", "~UC_T: UC_RHSRT~UP"] * 2 and lo["2025"][5] == "" and com["2023"][5] == "1"
 
 
 def test_fleet_availability_on_2019_capacity_factors():
@@ -2380,27 +2414,168 @@ def test_old_dwelling_paths_start_after_the_base_period():
 
 def test_industry_gas_held_in_the_calibration_years():
     """the corridor held nothing in 2023 and 2025 (interpolated toward 2030's wide band): industry burned 0.77 x
-    Eurostat's gas in 2023 and 0.72 x 2024's in 2025. Industry's gas (INDFINGAS) within 0.95-1.05 x the range between
-    Eurostat's value and the model's 2019 times Eurostat's change, its solids capped (datapipe/build/calibration.py
-    milestone_bounds; docs/data/phase1.md section 130)"""
+    Eurostat's gas in 2023 and 0.72 x 2024's in 2025. Industry's gas is held both ways and its solids capped
+    (datapipe/build/calibration.py milestone_bounds; docs/data/phase1.md section 130); since section 138 on INDGAS
+    (natural gas alone), within 0.98-1.03 of the model's path (its 2019 value times Eurostat's change) and no longer
+    of the range between Eurostat's value and the path: the corridor measures production and the gate consumption, and
+    the floor at 0.95 x Eurostat showed 0.79 x in the gate for Germany, whose 2019 is at 1.01 (0.82 x together)"""
     import csv
     import pandas as pd
     from datapipe.build import calibration as c
-    base = pd.Series({("DE", "INDFINGAS"): 110.0, ("DE", "INDFINSOLID"): 50.0, ("DE", "RSDGAS"): 9.0})
-    stats = {2019: pd.Series({("DE", "IND", "GAS"): 100.0, ("DE", "IND", "SOLID"): 50.0}),
-             2023: pd.Series({("DE", "IND", "GAS"): 90.0, ("DE", "IND", "SOLID"): 40.0}),
-             2025: pd.Series({("DE", "IND", "GAS"): 80.0})}
+    base = pd.Series({("DE", "INDGAS"): 110.0, ("DE", "INDFINSOLID"): 50.0, ("DE", "RSDGAS"): 9.0, ("DE", "RSDFINOIL"): 40.0})
+    stats = {2019: pd.Series({("DE", "IND", "GASNAT"): 100.0, ("DE", "IND", "SOLID"): 50.0, ("DE", "RSD", "OIL"): 40.0}),
+             2023: pd.Series({("DE", "IND", "GASNAT"): 90.0, ("DE", "IND", "SOLID"): 40.0, ("DE", "RSD", "OIL"): 34.0}),
+             2025: pd.Series({("DE", "IND", "GASNAT"): 80.0})}
     b = c.milestone_bounds(base, stats)
-    assert b[("DE", "INDFINGAS", "LO", 2023)] == pytest.approx(0.95 * 90.0)                 # min(110 x 0.9, 90)
-    assert b[("DE", "INDFINGAS", "UP", 2023)] == pytest.approx(1.05 * 99.0)                 # max(99, 90)
-    assert b[("DE", "INDFINSOLID", "UP", 2023)] == pytest.approx(1.05 * 40.0)
+    assert b[("DE", "INDGAS", "LO", 2023)] == pytest.approx(0.98 * 99.0)                 # 110 x 0.9: the model's path
+    assert b[("DE", "INDGAS", "UP", 2023)] == pytest.approx(1.03 * 99.0)                 # not 1.05 x max(99, 90)
+    assert b[("DE", "INDFINSOLID", "UP", 2023)] == pytest.approx(1.03 * 40.0)
     assert b[("DE", "INDFINSOLID", "LO", 2023)] == 0.0 and ("DE", "INDFINSOLID", "UP", 2025) not in b   # section 133
+    assert b[("DE", "RSDFINOIL", "LO", 2023)] == pytest.approx(0.98 * 34.0)              # section 138: both ways
+    assert b[("DE", "RSDFINOIL", "UP", 2023)] == pytest.approx(1.03 * 34.0)
     assert not any(k[1] == "RSDGAS" for k in b) and not any(k[3] == 2019 for k in b)
     rows = list(csv.reader(open(c.TARGET / c.MS_SHEET, newline="", encoding="utf-8")))
     head = rows[1]
     de = {(r[2], r[4], r[5]): r[head.index("DE")] for r in rows[2:]}
-    assert float(de[("LO", "2023", "INDFINGAS")]) > 0 and float(de[("LO", "2023", "INDFINSOLID")]) == 0.0
+    assert float(de[("LO", "2023", "INDGAS")]) > 0 and float(de[("LO", "2023", "INDFINSOLID")]) == 0.0
+    assert {r[5] for r in rows[2:]} == set(c.MS_AGG) and "INDFINGAS" not in c.MS_AGG
+    for com, (_, _, lims) in c.MS_AGG.items():
+        for lim in lims:
+            for y in ("2023", "2025"):
+                v = de.get((lim, y, com))
+                if com == "INDFINSOLID" and lim == "LO":
+                    continue
+                assert v is not None and float(v) > 0
+        if "LO" in lims and com != "INDFINSOLID":
+            assert float(de[("LO", "2023", com)]) < float(de[("UP", "2023", com)])
     assert "UK" not in head and "CH" not in head                                            # no statistics after 2019
+    # the annual cap on industry's gas is gone: 1.05 x Eurostat's gas with the derived gases, it sat under the path's
+    # floor in nine countries (Italy 428 PJ against 541), and the run folder stops on a floor above a cap
+    gas = list(csv.reader(open(c.TARGET / c.GAS_SHEET, newline="", encoding="utf-8")))
+    gi = next(k for k, r in enumerate(gas) if "Region" in r and "2019" in r)
+    ind = [r for r in gas[gi + 1:] if len(r) > 8 and r[2] == "INDGAS"]
+    assert c.NO_CAP == {("GAS", "IND")} and len(ind) >= 29
+    assert all(r[gas[gi].index(y)] == "" for r in ind for y in ("2019", "2023", "2025"))
+    other = [r for r in gas[gi + 1:] if len(r) > 8 and r[2].strip() and r[2] != "INDGAS" and r[1] in head]
+    assert sum(r[gas[gi].index("2023")].strip() != "" for r in other) > 20          # the other sectors keep theirs
+
+
+def test_transport_oil_counts_the_biofuels_and_industry_oil_its_members(tmp_path):
+    """section 138: the corridor's transport oil is the fossil oil and the liquid biofuels blended into it, as
+    TRAFINOIL counts the blends whole (the floor sat at 0.95 x the fossil statistic with 85 % bio E85 meeting it);
+    industry's oil (INDFINOIL, no bound before: no VAR_Comprd of its own) is the sum of its members' in a solved
+    case, net of the dummy imports; an aggregate with a record of its own is not summed again over its members"""
+    import pandas as pd
+    from datapipe.build import calibration as c
+    e = c.final_energy(2019)
+    d = pd.read_parquet(c.EUROSTAT, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    d = d[(d["geo"] == "DE") & (d["time"].astype(int) == 2019)]
+    v = d.groupby(["nrg_bal", "siec"])["value"].sum()
+    fossil = (v.get(("FC_TRA_E", "O4000XBIO"), 0.0) + v.get(("INTAVI", "O4000XBIO"), 0.0)
+              + v.get(("INTMARB", "O4000XBIO"), 0.0) - v.get(("INTMARB", "O4680"), 0.0)) / 1000
+    bio = sum(v.get((b, s), 0.0) for b in ("FC_TRA_E", "INTAVI", "INTMARB") for s in c.BUILDINGS["OIL"]) / 1000
+    assert 0.02 < bio / (fossil + bio) < 0.08 and e[("DE", "TRA", "OIL")] == pytest.approx(fossil + bio, rel=1e-9)
+    assert e[("DE", "IND", "GAS")] == pytest.approx(e[("DE", "IND", "GASNAT")] + e[("DE", "IND", "GASDER")])
+    assert e[("DE", "IND", "GASNAT")] < e[("DE", "IND", "GAS")]
+    r = pd.DataFrame([("VAR_Comprd", "INDHFO", "-", "2019", "DE", 60.0), ("VAR_Comprd", "INDLFO", "-", "2019", "DE", 40.0),
+                      ("VAR_FOut", "INDLFO", "IMPNRGZ", "2019", "DE", 5.0), ("VAR_Comprd", "INDFINGAS", "-", "2019", "DE", 100.0),
+                      ("VAR_Comprd", "INDGAS", "-", "2019", "DE", 80.0), ("VAR_Comprd", "INDCOG", "-", "2019", "DE", 20.0),
+                      ("VAR_Comprd", "INDLFO", "-", "2023", "DE", 30.0), ("VAR_Comprd", "INDHFO", "-", "2019", "FR", 1.0)],
+                     columns=["attribute", "commodity", "process", "period", "region", "value"])
+    case = tmp_path / "case"
+    case.mkdir()
+    r.to_parquet(case / "results.parquet")
+    pd.DataFrame({"param": ["COM_AGG"] * 7, "d1": ["DE"] * 7, "d3": ["INDHFO", "INDLFO", "INDGAS", "INDCOG", "INDHFO", "INDLFO", "RSDOIL"],
+                  "d4": ["INDFINOIL", "INDFINOIL", "INDFINGAS", "INDFINGAS", "INDFINOIL", "INDFINOIL", "RSDFINOIL"]}).to_parquet(
+        case / "inputs_params.parquet")
+    b = c.model_base_year("case", data=tmp_path)
+    assert b[("DE", "INDFINOIL")] == pytest.approx(95.0) and ("DE", "INDFINOIL") in b.index
+    assert b[("DE", "INDFINGAS")] == pytest.approx(100.0) and b[("DE", "INDGAS")] == pytest.approx(80.0)   # not 200
+    assert b[("FR", "INDFINOIL")] == pytest.approx(1.0)                             # a member alone makes the aggregate
+
+
+def _tagged(sheet):
+    """(table tag, row) for the rows of a UC sheet in the effort-sharing layout"""
+    tag = None
+    for r in sheet:
+        if len(r) > 5 and r[5].startswith("~UC_T"):
+            tag = r[5]
+        elif len(r) > 5 and r[2]:
+            yield tag, r
+
+
+def test_e85_in_the_petrol_biofuel_band():
+    """E85 (TRAGSLE85, a member of TRAFINOIL) met the new transport-oil floor outside the petrol band: Germany's E85
+    blender took 6,166 kt of ethanol in 2025 on the fifty-ninth fast case, the gate's transport bioenergy 2.46 x
+    Eurostat's. The E85 blender's certificates and its output are in UC_CAL_BIOGSL and UC_CAL_BIOUPGSL, with the
+    petrol blender's coefficients (datapipe/build/calibration.py EXTRA_BLENDERS; docs/data/phase1.md section 138)"""
+    import csv
+    import pandas as pd
+    from datapipe.build import calibration as c
+    toy = pd.DataFrame({2019: [0.05, 0.06]}, index=pd.MultiIndex.from_tuples([("DSL", "DE"), ("GSL", "DE")], names=["blend", "country"]))
+    rows = c.biofuel_sheet(toy, ["DE", "CH"], upper=toy)
+    head = next(r for r in rows if "UC_N" in r)
+    gsl = [r for r in rows if len(r) > 5 and r[2] == "UC_CAL_BIOGSL"]
+    assert [(r[3], r[4]) for r in gsl] == [("BLDGSLSP95", "GREENCERT-FIN"), ("BLDGSLSP95", "TRAGSLSP95"),
+                                           ("BLDGSLE85", "GREENCERT-FIN"), ("BLDGSLE85", "TRAGSLE85")]
+    assert gsl[2][head.index("DE")] == "1" and gsl[2][head.index("CH")] == "" and gsl[2][-2:] == ["0", ""]   # the option once
+    assert float(gsl[3][head.index("DE")]) == pytest.approx(-1.0 * 0.06) == float(gsl[1][head.index("DE")])
+    assert not any(r[3] == "BLDGSLE85" and r[2].startswith("UC_CAL_BIODSL") for r in rows if len(r) > 4)
+    sheet = list(csv.reader(open(c.TARGET / c.BIO_SHEET, newline="", encoding="utf-8")))
+    tag, by = None, {}
+    for r in sheet:
+        if len(r) > 5 and r[5].startswith("~UC_T"):
+            tag = r[5]
+        elif len(r) > 5 and r[2] == "UC_CAL_BIOGSL" and r[4] == "TRAGSLE85":
+            by[tag] = r
+    hs = next(r for r in sheet if "UC_N" in r)
+    assert set(by) == {"~UC_T: UC_FLO~2019~LO", "~UC_T: UC_FLO~2023~LO", "~UC_T: UC_FLO~2025~LO"}
+    sp95 = {(t, r[4]): r for t, r in _tagged(sheet) if r[2] == "UC_CAL_BIOGSL"}
+    for tag, r in by.items():
+        assert float(r[hs.index("DE")]) == pytest.approx(float(sp95[(tag, "TRAGSLSP95")][hs.index("DE")]))   # of its output, the same share
+    up = {r[4]: r for t, r in _tagged(sheet) if r[2] == "UC_CAL_BIOUPGSL" and t == "~UC_T: UC_FLO~2025~UP"}
+    assert float(up["TRAGSLE85"][hs.index("DE")]) == pytest.approx(float(up["TRAGSLSP95"][hs.index("DE")]))
+    assert up["TRAGSLE85"][hs.index("UK")] == "" and by["~UC_T: UC_FLO~2025~LO"][hs.index("UK")] != ""
+
+
+def test_services_new_electricity_uses_at_the_stock_intensity():
+    """The services' new appliances took the 2010 stock's efficiency from SubRES_30's update rows while the COM
+    template's INPUT coefficients are 2019's: 1.2-6.8 times the stock's electricity per unit, and the sector's
+    electricity rose on its own as the old stock retired (Germany 1.43 x Eurostat in 2025). The six update rows now
+    carry the reciprocal of the base year's INPUT (datapipe/build/appliances.py; docs/data/phase1.md section 138)"""
+    import csv
+    from datapipe.build import all as A, appliances as P
+    assert A.ORDER.index("com") < A.ORDER.index("appliances") < A.ORDER.index("dwellings")
+    old, new = P.inputs(P.VEDA / P.TECH), P.inputs(P.V5 / P.TECH)
+    assert new.at["NRbldg_BuildLight", "DE"] == pytest.approx(0.0390008847946337)
+    assert old.at["NRbldg_BuildLight", "DE"] == pytest.approx(0.0865631238551332, abs=1e-6)
+    upd = list(csv.reader(open(P.V5 / P.UPD, newline="", encoding="utf-8")))
+    pub = list(csv.reader(open(P.VEDA / P.UPD, newline="", encoding="utf-8")))
+    head = next(r for r in upd if "PSET_PN" in r and "Attribute" in r)
+    rows = {r[0]: r for r in upd if r and r[0].startswith("NRbldg_") and "EFF" in r[:3]}
+    pubs = {r[0]: r for r in pub if r and r[0].startswith("NRbldg_") and "EFF" in r[:3]}
+    assert set(rows) == {f"NRbldg_{u}*" for u in P.USES} and len(upd) == len(pub)
+    assert float(rows["NRbldg_Vent*"][head.index("DE")][1:]) == pytest.approx(1 / new.at["NRbldg_Vent", "DE"], rel=1e-9)
+    # the template's own ratio kept: the published factor times the published coefficient, on the base year's stock
+    for name, proc in P.USES.items():
+        for g in ("DE", "AT", "ES", "LT"):
+            k_new, k_pub = (float(r[head.index(g)][1:]) for r in (rows[f"NRbldg_{name}*"], pubs[f"NRbldg_{name}*"]))
+            assert k_new * new.at[proc, g] == pytest.approx(k_pub * old.at[proc, g], rel=1e-9)
+        assert rows[f"NRbldg_{name}*"][head.index("CH")] == pubs[f"NRbldg_{name}*"][head.index("CH")]      # not recalculated
+    changed = [(i, j) for i, (x, y) in enumerate(zip(pub, upd)) for j, (u, v) in enumerate(zip(x, y)) if u != v]
+    assert {i for i, _ in changed} == {i for i, r in enumerate(pub) if r and r[0].startswith("NRbldg_") and "EFF" in r[:3]}
+    assert len({j for _, j in changed}) == 27                                                 # the EU-27
+    again, f = P.rewrite_upd(pub, old, new)
+    assert again == upd and int((f != 1).sum().sum()) == 27 * 6 and f.shape == (37, 6)
+    # in the DD's terms: the fluorescent lighting system (relative EFF 1.1919 in SubRES_30's COM_Other) uses 0.84 of the
+    # stock's 2019 electricity per unit, as the template meant it to against the stock of the base year
+    k_new = float(rows["NRbldg_BuildLight*"][head.index("DE")][1:])
+    assert abs(1 / (k_new * 1.1919 * new.at["NRbldg_BuildLight", "DE"]) - 1 / 1.1919) < 1e-9
+    t = P.table()
+    assert t.shape == (37, 6) and (t - 1.0).abs().max().max() < 1e-9 and P.table(P.VEDA / P.UPD).loc["DE"].max() > 6
+    # the households' rows untouched: their coefficients are still the published ones
+    other = lambda book: [r for r in book if not (r and r[0].startswith("NRbldg_") and "EFF" in r[:3])]
+    assert other(pub) == other(upd)
 
 
 def test_high_wind_potential_covers_history():

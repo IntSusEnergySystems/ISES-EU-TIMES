@@ -27,6 +27,11 @@ EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
 REGIONS = "AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK UK".split()
 YEARS, LOW, HIGH, PLUS = tuple(CALIBRATION), 0.85, 1.15, 0.5           # milestones; their statistics' year: CALIBRATION
 UCS = {"IMP": ("UC_IRE-I", "TB*,GI*,IMPELC-*"), "EXP": ("UC_IRE-E", "TB*,GI*,EXPELC-*")}
+# (section 138) a country whose statistics show a transit its links cannot carry in the model's timeslices: Romania's
+# 2024 imports (53.8 PJ) and exports (43.1) both at their floors was 10.1 units of UC slack in 2025 in every solve
+# since D12 (the imports reached 35.6 PJ, the exports exactly their floor: both directions take the same links at the
+# same time). Their floors at LOW_TRANSIT x the flow; the caps as elsewhere
+TRANSIT, LOW_TRANSIT = {"RO"}, 0.5
 
 
 def flows(years=CALIBRATION, path: Path = EUROSTAT) -> pd.DataFrame:
@@ -42,13 +47,13 @@ def flows(years=CALIBRATION, path: Path = EUROSTAT) -> pd.DataFrame:
     return t
 
 
-def sheet(f: pd.DataFrame, regions=REGIONS) -> list[list[str]]:
+def sheet(f: pd.DataFrame, regions=REGIONS, transit=TRANSIT) -> list[list[str]]:
     """the ELC_Trade_calib sheet: the original's layout (a definition row, an option row, a row per year)"""
     cols = [g for g in regions if g in f.index.get_level_values(0)]
     head = ["UC_N", "PSET_Set", "PSET_PN", "Pset_CO", "Attribute", "CSET_CN", "Year", str(YEARS[0]), "AllRegions", *cols]
     blank = lambda: [""] * len(head)
     rows = [["~UC_Sets: R_E: AllRegions"], []]
-    for lim, kind, k in (("LO", "MIN", LOW), ("UP", "MAX", HIGH)):
+    for lim, kind in (("LO", "MIN"), ("UP", "MAX")):
         rows += [["", "", "", "", "", "", f"~UC_T: UC_RHSRT~{lim}"], head]
         for side, (attr, procs) in UCS.items():
             r = blank()
@@ -63,7 +68,8 @@ def sheet(f: pd.DataFrame, regions=REGIONS) -> list[list[str]]:
                 for j, g in enumerate(cols, start=9):
                     v = f.at[(g, side), y] if (g, side) in f.index and y in f.columns else float("nan")
                     if pd.notna(v):
-                        r[j] = repr(round(float(k * v + (PLUS if lim == "UP" else 0.0)), 6))
+                        low = LOW_TRANSIT if (lim == "LO" and g in transit and int(y) > YEARS[0]) else LOW
+                        r[j] = repr(round(float((low if lim == "LO" else HIGH) * v + (PLUS if lim == "UP" else 0.0)), 6))
                 rows.append(r)
         rows.append([])
     return rows

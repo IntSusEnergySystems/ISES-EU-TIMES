@@ -2966,3 +2966,66 @@ fifty-ninth NetZero (`JRC_NetZero_v5-20261212-220321`) submitted on its 2019.
 The fifty-ninth NetZero (`JRC_NetZero_v5-20261212-220321`, on the fifty-ninth BAU's 2019): 41,790,294, UC slack 41 k (the
 BAU's), gate 2019 346 of 532, 2023 149 of 533, 2025 against 2024 135 of 538. The last run of the autonomous phase
 (12 Dec 2026); the handover is docs/data/handover.md.
+
+## 138. The sixtieth batch: E85, the corridor on the model's path, the buildings' electricity and oil
+
+(Resumed 19 Dec 2026 from the handover; read on the fifty-ninth fast case `JRC_BAU_v5_fast25-20261212-205630` and the
+fifty-ninth BAU, before any new solve.)
+
+1. **E85 and the transport-oil floor** (the handover's first item). Germany's TRAFINOIL stood exactly at its floor in
+   2025 (2,158.03 PJ) with 209 PJ of E85 (TRAGSLE85: a member of the aggregate, 85 % ethanol; the blender BLDGSLE85 took
+   6,166 kt of ethanol) and the blends' biofuels besides: the gate's oil products at 0.83 x Eurostat, its bioenergy at
+   2.46 x. Two causes. E85 was outside the petrol band (UC_CAL_BIOGSL counts BLDGSLSP95 only): its blender's certificates
+   and its output are now in UC_CAL_BIOGSL and UC_CAL_BIOUPGSL with the petrol blender's coefficients
+   (calibration.EXTRA_BLENDERS), Eurostat counting E85's ethanol in the petrol share (R5210P). And the corridor's
+   transport oil was the fossil statistic while TRAFINOIL counts the blends whole: a floor at 0.95 x the fossil oil is met
+   with 0.83 x of oil and the rest biofuel. final_energy's transport oil now includes the liquid biofuels (FC_TRA_E,
+   INTAVI, the bunkers), as the buildings' oil always did.
+2. **The milestone corridor on the model's path.** The bands of section 130 spanned the range between Eurostat's value
+   and the model's path (LO 0.95 x the lower, UP 1.05 x the higher). The corridor measures what the model produces
+   (VAR_Comprd of the aggregates), the gate what the sectors consume, so an edge in Eurostat's units lands anywhere in
+   the gate's: on INDFINGAS (natural gas and the steel works' gases, against Eurostat's 4100 and 42xx) the floor was
+   0.95 x Eurostat for every country whose 2019 production exceeds the statistic, and the gate showed Germany's natural
+   gas at 0.79 x in 2023, whose 2019 is at 1.01 (the model kept its steel gases and cut the natural gas), 0.82 x for the
+   countries together, 2 of 24 cells within 5 %. The bands are now around the model's own path, its 2019 value times
+   Eurostat's change, within 0.98-1.03: a calibration year's ratio to Eurostat is its 2019 one, where the base year is
+   right the cell passes, and where it is not the error stays the base year's (the IND port, D11) instead of a drift.
+   The band is narrower than the gate's tolerance so that a solution resting on a bound is within 5 % whenever 2019 is
+   within 2 %. Industry's gas is banded as INDGAS against Eurostat's 4100 (natural gas alone): a member of the FX
+   INDFINGAS, it cannot be in surplus (on the fifty-ninth BAU no member of an FX aggregate is: at most 0.02 PJ), so
+   the floor is burnt.
+3. **Oil both ways.** Industry's oil (INDFINOIL: 0.62 x Eurostat in 2023, 0.57 in 2025, 0.2-0.6 x its own path in every
+   country; its carriers alone could be dumped, the aggregate is FX) and the households' and the services' oil. Those
+   were 1.10 x Eurostat in 2023 (Austria 1.52, Finland 2.27, Italy 1.56) for a reason the fifty-ninth fast case shows:
+   with the 2022-2023 prices LPG and heating oil were cheaper than natural gas, and the devices built then took them:
+   Germany's households burned 33 PJ of LPG in 2019 and 208 in 2023, in the new "gas" boilers (R_ES-SH-*_GAS01-03 take
+   RSDLPG as well as RSDGAS), Austria's 1.2 and 34; Italy built oil boilers for 71 PJ. RSDFINOIL and COMFINOIL are
+   COM_AGG of RSDOIL/RSDLPG and COMOIL/COMLPG, FX in every region.
+4. **The services' electricity, 1.10 x Eurostat in 2023 and 1.21 x in 2025**: not the heat pumps but the new appliances.
+   SubRES_30's update rows (INS-UPD_Others) multiply each new appliance's EFF by the reciprocal of the template's INPUT
+   coefficient, by region; the COM template was recalculated on 2019, the update rows kept the 2010 reciprocals, so per
+   unit of service the new appliances take 1.2-6.8 x the 2019 stock's electricity (Germany: lighting 0.073 against
+   0.039 PJ, ventilation 0.102 against 0.016, ICT 0.0027 against 0.0018). As the old stock retires (PRC_RESID to 0 by
+   2029), Germany's six uses went from 380 PJ in 2019 to 465 in 2023 and 549 in 2025 (+99 PJ of ventilation alone
+   between 2023 and 2025) while Eurostat's services' electricity fell 7 %, and the demands of the six uses follow it.
+   `datapipe/build/appliances.py`: the six update rows on the reciprocal of the base year's INPUT (the overlay's
+   TechELC-COM), so that a new appliance takes the 2019 stock's electricity times the template's ratio (fluorescent
+   lighting 0.84, A+ refrigerators 0.72, the others 1: "equal to other equipments"); 162 of the 222 (region, use)
+   factors change, the ten countries without a recalculated template none. The households' rows need nothing: their
+   INPUT coefficients are still the published ones. Proper new appliances are phase 2's technology update (D4).
+5. **The buildings' electricity banded** (`datapipe/build/sectorelc.py`): the households stood at 0.80 x Eurostat in
+   Austria (whose statistic rose 22 % since 2019), 0.85 x in Slovakia and Slovenia, 1.26 x in Cyprus, 1.12 x in Denmark:
+   their appliance demands follow Eurostat's change, the electric heating and cooling the prices. UC_FLO on RSDELC and
+   COMELC (only the sector's processes take them: the constraint is exactly the gate's figure) within 0.95-1.05 x
+   Eurostat in 2023 and 2025 (on 2024's), as the road electricity; nothing after 2025.
+6. **Romania's import floor**: 10.1 units of UC slack in every solve since D12. Its 2025 imports reached 35.6 PJ for a
+   floor of 45.7 while its exports stood at their floor (36.7) exactly: a transit (Eurostat 2024: 53.8 in, 43.1 out)
+   that its links cannot carry in the model's twelve timeslices. Its floors at 0.5 x the flow after 2019 (trade.TRANSIT).
+
+Two traps found on the way. `calibration --write` copied the published workbook's sheet list over the overlay's and so
+dropped every sheet the other builders had added to Scen_ZATEMP_Calibration: it copies only when the overlay has none.
+And re-basing the whole corridor on the fifty-ninth BAU's 2019 would have moved anchors that the solve itself had
+pushed (one country's RSDHET 3 x): a loop. The corridor sheet keeps its committed anchors; only its TRAFINOIL rows take
+the new statistic (144 bounds).
+
+The batch goes into the sixtieth regeneration (`regen_pair.sh 60`); the results follow.

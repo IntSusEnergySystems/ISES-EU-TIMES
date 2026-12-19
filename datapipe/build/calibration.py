@@ -15,7 +15,8 @@ the year 2015 becomes 2019:
   gases (4100, 42xx);
 - transport: FC_TRA_E plus international aviation (the old balances counted it in transport, and the model's
   aviation demands include it) plus the maritime bunkers' oil other than fuel oil (the model's bunkers burn diesel,
-  TRADST, which TRAFINOIL counts);
+  TRADST, which TRAFINOIL counts), the liquid biofuels blended into these oils included since section 138 (the
+  aggregate counts the blends whole, biofuel and fossil oil alike);
 - households (FC_OTH_HH_E), services (FC_OTH_CP_E);
 - products: solid fuels C0000X0350-0370 + P1000 + S2000, oil O4000XBIO, gas G3000 + C0350-0370, heat H8000, bio
   (the template's "Bio total") R5110-5150_W6000RI + R5300.
@@ -52,6 +53,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 
 from datapipe.build.settings import CALIBRATION
@@ -86,8 +88,10 @@ def _industry_group(product: str) -> str | None:
         return "SOLID"
     if product.startswith("3"):
         return "OIL"
-    if product == "4100" or product.startswith("42"):
-        return "GAS"
+    if product == "4100":
+        return "GASNAT"                  # natural gas alone (section 138); with the derived gases it is GAS
+    if product.startswith("42"):
+        return "GASDER"
     return {"5200": "HEAT", "5541": "BIO", "5542": "BIO"}.get(product)
 
 
@@ -101,6 +105,8 @@ def final_energy(year: int, path: Path = EUROSTAT) -> pd.Series:
         g = _industry_group(p)
         if g:
             out[(geo, "IND", g)] = out.get((geo, "IND", g), 0.0) + v / 1000
+            if g in ("GASNAT", "GASDER"):
+                out[(geo, "IND", "GAS")] = out.get((geo, "IND", "GAS"), 0.0) + v / 1000
     codes = {s: g for g, ss in SIEC.items() for s in ss}
     buildings = {**codes, **{s: g for g, ss in BUILDINGS.items() for s in ss}}
     d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
@@ -109,13 +115,14 @@ def final_energy(year: int, path: Path = EUROSTAT) -> pd.Series:
     v = d.groupby(["nrg_bal", "siec", "geo"])["value"].sum(min_count=1).fillna(0.0)
     for (bal, siec, geo), x in v.items():
         for sector, bals in BALANCE.items():
-            cs = buildings if sector in ("RSD", "COM") else codes
+            cs = buildings if sector in ("RSD", "COM", "TRA") else codes     # transport too since section 138
             if bal in bals and siec in cs:
                 key = (geo, sector, cs[siec])
                 out[key] = out.get(key, 0.0) + x / 1000
-    for geo in d["geo"].unique():               # the bunkers' oil other than fuel oil: the model's TRADST
-        oil, rfo = v.get(("INTMARB", "O4000XBIO", geo), 0.0), v.get(("INTMARB", "O4680", geo), 0.0)
-        out[(geo, "TRA", "OIL")] = out.get((geo, "TRA", "OIL"), 0.0) + max(oil - rfo, 0.0) / 1000
+    for geo in d["geo"].unique():               # the bunkers' oil other than fuel oil: the model's TRADST; their liquid
+        oil, rfo = v.get(("INTMARB", "O4000XBIO", geo), 0.0), v.get(("INTMARB", "O4680", geo), 0.0)   # biofuels too
+        bio = sum(v.get(("INTMARB", s, geo), 0.0) for s in BUILDINGS["OIL"])
+        out[(geo, "TRA", "OIL")] = out.get((geo, "TRA", "OIL"), 0.0) + (max(oil - rfo, 0.0) + bio) / 1000
     # industry's solid fuels as INDFINSOLID counts them: everything the processes burn, the blast furnaces' coke and
     # coal included (FC_IND_E + TI_BF_E, 2019 methodology); the old convention left out the coke equal to the
     # furnaces' gas, and with the furnaces on JRC-IDEES's steel the corridor capped them (section 101)
@@ -158,19 +165,48 @@ def rewrite(rows: list[list[str]], energy: pd.Series, year: int) -> tuple[list[l
 
 def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROOT / "data") -> pd.Series:
     """(region, commodity) -> the base year's production of the corridor's aggregates in a solved case (VAR_Comprd,
-    PJ), without what the dummy import supplies"""
+    PJ), without what the dummy import supplies. An aggregate without a bound has no VAR_Comprd of its own in the
+    result file (INDFINOIL until section 138): the sum of its members' (the case's COM_AGG)"""
     r = pd.read_parquet(data / case / "results.parquet")
     for c in ("attribute", "commodity", "process", "period", "region"):
         r[c] = r[c].astype(str)
-    r["region"] = r["region"].str.upper()
-    com = {c.upper() for c in ("INDFINSOLID", "INDFINGAS", "TRAFINOIL", "RSDFINOIL", "COMFINOIL", "RSDGAS", "COMGAS",
-                               "RSDHET", "COMHET", "RSDBIO", "COMBIO", "RSDCOA", "COMCOA")}
-    r = r[(r["period"] == str(year)) & r["commodity"].str.upper().isin(com)]
+    r["region"], r["commodity"] = r["region"].str.upper(), r["commodity"].str.upper()
+    com = {c.upper() for c in AGGREGATES}
+    members = aggregate_members(data / case / "inputs_params.parquet")
+    r = r[(r["period"] == str(year)) & r["commodity"].isin(com | {m for ms in members.values() for m in ms})]
     made = r[r["attribute"] == "VAR_Comprd"].groupby(["region", "commodity"])["value"].sum()
     dummy = r[(r["attribute"] == "VAR_FOut") & (r["process"] == "IMPNRGZ")].groupby(["region", "commodity"])["value"].sum()
-    out = made.sub(dummy, fill_value=0.0).clip(lower=0.0)
-    out.index = pd.MultiIndex.from_tuples([(a, b.upper()) for a, b in out.index], names=["region", "commodity"])
+
+    def roll_up(s: pd.Series) -> pd.Series:
+        """an aggregate of the corridor without a record of its own (no bound on it in the case) takes the sum of its
+        members'; the members stay under their own names too (INDGAS is one, and has a band of its own)"""
+        parts = [s]
+        for a, ms in members.items():
+            if a in com and not any(c == a for _, c in s.index):
+                part = s[[c in ms for _, c in s.index]]
+                if len(part):
+                    parts.append(part.rename(index={m: a for m in ms}))
+        return pd.concat(parts).groupby(level=[0, 1]).sum()
+
+    out = roll_up(made).sub(roll_up(dummy), fill_value=0.0).clip(lower=0.0)
+    out = out[[c in com for _, c in out.index]]
+    out.index = pd.MultiIndex.from_tuples([(a, b) for a, b in out.index], names=["region", "commodity"])
     return out
+
+
+AGGREGATES = ("INDFINSOLID", "INDFINGAS", "INDGAS", "TRAFINOIL", "RSDFINOIL", "COMFINOIL", "RSDGAS", "COMGAS", "RSDHET",
+              "COMHET", "RSDBIO", "COMBIO", "RSDCOA", "COMCOA", "INDFINOIL")
+MEMBERS = {"INDFINOIL": ("INDHFO", "INDLFO", "INDLPG", "INDNAP", "INDRFG")}       # the DD's COM_AGG, without a case at hand
+
+
+def aggregate_members(inputs) -> dict:
+    """aggregate -> its member commodities (COM_AGG of a case's inputs_*.parquet, any region)"""
+    inputs = Path(inputs)
+    if not inputs.exists():
+        return MEMBERS
+    d = duckdb.sql(f"SELECT DISTINCT upper(d3) AS member, upper(d4) AS agg FROM read_parquet('{inputs}') "
+                   f"WHERE param = 'COM_AGG'").df()
+    return {a: tuple(sorted(g["member"])) for a, g in d.groupby("agg")} if len(d) else MEMBERS
 
 
 # aggregates with no LO side in the base year (section 121): the industry solids' LO, min(B, FC_IND_E + TI_BF_E), took
@@ -263,10 +299,11 @@ def heat_gas(years=CALIBRATION, path: Path = EUROSTAT) -> pd.Series:
     return d.groupby(["geo", "sector", "kind", "year"])["value"].sum(min_count=1).dropna() / 1000
 
 
-def rewrite_annual(rows: list[list[str]], values: pd.Series, kind: str, skip_base: set) -> tuple[list[list[str]], int]:
+def rewrite_annual(rows: list[list[str]], values: pd.Series, kind: str, skip_base: set, no_cap: set = frozenset()
+                   ) -> tuple[list[list[str]], int]:
     """the 2010-2014 calibration bounds (1.05 x Eurostat, Heat_ or Gas_Calibration) as 2019, 2023 and 2025 bounds
     from Eurostat (`values` by milestone: 2025 on 2024's; 2013 and 2014 emptied); the base year 2019 only for the
-    sectors not in `skip_base`"""
+    sectors not in `skip_base`; the (kind, sector) of `no_cap` in no year"""
     out = [list(r) for r in rows]
     i = next(k for k, r in enumerate(out) if "Region" in r and "2010" in r)
     head = out[i]
@@ -283,7 +320,7 @@ def rewrite_annual(rows: list[list[str]], values: pd.Series, kind: str, skip_bas
         sector = (r[head.index("PSET_PN")][:3] if kind == "HEAT" else com[:3]).upper()
         for y, j in cols.items():
             yy = CAL_YEARS[y]
-            if yy is None or (yy == 2019 and sector in skip_base):
+            if yy is None or (yy == 2019 and sector in skip_base) or (kind, sector) in no_cap:
                 r[j] = ""
                 continue
             v = values.get((g, sector, kind, yy))
@@ -336,6 +373,11 @@ BIO_SHEET, BIO_YEARS, BIO_MARGIN = "Biofuel_Calibration.csv", CALIBRATION, 0.97
 BIO_CAP = {("DSL", 2019): 0.085, ("GSL", 2019): 0.065, ("GSL", 2023): 0.13, ("GSL", 2025): 0.13}
 BLENDS = {"DSL": ("BLDDSL", "TRADST", ["R5220B", "R5220P"], ["O4671XR5220B"]),
           "GSL": ("BLDGSLSP95", "TRAGSLSP95", ["R5210B", "R5210P"], ["O4652XR5210B"])}
+# the other blenders of a blend, (blender, blended fuel), whose biofuel and output the band counts too (section 138):
+# E85 (TRAGSLE85, 85 % ethanol) is a member of TRAFINOIL, so the fifty-ninth fast case met the transport-oil floor with
+# it, outside the petrol band: Germany's blender took 6,166 kt of ethanol in 2025 and the gate's transport bioenergy
+# stood at 2.46 x Eurostat's. Eurostat counts E85's ethanol in the petrol share (R5210P in FC_TRA_E)
+EXTRA_BLENDERS = {"GSL": [("BLDGSLE85", "TRAGSLE85")]}
 
 
 def biofuel_shares(years=BIO_YEARS, path: Path = EUROSTAT) -> pd.DataFrame:
@@ -408,10 +450,11 @@ def biofuel_sheet(shares: pd.DataFrame, regions: list[str], margin: float = BIO_
                  ["", "", "UC_N", "PSET_PN", "CSET_CN", *regions, "UC_RHSRT", "UC_RHSRT~0"]]
         for blend, (proc, out, _, _) in BLENDS.items():
             have = [g for g in regions if (blend, g) in table.index and pd.notna(table.at[(blend, g), y])]
-            rows.append(["", "", f"{name}{blend}", proc, "GREENCERT-FIN",
-                         *["1" if g in have else "" for g in regions], "0", "1"])
-            rows.append(["", "", f"{name}{blend}", proc, out,
-                         *[repr(-k * float(table.at[(blend, g), y])) if g in have else "" for g in regions], "", ""])
+            for i, (blender, fuel) in enumerate([(proc, out), *EXTRA_BLENDERS.get(blend, ())]):
+                rows.append(["", "", f"{name}{blend}", blender, "GREENCERT-FIN",
+                             *["1" if g in have else "" for g in regions], "0", "1" if i == 0 else ""])
+                rows.append(["", "", f"{name}{blend}", blender, fuel,
+                             *[repr(-k * float(table.at[(blend, g), y])) if g in have else "" for g in regions], "", ""])
         rows.append([])
     return rows
 
@@ -454,6 +497,11 @@ def _read() -> list[list[str]]:
 
 
 SKIPS = {"HEAT": {"RSD", "COM", "AGR"}, "GAS": {"RSD", "COM", "TRA", "AGR", "IND"}}   # no base-year cap (sections 31-33)
+# (section 138) no cap in any year: industry's gas is the milestone corridor's (INDGAS within 0.98-1.03 of the model's
+# path). The annual cap, 1.05 x Eurostat's gas with the derived gases, sat under the path's floor in nine countries
+# (Italy 428 PJ against 541, Finland 27 against 36: the base year's natural gas above the statistic) and under the
+# corridor's own cap elsewhere; the run folder would have stopped on them
+NO_CAP: set = {("GAS", "IND")}
 
 
 def _floor_years(year: int = 2019) -> dict:
@@ -466,7 +514,7 @@ def write_annual(hg: pd.Series) -> None:
     """Heat_ and Gas_Calibration from the template on `hg` (heat_gas)"""
     for sheet, kind in ((HEAT_SHEET, "HEAT"), (GAS_SHEET, "GAS")):
         rows = list(csv.reader(open(SOURCE / sheet, newline="", encoding="utf-8")))
-        out, n = rewrite_annual(rows, hg, kind, SKIPS[kind])
+        out, n = rewrite_annual(rows, hg, kind, SKIPS[kind], NO_CAP)
         with open(TARGET / sheet, "w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerows(out)
         print(f"{sheet}: {n} rows as {'/'.join(str(y) for y in CAL_YEARS.values() if y)} bounds from Eurostat")
@@ -481,7 +529,8 @@ def write_v5(year: int = 2019, case: str = "JRC_BAU_v5") -> Path:
     TARGET.mkdir(parents=True, exist_ok=True)
     with open(TARGET / SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(out)
-    shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
+    if not (TARGET / "_workbook.json").exists():       # the overlay's list keeps the sheets the other builders added
+        shutil.copy2(SOURCE / "_workbook.json", TARGET / "_workbook.json")
     print(f"{n} bounds rows re-based on the base year {year} of {case}; {m} floors lowered under the annual statistics")
     write_annual(hg)
     write_biofuel(sorted(set(base.index.get_level_values("region"))))
@@ -508,26 +557,41 @@ def annual(year: int = 2019) -> Path:
 # the corridor in the calibration years after 2019 (D12; section 130): interpolated between 2019's narrow band and
 # 2030's wide one, it held nothing, and the fifty-sixth fast case's industry burned 0.77 x Eurostat's gas in 2023 and
 # 0.72 x 2024's in 2025, coal 1.08 x (2019: 0.98 and 0.88): the model switched fuels with 2022-2023's prices as
-# history did not (Germany 143 TWh of gas against 198). Industry's gas (INDGAS, INDCOG, ... aggregated in INDFINGAS,
-# their balances FX: a floor is burnt, not dumped) is held both ways, its solids (INDFINSOLID) capped (their floor
-# took Norway's ferro-alloy reductants, section 121), within MS_BAND x the range between Eurostat's value and the
-# model's 2019 times Eurostat's change since 2019 (the corridor's base-year anchoring, section 35). Industry's oil is
-# not (INDHFO, INDLFO ... are LO balances: a floor could be met by dumping).
+# history did not (Germany 143 TWh of gas against 198).
+#
+# Section 138: the bands are around the model's own path, its 2019 value times Eurostat's change since 2019 (within
+# MS_BAND), no longer around the range between Eurostat's value and that path. The corridor measures what the model
+# produces, the gate what the sectors consume: the gas floor sat at 0.95 x Eurostat in the corridor's units (INDFINGAS,
+# natural gas and the steel works' gases) where the gate showed 0.79 x for Germany, whose 2019 is at 1.01, and 0.82 x
+# for the countries together (2 of 24 cells within 5 % in 2023). On the path, a calibration year's ratio to Eurostat is
+# its 2019 one: where the base year is right the cell passes; where it is not, the error stays visible as the base
+# year's, to be fixed there (the IND port, decision D11), not blurred by a drift. The band is narrower than the gate's
+# tolerance, so that a solution resting on a bound is within 5 % whenever 2019 is within 2 %.
 MS_SHEET, MS_TITLE = "Corridor_Milestones.csv", "Corridor Milestones"
-MS_AGG = {"INDFINGAS": ("IND", "GAS", ("LO", "UP")), "INDFINSOLID": ("IND", "SOLID", ("LO", "UP")),
-          "TRAFINOIL": ("TRA", "OIL", ("LO", "UP"))}
+MS_AGG = {"INDGAS": ("IND", "GASNAT", ("LO", "UP")),             # natural gas alone against Eurostat's 4100: a member of
+                                                               # the FX INDFINGAS, so it cannot be in surplus (a floor is burnt)
+          "INDFINSOLID": ("IND", "SOLID", ("LO", "UP")),         # its floor 0 (NO_LO): capped only
+          "TRAFINOIL": ("TRA", "OIL", ("LO", "UP")),             # the liquid transport fuels, the biofuels blended included
+          "INDFINOIL": ("IND", "OIL", ("LO", "UP")),             # the carriers INDHFO, INDLFO ... alone could be dumped;
+          "RSDFINOIL": ("RSD", "OIL", ("LO", "UP")),             # the aggregates are FX: burnt, not dumped
+          "COMFINOIL": ("COM", "OIL", ("LO", "UP"))}
 # (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
-# x Eurostat in 2023; TRADST, TRAGSL*, TRAJTK, TRALPG and TRAFINOIL have FX balances: a floor is burnt by older vehicles,
-# not dumped)
+# x Eurostat in 2023)
+# (industry's oil: 0.62 x Eurostat in 2023 and 0.57 in 2025 on the fifty-ninth fast case, 0.2-0.6 x its own path in
+# every country; the households' and the services' oil: with the 2022-2023 prices LPG and heating oil were cheaper than
+# natural gas, and the devices built then took them (Germany's households burned 33 PJ of LPG in 2019 and 208 in 2023,
+# in the new "gas" boilers; Italy's new oil boilers 71 PJ): the gate's household oil 1.10 x Eurostat in 2023 (Austria
+# 1.52, Finland 2.27, Italy 1.56), the services' 1.11 x)
 # (the solids' floor is 0, as in the base year (NO_LO): the corridor's own LO, interpolated between 2019 and 2030, rose
 # above the new cap where the solids fell: Estonia's 0.32 PJ against 0.21 in 2023, Hungary's 5.0 against 1.9 in 2025;
 # the fifty-seventh NetZero's run folder stopped on them, section 133)
-MS_BAND = (0.95, 1.05)
+MS_BAND = (0.98, 1.03)
 
 
 def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
-    """(region, commodity, lim, milestone) -> PJ: `base` the model's 2019 aggregates ((region, commodity) -> PJ),
-    `stats` milestone -> final_energy of its statistics' year (2019 included)"""
+    """(region, commodity, lim, milestone) -> PJ: each aggregate of MS_AGG within MS_BAND of the model's path in the
+    milestones after `start`: `base` its 2019 value ((region, commodity) -> PJ) times Eurostat's change since 2019
+    (`stats`: milestone -> final_energy of its statistics' year, 2019 included)"""
     out = {}
     for (g, com), b in base.items():
         if com not in MS_AGG:
@@ -540,10 +604,7 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
                 continue
             path = float(b) * float(e) / float(s0)
             for lim in lims:
-                if lim == "LO":
-                    out[(g, com, lim, m)] = 0.0 if com in NO_LO else MS_BAND[0] * min(path, e)
-                else:
-                    out[(g, com, lim, m)] = MS_BAND[1] * max(path, e)
+                out[(g, com, lim, m)] = (0.0 if com in NO_LO else MS_BAND[0] * path) if lim == "LO" else MS_BAND[1] * path
     return out
 
 
