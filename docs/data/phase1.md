@@ -3057,3 +3057,39 @@ Two more findings of the read, before the sixty-first regeneration:
    An unreachable band is slack priced at 2222 MEUR a unit: visible in the diagnose, attributable, and the model solves
    elsewhere. Checked through xl2times on AT, BE, NO: 72 UC_COMPRD rows, the UC_FLO rows of the biomass, the zero
    floors as COM_BNDPRD. Into the sixty-first regeneration (15:20) with item 7.
+
+**The sixty-first cycle (19 Dec 2026).** All three solved:
+
+| | BAU `JRC_BAU_v5-20261219-160116` | NetZero `JRC_NetZero_v5-20261219-171930` | fast case `JRC_BAU_v5_fast25-20261219-160258` | s59 BAU |
+|---|--:|--:|--:|--:|
+| objective (MEUR, discounted) | 37,493,807 | 41,573,674 | – | 37,305,572 |
+| UC slack (MEUR, discounted) | 644,490 | 644,088 | 63 k | 41,160 |
+| gate 2019 | 348 of 532 | 348 of 532 | 348 of 531 | 346 of 532 |
+| gate 2023 | 204 of 534 | 200 of 534 | 198 of 534 | 158 of 533 |
+| gate 2025 (against 2024) | 198 of 536 | 195 of 535 | 198 of 538 | 136 of 540 |
+
+Cells within 5 % by sector, the full BAU, s59 -> s61: 2023: households 46 -> 67, transport 12 -> 34, services 27 -> 29,
+industry 31 -> 32, agriculture 37; 2025: households 43 -> 71, transport 11 -> 31, services 19 -> 29, industry 24 -> 28,
+agriculture 38. The RSDBIO surplus is gone (382 PJ in 2025 on s59; not in the list any more). Industry's floors were met
+without slack, and its cells did not move: on its own path a calibration year's ratio to Eurostat is the 2019 one, and
+its 2019 is at 48 of 139 (the IND port, D11).
+
+9. **The corridor's own floors bound under the new caps.** The slack sat on two caps: the services' oil (UC_CAL_
+   COMFINOILUP, 81.5 units in 10 regions) and the households' (UC_CAL_RSDFINOILUP, 53.8 in 9), the rest below 6 units
+   (COMBIO's floor 5.7 in ES, FR, SI; INDGAS's floor 4.8 in EL; the services' electricity cap 1.8 in EE). The model
+   was not choosing oil: Germany's services produced 108.86 PJ of oil products in 2023 and 101.35 in 2025, exactly the
+   corridor's floor interpolated by TIMES between its 2019 (123.87) and 2030 (82.58) columns, against Eurostat's fall by
+   half (the cap 69.4 and 66.0); the households' likewise (397 PJ against an interpolated 393). Three fast cases
+   without a regeneration settled it (`x61_noelc`: no electricity bands on the buildings; `x61_nogascap`: no annual gas
+   caps; `x61_oilfree`: no caps on the oil): the oil's excess was identical to the digit in the first two, and the
+   objective fell by the slack's cost in the third. The run folder's check does not see such a conflict (no bound is
+   declared at 2023 or 2025: it is TIMES's interpolation of the corridor's two columns), which is why the sixtieth
+   was infeasible without a word. The corridor's own production floors are now 0 in the calibration years for every
+   banded aggregate (the hard insert table; the bands, user constraints, carry the floors): the sixty-second
+   regeneration (23 Dec 2026, 08:40). Gurobi's feasibility relaxation of the sixtieth matrix ended in numerical
+   trouble (status 12) as once before; the slack of the soft bands is the better diagnostic.
+
+   A second trap on the way: on the sixty-first results INDFINOIL's band was written as 0 in every region. TIMES-OS
+   reports an aggregate's own production as zero where nothing touched it in that period (INDFINOIL in 2019: no bound,
+   no UC) and as the sum of its members elsewhere (2023, 2025: the UC); model_base_year took the zero. It now takes
+   the members' sum wherever the aggregate's own record is missing or zero (test).
