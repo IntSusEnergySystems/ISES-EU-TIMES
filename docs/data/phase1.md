@@ -3093,3 +3093,41 @@ its 2019 is at 48 of 139 (the IND port, D11).
    reports an aggregate's own production as zero where nothing touched it in that period (INDFINOIL in 2019: no bound,
    no UC) and as the sum of its members elsewhere (2023, 2025: the UC); model_base_year took the zero. It now takes
    the members' sum wherever the aggregate's own record is missing or zero (test).
+
+**The sixty-second cycle (23 Dec 2026).** The corridor's own floors at 0:
+
+| | BAU `JRC_BAU_v5-20261223-093037` | NetZero `JRC_NetZero_v5-20261223-103029` | fast case `JRC_BAU_v5_fast25-20261223-093213` | s61 BAU |
+|---|--:|--:|--:|--:|
+| objective (MEUR, discounted) | 36,916,323 | 40,996,083 | – | 37,493,807 |
+| UC slack (MEUR, discounted) | 69,519 | 69,117 | – | 644,490 |
+| gate 2019 | 348 of 532 | 348 of 532 | 348 of 531 | 348 of 532 |
+| gate 2023 | 218 of 534 | 209 of 534 | 208 of 535 | 204 of 534 |
+| gate 2025 (against 2024) | 201 of 535 | 198 of 534 | 197 of 537 | 198 of 536 |
+
+The objective fell by the slack that went (577 k): the oil caps' 135 units are gone. Cells within 5 % by sector,
+the full BAU, s61 -> s62: 2023: services 29 -> 37, households 67 -> 71, industry 32 -> 33, transport 34 -> 35; 2025: +1
+each. The slack left: the services' biomass floor in Spain, France and Slovenia (5.7 units), industry's gas floor in
+Greece (5.5), the services' electricity cap in Estonia (1.9), then items below 1.
+
+10. **A floor on an aggregate whose members may be in surplus is met by making the cheapest member and discarding it.**
+    Industry's oil stood at its floor without a unit of slack, and the gate showed it at 0.45 x Eurostat in 2023
+    (Germany 14 against 44 TWh; 0.96 in 2019). The fuel tech INDHFO00 made 216 PJ of heavy fuel oil in Germany in 2023
+    and the industry burnt 25: 191 PJ, exactly the floor, produced and not used; 1,010 PJ over 27 regions. The UC on the
+    aggregate (UC_COMPRD of INDFINOIL, a COM_AGG) counts the members' surplus as production, and the members INDHFO,
+    INDLFO, INDLPG, INDNAP, INDRFG have LO balances: only the aggregate is FX, which binds nothing. The diagnose had
+    not shown it: the balance row of INDHFO reads 0; `datapipe.diagnose.unburnt` now lists, by the flows, what is
+    produced above what is consumed where the row shows no slack (the networks' losses appear there too: electricity,
+    heat, gas grids). The bands of INDFINOIL, INDFINSOLID and INDGAS are on what is consumed since (UC_COMCON, a row per
+    member, the right-hand side on the first: the template's CapIntermitt layout); TRAFINOIL, RSDFINOIL and COMFINOIL
+    keep UC_COMPRD, their members have FX balances (transport's oil cells 22 of 29, the households' 14 of 18, the
+    services' 11 of 15 in the sixty-second). And an aggregate's own record is never its production: barrier noise
+    (1e-9) where nothing touched it, the surplus where something did; the base year is the sum of the members (test).
+    Into the sixty-third regeneration (23 Dec 2026, 13:54).
+
+What the sixty-second gate still misses, by carrier (the full BAU, 2023 / 2025): households: electricity 8 / 12 of 27
+(the band is 0.95-1.05 and the gate's figure differs slightly from the constraint's: a solution resting on the bound
+falls outside), ambient heat 1 / 0 of 16-17 (0.86-0.88 x, at its band's lower edge 0.85), solar thermal 0 of 7 (0.52-
+0.61), heat 14 / 11 of 20, gas 12 / 13 of 19-20; services: electricity 9 / 7 of 29, gas 3 of 20 (0.83-0.89), heat 10 / 8
+of 20 (0.87-0.89), ambient heat 1 of 11; industry: electricity 10 of 27, gas 6 of 24, coal 5 of 16, oil 1 of 22 (item
+10), biomass 1 of 22 (1.21 x: above its path? it has no band), heat 11 of 14; transport: oil 22 of 29, bioenergy 4 of 22
+(0.96 in total), electricity 8 of 15, gas 2 of 7 (0.37: CNG and LNG, unbanded); agriculture: biomass 2 of 8 (0.80).

@@ -52,6 +52,16 @@ or under `timeout`.
 
 ## Now
 
+- **23 Dec 2026 13:54: the sixty-third regeneration started** (`regen_pair.sh 63`): industry's oil, solids and natural
+  gas banded on what is consumed (UC_COMCON): on the aggregate's production the floor was met with 1,010 PJ of heavy
+  fuel oil made and discarded (the gate's industry oil at 0.45 x Eurostat while the floor held). To read: UC slack,
+  the gate's industry oil cells (1 of 22), `datapipe.diagnose`'s "Produced above consumed, by the flows" (INDHFO should
+  leave it).
+- **23 Dec 2026 12:00: the sixty-second cycle solved** (the corridor's own floors at 0): BAU `JRC_BAU_v5-20261223-093037`
+  36,916,323 (UC slack 69,519: the oil caps' 135 units gone), NetZero `JRC_NetZero_v5-20261223-103029` 40,996,083
+  (69,117); gate BAU 348 / 218 / 201, NetZero 348 / 209 / 198, the fast case 348 / 208 / 197 (s61: 348 / 204 / 198).
+  Results on disk: data/JRC_BAU_v5 and data/JRC_NetZero_v5 (s62, the dashboard's), data/JRC_BAU_v5_s62,
+  tmp/*_s62_*. Details and the next finding: phase1.md section 138.
 - **23 Dec 2026 08:40: the sixty-second regeneration started** (`regen_pair.sh 62`): the sixty-first's model with the
   corridor's own production floors at 0 in the calibration years for every banded aggregate. They bound under the new
   caps (TIMES interpolates them between the corridor's 2019 and 2030 columns: Germany's services' oil at exactly the
