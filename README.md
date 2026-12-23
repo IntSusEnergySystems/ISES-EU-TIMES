@@ -70,6 +70,17 @@ and no marginals: fine for the energy balances and costs shown in the dashboard;
 
 
 
+**The updated model (phase 1, `v5`)**: base year 2019, calibration years 2023 and 2025 (held to Eurostat's 2024),
+milestones to 2060; BAU and NetZero solve with TIMES-OS and Gurobi through the studio (`scenarios/JRC_*_v5.toml`).
+Its check against the statistics — the (country, sector, carrier) cells of final energy above 1 TWh that are within
+5 % of Eurostat — stood at 349 of 532 in 2019, 217 of 536 in 2023 and 205 of 537 in 2025 on the sixty-third BAU
+(23 Dec 2026; on 12 Dec: 346 / 158 / 136). The calibration years are held by bands written as user constraints around
+each quantity's own path (its 2019 value times Eurostat's change), so that a solution resting on a band is within
+the statistics' tolerance and a band that cannot be met shows as priced slack, never as an infeasible model. What
+remains is mostly 2019's industry (the IND template's port, decision D11) and the buildings' ambient heat and solar;
+the state, the method and the open items: `docs/data/handover.md`, the notes `docs/data/phase1.md` (section 138),
+the log `docs/data/progress.md`.
+
 ## 1. What is where
 
 | Path | What |
@@ -142,8 +153,15 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
    by a patched xl2times (`datapipe/veda/regenerate.sh`), compared value by value with the published ones (AT, BE,
    NO: 143,410 of 143,467 values the same, none different; full model 99.9 %); the pipeline skeleton
    (`Snakefile`, `datapipe/`). **Gate met (30 Nov 2026)**: the regenerated cases solve to the published objectives,
-   BAU 47,007,789.8 (−6.4e-9) and NetZero 54,575,413.1 (+5.4e-10). Phase 1 (base year 2019, the v5 model) is under
-   way (`docs/data/phase1.md`; running log: `docs/data/progress.md`).
+   BAU 47,007,789.8 (−6.4e-9) and NetZero 54,575,413.1 (+5.4e-10).
+10. **Phase 1, the updated model** (`docs/data/phase1.md`; running log: `docs/data/progress.md`; handover:
+    `docs/data/handover.md`): the base-year templates on 2019 statistics (SUP, ELC, AGR, RSD, COM, IND, TRA), the
+    power fleet, prices and demands moved to 2019, the calibration years 2023 and 2025 on Eurostat (decision D12) by
+    bands around the model's own path, the pre-run checks and the gate (`datapipe.validate --carriers`). Sixty-four
+    regeneration cycles so far (one is about 3.5 h: xl2times on nic5, the fast case on nic6, the BAU and NetZero
+    solves); the gate at 349 / 217 / 205 cells (2019 / 2023 / 2025). Next in order: 2019's industry (the IND port,
+    D11), the ambient-heat band's coverage, the 2020-2024 investments on history, the non-EU countries' statistics,
+    then the plan's remaining phase-1 items (driver-based demands, prices, the 2030-2050 policy).
 
 ## 3. Decisions (and why)
 
