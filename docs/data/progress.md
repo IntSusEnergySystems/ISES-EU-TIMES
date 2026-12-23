@@ -52,6 +52,14 @@ or under `timeout`.
 
 ## Now
 
+- **23 Dec 2026 23:33: the sixty-fifth regeneration started** (`regen_pair.sh 65`): the buildings' gas, district heat,
+  coal and solar thermal heat and transport's gas on their paths, on what is consumed (0.97-1.03); solar thermal heat a
+  group of the buildings in the corridor's statistic. To read: the households' gas, heat, coal and solar cells (9 of 19,
+  14 of 20, 0 of 4, 0 of 7 on the sixty-fourth), the services' gas and heat (4 of 20, 8 of 20), the RSDCOA surplus, the
+  UC slack. The sixty-fourth NetZero (`JRC_NetZero_v5-20261223-230536`, 3,000 barrier iterations) solves meanwhile.
+- **23 Dec 2026 23:00: the sixty-fourth BAU solved**: `JRC_BAU_v5-20261223-193715` 36,913,684 (UC slack 77,190), gate
+  348 / 277 / 262 (s63: 349 / 217 / 205): households 103 of 135 and 102 of 137 (70, 71), services 62 of 104 and 59 of
+  102 (37, 32). Results: data/JRC_BAU_v5 (s64, the dashboard's BAU), data/JRC_BAU_v5_s64, tmp/*_s64_*.
 - **23 Dec 2026 19:50: the sixty-fourth fast case read** (`JRC_BAU_v5_fast25-20261223-193842`): gate 345 / 270 / 255 (s63's
   fast case: 347 / 216 / 196). The bands inside the tolerance did it: the households' electricity 26 of 27 cells within
   5 % in 2023 (9), 25 of 27 in 2025; their ambient heat 12 of 16 and 15 of 17 (1 and 0); the services' electricity 29 of

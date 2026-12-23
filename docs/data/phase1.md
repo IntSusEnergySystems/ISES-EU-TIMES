@@ -3159,3 +3159,23 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     pumps' explicit ambient inputs, the gate every electric heater's heat (water heating included) shared with cooling;
     in France's and Finland's services the gate shows 1.45-1.52 x Eurostat with the band met, so the band's coverage is
     to align with `datapipe.validate.ambient_heat`.
+
+   **The sixty-fourth cycle (23-24 Dec 2026).** BAU `JRC_BAU_v5-20261223-193715`: 36,913,684 (UC slack 77,190: the
+   services' electricity cap in Estonia and Greece, 3.4 units; the rest as before); gate 348 of 532 / 277 of 538 / 262
+   of 537. Cells within 5 % by sector, s63 -> s64: 2023: households 70 -> 103 of 135, services 37 -> 62 of 104, industry
+   33 -> 34, transport 35 -> 36, agriculture 37; 2025: households 71 -> 102 of 137, services 32 -> 59 of 102. The
+   households' electricity 26 of 27 and 25 of 27 cells (9, 12), their ambient heat 12 of 16 and 15 of 17 (1, 0); the
+   services' electricity 29 of 29 and 28 of 29 (9, 7), their ambient heat 8 of 11 (1). (Its solve took 3 h 20 with
+   the iteration limit at 3,000; the sixty-third's 80 min.) NetZero `JRC_NetZero_v5-20261223-230536` was submitted at
+   23:05 with the same limit.
+
+12. **The buildings' gas, district heat, coal and solar thermal heat, and transport's gas, on their paths** (the
+    sixty-fifth regeneration, 23 Dec 23:33). What the sixty-fourth gate still misses in the buildings: the households'
+    gas 9 of 19 cells (1.02 x Eurostat together) and 11 of 20, their district heat 14 of 20 and 10 of 20, their coal 0
+    of 4, their solar thermal heat 0 of 7 (0.60 x: the stock's output falls while Eurostat's rose a fifth), their oil
+    13 of 18 (their 2019 ratios); the services' gas 4 of 20 (0.87) and 4 of 20, their heat 8 of 20 (0.87) and 7 of 20,
+    their oil 11 of 15; transport's gas 2 of 7 (0.37: CNG and LNG, unbanded). RSDGAS, COMGAS, RSDHET, COMHET, RSDCOA,
+    COMCOA, RSDSOL, COMSOL and TRAGAS join MS_AGG on what is consumed (MS_CONS), within 0.97-1.03 of the path; solar
+    thermal heat becomes a group of the buildings in the corridor's statistic (RA410). The households' coal dumped
+    (RSDCOA 126-185 PJ produced and not used) should leave the surpluses with its corridor floor at 0. The band is
+    0.97-1.03 since (was 0.98-1.03).
