@@ -2457,8 +2457,10 @@ def test_industry_gas_held_in_the_calibration_years():
     # production floors at 0 that override the corridor's own interpolation
     rows = list(csv.reader(open(c.TARGET / c.MS_SHEET, newline="", encoding="utf-8")))
     head = rows[1]
-    assert {(r[2], r[4], r[5]) for r in rows[2:]} == {("LO", y, com) for com in ("COMBIO", "INDFINSOLID", "RSDBIO") for y in ("2023", "2025")}
-    assert all(float(r[head.index("DE")]) == 0.0 for r in rows[2:])
+    # every banded aggregate: the corridor's own floor, interpolated by TIMES between 2019 and 2030, bound under the
+    # new caps (Germany's services' oil at exactly the interpolated floor, 108.9 PJ in 2023 against a cap of 69)
+    assert {(r[2], r[4], r[5]) for r in rows[2:]} == {("LO", y, com) for com in c.MS_AGG for y in ("2023", "2025")}
+    assert all(float(r[head.index("DE")]) == 0.0 for r in rows[2:]) and len(rows) == 2 + 2 * len(c.MS_AGG)
     bands = list(csv.reader(open(c.TARGET / c.BAND_SHEET, newline="", encoding="utf-8")))
     uh = next(r for r in bands if r and r[0] == "UC_N")
     tags = [r[5] for r in bands if len(r) > 5 and r[5].startswith("~UC_T")]
@@ -2530,6 +2532,7 @@ def test_transport_oil_counts_the_biofuels_and_industry_oil_its_members(tmp_path
                       ("VAR_Comprd", "INDGAS", "-", "2019", "DE", 80.0), ("VAR_Comprd", "INDCOG", "-", "2019", "DE", 20.0),
                       ("VAR_Comprd", "INDLFO", "-", "2023", "DE", 30.0), ("VAR_Comprd", "INDHFO", "-", "2019", "FR", 1.0)],
                      columns=["attribute", "commodity", "process", "period", "region", "value"])
+    r = pd.concat([r, pd.DataFrame([("VAR_Comprd", "INDFINOIL", "-", "2019", "FR", 0.0)], columns=r.columns)], ignore_index=True)
     case = tmp_path / "case"
     case.mkdir()
     r.to_parquet(case / "results.parquet")
@@ -2539,7 +2542,10 @@ def test_transport_oil_counts_the_biofuels_and_industry_oil_its_members(tmp_path
     b = c.model_base_year("case", data=tmp_path)
     assert b[("DE", "INDFINOIL")] == pytest.approx(95.0) and ("DE", "INDFINOIL") in b.index
     assert b[("DE", "INDFINGAS")] == pytest.approx(100.0) and b[("DE", "INDGAS")] == pytest.approx(80.0)   # not 200
-    assert b[("FR", "INDFINOIL")] == pytest.approx(1.0)                             # a member alone makes the aggregate
+    assert b[("FR", "INDFINOIL")] == pytest.approx(1.0)                             # its own record of 0: the members' sum
+    real = c.model_base_year("JRC_BAU_v5") if (c.ROOT / "data" / "JRC_BAU_v5").exists() else None
+    if real is not None:
+        assert real[("DE", "INDFINOIL")] == pytest.approx(170.4, abs=0.2) and real[("DE", "TRAFINOIL")] > 2500
 
 
 def _tagged(sheet):

@@ -166,7 +166,7 @@ def rewrite(rows: list[list[str]], energy: pd.Series, year: int) -> tuple[list[l
 def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROOT / "data") -> pd.Series:
     """(region, commodity) -> the base year's production of the corridor's aggregates in a solved case (VAR_Comprd,
     PJ), without what the dummy import supplies. An aggregate without a bound has no VAR_Comprd of its own in the
-    result file (INDFINOIL until section 138): the sum of its members' (the case's COM_AGG)"""
+    result file, or a zero one (INDFINOIL in 2019): there the sum of its members' (the case's COM_AGG)"""
     r = pd.read_parquet(data / case / "results.parquet")
     for c in ("attribute", "commodity", "process", "period", "region"):
         r[c] = r[c].astype(str)
@@ -178,15 +178,22 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
     dummy = r[(r["attribute"] == "VAR_FOut") & (r["process"] == "IMPNRGZ")].groupby(["region", "commodity"])["value"].sum()
 
     def roll_up(s: pd.Series) -> pd.Series:
-        """an aggregate of the corridor without a record of its own (no bound on it in the case) takes the sum of its
-        members'; the members stay under their own names too (INDGAS is one, and has a band of its own)"""
-        parts = [s]
+        """an aggregate of the corridor (COM_AGG) whose own record is missing or zero in a region takes the sum of its
+        members' there; the members stay under their own names too (INDGAS is one, and has a band of its own). TIMES-OS
+        reports an aggregate's own production as zero where no bound or UC touched it (INDFINOIL in 2019 until the
+        bands, all of INDFINOIL in the sixty-first BAU) and as its members' sum elsewhere"""
+        v = {(g, c): float(x) for (g, c), x in s.items()}
         for a, ms in members.items():
-            if a in com and not any(c == a for _, c in s.index):
-                part = s[[c in ms for _, c in s.index]]
-                if len(part):
-                    parts.append(part.rename(index={m: a for m in ms}))
-        return pd.concat(parts).groupby(level=[0, 1]).sum()
+            if a not in com:
+                continue
+            tot: dict = {}
+            for (g, c), x in v.items():
+                if c in ms:
+                    tot[g] = tot.get(g, 0.0) + x
+            for g, x in tot.items():
+                if v.get((g, a), 0.0) <= 1e-9:
+                    v[(g, a)] = x
+        return pd.Series(v, dtype=float)
 
     out = roll_up(made).sub(roll_up(dummy), fill_value=0.0).clip(lower=0.0)
     out = out[[c in com for _, c in out.index]]
@@ -626,21 +633,26 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
 
 
 def milestone_sheet(bounds: dict) -> list[list[str]]:
-    """the insert table that stays hard: the production floors set to 0 in the calibration years for the aggregates
-    that may be in surplus or have no floor (NO_LO, MS_UC), overriding the corridor's own interpolation there"""
+    """the insert table that stays hard: the corridor's own production floors set to 0 in the calibration years for
+    every banded aggregate (the bands, user constraints, carry the floors), overriding its interpolation there"""
     regions = sorted({g for g, _, _, _ in bounds})
     rows = [["", "~TFM_INS"], ["", "TimeSlice", "LimType", "Attribute", "Year", "Cset_CN", *regions]]
-    for com in sorted(NO_LO | set(MS_UC)):
+    for com in sorted(MS_AGG):
         for m in sorted({m for _, c, l, m in bounds if c == com and l == "LO"}):
             rows.append(["", "ANNUAL", "LO", "COM_BNDPRD", str(m), com,
-                         *["0.0" if (g, com, "LO", m) in bounds else "" for g in regions]])
+                         *["0.0" if (g, com, "LO", m) in bounds or com in NO_LO else "" for g in regions]])
     return rows
 
 
-# (the sixtieth regeneration was infeasible: the bands as hard bounds on production, COM_BNDPRD, asked for more than the
-# stocks, the start dates or the supply could deliver in some region. They are user constraints now, UC_COMPRD on the
-# aggregate's production (UC_FLO on what the sector takes for MS_UC), in Corridor_Bands.csv: an unreachable band is
-# priced slack in the diagnose (IMPDUCZ, 2222 MEUR a unit), visible and attributable, not a model that does not solve)
+# (the sixtieth regeneration was infeasible, and the sixty-first showed why: not the stocks, the corridor's own floors.
+# Interpolated by TIMES between the 2019 and 2030 columns of Calibration_2015-2050, they still bound in 2023 and 2025:
+# the services' oil in Germany at 108.86 PJ in 2023 and 101.35 in 2025, exactly the interpolated floor, against Eurostat's
+# fall by half (the cap 69 and 66); the households' likewise. The run folder's check does not see it (no bound is declared
+# at those years). Three fast cases confirmed it: without the electricity bands, without the gas caps, the oil's excess
+# was identical to the digit. The bands are user constraints now, UC_COMPRD on the aggregate's production (UC_FLO on what
+# the sector takes for MS_UC), in Corridor_Bands.csv, and the corridor's own floors are 0 in the calibration years for
+# every banded aggregate (milestone_sheet): an unreachable band is priced slack in the diagnose (IMPDUCZ, 2222 MEUR a
+# unit), visible and attributable, not a model that does not solve)
 BAND_SHEET, BAND_TITLE = "Corridor_Bands.csv", "Corridor Bands"
 
 

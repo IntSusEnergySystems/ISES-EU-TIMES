@@ -17,7 +17,7 @@ OUT=$ROOT/diag/$NAME
 mkdir -p $ROOT/diag
 cd $TIMESOS
 rm -rf $OUT
-python TIMES.py run $ROOT/studio/cases/$RUN/${RUN%%-20*} --no-solve --jacobian --out $OUT > $ROOT/diag/jacobian_$NAME.log 2>&1 || { tail -5 $ROOT/diag/jacobian_$NAME.log; exit 1; }
+python TIMES.py run $ROOT/studio/cases/$RUN/${RUN%%-20*} --no-solve --jacobian --out $OUT > $ROOT/diag/jacobian_$NAME.log 2>&1 || true      # (--no-solve ends with "NOT SOLVED": not an error here)
 M=$(find $OUT -name "*.gdx" | head -1)
 echo "matrix: $M"
-python $ROOT/diag/feasrelax_19dec.py "$M" $ROOT/diag/$NAME.csv --threads 40
+$TIMESOS/.venv/bin/python $ROOT/diag/feasrelax_19dec.py "$M" $ROOT/diag/$NAME.csv --threads 40

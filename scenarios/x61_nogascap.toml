@@ -1,0 +1,7 @@
+description = "Experiment (section 138): the sixty-first fast case without the annual gas caps on the buildings: does gas block the oil's substitutes?"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/x61_nogascap/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]
