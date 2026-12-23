@@ -52,6 +52,26 @@ or under `timeout`.
 
 ## Now
 
+- **23 Dec 2026 08:40: the sixty-second regeneration started** (`regen_pair.sh 62`): the sixty-first's model with the
+  corridor's own production floors at 0 in the calibration years for every banded aggregate. They bound under the new
+  caps (TIMES interpolates them between the corridor's 2019 and 2030 columns: Germany's services' oil at exactly the
+  interpolated floor, 108.9 PJ in 2023 against a cap of 69) and were the sixtieth's infeasibility; the fast cases
+  x61_noelc, x61_nogascap and x61_oilfree (overrides on the sixty-first, no regeneration, 12 min each on nic6) proved it:
+  the oil's excess identical to the digit without the electricity bands or the gas caps. To read: the UC slack (644,490
+  discounted on the sixty-first, of which the two oil caps 135 units), the gate (348 / 204 / 198).
+- **19 Dec 2026 18:39: the sixty-first cycle solved** (the bands as user constraints, the biomass on consumption): BAU
+  `JRC_BAU_v5-20261219-160116` 37,493,807 (UC slack 644,490), NetZero `JRC_NetZero_v5-20261219-171930` 41,573,674
+  (644,088); gate BAU 348 / 204 / 198, NetZero 348 / 200 / 195, the fast case 348 / 198 / 198 (s59: 346 / 158 / 136,
+  346 / 149 / 135, 349 / 159 / 144). Households +21 / +28 cells within 5 % in 2023 / 2025, transport +22 / +20, services
+  +2 / +10, industry +1 / +4; the RSDBIO surplus gone. Results on disk: data/JRC_BAU_v5, data/JRC_NetZero_v5 (s61),
+  data/JRC_BAU_v5_s61, tmp/*_s61_*. Gurobi's feasibility relaxation of the sixtieth matrix (nic6, diag/out_fast60):
+  status 12, numerical trouble, as on an earlier model; the soft bands' slack is the diagnostic that works.
+- **Working notes (19-23 Dec): a floor is read where it binds, not where it is declared.** The run folder's check
+  compares LO and UP declared for the same year; TIMES interpolates the corridor's 2019 and 2030 columns into 2023 and
+  2025, so a conflict there is silent. Any new bound of the calibration years on a corridor aggregate must come with
+  the corridor's own floor at 0 there (the hard insert table does it for all of MS_AGG now). And an aggregate's
+  VAR_Comprd is 0 in TIMES-OS's results where nothing touched it in that period: never read an aggregate's value from
+  its own record without the members' sum as the fallback.
 - **19 Dec 2026 15:20: the sixty-first regeneration started** (`regen_pair.sh 61`): the sixtieth's batch with its bands as
   user constraints (Corridor_Bands.csv: UC_COMPRD on the aggregate's production, slack priced like every UC), and the
   buildings' biomass banded on what the boilers burn (its production floor had been met by throwing the fuel away: 382
