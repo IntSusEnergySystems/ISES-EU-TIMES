@@ -2685,7 +2685,7 @@ def test_heat_pumps_on_eurostat_ambient_heat():
                                                  ("R_ES-*-SPHEAT", "2025", "1"), ("RSDELC", "2025", "-1"),
                                                  ("RSDAHT,RSDGHT", "2025", "1")]
     assert rsd[2][1] == "R_ES-*"                     # the new heat pumps' explicit ambient heat (section 134)
-    assert float(rsd[0][head.index("FR")]) == pytest.approx(0.85 * e.at[("RSD", "FR"), 2023], rel=1e-6)
+    assert float(rsd[0][head.index("FR")]) == pytest.approx(0.96 * e.at[("RSD", "FR"), 2023], rel=1e-6)   # inside the gate's tolerance (was 0.85: every cell on the floor)
     assert rsd[1][head.index("FR")] == "" and rsd[0][head.index("SE")] == ""          # Sweden reports none
     up = [r for r in rows if r and r[0] == "UC_CAL_AMBCOMUP"]
     assert up[0][1] == "C_ES-SH-*_ELC,C_ES-SH-*_ELC02,C_ES-SH-*_ELC03" and up[1][2] == "COMELC"

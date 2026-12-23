@@ -39,7 +39,9 @@ SECTORS = {"RSD": ("FC_OTH_HH_E", "R_ES-SH-*_ELC-HP*", "R_ES-*-SPHEAT", "RSDELC"
 # the new heat pumps take their ambient heat as an explicit input (section 134): every process of the sector
 EXPLICIT = {"RSD": ("R_ES-*", "RSDAHT,RSDGHT"), "COM": ("C_ES-*", "COMAHT,COMGHT")}
 YEARS = {m: s for m, s in CALIBRATION.items() if m > START}          # milestone -> the statistics' year
-LOW, HIGH, MIN_PJ = 0.85, 1.15, 0.5
+# inside the gate's tolerance since the sixty-fourth cycle: at 0.85 every household sat on the floor (0.85-0.88 x
+# Eurostat on the sixty-second BAU, 1 of 16 cells within 5 %); 0.96 leaves the gate's margin (phase1.md section 138)
+LOW, HIGH, MIN_PJ = 0.96, 1.10, 0.5
 REGIONS = "AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK UK".split()
 
 

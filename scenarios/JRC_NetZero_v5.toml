@@ -2,6 +2,6 @@ description = "The updated model, phase 1, with the published JRC_NetZero's scen
 source = "tmp/v5/JRC_NetZero/case"
 
 [solve]
-options = ["Method=2", "Crossover=0", "BarHomogeneous=1"]   # without it the barrier stalled (OTHER_LIMIT, 30 Nov)
+options = ["Method=2", "Crossover=0", "BarHomogeneous=1", "BarIterLimit=3000"]   # without BarHomogeneous the barrier stalled (OTHER_LIMIT, 30 Nov); the default 250 barrier iterations ended the sixty-third NetZero at a "sub-optimal termination"
 cpus = 40
 time = "0-05:00:00"
