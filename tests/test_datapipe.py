@@ -2457,13 +2457,13 @@ def test_industry_gas_held_in_the_calibration_years():
     b = c.milestone_bounds(base, stats)
     # the buildings' biomass may be in surplus: no production floor (it was met by throwing the fuel away), the floor
     # on what the sector's processes take, the cap on the production (section 138)
-    assert b[("DE", "RSDBIO", "LO", 2023)] == 0.0 and b[("DE", "RSDBIO", "USE", 2023)] == pytest.approx(0.98 * 90.0)
+    assert b[("DE", "RSDBIO", "LO", 2023)] == 0.0 and b[("DE", "RSDBIO", "USE", 2023)] == pytest.approx(c.MS_BAND[0] * 90.0)
     assert b[("DE", "RSDBIO", "UP", 2023)] == pytest.approx(1.03 * 90.0) and ("DE", "INDGAS", "USE", 2023) not in b
-    assert b[("DE", "INDGAS", "LO", 2023)] == pytest.approx(0.98 * 99.0)                 # 110 x 0.9: the model's path
+    assert b[("DE", "INDGAS", "LO", 2023)] == pytest.approx(c.MS_BAND[0] * 99.0)                 # 110 x 0.9: the model's path
     assert b[("DE", "INDGAS", "UP", 2023)] == pytest.approx(1.03 * 99.0)                 # not 1.05 x max(99, 90)
     assert b[("DE", "INDFINSOLID", "UP", 2023)] == pytest.approx(1.03 * 40.0)
     assert b[("DE", "INDFINSOLID", "LO", 2023)] == 0.0 and ("DE", "INDFINSOLID", "UP", 2025) not in b   # section 133
-    assert b[("DE", "RSDFINOIL", "LO", 2023)] == pytest.approx(0.98 * 34.0)              # section 138: both ways
+    assert b[("DE", "RSDFINOIL", "LO", 2023)] == pytest.approx(c.MS_BAND[0] * 34.0)              # section 138: both ways
     assert b[("DE", "RSDFINOIL", "UP", 2023)] == pytest.approx(1.03 * 34.0)
     assert not any(k[1] == "RSDGAS" for k in b) and not any(k[3] == 2019 for k in b)
     # the bands are user constraints (the sixtieth regeneration was infeasible with them as hard bounds): UC_COMPRD on
@@ -2503,6 +2503,15 @@ def test_industry_gas_held_in_the_calibration_years():
             assert rows_by[(f"UC_CAL_{com}{suffix}", "2025")][0][5] == "" and rows_by[(f"UC_CAL_{com}{suffix}", "2023")][0][5] == "1"
         if com not in ("INDFINSOLID", *c.MS_UC):
             assert float(rows_by[(f"UC_CAL_{com}", "2023")][0][uh.index("DE")]) < float(rows_by[(f"UC_CAL_{com}UP", "2023")][0][uh.index("DE")])
+    # (the sixty-fifth cycle) the buildings' gas, heat, coal and solar thermal heat and transport's gas on their paths,
+    # on what is consumed; the solar on Eurostat's change of its solar thermal heat (RA410), a group of the buildings
+    assert {"RSDGAS", "COMGAS", "RSDHET", "COMHET", "RSDCOA", "COMCOA", "RSDSOL", "COMSOL", "TRAGAS"} <= set(c.MS_AGG)
+    assert all(c.MS_CONS[k] == (k,) for k in ("RSDGAS", "RSDSOL", "TRAGAS")) and c.BUILDINGS["SOL"] == ["RA410"]
+    solar = rows_by[("UC_CAL_RSDSOL", "2023")][0][uh.index("DE")]
+    e23, e19 = c.final_energy(2023), c.final_energy(2019)
+    path_solar = c.model_base_year("JRC_BAU_v5")[("DE", "RSDSOL")] * e23[("DE", "RSD", "SOL")] / e19[("DE", "RSD", "SOL")]
+    assert float(solar) == pytest.approx(c.MS_BAND[0] * path_solar, rel=1e-6) and float(rows_by[("UC_CAL_RSDSOLUP", "2023")][0][uh.index("DE")]) > float(solar)
+    assert float(rows_by[("UC_CAL_RSDCOA", "2023")][0][uh.index("FR")]) > 0 and float(rows_by[("UC_CAL_TRAGAS", "2023")][0][uh.index("DE")]) > 0
     # (the sixty-second cycle) industry's oil on what is burnt: a row per member, the right-hand side on the first
     assert [x[2] for x in rows_by[("UC_CAL_INDFINOIL", "2023")]] == list(c.MS_CONS["INDFINOIL"]) and c.MS_CONS["INDGAS"] == ("INDGAS",)
     assert rows_by[("UC_CAL_INDFINOIL", "2023")][1][uh.index("DE")] == "" and float(rows_by[("UC_CAL_INDFINOIL", "2023")][0][uh.index("DE")]) > 150

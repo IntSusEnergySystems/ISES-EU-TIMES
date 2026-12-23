@@ -69,7 +69,8 @@ SIEC = {"SOLID": ["C0000X0350-0370", "P1000", "S2000"], "OIL": ["O4000XBIO"], "G
         "HEAT": ["H8000"], "BIO": ["R5110-5150_W6000RI", "R5300"]}
 # the buildings' oil devices burn the blended liquid biofuels, their biomass boilers the charcoal and renewable waste
 # too: the corridor counts them as the services' reconciliation does (datapipe.build.com.products, section 97)
-BUILDINGS = {"OIL": ["R5210B", "R5210P", "R5220B", "R5220P", "R5230B", "R5230P", "R5290"], "BIO": ["R5160", "W6210"]}
+BUILDINGS = {"OIL": ["R5210B", "R5210P", "R5220B", "R5220P", "R5230B", "R5230P", "R5290"], "BIO": ["R5160", "W6210"],
+             "SOL": ["RA410"]}                       # (solar thermal heat, the buildings' group since the sixty-fifth cycle)
 SOURCE_COLS = {"SOLID": 107, "OIL": 108, "GAS": 109, "HEAT": 110, "BIO": 112}   # DD..DI of the sheet: 2015, PJ
 REGION_COL, SECTOR_COL = 104, 105                                                 # DA, DB
 
@@ -77,7 +78,7 @@ REGION_COL, SECTOR_COL = 104, 105                                               
 def group(commodity: str) -> str:
     c = commodity.upper()
     for suffix, g in (("SOLID", "SOLID"), ("COA", "SOLID"), ("OIL", "OIL"), ("GAS", "GAS"), ("HET", "HEAT"),
-                      ("BIO", "BIO")):
+                      ("BIO", "BIO"), ("SOL", "SOL")):
         if c.endswith(suffix):
             return g
     raise ValueError(commodity)
@@ -201,7 +202,7 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
 
 
 AGGREGATES = ("INDFINSOLID", "INDFINGAS", "INDGAS", "TRAFINOIL", "RSDFINOIL", "COMFINOIL", "RSDGAS", "COMGAS", "RSDHET",
-              "COMHET", "RSDBIO", "COMBIO", "RSDCOA", "COMCOA", "INDFINOIL")
+              "COMHET", "RSDBIO", "COMBIO", "RSDCOA", "COMCOA", "INDFINOIL", "RSDSOL", "COMSOL", "TRAGAS")
 MEMBERS = {"INDFINOIL": ("INDHFO", "INDLFO", "INDLPG", "INDNAP", "INDRFG")}       # the DD's COM_AGG, without a case at hand
 
 
@@ -587,7 +588,18 @@ MS_AGG = {"INDGAS": ("IND", "GASNAT", ("LO", "UP")),             # natural gas a
           "RSDFINOIL": ("RSD", "OIL", ("LO", "UP")),             # the aggregates are FX: burnt, not dumped
           "COMFINOIL": ("COM", "OIL", ("LO", "UP")),
           "RSDBIO": ("RSD", "BIO", ("LO", "UP")),                 # capped on the production; the floor on the use (MS_UC)
-          "COMBIO": ("COM", "BIO", ("LO", "UP"))}
+          "COMBIO": ("COM", "BIO", ("LO", "UP")),
+          # (the sixty-fifth cycle) the buildings' gas, district heat, coal and solar thermal heat and transport's gas
+          # on their paths: on the sixty-fourth fast case the households' gas was within 5 % in 9 of 19 cells, their heat
+          # in 14 of 20, their coal in 0 of 4 (the households' coal dumped: RSDCOA 126-185 PJ produced and not used),
+          # their solar thermal in 0 of 7 (0.60 x Eurostat: the stock's output falls while Eurostat's rose a fifth); the
+          # services' gas 4 of 20, their heat 8 of 20. Their commodities may be in surplus, or take another's: all on
+          # what is consumed (MS_CONS)
+          "RSDGAS": ("RSD", "GAS", ("LO", "UP")), "COMGAS": ("COM", "GAS", ("LO", "UP")),
+          "RSDHET": ("RSD", "HEAT", ("LO", "UP")), "COMHET": ("COM", "HEAT", ("LO", "UP")),
+          "RSDCOA": ("RSD", "SOLID", ("LO", "UP")), "COMCOA": ("COM", "SOLID", ("LO", "UP")),
+          "RSDSOL": ("RSD", "SOL", ("LO", "UP")), "COMSOL": ("COM", "SOL", ("LO", "UP")),
+          "TRAGAS": ("TRA", "GAS", ("LO", "UP"))}
 # the aggregates that may be in surplus: their floor within MS_BAND of the path on what the sector's processes take
 # (UC_FLO 1 on the commodity into every process of the sector), in the bands sheet with the others
 MS_UC = {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
@@ -597,7 +609,8 @@ MS_UC = {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
 # stayed at 0.45 x Eurostat. Their bands are on what is consumed, UC_COMCON 1 on each member (a row per commodity, the
 # right-hand side on the first), as the template's CapIntermitt writes it
 MS_CONS = {"INDFINOIL": ("INDHFO", "INDLFO", "INDLPG", "INDNAP", "INDRFG"), "INDFINSOLID": ("INDCOA", "INDCOB", "INDCOK", "INDCOL"),
-           "INDGAS": ("INDGAS",)}
+           "INDGAS": ("INDGAS",), "RSDGAS": ("RSDGAS",), "COMGAS": ("COMGAS",), "RSDHET": ("RSDHET",), "COMHET": ("COMHET",),
+           "RSDCOA": ("RSDCOA",), "COMCOA": ("COMCOA",), "RSDSOL": ("RSDSOL",), "COMSOL": ("COMSOL",), "TRAGAS": ("TRAGAS",)}
 UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"      # (superseded by Corridor_Bands; unlisted from the workbook)
 # (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
 # x Eurostat in 2023)
@@ -609,7 +622,7 @@ UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"      # (superseded by Co
 # (the solids' floor is 0, as in the base year (NO_LO): the corridor's own LO, interpolated between 2019 and 2030, rose
 # above the new cap where the solids fell: Estonia's 0.32 PJ against 0.21 in 2023, Hungary's 5.0 against 1.9 in 2025;
 # the fifty-seventh NetZero's run folder stopped on them, section 133)
-MS_BAND = (0.98, 1.03)
+MS_BAND = (0.97, 1.03)                # (0.98 until the sixty-fifth cycle: symmetric inside the gate's tolerance)
 
 
 def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
