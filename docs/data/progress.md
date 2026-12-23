@@ -52,6 +52,13 @@ or under `timeout`.
 
 ## Now
 
+- **23 Dec 2026 19:50: the sixty-fourth fast case read** (`JRC_BAU_v5_fast25-20261223-193842`): gate 345 / 270 / 255 (s63's
+  fast case: 347 / 216 / 196). The bands inside the tolerance did it: the households' electricity 26 of 27 cells within
+  5 % in 2023 (9), 25 of 27 in 2025; their ambient heat 12 of 16 and 15 of 17 (1 and 0); the services' electricity 29 of
+  29 and 28 of 29 (9, 7); households 96 of 135 and 97 of 137 (71, 72), services 63 of 104 and 59 of 102 (37, 30); UC
+  slack the same small items. Built, tested and checked on three regions for the sixty-fifth (b2e8d86): the buildings'
+  gas, district heat, coal and solar thermal heat and transport's gas on their paths, on what is consumed, the band
+  0.97-1.03. To launch once the sixty-fourth's NetZero is submitted.
 - **23 Dec 2026 18:46: the sixty-fourth regeneration started** (`regen_pair.sh 64`): the Eurostat-based bands inside
   the gate's tolerance (the buildings' and road electricity 0.97-1.03, solar 0.98-1.02, wind 0.90-1.10, the biofuel
   shares 0.98-1.02), the heat pumps' floor at 0.96, and 3,000 barrier iterations in the scenarios (the sixty-third
