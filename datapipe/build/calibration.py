@@ -165,8 +165,7 @@ def rewrite(rows: list[list[str]], energy: pd.Series, year: int) -> tuple[list[l
 
 def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROOT / "data") -> pd.Series:
     """(region, commodity) -> the base year's production of the corridor's aggregates in a solved case (VAR_Comprd,
-    PJ), without what the dummy import supplies. An aggregate without a bound has no VAR_Comprd of its own in the
-    result file, or a zero one (INDFINOIL in 2019): there the sum of its members' (the case's COM_AGG)"""
+    PJ), without what the dummy import supplies; an aggregate's (COM_AGG) is the sum of its members'"""
     r = pd.read_parquet(data / case / "results.parquet")
     for c in ("attribute", "commodity", "process", "period", "region"):
         r[c] = r[c].astype(str)
@@ -178,10 +177,11 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
     dummy = r[(r["attribute"] == "VAR_FOut") & (r["process"] == "IMPNRGZ")].groupby(["region", "commodity"])["value"].sum()
 
     def roll_up(s: pd.Series) -> pd.Series:
-        """an aggregate of the corridor (COM_AGG) whose own record is missing or zero in a region takes the sum of its
-        members' there; the members stay under their own names too (INDGAS is one, and has a band of its own). TIMES-OS
-        reports an aggregate's own production as zero where no bound or UC touched it (INDFINOIL in 2019 until the
-        bands, all of INDFINOIL in the sixty-first BAU) and as its members' sum elsewhere"""
+        """an aggregate of the corridor (COM_AGG) takes the sum of its members' production in every region, never its
+        own record; the members stay under their own names too (INDGAS is one, and has a band of its own). TIMES-OS
+        reports an aggregate's own production as zero, or barrier noise (1e-9: INDFINOIL in 2019), where no bound or
+        UC touched it, and as its members' surplus where one did (191 PJ of heavy fuel oil made and not burnt in the
+        sixty-second BAU): neither is the aggregate's production"""
         v = {(g, c): float(x) for (g, c), x in s.items()}
         for a, ms in members.items():
             if a not in com:
@@ -191,8 +191,7 @@ def model_base_year(case: str = "JRC_BAU_v5", year: int = 2019, data: Path = ROO
                 if c in ms:
                     tot[g] = tot.get(g, 0.0) + x
             for g, x in tot.items():
-                if v.get((g, a), 0.0) <= 1e-9:
-                    v[(g, a)] = x
+                v[(g, a)] = x
         return pd.Series(v, dtype=float)
 
     out = roll_up(made).sub(roll_up(dummy), fill_value=0.0).clip(lower=0.0)
@@ -592,6 +591,13 @@ MS_AGG = {"INDGAS": ("IND", "GASNAT", ("LO", "UP")),             # natural gas a
 # the aggregates that may be in surplus: their floor within MS_BAND of the path on what the sector's processes take
 # (UC_FLO 1 on the commodity into every process of the sector), in the bands sheet with the others
 MS_UC = {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
+# (the sixty-second cycle) an aggregate whose members may be in surplus meets a floor on its production by making the
+# cheapest member and discarding it: industry's oil stood at its floor with 191 PJ of heavy fuel oil produced in Germany
+# and 25 burnt in 2023 (the UC on an aggregate counts the members' surplus as production), and the gate's industry oil
+# stayed at 0.45 x Eurostat. Their bands are on what is consumed, UC_COMCON 1 on each member (a row per commodity, the
+# right-hand side on the first), as the template's CapIntermitt writes it
+MS_CONS = {"INDFINOIL": ("INDHFO", "INDLFO", "INDLPG", "INDNAP", "INDRFG"), "INDFINSOLID": ("INDCOA", "INDCOB", "INDCOK", "INDCOL"),
+           "INDGAS": ("INDGAS",)}
 UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"      # (superseded by Corridor_Bands; unlisted from the workbook)
 # (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
 # x Eurostat in 2023)
@@ -663,15 +669,20 @@ def band_sheet(bounds: dict, regions: list[str]) -> list[list[str]]:
     for com, (_, _, lims) in MS_AGG.items():
         use = com in MS_UC
         procs, attr = (MS_UC[com][2], "UC_FLO") if use else ("IRE", "UC_COMPRD")      # what is consumed / what is produced
+        terms = MS_CONS[com] if com in MS_CONS else (com,)                           # the commodities of the band's rows
+        if com in MS_CONS:
+            procs, attr = "IRE", "UC_COMCON"
         for lim, side, suffix in (("LO", "USE" if use else "LO", ""), ("UP", "UP", "UP")):
             if lim not in lims or (lim == "LO" and com in NO_LO):        # no floor for the solids: nothing to band
                 continue
             rows += [["", "", "", "", "", f"~UC_T: UC_RHSRT~{lim}"],
                      ["UC_N", "Pset_PN", "Cset_CN", "Year", attr, f"UC_RHSRT~{lim}~0", *regions]]
             for i, m in enumerate(sorted({m for _, c, l, m in bounds if c == com and l == side})):
-                rows.append([f"UC_CAL_{com}{suffix}", procs, com, str(m), "1", "1" if i == 0 else "",
-                             *[repr(round(float(bounds[(g, com, side, m)]), 6)) if (g, com, side, m) in bounds else ""
-                               for g in regions]])
+                for k, term in enumerate(terms):
+                    rows.append([f"UC_CAL_{com}{suffix}", procs, term, str(m), "1", "1" if i == 0 else "",
+                                 *([""] * len(regions) if k else
+                                   [repr(round(float(bounds[(g, com, side, m)]), 6)) if (g, com, side, m) in bounds else ""
+                                    for g in regions])])
             rows.append([])
     return rows
 

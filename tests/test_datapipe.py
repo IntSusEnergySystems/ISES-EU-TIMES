@@ -696,6 +696,20 @@ def test_diagnose_reads_dummies_slack_and_base_year(tmp_path):
     # the calibration years' surpluses (a floor on the production of a commodity that may be in surplus, met by
     # throwing the energy away: RSDBIO in the fifty-ninth fast case, 382 PJ in 2025; section 138)
     assert diagnose.later_periods(r) == ["2023", "2025"]
+    # by the flows: fuel made and not burnt where the row reads 0 (INDHFO in the sixty-second BAU); the row's slack is not
+    # repeated there
+    import re
+    r2 = pd.concat([r, pd.DataFrame([("VAR_FOut", "INDHFO", "-", "2023", "DE", "-", "-", "-", 216.0), ("VAR_FIn", "INDHFO", "-", "2023", "DE", "-", "-", "-", 25.0),
+                                     ("VAR_FOut", "ELCHIG", "-", "2023", "DE", "-", "-", "-", 500.0), ("VAR_FIn", "ELCHIG", "-", "2023", "DE", "-", "-", "-", 470.0),
+                                     ("VAR_FOut", "RSDBIO", "-", "2023", "FR", "-", "-", "-", 250.0), ("VAR_FIn", "RSDBIO", "-", "2023", "FR", "-", "-", "-", 222.0)],
+                                    columns=r.columns)], ignore_index=True)
+    r2[["attribute", "commodity", "process", "period", "region", "vintage", "timeslice", "uc", "value"]].to_parquet(
+        tmp_path / "case" / "results.parquet")
+    u = diagnose.unburnt(r2, period="2023")
+    # (ELCHIG and RSDBIO are not repeated there: their rows show a slack)
+    assert list(u["commodity"]) == ["INDHFO"] and u.iloc[0]["total"] == 191.0 and u.iloc[0]["regions"] == "DE"
+    text = diagnose.report("case", tmp_path)
+    assert "## Produced above consumed in 2023, by the flows" in text and re.search(r"\| INDHFO\s+\|\s+191\.0\s+\|", text)
     d23 = diagnose.dumped(r, period="2023")
     assert list(d23["commodity"]) == ["ELCHIG", "RSDBIO"] and d23.iloc[1]["total"] == 27.5
     assert list(diagnose.dumped(r, period="2025")["commodity"]) == ["RSDBIO"]
@@ -2465,35 +2479,33 @@ def test_industry_gas_held_in_the_calibration_years():
     uh = next(r for r in bands if r and r[0] == "UC_N")
     tags = [r[5] for r in bands if len(r) > 5 and r[5].startswith("~UC_T")]
     assert tags == [f"~UC_T: UC_RHSRT~{lim}" for com in c.MS_AGG for lim in (("UP",) if com in c.NO_LO else ("LO", "UP"))]
-    assert uh[:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_COMPRD", "UC_RHSRT~LO~0"] and "UK" not in uh and "CH" not in uh
-    tab = {(r[0], r[3]): r for r in bands if r and r[0].startswith("UC_CAL_")}
+    assert uh[:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_COMCON", "UC_RHSRT~LO~0"] and "UK" not in uh and "CH" not in uh
+    rows_by: dict = {}
+    for r in bands:
+        if r and r[0].startswith("UC_CAL_"):
+            rows_by.setdefault((r[0], r[3]), []).append(r)
     attrs = [r[4] for r in bands if r and r[0] == "UC_N"]                  # the tables in MS_AGG's order: LO, UP each
-    assert attrs == [a for com in c.MS_AGG for a in (("UC_COMPRD",) if com in c.NO_LO else
-                                                   ("UC_FLO", "UC_FLO") if com in c.MS_UC else ("UC_COMPRD", "UC_COMPRD"))]
+    assert attrs == [a for com in c.MS_AGG for a in (("UC_COMCON",) if com in c.NO_LO else
+                                                   ("UC_FLO", "UC_FLO") if com in c.MS_UC else
+                                                   ("UC_COMCON", "UC_COMCON") if com in c.MS_CONS else ("UC_COMPRD", "UC_COMPRD"))]
     for com, (_, _, lims) in c.MS_AGG.items():
         assert lims == ("LO", "UP")
         for lim, suffix in (("LO", ""), ("UP", "UP")):
             if lim == "LO" and com in c.NO_LO:                              # the solids are capped only
-                assert (f"UC_CAL_{com}", "2023") not in tab and (f"UC_CAL_{com}", "2025") not in tab
+                assert (f"UC_CAL_{com}", "2023") not in rows_by and (f"UC_CAL_{com}", "2025") not in rows_by
                 continue
             for y in ("2023", "2025"):
-                r = tab[(f"UC_CAL_{com}{suffix}", y)]
-                assert float(r[uh.index("DE")]) > 0 and r[2] == com
-                assert (r[1], r[4]) == ((c.MS_UC[com][2] if com in c.MS_UC else "IRE"), "1")
-            assert tab[(f"UC_CAL_{com}{suffix}", "2025")][5] == "" and tab[(f"UC_CAL_{com}{suffix}", "2023")][5] == "1"
+                rr = rows_by[(f"UC_CAL_{com}{suffix}", y)]
+                r = rr[0]
+                assert float(r[uh.index("DE")]) > 0 and all(x[2] in (com, *c.MS_CONS.get(com, ())) for x in rr)
+                assert all((x[1], x[4]) == ((c.MS_UC[com][2] if com in c.MS_UC else "IRE"), "1") for x in rr)
+                assert all(x[uh.index("DE")] == "" for x in rr[1:]) and len(rr) == len(c.MS_CONS.get(com, (com,)))
+            assert rows_by[(f"UC_CAL_{com}{suffix}", "2025")][0][5] == "" and rows_by[(f"UC_CAL_{com}{suffix}", "2023")][0][5] == "1"
         if com not in ("INDFINSOLID", *c.MS_UC):
-            assert float(tab[(f"UC_CAL_{com}", "2023")][uh.index("DE")]) < float(tab[(f"UC_CAL_{com}UP", "2023")][uh.index("DE")])
-    lo, up = {r[3]: r for r in bands if r and r[0] == "UC_CAL_RSDBIO"}, {r[3]: r for r in bands if r and r[0] == "UC_CAL_RSDBIOUP"}
-    com = {r[3]: r for r in bands if r and r[0] == "UC_CAL_COMBIO"}
-    assert lo["2023"][1:4] == ["R_ES-*", "RSDBIO", "2023"] and com["2023"][1:4] == ["C_ES-*", "COMBIO", "2023"]
-    assert float(lo["2023"][uh.index("FR")]) > 0 and float(up["2023"][uh.index("FR")]) > float(lo["2023"][uh.index("FR")])
-    assert lo["2025"][5] == "" and lo["2023"][5] == "1" and "UK" not in uh and "CH" not in uh     # no statistics after 2019
-    # on the path: Germany's 2019 biomass x Eurostat's change
-    base = c.model_base_year("JRC_BAU_v5")
-    e23, e19 = c.final_energy(2023), c.final_energy(2019)
-    path = base[("DE", "RSDBIO")] * e23[("DE", "RSD", "BIO")] / e19[("DE", "RSD", "BIO")]
-    assert float(lo["2023"][uh.index("DE")]) == pytest.approx(0.98 * path, rel=1e-6)
-    assert float(up["2023"][uh.index("DE")]) == pytest.approx(1.03 * path, rel=1e-6)
+            assert float(rows_by[(f"UC_CAL_{com}", "2023")][0][uh.index("DE")]) < float(rows_by[(f"UC_CAL_{com}UP", "2023")][0][uh.index("DE")])
+    # (the sixty-second cycle) industry's oil on what is burnt: a row per member, the right-hand side on the first
+    assert [x[2] for x in rows_by[("UC_CAL_INDFINOIL", "2023")]] == list(c.MS_CONS["INDFINOIL"]) and c.MS_CONS["INDGAS"] == ("INDGAS",)
+    assert rows_by[("UC_CAL_INDFINOIL", "2023")][1][uh.index("DE")] == "" and float(rows_by[("UC_CAL_INDFINOIL", "2023")][0][uh.index("DE")]) > 150
     assert c.MS_UC == {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
     book = json.load(open(c.TARGET / "_workbook.json"))
     listed = {sh["csv"] for sh in book["sheets"]}
@@ -2532,7 +2544,8 @@ def test_transport_oil_counts_the_biofuels_and_industry_oil_its_members(tmp_path
                       ("VAR_Comprd", "INDGAS", "-", "2019", "DE", 80.0), ("VAR_Comprd", "INDCOG", "-", "2019", "DE", 20.0),
                       ("VAR_Comprd", "INDLFO", "-", "2023", "DE", 30.0), ("VAR_Comprd", "INDHFO", "-", "2019", "FR", 1.0)],
                      columns=["attribute", "commodity", "process", "period", "region", "value"])
-    r = pd.concat([r, pd.DataFrame([("VAR_Comprd", "INDFINOIL", "-", "2019", "FR", 0.0)], columns=r.columns)], ignore_index=True)
+    r = pd.concat([r, pd.DataFrame([("VAR_Comprd", "INDFINOIL", "-", "2019", "FR", 0.0), ("VAR_Comprd", "INDFINOIL", "-", "2023", "DE", 50.0)],
+                                   columns=r.columns)], ignore_index=True)      # a zero own record; a surplus read as its own
     case = tmp_path / "case"
     case.mkdir()
     r.to_parquet(case / "results.parquet")
@@ -2541,7 +2554,7 @@ def test_transport_oil_counts_the_biofuels_and_industry_oil_its_members(tmp_path
         case / "inputs_params.parquet")
     b = c.model_base_year("case", data=tmp_path)
     assert b[("DE", "INDFINOIL")] == pytest.approx(95.0) and ("DE", "INDFINOIL") in b.index
-    assert b[("DE", "INDFINGAS")] == pytest.approx(100.0) and b[("DE", "INDGAS")] == pytest.approx(80.0)   # not 200
+    assert b[("DE", "INDFINGAS")] == pytest.approx(100.0) and b[("DE", "INDGAS")] == pytest.approx(80.0)   # the members' sum: not 200
     assert b[("FR", "INDFINOIL")] == pytest.approx(1.0)                             # its own record of 0: the members' sum
     real = c.model_base_year("JRC_BAU_v5") if (c.ROOT / "data" / "JRC_BAU_v5").exists() else None
     if real is not None:

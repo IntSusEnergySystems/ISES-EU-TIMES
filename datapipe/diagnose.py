@@ -4,8 +4,9 @@ reading of each v5 solve (docs/data/phase1.md sections 12-18) in one report.
 1. the dummy imports (IMPNRGZ, IMPMATZ, IMPDEMZ: energy, materials, demands) by commodity, and their cost;
 2. the UC slack (IMPDUCZ: `<UC>-`, `<UC>_`) by user constraint;
 3. new capacity in the first period (the base year should be its stocks);
-4. energy produced and not used in the first period (a commodity balance's slack: forced or free production dumped),
-   and in the calibration years after it, where a band's floor can be met that way (section 138);
+4. energy produced and not used (a commodity balance's slack: forced or free production dumped), and, by the flows,
+   what is produced above what is consumed where the row shows no slack (the networks' losses, or fuel made and not
+   burnt to meet a floor: section 138); in the first period and in the calibration years after it;
 5. the objective.
 
     .venv/bin/python -m datapipe.diagnose <case> [--md <file.md>]
@@ -76,6 +77,26 @@ def dumped(r: pd.DataFrame, names: pd.DataFrame | None = None, threshold: float 
     return g.sort_values("total", ascending=False).reset_index()
 
 
+def unburnt(r: pd.DataFrame, names: pd.DataFrame | None = None, threshold: float = 1.0, period: str | None = None
+            ) -> pd.DataFrame:
+    """commodities of `period` whose production (VAR_FOut) exceeds their consumption (VAR_FIn) by more than `threshold`
+    while their balance row reads no slack: the networks' losses (electricity, heat, gas grids: a distribution
+    efficiency TIMES-OS does not book as a consumption), or fuel made and not burnt (INDHFO in the sixty-second BAU, its
+    floor met by discarding it); energy only when the names table tells the units"""
+    t = period or first_period(r)
+    x = r[r["attribute"].isin(["EQ_Combal", "VAR_FOut", "VAR_FIn"]) & (r["period"] == t)]
+    if names is not None:
+        energy = set(names[(names["kind"] == "commodity") & names["pj_per_unit"].notna()]["code"])
+        x = x[x["commodity"].isin(energy)]
+    v = x.groupby(["region", "commodity", "attribute"])["value"].sum().unstack("attribute").reindex(
+        columns=["EQ_Combal", "VAR_FOut", "VAR_FIn"]).fillna(0.0)
+    v = v[v["VAR_FOut"].gt(0) & v["VAR_FIn"].gt(0) & (v["EQ_Combal"] <= threshold)]
+    v = v[(v["VAR_FOut"] - v["VAR_FIn"]) > threshold].reset_index()
+    v["value"] = v["VAR_FOut"] - v["VAR_FIn"]
+    g = v.groupby("commodity").agg(total=("value", "sum"), regions=("region", _span))
+    return g.sort_values("total", ascending=False).reset_index()
+
+
 def costs(r: pd.DataFrame) -> dict:
     npv = r[r["attribute"] == "Cost_NPV"]
     out = {p: float(npv[npv["process"] == p]["value"].sum()) for p in [*DUMMIES, "IMPDUCZ"]}
@@ -105,6 +126,9 @@ def report(case: str, data: Path = ROOT / "data", top: int = 25) -> str:
              f"## New capacity in the first period ({first_period(r)})", "", md(base_year_investments(r)), "",
              f"## Energy produced and not used in {first_period(r)}", "", md(dumped(r, names)), ""]
     # (section 138) the calibration years' floors: energy produced and thrown away there is a floor met by dumping
+    for t in [first_period(r), *later_periods(r)]:
+        parts += [f"## Produced above consumed in {t}, by the flows (the balance rows do not show it: the networks' "
+                  "losses, or fuel made and not burnt)", "", md(unburnt(r, names, period=t).head(12)), ""]
     for t in later_periods(r):
         parts += [f"## Energy produced and not used in {t}", "", md(dumped(r, names, period=t).head(12)), ""]
     return "\n".join(parts)
