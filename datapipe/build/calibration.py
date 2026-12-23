@@ -377,7 +377,7 @@ def reconcile_floors(rows: list[list[str]], values: pd.Series, years: dict, rati
     return out, n
 
 
-BIO_SHEET, BIO_YEARS, BIO_MARGIN = "Biofuel_Calibration.csv", CALIBRATION, 0.97
+BIO_SHEET, BIO_YEARS, BIO_MARGIN = "Biofuel_Calibration.csv", CALIBRATION, 0.98
 # what the model's blending can reach: in 2019 the diesel blend is FAME only (the HVO and Fischer-Tropsch plants are
 # not in the base year's stock; the fourteenth solve topped at 8.6 % in Finland, Norway and Sweden, whose 2019 diesel
 # had 12-25 % with HVO), the petrol blend stays at E10's 6.7 % (energy) in 2019 and reaches 13.6 % in 2023
@@ -439,7 +439,7 @@ def capped(shares: pd.DataFrame, caps: dict = BIO_CAP) -> pd.DataFrame:
 # model/v5/uc_rebase.csv). A share of 0 after a positive one (Greece's and Croatia's diesel in 2023-2024) is a
 # reporting gap and a missing one a country Eurostat no longer covers (the UK after 2019): no cap, and the floor on the
 # last share reported (fill_gaps)
-BIO_UPPER, BIO_UP_YEARS = 1.03, (2019, 2023, 2025)
+BIO_UPPER, BIO_UP_YEARS = 1.02, (2019, 2023, 2025)      # (1.03 until the sixty-third: the share's band within the gate's tolerance)
 # the 2019 floor on Eurostat's share itself: at 0.97 the blend sat at the band's cheap end and the gate's transport
 # bioenergy at 0.92-0.95 in Germany, Denmark, the Netherlands and the UK (the forty-ninth fast case)
 BIO_MARGIN_BY_YEAR = {2019: 1.0}

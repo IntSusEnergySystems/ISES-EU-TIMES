@@ -31,7 +31,7 @@ EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
 VEHICLES = "TRA_CAR_*,TRA_LCV_*,TRA_BUS_*,TRA_MOP_*,TRA_MOT_*,TRA_HDT_*"
 CARRIERS = "TRAELC,TRAELC_EV"
 YEARS = {m: s for m, s in CALIBRATION.items() if m > START}          # milestone -> the statistics' year
-LOW, HIGH, PLUS = 0.95, 1.05, 0.05
+LOW, HIGH, PLUS = 0.97, 1.03, 0.05            # inside the gate's tolerance (section 138: 0.95-1.05 left the cells on the edges)
 REGIONS = "AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK UK".split()
 
 

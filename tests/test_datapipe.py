@@ -1257,7 +1257,7 @@ def test_biofuel_blend_calibrated_on_eurostat():
     assert abs(float(dsl[1][head.index("AT")]) + 1.0 * 0.05) < 1e-12 and dsl[0][head.index("UC_RHSRT~0")] == "1"
     rows = c.biofuel_sheet(pd.DataFrame({2020: [0.05, 0.04]}, index=toy.index), ["AT", "CH"])
     dsl = [r for r in rows if len(r) > 4 and r[2] == "UC_CAL_BIODSL"]
-    assert abs(float(dsl[1][head.index("AT")]) + 0.97 * 0.05) < 1e-12
+    assert abs(float(dsl[1][head.index("AT")]) + c.BIO_MARGIN * 0.05) < 1e-12
     caps = c.capped(pd.DataFrame({2019: [0.25, 0.073], 2023: [0.27, 0.2]},
                                  index=pd.MultiIndex.from_tuples([("DSL", "SE"), ("GSL", "FR")], names=["blend", "country"])))
     assert caps.loc[("DSL", "SE"), 2019] == 0.085 and caps.loc[("DSL", "SE"), 2023] == 0.27 and caps.loc[("GSL", "FR"), 2023] == 0.13
@@ -1280,9 +1280,9 @@ def test_biofuel_blend_two_sided_in_2019():
     up = {r[2]: r for r in rows if len(r) > 4 and r[2].startswith("UC_CAL_BIOUP") and r[4] != "GREENCERT-FIN"}
     lo = {r[2]: r for r in rows if len(r) > 4 and r[2].startswith("UC_CAL_BIO") and not r[2].startswith("UC_CAL_BIOUP")
           and r[4] != "GREENCERT-FIN"}
-    assert float(up["UC_CAL_BIOUPDSL"][5]) == pytest.approx(-1.03 * 0.25)         # the uncapped share: above the floor
+    assert float(up["UC_CAL_BIOUPDSL"][5]) == pytest.approx(-c.BIO_UPPER * 0.25)         # the uncapped share: above the floor
     assert float(lo["UC_CAL_BIODSL"][5]) == pytest.approx(-1.0 * 0.085)            # the 2019 floor: the share itself
-    assert float(up["UC_CAL_BIOUPGSL"][5]) == pytest.approx(-1.03 * 0.004)
+    assert float(up["UC_CAL_BIOUPGSL"][5]) == pytest.approx(-c.BIO_UPPER * 0.004)
     sheet = list(csv.reader(open(c.TARGET / c.BIO_SHEET, newline="", encoding="utf-8")))
     assert any(len(r) > 5 and r[5] == "~UC_T: UC_FLO~2019~UP" for r in sheet)
     # (D12, section 126) two-sided in 2023 and 2025 too, whose transport bioenergy was 1.2-1.8 x Eurostat's: no cap
@@ -1298,7 +1298,7 @@ def test_biofuel_blend_two_sided_in_2019():
     hs = next(r for r in sheet if "UC_N" in r)
     assert {"~UC_T: UC_FLO~2023~UP", "~UC_T: UC_FLO~2025~UP", "~UC_T: UC_FLO~2025~LO"} <= set(by)
     assert by["~UC_T: UC_FLO~2023~UP"][hs.index("EL")] == "" and by["~UC_T: UC_FLO~2023~UP"][hs.index("UK")] == ""
-    assert float(by["~UC_T: UC_FLO~2023~LO"][hs.index("UK")]) == pytest.approx(float(by["~UC_T: UC_FLO~2019~LO"][hs.index("UK")]) * 0.97)
+    assert float(by["~UC_T: UC_FLO~2023~LO"][hs.index("UK")]) == pytest.approx(float(by["~UC_T: UC_FLO~2019~LO"][hs.index("UK")]) * c.BIO_MARGIN)
     gaps = c.fill_gaps(pd.DataFrame({2019: [0.05, 0.0, 0.04], 2023: [0.0, 0.0, float("nan")], 2025: [0.06, 0.0, 0.03]}))
     assert gaps[2023].tolist() == [0.05, 0.0, 0.04] and gaps[2025].tolist() == [0.06, 0.0, 0.03]
     # the template's floors from 2030 in the overlay (0 in the start year and in 2025); a rerun leaves them
@@ -1557,12 +1557,12 @@ def test_sector_electricity_on_eurostat():
     lo = {r[3]: r for r in rows if r and r[0] == "UC_CAL_SELCRSD"}
     up = {r[3]: r for r in rows if r and r[0] == "UC_CAL_SELCRSDUP"}
     assert lo["2023"][1] == S.SECTORS["RSD"][1] and "R_ES-*" in lo["2023"][1] and lo["2023"][2] == "RSDELC"
-    assert float(lo["2023"][head.index("DE")]) == pytest.approx(0.95 * e.at[("RSD", "DE"), 2023], rel=1e-6)
-    assert float(up["2025"][head.index("DE")]) == pytest.approx(1.05 * e.at[("RSD", "DE"), 2025] + S.PLUS, rel=1e-6)
+    assert float(lo["2023"][head.index("DE")]) == pytest.approx(S.LOW * e.at[("RSD", "DE"), 2023], rel=1e-6)
+    assert float(up["2025"][head.index("DE")]) == pytest.approx(S.HIGH * e.at[("RSD", "DE"), 2025] + S.PLUS, rel=1e-6)
     assert lo["2023"][head.index("UK")] == "" and lo["2023"][head.index("CH")] == "" and set(lo) == {"2023", "2025"}
     com = {r[3]: r for r in rows if r and r[0] == "UC_CAL_SELCCOM"}
     assert com["2023"][1] == "C_ES-*,NRBLDG_*" and com["2023"][2] == "COMELC"
-    assert float(com["2023"][head.index("DE")]) == pytest.approx(0.95 * e.at[("COM", "DE"), 2023], rel=1e-6)
+    assert float(com["2023"][head.index("DE")]) == pytest.approx(S.LOW * e.at[("COM", "DE"), 2023], rel=1e-6)
     tags = [r[5] for r in rows if len(r) > 5 and r[5].startswith("~UC_T")]
     assert tags == ["~UC_T: UC_RHSRT~LO", "~UC_T: UC_RHSRT~UP"] * 2 and lo["2025"][5] == "" and com["2023"][5] == "1"
 
@@ -2360,14 +2360,14 @@ def test_solar_and_wind_generation_on_eurostat():
     pv = {r[2]: r for r in rows if r and r[0] == "UC_CAL_GENPV"}
     up = {r[2]: r for r in rows if r and r[0] == "UC_CAL_GENPVUP"}
     assert pv["2023"][1] == "EEPP_PV,ECHP_PV,EUPVSOL*" and pv["2023"][3] == "1" and pv["2023"][4] == "1" and pv["2025"][4] == ""
-    assert float(pv["2025"][head.index("DE")]) == pytest.approx(0.95 * 75379 * 0.0036, rel=1e-6)
-    assert float(up["2023"][head.index("DE")]) == pytest.approx(1.05 * 64299 * 0.0036, rel=1e-6)
+    assert float(pv["2025"][head.index("DE")]) == pytest.approx(G.BANDS["PV"][0] * 75379 * 0.0036, rel=1e-6)
+    assert float(up["2023"][head.index("DE")]) == pytest.approx(G.BANDS["PV"][1] * 64299 * 0.0036, rel=1e-6)
     assert pv["2023"][head.index("CH")] == "" and pv["2023"][head.index("UK")] == ""          # no statistics
     assert "2019" not in pv and "2030" not in pv
     # (section 130) wind within 0.85-1.15 (weather), nothing below 0.5 PJ (Iceland's wind); its potentials from 2030
     win = {r[2]: r for r in rows if r and r[0] == "UC_CAL_GENWINUP"}
-    assert float(win["2025"][head.index("RO")]) == pytest.approx(1.15 * p.at[("WIN", "RO"), 2025], rel=1e-6)
-    assert win["2023"][head.index("IS")] == "" and G.BANDS["WIN"] == (0.85, 1.15)
+    assert float(win["2025"][head.index("RO")]) == pytest.approx(G.BANDS["WIN"][1] * p.at[("WIN", "RO"), 2025], rel=1e-6)
+    assert win["2023"][head.index("IS")] == "" and G.BANDS["WIN"] == (0.90, 1.10) and G.BANDS["PV"] == (0.98, 1.02)     # inside the gate's tolerance (section 138)
     from datapipe.veda import run_folder
     rules = {r["uc"]: r["action"] for r in csv.DictReader(open(run_folder.UC_REBASE, newline="", encoding="utf-8"))}
     assert rules["AU_ELC_WONCAP_*"] == rules["AU_ELC_WOFCAP_*"] == "skip_until:2025"
@@ -2405,8 +2405,8 @@ def test_road_electricity_on_eurostat():
     lo = {r[3]: r for r in rows if r and r[0] == "UC_CAL_ROADELC"}
     up = {r[3]: r for r in rows if r and r[0] == "UC_CAL_ROADELCUP"}
     assert lo["2023"][1] == R.VEHICLES and "TRA_RAI" not in lo["2023"][1] and lo["2023"][2] == "TRAELC,TRAELC_EV"
-    assert float(lo["2023"][head.index("DE")]) == pytest.approx(0.95 * e.at["DE", 2023], rel=1e-6)
-    assert float(up["2025"][head.index("DE")]) == pytest.approx(1.05 * e.at["DE", 2025] + R.PLUS, rel=1e-6)
+    assert float(lo["2023"][head.index("DE")]) == pytest.approx(R.LOW * e.at["DE", 2023], rel=1e-6)
+    assert float(up["2025"][head.index("DE")]) == pytest.approx(R.HIGH * e.at["DE", 2025] + R.PLUS, rel=1e-6)
     assert lo["2023"][head.index("UK")] == "" and lo["2023"][head.index("CH")] == "" and set(lo) == {"2023", "2025"}
 
 

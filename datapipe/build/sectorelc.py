@@ -35,7 +35,10 @@ EUROSTAT = ROOT / "data" / "sources" / "eurostat" / "nrg_bal_c.parquet"
 SECTORS = {"RSD": ("FC_OTH_HH_E", "R_ES-*,RCDRELC*,RCWAELC*,RDWAELC*,RLIGELC*,ROELELC*,RREFELC*", "RSDELC"),
            "COM": ("FC_OTH_CP_E", "C_ES-*,NRBLDG_*", "COMELC")}
 YEARS = {m: s for m, s in CALIBRATION.items() if m > START}          # milestone -> the statistics' year
-LOW, HIGH, PLUS = 0.95, 1.05, 0.05
+# inside the gate's tolerance: the constraint's quantity and the gate's figure differ by a fraction of a per cent, and
+# on the sixty-second BAU nearly every cell sat on a band edge (0.949-0.951, 1.050-1.054): 8 of 27 households' cells
+# within 5 %, 9 of 29 services' (phase1.md section 138)
+LOW, HIGH, PLUS = 0.97, 1.03, 0.05
 REGIONS = "AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK UK".split()
 
 
