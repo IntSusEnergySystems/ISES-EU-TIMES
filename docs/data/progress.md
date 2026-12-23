@@ -52,6 +52,17 @@ or under `timeout`.
 
 ## Now
 
+- **23 Dec 2026 18:46: the sixty-fourth regeneration started** (`regen_pair.sh 64`): the Eurostat-based bands inside
+  the gate's tolerance (the buildings' and road electricity 0.97-1.03, solar 0.98-1.02, wind 0.90-1.10, the biofuel
+  shares 0.98-1.02), the heat pumps' floor at 0.96, and 3,000 barrier iterations in the scenarios (the sixty-third
+  NetZero stopped at the default 250). To read: the gate (s63: 349 / 217 / 205): the households' electricity cells (9
+  of 27) and ambient heat (1 of 16) should follow; UC slack (69.5 k: the services' biomass floor in ES, FR, SI; the gas
+  floor in EL; Estonia's services' electricity cap); whether NetZero solves.
+- **23 Dec 2026 17:35: the sixty-third cycle**: BAU `JRC_BAU_v5-20261223-143425` 36,891,731 (UC slack 69,509), gate
+  349 / 217 / 205; the fast case 347 / 216 / 196; NetZero NOT SOLVED (OTHER_LIMIT: 250 barrier iterations, sub-optimal
+  termination at 40,972,632), its fetch read the sixty-second's. Industry's oil on consumption: the 1,010 PJ of discarded
+  heavy oil gone, the floor met without slack, the gate's total 1.03 x Eurostat (0.45), its cells 4 of 22 (the 2019
+  ratios). Results on disk: data/JRC_BAU_v5 (s63), data/JRC_BAU_v5_s63; data/JRC_NetZero_v5 is still the sixty-second's.
 - **23 Dec 2026 13:54: the sixty-third regeneration started** (`regen_pair.sh 63`): industry's oil, solids and natural
   gas banded on what is consumed (UC_COMCON): on the aggregate's production the floor was met with 1,010 PJ of heavy
   fuel oil made and discarded (the gate's industry oil at 0.45 x Eurostat while the floor held). To read: UC slack,

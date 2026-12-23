@@ -3131,3 +3131,31 @@ falls outside), ambient heat 1 / 0 of 16-17 (0.86-0.88 x, at its band's lower ed
 of 20 (0.87-0.89), ambient heat 1 of 11; industry: electricity 10 of 27, gas 6 of 24, coal 5 of 16, oil 1 of 22 (item
 10), biomass 1 of 22 (1.21 x: above its path? it has no band), heat 11 of 14; transport: oil 22 of 29, bioenergy 4 of 22
 (0.96 in total), electricity 8 of 15, gas 2 of 7 (0.37: CNG and LNG, unbanded); agriculture: biomass 2 of 8 (0.80).
+
+**The sixty-third cycle (23 Dec 2026).** Industry's oil, solids and gas on what is consumed:
+
+| | BAU `JRC_BAU_v5-20261223-143425` | NetZero `JRC_NetZero_v5-20261223-161459` | fast case `JRC_BAU_v5_fast25-20261223-143603` | s62 BAU |
+|---|--:|--:|--:|--:|
+| objective (MEUR, discounted) | 36,891,731 | not solved: OTHER_LIMIT | – | 36,916,323 |
+| UC slack (MEUR, discounted) | 69,509 | – | – | 69,519 |
+| gate 2019 | 349 of 532 | – | 347 of 531 | 348 of 532 |
+| gate 2023 | 217 of 536 | – | 216 of 533 | 218 of 534 |
+| gate 2025 (against 2024) | 205 of 537 | – | 196 of 537 | 201 of 535 |
+
+The discarded heavy oil is gone (INDHFO left the flows' list), the floor on consumption was met without slack, and the
+gate's industry oil went from 0.45 to 1.03 x Eurostat in total; its cells did not (4 of 22): on its own path a country
+keeps its 2019 ratio (Austria 1.67 in 2019, Cyprus 1.62, France 0.79, Sweden 0.80), which is the IND port's to fix.
+Industry's purchased heat fell to 0.72 and 0.51 x Eurostat as the oil came back (it has no band). NetZero's barrier
+stopped at Gurobi's default of 250 iterations ("sub-optimal termination", objective 40,972,632 against 40,996,083 on
+the sixty-second): the scenarios take `BarIterLimit=3000` since.
+
+11. **The bands inside the gate's tolerance** (the sixty-fourth regeneration, 23 Dec 18:46). On the sixty-second BAU
+    nearly every cell of the buildings' electricity sat on a band edge (0.949-0.951 or 1.050-1.054: 8 of 27 cells within
+    5 % for the households, 9 of 29 for the services), because the band was the tolerance itself (0.95-1.05) and the
+    constraint's quantity differs from the gate's figure by a fraction of a per cent. The Eurostat-based bands are now
+    inside it: the buildings' electricity and road electricity 0.97-1.03, solar 0.98-1.02, wind 0.90-1.10, the biofuel
+    shares 0.98-1.02; and the heat pumps' floor, on which every household sat (0.85-0.88 x Eurostat, 1 of 16 cells), is
+    0.96. Open on the ambient heat: the band counts the space heaters' heat beyond their electricity and the new heat
+    pumps' explicit ambient inputs, the gate every electric heater's heat (water heating included) shared with cooling;
+    in France's and Finland's services the gate shows 1.45-1.52 x Eurostat with the band met, so the band's coverage is
+    to align with `datapipe.validate.ambient_heat`.

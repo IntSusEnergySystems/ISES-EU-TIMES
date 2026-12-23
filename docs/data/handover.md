@@ -1,4 +1,4 @@
-# Handover: the JRC-EU-TIMES update, 23 Dec 2026 (sessions of 19-23 Dec on the fifty-ninth state)
+# Handover: the JRC-EU-TIMES update, 23 Dec 2026 evening (sessions of 19-23 Dec on the fifty-ninth state)
 
 What this is: the state of the update of JRC-EU-TIMES (the user's goal, 29 Nov 2026: "a fully updated, working
 version of jrc-eu-times with up-to-date data, a new base year and all the bugs or gaps solved, ready with the
@@ -24,16 +24,19 @@ builders of `datapipe/build/` (`all.py` runs them in order), read by the xl2time
 2019-2021, 2022-2024, 2025-2027, then 5 years. `datapipe/build/settings.py` CALIBRATION `{2019: 2019, 2023: 2023,
 2025: 2024}` says which statistics' year each calibration milestone is held to.
 
-The last solved cycle is the sixty-second (23 Dec 2026); the sixty-third (23 Dec 13:54) runs with industry's oil,
-solids and gas banded on what is consumed and is to be read first:
+The last cycles are the sixty-third (23 Dec 2026: BAU solved, NetZero stopped at the barrier's default iteration
+limit) and the sixty-fourth (23 Dec 18:46: the bands inside the gate's tolerance, the heat pumps' floor at 0.96, 3,000
+barrier iterations), to be read first:
 
-| | BAU s62 `JRC_BAU_v5-20261223-093037` | NetZero s62 `JRC_NetZero_v5-20261223-103029` | BAU s59 (12 Dec) |
+| | BAU s63 `JRC_BAU_v5-20261223-143425` | NetZero s62 (the last solved) `JRC_NetZero_v5-20261223-103029` | BAU s59 (12 Dec) |
 |---|--:|--:|--:|
-| objective (MEUR, discounted) | 36,916,323 | 40,996,083 | 37,305,572 |
-| UC slack (discounted) | 69,519 | 69,117 | 41 k |
-| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 348 of 532 | 348 of 532 | 346 of 532 |
-| 2023 | 218 of 534 | 209 of 534 | 158 of 533 |
-| 2025 (against Eurostat 2024) | 201 of 535 | 198 of 534 | 136 of 540 |
+| objective (MEUR, discounted) | 36,891,731 | 40,996,083 | 37,305,572 |
+| UC slack (discounted) | 69,509 | 69,117 | 41 k |
+| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 349 of 532 | 348 of 532 | 346 of 532 |
+| 2023 | 217 of 536 | 209 of 534 | 158 of 533 |
+| 2025 (against Eurostat 2024) | 205 of 537 | 198 of 534 | 136 of 540 |
+
+The dashboard's data: BAU is the sixty-third's, NetZero the sixty-second's (until the sixty-fourth's NetZero is fetched).
 
 Cells within 5 % by sector on the sixty-second BAU (2019 / 2023 / 2025): agriculture 44 / 37 / 38 of 56 / 49 / 52,
 services 85 / 37 / 30 of 113 / 104 / 102, industry 48 / 33 / 28 of 139 / 126 / 128, households 117 / 71 / 72 of
@@ -102,30 +105,33 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 4. Open items, in order of value
 
-1. **Read the sixty-third cycle** (started 23 Dec 13:54; tmp/watch_{fast,netzero}_s63.log): industry's oil on what
-   it burns should lift its cells (1 of 22) or show slack where the idle oil units cannot take it; the UC slack was
-   69.5 k on the sixty-second (the services' biomass floor in ES, FR, SI: 5.7 units; industry's gas in EL: 5.5;
-   Estonia's services' electricity cap: 1.9). `datapipe.diagnose` lists the slack by constraint and, new, what is
-   produced above what is consumed by the flows (INDHFO 1,010 PJ on the sixty-second: the floor met by discarding heavy
-   oil). The method for anything odd: an experiment as overrides on a fast case (12 min on nic6: `./studio.sh new
-   <name> --base JRC_BAU_v5_fast25 --overrides <csv>`, then `datapipe/veda/fast_debug.sh <name> nic6`; the index orders
-   in the DD: UC_RHSRT is region.uc.year.lim, COM_BNDPRD region.year.commodity.timeslice.lim).
-2. **2019's industry (48 of 139 cells)** and therefore its 2023/2025: the bands keep a calibration year at its 2019
-   ratio, so what is wrong in 2019 stays wrong; the fix is the IND port (decision D11: the template's multi-fuel
-   coefficients by subsector on JRC-IDEES 2019, sections 49, 78, 83) or at least its fuel coefficients. Industry's
-   cells by carrier in 2019: electricity 18 of 28, gas 5 of 27, coal 5 of 20, oil 6 of 24, biomass 3 of 23.
-3. **2019's other dummies** (IMPNRGZ 11.9 k, IMPMATZ 2.4 k, IMPDEMZ 97 k discounted): paper demand in Sweden and
+1. **Read the sixty-fourth cycle** (started 23 Dec 18:46; tmp/watch_{fast,netzero}_s64.log): the gate (s63: 349 / 217 /
+   205) should gain the households' electricity and ambient heat cells; the UC slack (69.5 k on s63: the services'
+   biomass floor in ES, FR, SI; industry's gas in EL; Estonia's services' electricity cap); whether NetZero solves with
+   3,000 barrier iterations. `datapipe.diagnose` lists the slack by constraint, the energy produced and not used, and
+   what is produced above what is consumed by the flows. The method for anything odd: an experiment as overrides on a
+   fast case (12 min on nic6: `./studio.sh new <name> --base JRC_BAU_v5_fast25 --overrides <csv>`, then
+   `datapipe/veda/fast_debug.sh <name> nic6`; the index orders in the DD: UC_RHSRT is region.uc.year.lim,
+   COM_BNDPRD region.year.commodity.timeslice.lim). Three such experiments settled the corridor-floor question.
+2. **2019's industry (48 of 139 cells) and therefore its 2023/2025**: the bands keep a calibration year at its 2019
+   ratio, so what is wrong in 2019 stays wrong (industry's oil: 1.03 x Eurostat together, 4 of 22 cells); the fix is the
+   IND port (decision D11: the template's multi-fuel coefficients by subsector on JRC-IDEES 2019, sections 49, 78, 83)
+   or at least its fuel coefficients. Industry's cells by carrier in 2019: electricity 18 of 28, gas 5 of 27, coal 5
+   of 20, oil 6 of 24, biomass 3 of 23.
+3. **The ambient heat band's coverage** (heatpumps.py against `datapipe.validate.ambient_heat`): the gate counts every
+   electric heater's heat beyond its electricity, water heating and cooling shared; the band the space heaters' and the
+   new heat pumps' explicit inputs: France's and Finland's services at 1.45-1.52 x Eurostat in the gate with the band
+   met; 1 of 11 and 1 of 16 cells. Then solar thermal (0.52-0.61 x Eurostat: RSDSOL00's output falls while Eurostat's
+   rose 20 %), the households' district heat (0.61-0.72 x in Austria, Norway, Belgium, the Netherlands), their gas in
+   Finland (0.04) and Norway (0): the stock of the 2020-2024 investments to be put on history (D12), the power fleet's
+   retirement rule (section 127) being the model.
+4. **2019's other dummies** (IMPNRGZ 15.5 k, IMPMATZ 2.9 k, IMPDEMZ 98 k discounted): paper demand in Sweden and
    Croatia (phase1.md section 129), Iceland's and Portugal's clinker, France's coke-oven gas, Latvia's industry heat
    (2023-2025), Switzerland's services heat (needs SFOE data).
-4. **The buildings' heat demand against Eurostat's fuels**: the households' district heat 0.61-0.72 x Eurostat in
-   Austria, Norway, Belgium, the Netherlands (2023), their gas 0.04 in Finland and 0 in Norway, the services' coal
-   0.06 in Germany, solar thermal 0.5-0.65 everywhere (RSDSOL00's output falls while Eurostat's rose 20 %): the stock
-   of the 2020-2024 investments (heaters, heat pumps, solar) to be put on history, as D12 asks (the power fleet's
-   retirement rule, section 127, is the model).
-5. **Energy produced and not used in the calibration years** (diagnose, new sections): SUPCOA 148 PJ (coal and coke
-   supplied and not used, 10 regions), RSDCOA 127-185 PJ (the households' coal: a floor met by dumping?), COABRO
-   99-141, COACOK 130-160, GASBFG 340 (the steel works' gas, flared: plausible), TRAELC_EV 106 (ES, HR, IT, PT: the
-   charging stations run at their capacity's full load). Each is a forced production upstream or a fixed rate to find.
+5. **Energy produced and not used in the calibration years** (diagnose): SUPCOA 148-187 PJ (coal and coke supplied and
+   not used, 10 regions), RSDCOA 126-185 PJ (the households' coal), COABRO 99-142, COACOK 128-160, GASBFG 335 (the
+   steel works' gas, flared: plausible), TRAELC_EV 106 (ES, HR, IT, PT: the charging stations run at their capacity's
+   full load). Each is a forced production upstream or a fixed rate to find.
 6. **The non-EU countries' statistics**: the UK (DESNZ: `datapipe/desnz.py`, DUKES 1.1 fetched to 2025: flows Domestic,
    Commercial, Industry, Transport by fuel), Norway, Switzerland, Iceland have no Eurostat after 2019 (or none): no
    2023/2025 bands for them, and the gate leaves them out. DUKES as changes since 2019 on Eurostat's 2019 levels
@@ -133,8 +139,7 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 7. **The power sector in the calibration years**: generation by fuel against Eurostat (nrg_bal_peh; mind the SIEC 2020
    codes: lignite is under C0220 there, nuclear N900H) and the 2019 thermal fleet above Eurostat's capacities (coal 184
    against 112 GW, oil 68 against 26; section 127).
-8. **Romania's 2025 import floor**: its floors are at 0.5 x since section 138 (was 10.1 units of slack): to confirm on
-   the sixty-second.
+8. **Romania's 2025 import floor**: at 0.5 x since section 138 (was 10.1 units of slack): gone from the slack list.
 9. **The households' weather** (weather.py, section 125: built, not in the build's order) once the 2020-2024
    investments are on history.
 10. **Switch 2025 to Eurostat's 2025 balance** when published (~Feb 2027): `CALIBRATION[2025] = 2025` in settings.py,
@@ -143,7 +148,8 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 11. Then the plan's remaining phase-1 items (driver-based demands D3, prices G1, the 2030-2050 policy H2-H6), and
     phases 2-3.
 12. Tooling: xl2times takes ~40 min and ~76 GB for one change; incremental builds per scenario workbook would cut a
-    cycle to minutes for SuppXLS-only batches (the user asked; not done).
+    cycle to minutes for SuppXLS-only batches (the user asked; not done). Gurobi's feasibility relaxation ends in
+    numerical trouble on this model (status 12): the soft bands' slack and an override experiment are the diagnostics.
 
 ## 5. Working rules learnt
 
@@ -159,13 +165,14 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 6. The last results
 
-- The sixty-third cycle (23 Dec 2026, 13:54) is running: industry's oil, solids and gas on consumption. When read:
-  tmp/JRC_{BAU,NetZero}_v5_s63_{diagnose.md,gate_<year>.csv}, tmp/fast_debug_s63.log; data/JRC_BAU_v5_s63.
-- The sixty-second (23 Dec 2026): results on disk in data/JRC_BAU_v5 and data/JRC_NetZero_v5 (the dashboard's, until
-  the sixty-third is fetched over them), data/JRC_BAU_v5_s62, tmp/JRC_{BAU,NetZero}_v5_s62_*, tmp/fast_debug_s62.log;
-  run folders tmp/v5/JRC_{BAU,NetZero}/case_s62. The sixty-first likewise (case_s61, data/JRC_BAU_v5_s61).
+- The sixty-fourth cycle (23 Dec 2026, 18:46) is running. When read: tmp/JRC_{BAU,NetZero}_v5_s64_{diagnose.md,
+  gate_<year>.csv}, tmp/fast_debug_s64.log; data/JRC_BAU_v5_s64; data/JRC_NetZero_v5 (if NetZero solves).
+- The sixty-third (23 Dec): data/JRC_BAU_v5 (s63, the dashboard's BAU), data/JRC_BAU_v5_s63, tmp/*_s63_*; NetZero not
+  solved (OTHER_LIMIT). The sixty-second (BAU and NetZero): data/JRC_NetZero_v5 (the dashboard's NetZero),
+  data/JRC_BAU_v5_s62, tmp/*_s62_*. The sixty-first: data/JRC_BAU_v5_s61. Run folders tmp/v5/JRC_{BAU,NetZero}/
+  case_s61...s63 (s60's deleted: infeasible).
 - The three experiments of 19 Dec (scenarios/x61_*: no electricity bands, no gas caps, no oil caps): data/x61_*,
   tmp/x61_*_{diagnose.md,gate_<year>.csv}.
 - The sixtieth cycle failed (infeasible: the bands as hard bounds): its three runs stay in the registry as NOT SOLVED.
-- Disk (23 Dec): 92 GB free on /sylvain/mount (it was 975 MB on 19 Dec). The clusters have no job of ours once the
-  sixty-third's are done.
+- Disk (23 Dec): 91 GB free on /sylvain/mount (it was 975 MB on 19 Dec). The clusters have no job of ours once the
+  sixty-fourth's are done.
