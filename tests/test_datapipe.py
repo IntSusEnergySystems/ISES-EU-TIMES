@@ -2371,6 +2371,8 @@ def test_solar_and_wind_generation_on_eurostat():
     from datapipe.veda import run_folder
     rules = {r["uc"]: r["action"] for r in csv.DictReader(open(run_folder.UC_REBASE, newline="", encoding="utf-8"))}
     assert rules["AU_ELC_WONCAP_*"] == rules["AU_ELC_WOFCAP_*"] == "skip_until:2025"
+    # (section 138 item 14) the old target's floor made the charging stations push electricity through and discard it
+    assert rules["TUC_EU-ELCTRANSCONS-R"] == "skip_until:2025" and rules["TUC_EU-BIOFUELTARGET*"] == "skip_until:2025"
 
 
 def test_existing_fleet_kept_through_the_calibration_years():
