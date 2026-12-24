@@ -2743,3 +2743,24 @@ def test_agriculture_shares_and_transport_oil_in_the_calibration_years():
     assert c.MS_AGG["TRAFINOIL"] == ("TRA", "OIL", ("LO", "UP"))
     bands = list(csv.reader(open(c.TARGET / c.BAND_SHEET, newline="", encoding="utf-8")))
     assert any(len(r) > 3 and r[0] == "UC_CAL_TRAFINOIL" and r[3] == "2025" for r in bands)     # a band as a UC (section 138)
+
+
+def test_industry_gap_by_subsector():
+    """datapipe.industry_gap: the industry's fuels by branch against Eurostat's (the old convention), the scope of
+    the IND port (decision D11): on the sixty-fourth BAU's 2019 the paper branch burnt 35 PJ of biomass against
+    Eurostat's 591, the other industries 771 PJ of gas against 1,339, steel 1,724 PJ of coal against 1,184"""
+    import pandas as pd
+    from datapipe import industry_gap as G
+    assert G.BRANCH["IIS"] == ("steel", "B_101805") and G.BRANCH["INF"][0] == "nonferrous" and G.BRANCH["ICL"][0] == "chemicals"
+    assert G.BRANCH["ICM"][0] == "minerals" and "IOI" not in G.BRANCH and "IND" not in G.BRANCH     # IOI: the others; IND*: the fuel techs, left out
+    toy = pd.DataFrame([("DE", "paper", "Bioenergy", 35.0, 591.0, 0.06), ("FR", "paper", "Bioenergy", 0.0, 100.0, 0.0),
+                        ("DE", "steel", "Coal", 900.0, 600.0, 1.5), ("DE", "steel", "Heat", 0.0, 0.0, float("nan"))],
+                       columns=["region", "subsector", "carrier", "model", "eurostat", "ratio"])
+    text = G.summary(toy)
+    assert "paper" in text and "steel" in text and "Heat" not in text.splitlines()[-1]     # rows below 5 PJ left out
+    assert G.summary(toy, regions=["FR"]).splitlines()[-1].split()[0] == "paper"
+    if (G.ROOT / "data" / "JRC_BAU_v5" / "flows.parquet").exists():
+        g = G.gap("JRC_BAU_v5")
+        assert {"steel", "paper", "chemicals", "minerals", "nonferrous", "other"} <= set(g.subsector)
+        t = g.groupby(["subsector", "carrier"])[["model", "eurostat"]].sum()
+        assert t.loc[("steel", "Coal"), "model"] > 1000 and t.loc[("paper", "Bioenergy"), "model"] < 0.5 * t.loc[("paper", "Bioenergy"), "eurostat"]

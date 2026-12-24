@@ -121,10 +121,14 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
    (2 of 8; its floor's slack in ES, FR, SI), transport's bioenergy (4 of 22) and electricity (8 of 15), industry's
    gas and coal (7 and 5 of 24 and 16: the IND port).
 2. **2019's industry (48 of 139 cells) and therefore its 2023/2025**: the bands keep a calibration year at its 2019
-   ratio, so what is wrong in 2019 stays wrong (industry's oil: 1.03 x Eurostat together, 4 of 22 cells); the fix is the
-   IND port (decision D11: the template's multi-fuel coefficients by subsector on JRC-IDEES 2019, sections 49, 78, 83)
-   or at least its fuel coefficients. Industry's cells by carrier in 2019: electricity 18 of 28, gas 5 of 27, coal 5
-   of 20, oil 6 of 24, biomass 3 of 23.
+   ratio, so what is wrong in 2019 stays wrong (industry's oil: 1.03 x Eurostat together, 4 of 22 cells); the fix is
+   the IND port (decision D11: the template's multi-fuel coefficients by branch on JRC-IDEES 2019, sections 49, 78,
+   83). Its scope is measured: `datapipe.industry_gap JRC_BAU_v5` (phase1.md section 138 item 13,
+   docs/data/v5_industry_gap_2019.csv). On the sixty-fourth BAU's 2019, all regions together (PJ, model / Eurostat):
+   the paper branch's biomass 35 / 591, the other industries' gas 771 / 1,339, oil 348 / 526 and biomass 183 / 334,
+   steel's coal 1,724 / 1,184, the chemicals' gas 537 / 843; electricity right everywhere. Start with the paper
+   branch's biomass (the black liquor loop, section 98) and the other industries' single-fuel units (their stocks by
+   fuel from Eurostat 2019, section 49).
 3. **The ambient heat band's coverage** (heatpumps.py against `datapipe.validate.ambient_heat`): the gate counts every
    electric heater's heat beyond its electricity, water heating and cooling shared; the band the space heaters' and the
    new heat pumps' explicit inputs: France's and Finland's services at 1.45-1.52 x Eurostat in the gate with the band

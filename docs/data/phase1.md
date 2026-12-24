@@ -3193,4 +3193,28 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
    Eurostat's rose, the model's fleet shrinks), the services' district heat 6.6 in Belgium, Estonia, Luxembourg and
    Slovakia, the services' coal 1.8. The coal of the buildings and transport's gas are capped only since (CAP_ONLY, apart
    from the base-year NO_LO; for the sixty-sixth cycle, armed to start when the sixty-fifth's NetZero is submitted:
-   `datapipe/veda/slurm/chain_cycle.sh`); the services' heat floor stays (its slack is small).
+   `datapipe/veda/slurm/chain_cycle.sh`); the services' heat floor stays (its slack is small). (The sixty-fifth's BAU
+   full solve `JRC_BAU_v5-20261224-002316` waited in nic5's queue on priority from 00:23; the chain follows.)
+
+13. **The scope of the IND port, measured.** `datapipe.industry_gap <case>` compares, by country and branch, the fuels
+    the industry's processes take in with Eurostat's final consumption of the branch in the old convention (the
+    branch in the process's name: IIS steel; IAL, ICU, INF non-ferrous metals; ICH, IAM, ICL chemicals; INM, ICM, ILM,
+    IGH minerals; IPP paper; IOI the other industries; the fuel techs IND* left out; the heat bought is not compared:
+    it reaches the branches through steam). On the sixty-fourth BAU's 2019, all regions together (PJ, model / Eurostat;
+    `docs/data/v5_industry_gap_2019.csv`):
+
+    | branch | coal | gas | oil products | biomass | electricity |
+    |---|--:|--:|--:|--:|--:|
+    | steel | 1,724 / 1,184 | 332 / 340 | 75 / 21 | – | 393 / 419 |
+    | paper | 0 / 37 | 114 / 279 | 18 / 28 | 35 / 591 | 441 / 423 |
+    | other industries | 44 / 98 | 771 / 1,339 | 348 / 526 | 183 / 334 | 1,811 / 1,777 |
+    | chemicals | 38 / 116 | 537 / 843 | 272 / 322 | 19 / 21 | 675 / 676 |
+    | minerals | 202 / 178 | 514 / 587 | 307 / 242 | 63 / 79 | 222 / 258 |
+    | non-ferrous metals | 6 / 8 | 129 / 156 | 26 / 14 | – | 299 / 356 |
+
+    Five gaps carry most of it: the paper branch's biomass (556 PJ: the black liquor loop, section 98), the other
+    industries' gas (567) and oil (178) and biomass (151): the single-fuel process-heat and steam units whose stocks
+    follow the template (section 49), steel's coal (+540: the blast furnaces' coefficients and the old convention's
+    coke, sections 83, 101, 111), the chemicals' gas (306). Electricity matches everywhere but the non-ferrous metals
+    (57 PJ) and minerals (36). With the path bands, each of these is kept through 2023 and 2025 (industry's 2019 ratios:
+    48 of 139 cells), which is why the port comes first now.
