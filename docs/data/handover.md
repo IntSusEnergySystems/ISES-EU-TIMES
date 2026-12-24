@@ -1,4 +1,4 @@
-# Handover: the JRC-EU-TIMES update, 23 Dec 2026, 23:40 (sessions of 19-23 Dec on the fifty-ninth state)
+# Handover: the JRC-EU-TIMES update, 24 Dec 2026, 01:10 (sessions of 19-24 Dec on the fifty-ninth state)
 
 What this is: the state of the update of JRC-EU-TIMES (the user's goal, 29 Nov 2026: "a fully updated, working
 version of jrc-eu-times with up-to-date data, a new base year and all the bugs or gaps solved, ready with the
@@ -24,19 +24,20 @@ builders of `datapipe/build/` (`all.py` runs them in order), read by the xl2time
 2019-2021, 2022-2024, 2025-2027, then 5 years. `datapipe/build/settings.py` CALIBRATION `{2019: 2019, 2023: 2023,
 2025: 2024}` says which statistics' year each calibration milestone is held to.
 
-The last solved BAU is the sixty-fourth's (23 Dec 2026); the sixty-fifth (23 Dec 23:33) runs with the buildings'
-gas, heat, coal and solar thermal heat and transport's gas on their paths, and the sixty-fourth NetZero (23 Dec 23:05,
-3,000 barrier iterations) solves meanwhile; both are to be read first:
+Both v5 cases last solved on the sixty-fourth cycle (23 Dec 2026); the sixty-fifth (23 Dec 23:33: the buildings'
+gas, heat, coal and solar thermal heat and transport's gas on their paths) is solving, and the sixty-sixth (the coal
+of the buildings and transport's gas capped only) is armed to start when the sixty-fifth's NetZero is submitted
+(`chain_cycle.sh 66`, tmp/chain_s66.log). To be read first:
 
-| | BAU s64 `JRC_BAU_v5-20261223-193715` | NetZero s62 (the last solved) `JRC_NetZero_v5-20261223-103029` | BAU s59 (12 Dec) |
-|---|--:|--:|--:|
-| objective (MEUR, discounted) | 36,913,684 | 40,996,083 | 37,305,572 |
-| UC slack (discounted) | 77,190 | 69,117 | 41 k |
-| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 348 of 532 | 348 of 532 | 346 of 532 |
-| 2023 | 277 of 538 | 209 of 534 | 158 of 533 |
-| 2025 (against Eurostat 2024) | 262 of 537 | 198 of 534 | 136 of 540 |
+| | BAU s64 `JRC_BAU_v5-20261223-193715` | NetZero s64 `JRC_NetZero_v5-20261223-230536` | BAU s59 (12 Dec) | s65 fast case |
+|---|--:|--:|--:|--:|
+| objective (MEUR, discounted) | 36,913,684 | 40,991,752 | 37,305,572 | – |
+| UC slack (discounted) | 77,190 | 71,198 | 41 k | – |
+| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 348 of 532 | 348 of 532 | 346 of 532 | 347 of 531 |
+| 2023 | 277 of 538 | 277 of 538 | 158 of 533 | 304 of 532 |
+| 2025 (against Eurostat 2024) | 262 of 537 | 262 of 537 | 136 of 540 | 295 of 543 |
 
-The dashboard's data: BAU is the sixty-fourth's, NetZero the sixty-second's (until a newer NetZero is fetched).
+The dashboard's data (data/JRC_BAU_v5, data/JRC_NetZero_v5) is the sixty-fourth pair's, until the sixty-fifth is fetched.
 
 Cells within 5 % by sector on the sixty-fourth BAU (2019 / 2023 / 2025): agriculture 44 / 37 / 38 of 56 / 49 / 52,
 services 85 / 62 / 59 of 113 / 104 / 102, industry 48 / 34 / 29 of 139 / 126 / 128, households 117 / 103 / 102 of
@@ -106,15 +107,19 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 4. Open items, in order of value
 
-1. **Read the sixty-fifth cycle and the sixty-fourth NetZero** (tmp/watch_{fast,netzero}_s65.log, tmp/watch_
-   netzero_s64.log): the households' gas, heat, coal and solar cells (9 of 19, 14 of 20, 0 of 4, 0 of 7 on the
-   sixty-fourth), the services' gas and heat (4 of 20, 8 of 20), the RSDCOA surplus, the UC slack (77 k on s64: the
-   services' biomass floor in ES, FR, SI; industry's gas in EL; the services' electricity cap in EE, EL). `datapipe.
-   diagnose` lists the slack by constraint, the energy produced and not used, and what is produced above what is
-   consumed by the flows. The method for anything odd: an experiment as overrides on a fast case (12 min on nic6:
-   `./studio.sh new <name> --base JRC_BAU_v5_fast25 --overrides <csv>`, then `datapipe/veda/fast_debug.sh <name>
-   nic6`; the index orders in the DD: UC_RHSRT is region.uc.year.lim, COM_BNDPRD region.year.commodity.timeslice.lim).
-   Three such experiments settled the corridor-floor question.
+1. **Read the sixty-fifth cycle, then the sixty-sixth** (tmp/watch_{fast,netzero}_s65.log, then _s66.log;
+   tmp/chain_s66.log says when the sixty-sixth started). The sixty-fifth's fast case: gate 347 / 304 / 295, the
+   households 116 of 135 cells and 121 of 137 within 5 %, the services 86 of 104 and 80 of 102; its new slack: the
+   households' coal floor 103 units in 7 regions, transport's gas 15 in EE and SE (both capped only since: the
+   sixty-sixth), the services' district heat 6.6 in BE, EE, LU, SK (kept: small), the services' electricity cap in EE
+   and EL (4.2). `datapipe.diagnose` lists the slack by constraint, the energy produced and not used, and what is
+   produced above what is consumed by the flows. The method for anything odd: an experiment as overrides on a fast
+   case (12 min on nic6: `./studio.sh new <name> --base JRC_BAU_v5_fast25 --overrides <csv>`, then
+   `datapipe/veda/fast_debug.sh <name> nic6`; the index orders in the DD: UC_RHSRT is region.uc.year.lim,
+   COM_BNDPRD region.year.commodity.timeslice.lim). Three such experiments settled the corridor-floor question. For
+   the next batch after the sixty-sixth: the buildings' oil (13 of 18 cells: the 2019 ratios), the services' biomass
+   (2 of 8; its floor's slack in ES, FR, SI), transport's bioenergy (4 of 22) and electricity (8 of 15), industry's
+   gas and coal (7 and 5 of 24 and 16: the IND port).
 2. **2019's industry (48 of 139 cells) and therefore its 2023/2025**: the bands keep a calibration year at its 2019
    ratio, so what is wrong in 2019 stays wrong (industry's oil: 1.03 x Eurostat together, 4 of 22 cells); the fix is the
    IND port (decision D11: the template's multi-fuel coefficients by subsector on JRC-IDEES 2019, sections 49, 78, 83)
@@ -167,13 +172,14 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 6. The last results
 
-- The sixty-fifth cycle (23 Dec 2026, 23:33) is running, and the sixty-fourth NetZero (`JRC_NetZero_v5-20261223-230536`)
-  with it. When read: tmp/JRC_{BAU,NetZero}_v5_s65_{diagnose.md,gate_<year>.csv}, tmp/fast_debug_s65.log,
-  tmp/JRC_NetZero_v5_s64_*; data/JRC_BAU_v5_s65.
-- The sixty-fourth (23 Dec): data/JRC_BAU_v5 (s64, the dashboard's BAU), data/JRC_BAU_v5_s64, tmp/*_s64_*; NetZero
-  pending. The sixty-second's NetZero is the dashboard's (data/JRC_NetZero_v5); the sixty-third's NetZero stopped at
-  the default iteration limit. Run folders tmp/v5/JRC_{BAU,NetZero}/case_s61...s64 (s60's deleted: infeasible).
+- Running: the sixty-fifth cycle (BAU `JRC_BAU_v5-20261224-002316` started 24 Dec 00:23, NetZero after it) and the
+  armed sixty-sixth (`chain_cycle.sh 66`). When read: tmp/JRC_{BAU,NetZero}_v5_s65_*, tmp/fast_debug_s65.log, then
+  *_s66_*; data/JRC_BAU_v5_s65, data/JRC_BAU_v5_s66.
+- The sixty-fourth pair (23 Dec): data/JRC_BAU_v5 and data/JRC_NetZero_v5 (the dashboard's, until the sixty-fifth is
+  fetched), data/JRC_BAU_v5_s64, tmp/*_s64_*; NetZero solved with 3,000 barrier iterations allowed.
 - The three experiments of 19 Dec (scenarios/x61_*: no electricity bands, no gas caps, no oil caps): data/x61_*,
   tmp/x61_*_{diagnose.md,gate_<year>.csv}.
-- The sixtieth cycle failed (infeasible: the bands as hard bounds): its three runs stay in the registry as NOT SOLVED.
-- Disk (23 Dec): 90 GB free on /sylvain/mount (it was 975 MB on 19 Dec).
+- The sixtieth cycle failed (infeasible: the bands as hard bounds): its three runs stay in the registry as NOT SOLVED,
+  as does the sixty-third's NetZero (iteration limit). Run folders tmp/v5/JRC_{BAU,NetZero}/case_s61...s65 (s60's
+  deleted: infeasible).
+- Disk (24 Dec): 90 GB free on /sylvain/mount (it was 975 MB on 19 Dec).

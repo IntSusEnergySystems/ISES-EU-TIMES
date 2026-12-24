@@ -3179,3 +3179,18 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     thermal heat becomes a group of the buildings in the corridor's statistic (RA410). The households' coal dumped
     (RSDCOA 126-185 PJ produced and not used) should leave the surpluses with its corridor floor at 0. The band is
     0.97-1.03 since (was 0.98-1.03).
+
+   **The sixty-fourth NetZero** (`JRC_NetZero_v5-20261223-230536`, 3,000 barrier iterations allowed): 40,991,752, UC
+   slack 71,198, gate 348 of 532 / 277 of 538 / 262 of 537: its BAU's to the cell. The path bands hold NetZero to the
+   same calibration years as the BAU, as they should.
+
+   **The sixty-fifth fast case** (`JRC_BAU_v5_fast25-20261224-002457`): gate 347 / 304 / 295 (the sixty-fourth's:
+   345 / 270 / 255). Households 116 of 135 cells within 5 % in 2023 (96) and 121 of 137 in 2025 (97): their gas 17 of
+   19 and 19 of 20, their district heat 18 of 20 and 18 of 20, their solar thermal heat 6 of 7 and 6 of 7 (0.97 x), their
+   coal 2 of 4 and 3 of 4; the services 86 of 104 (63) and 80 of 102 (59): their gas 19 of 20 and 19 of 20, their heat
+   17 of 20 and 15 of 20. The new slack names the floors that cannot be met: the households' coal 103 units in 7 regions
+   (the coal stoves retire faster than Eurostat's coal use falls), transport's gas 15 in Estonia and Sweden (CNG:
+   Eurostat's rose, the model's fleet shrinks), the services' district heat 6.6 in Belgium, Estonia, Luxembourg and
+   Slovakia, the services' coal 1.8. The coal of the buildings and transport's gas are capped only since (CAP_ONLY, apart
+   from the base-year NO_LO; for the sixty-sixth cycle, armed to start when the sixty-fifth's NetZero is submitted:
+   `datapipe/veda/slurm/chain_cycle.sh`); the services' heat floor stays (its slack is small).

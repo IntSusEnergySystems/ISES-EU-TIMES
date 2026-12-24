@@ -52,6 +52,15 @@ or under `timeout`.
 
 ## Now
 
+- **24 Dec 2026 01:03: the sixty-sixth cycle armed** (`chain_cycle.sh 66`: starts when the sixty-fifth's NetZero is
+  submitted): the coal of the buildings and transport's gas capped only (their floors took 103 and 15 units of slack on
+  the sixty-fifth fast case). To read first: the sixty-fifth's full solves (BAU `JRC_BAU_v5-20261224-002316` started
+  00:23, NetZero after), then the sixty-sixth.
+- **24 Dec 2026 00:45: the sixty-fourth NetZero solved** (`JRC_NetZero_v5-20261223-230536`, 3,000 barrier iterations):
+  40,991,752, UC slack 71,198, gate 348 / 277 / 262 (its BAU's to the cell). The dashboard's NetZero is the sixty-fourth's.
+- **24 Dec 2026 00:37: the sixty-fifth fast case read** (`JRC_BAU_v5_fast25-20261224-002457`): gate 347 / 304 / 295
+  (s64's: 345 / 270 / 255); households 116 of 135 and 121 of 137 (96, 97), services 86 of 104 and 80 of 102 (63, 59);
+  new slack: the households' coal floor 103 units (7 regions), transport's gas 15 (EE, SE), the services' heat 6.6.
 - **23 Dec 2026 23:33: the sixty-fifth regeneration started** (`regen_pair.sh 65`): the buildings' gas, district heat,
   coal and solar thermal heat and transport's gas on their paths, on what is consumed (0.97-1.03); solar thermal heat a
   group of the buildings in the corridor's statistic. To read: the households' gas, heat, coal and solar cells (9 of 19,
