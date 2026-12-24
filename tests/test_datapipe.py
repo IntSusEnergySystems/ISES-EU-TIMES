@@ -2478,20 +2478,20 @@ def test_industry_gas_held_in_the_calibration_years():
     bands = list(csv.reader(open(c.TARGET / c.BAND_SHEET, newline="", encoding="utf-8")))
     uh = next(r for r in bands if r and r[0] == "UC_N")
     tags = [r[5] for r in bands if len(r) > 5 and r[5].startswith("~UC_T")]
-    assert tags == [f"~UC_T: UC_RHSRT~{lim}" for com in c.MS_AGG for lim in (("UP",) if com in c.NO_LO else ("LO", "UP"))]
+    assert tags == [f"~UC_T: UC_RHSRT~{lim}" for com in c.MS_AGG for lim in (("UP",) if com in c.CAP_ONLY else ("LO", "UP"))]
     assert uh[:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_COMCON", "UC_RHSRT~LO~0"] and "UK" not in uh and "CH" not in uh
     rows_by: dict = {}
     for r in bands:
         if r and r[0].startswith("UC_CAL_"):
             rows_by.setdefault((r[0], r[3]), []).append(r)
     attrs = [r[4] for r in bands if r and r[0] == "UC_N"]                  # the tables in MS_AGG's order: LO, UP each
-    assert attrs == [a for com in c.MS_AGG for a in (("UC_COMCON",) if com in c.NO_LO else
+    assert attrs == [a for com in c.MS_AGG for a in (("UC_COMCON",) if com in c.CAP_ONLY else
                                                    ("UC_FLO", "UC_FLO") if com in c.MS_UC else
                                                    ("UC_COMCON", "UC_COMCON") if com in c.MS_CONS else ("UC_COMPRD", "UC_COMPRD"))]
     for com, (_, _, lims) in c.MS_AGG.items():
         assert lims == ("LO", "UP")
         for lim, suffix in (("LO", ""), ("UP", "UP")):
-            if lim == "LO" and com in c.NO_LO:                              # the solids are capped only
+            if lim == "LO" and com in c.CAP_ONLY:                              # capped only in the calibration years (CAP_ONLY)
                 assert (f"UC_CAL_{com}", "2023") not in rows_by and (f"UC_CAL_{com}", "2025") not in rows_by
                 continue
             for y in ("2023", "2025"):
@@ -2501,7 +2501,7 @@ def test_industry_gas_held_in_the_calibration_years():
                 assert all((x[1], x[4]) == ((c.MS_UC[com][2] if com in c.MS_UC else "IRE"), "1") for x in rr)
                 assert all(x[uh.index("DE")] == "" for x in rr[1:]) and len(rr) == len(c.MS_CONS.get(com, (com,)))
             assert rows_by[(f"UC_CAL_{com}{suffix}", "2025")][0][5] == "" and rows_by[(f"UC_CAL_{com}{suffix}", "2023")][0][5] == "1"
-        if com not in ("INDFINSOLID", *c.MS_UC):
+        if com not in (*c.CAP_ONLY, *c.MS_UC):
             assert float(rows_by[(f"UC_CAL_{com}", "2023")][0][uh.index("DE")]) < float(rows_by[(f"UC_CAL_{com}UP", "2023")][0][uh.index("DE")])
     # (the sixty-fifth cycle) the buildings' gas, heat, coal and solar thermal heat and transport's gas on their paths,
     # on what is consumed; the solar on Eurostat's change of its solar thermal heat (RA410), a group of the buildings
@@ -2511,7 +2511,10 @@ def test_industry_gas_held_in_the_calibration_years():
     e23, e19 = c.final_energy(2023), c.final_energy(2019)
     path_solar = c.model_base_year("JRC_BAU_v5")[("DE", "RSDSOL")] * e23[("DE", "RSD", "SOL")] / e19[("DE", "RSD", "SOL")]
     assert float(solar) == pytest.approx(c.MS_BAND[0] * path_solar, rel=1e-6) and float(rows_by[("UC_CAL_RSDSOLUP", "2023")][0][uh.index("DE")]) > float(solar)
-    assert float(rows_by[("UC_CAL_RSDCOA", "2023")][0][uh.index("FR")]) > 0 and float(rows_by[("UC_CAL_TRAGAS", "2023")][0][uh.index("DE")]) > 0
+    # the coal and transport's gas are capped only (the sixty-fifth fast case: their floors took 103 and 15 units of slack)
+    assert c.CAP_ONLY == {"INDFINSOLID", "RSDCOA", "COMCOA", "TRAGAS"} and c.NO_LO == {"INDFINSOLID"}
+    assert float(rows_by[("UC_CAL_RSDCOAUP", "2023")][0][uh.index("FR")]) > 0 and float(rows_by[("UC_CAL_TRAGASUP", "2023")][0][uh.index("DE")]) > 0
+    assert ("UC_CAL_RSDCOA", "2023") not in rows_by and ("UC_CAL_TRAGAS", "2025") not in rows_by and ("UC_CAL_COMCOA", "2023") not in rows_by
     # (the sixty-second cycle) industry's oil on what is burnt: a row per member, the right-hand side on the first
     assert [x[2] for x in rows_by[("UC_CAL_INDFINOIL", "2023")]] == list(c.MS_CONS["INDFINOIL"]) and c.MS_CONS["INDGAS"] == ("INDGAS",)
     assert rows_by[("UC_CAL_INDFINOIL", "2023")][1][uh.index("DE")] == "" and float(rows_by[("UC_CAL_INDFINOIL", "2023")][0][uh.index("DE")]) > 150

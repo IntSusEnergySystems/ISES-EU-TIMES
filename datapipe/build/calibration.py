@@ -597,9 +597,9 @@ MS_AGG = {"INDGAS": ("IND", "GASNAT", ("LO", "UP")),             # natural gas a
           # what is consumed (MS_CONS)
           "RSDGAS": ("RSD", "GAS", ("LO", "UP")), "COMGAS": ("COM", "GAS", ("LO", "UP")),
           "RSDHET": ("RSD", "HEAT", ("LO", "UP")), "COMHET": ("COM", "HEAT", ("LO", "UP")),
-          "RSDCOA": ("RSD", "SOLID", ("LO", "UP")), "COMCOA": ("COM", "SOLID", ("LO", "UP")),
+          "RSDCOA": ("RSD", "SOLID", ("LO", "UP")), "COMCOA": ("COM", "SOLID", ("LO", "UP")),   # capped only (NO_LO)
           "RSDSOL": ("RSD", "SOL", ("LO", "UP")), "COMSOL": ("COM", "SOL", ("LO", "UP")),
-          "TRAGAS": ("TRA", "GAS", ("LO", "UP"))}
+          "TRAGAS": ("TRA", "GAS", ("LO", "UP"))}                                          # capped only (NO_LO)
 # the aggregates that may be in surplus: their floor within MS_BAND of the path on what the sector's processes take
 # (UC_FLO 1 on the commodity into every process of the sector), in the bands sheet with the others
 MS_UC = {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
@@ -643,12 +643,21 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
             for lim in lims:
                 if lim == "UP":
                     out[(g, com, "UP", m)] = MS_BAND[1] * path
+                elif com in CAP_ONLY:               # capped in the calibration years: no floor
+                    out[(g, com, "LO", m)] = 0.0
                 elif com in MS_UC:                  # produced it may be in surplus: the floor on what is consumed
                     out[(g, com, "LO", m)] = 0.0
                     out[(g, com, "USE", m)] = MS_BAND[0] * path
                 else:
-                    out[(g, com, "LO", m)] = 0.0 if com in NO_LO else MS_BAND[0] * path
+                    out[(g, com, "LO", m)] = MS_BAND[0] * path
     return out
+
+
+# capped only in the calibration years: the solids (their floor took Norway's ferro-alloy reductants, section 121); and,
+# since the sixty-fifth fast case, the households' and the services' coal and transport's gas: the households' coal floor
+# took 103 units of slack in 7 regions (the coal stoves retire faster than Eurostat's coal use falls) and transport's
+# 15 in Estonia and Sweden (CNG: Eurostat's rose, the model's fleet shrinks): floors that cost more than they calibrate
+CAP_ONLY: set = {"INDFINSOLID", "RSDCOA", "COMCOA", "TRAGAS"}
 
 
 def milestone_sheet(bounds: dict) -> list[list[str]]:
@@ -659,7 +668,7 @@ def milestone_sheet(bounds: dict) -> list[list[str]]:
     for com in sorted(MS_AGG):
         for m in sorted({m for _, c, l, m in bounds if c == com and l == "LO"}):
             rows.append(["", "ANNUAL", "LO", "COM_BNDPRD", str(m), com,
-                         *["0.0" if (g, com, "LO", m) in bounds or com in NO_LO else "" for g in regions]])
+                         *["0.0" if (g, com, "LO", m) in bounds or com in CAP_ONLY else "" for g in regions]])
     return rows
 
 
@@ -686,7 +695,7 @@ def band_sheet(bounds: dict, regions: list[str]) -> list[list[str]]:
         if com in MS_CONS:
             procs, attr = "IRE", "UC_COMCON"
         for lim, side, suffix in (("LO", "USE" if use else "LO", ""), ("UP", "UP", "UP")):
-            if lim not in lims or (lim == "LO" and com in NO_LO):        # no floor for the solids: nothing to band
+            if lim not in lims or (lim == "LO" and com in CAP_ONLY):      # no floor for the capped only: nothing to band
                 continue
             rows += [["", "", "", "", "", f"~UC_T: UC_RHSRT~{lim}"],
                      ["UC_N", "Pset_PN", "Cset_CN", "Year", attr, f"UC_RHSRT~{lim}~0", *regions]]
