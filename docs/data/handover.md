@@ -121,9 +121,11 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
    68`; built, tested (152), committed e7c2d71): the "non increasing import" constraints dropped (item 18: floors on the
    coal and oil imports, binding in every v5 solve; 560 PJ of lignite imported and not used on the sixty-sixth BAU; to
    read: `COABRO` and `COALIG` must leave the surplus lists, the objective should fall, the oil imports free to fall)
-   and the biofuel band's floor on the path itself (France and Germany at 0.94 with 0.97). After it: the buildings' oil
-   (13 of 18 cells: the 2019 ratios), the services' biomass (2 of 8; its floor's slack in ES, FR, SI), transport's
-   electricity (8 of 15); then the IND port (item 2); and for the user (item 18, a correction to carry back to the
+   and the biofuel band's floor on the path itself (France and Germany at 0.94 with 0.97), and the district-heating
+   heat-only plants floored in 2025 (item 19: their output fell from 723 PJ in 2023 to 285 in 2025 against Eurostat's
+   717; to read: the plants' output in 2025, the services' heat slack, the heat cells of 2025). After it: the
+   buildings' oil (13 of 18 cells: the 2019 ratios), the services' biomass (2 of 8; its floor's slack in ES, FR, SI),
+   transport's electricity (8 of 15); then the IND port (item 2); and for the user (item 18, a correction to carry back to the
    published model): the "non increasing import" constraints are floors; `docs/data/v5_old_constraints.csv` inventories
    the 283 old constraints. `datapipe.diagnose`
    lists the slack by constraint, the energy produced and not used, and what is produced above what is consumed by the

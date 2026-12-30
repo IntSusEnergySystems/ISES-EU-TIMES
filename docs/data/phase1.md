@@ -3323,3 +3323,16 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     347 / 318 / 309, cells at the 1.05 edge only), the objective too; in the fast case the lignite surplus does not
     occur (the full model's finer early periods carry it), so the test of the drop is the sixty-eighth's full solves:
     `COABRO` and `COALIG` must leave the surplus lists, the BAU's objective should fall.
+
+19. **The district-heating heat-only plants floored in 2025 too** (commit 9a3f478; `datapipe/build/elc.py`; the
+    sixty-eighth cycle). `datapipe.build.elc` writes `EEHP_DistHeating` (the heat-only plants of Eurostat's district
+    heating balances: gas, coal, oil, waste, biomass, geothermal, solar) with the heat output of each year as an
+    activity floor, in the template's logic, the template's five rows (2010-2014) carrying 2019-2023. Nothing in 2025:
+    on the sixty-sixth BAU the plants' output stood at 710 PJ in 2019 (floor 705), 723 in 2023 (702), 285 in 2025 and
+    793 in 2030, against Eurostat's 705, 702 and 717 (2024): a cliff between two calibration years, the heat-only
+    boilers dropped in 2025 and back by 2030, with the district-heat bands (RSDHET, COMHET) holding the consumption
+    and the services' heat floor taking 6.6 units of slack in Belgium, Estonia, Luxembourg and Slovakia. The rows of
+    the last calibration year (the floor and every fuel's share) are now repeated for 2025 on 2024's statistics
+    (`write_v5`'s `later`, decision D12): Germany 117.2 PJ, Poland 88.5, the three-region DD checked. To read on the
+    sixty-eighth: the plants' output in 2025, the services' heat slack, the households' and services' heat cells in
+    2025 (121 of 137 and 78 of 102 on the sixty-sixth), the objective.

@@ -52,6 +52,12 @@ or under `timeout`.
 
 ## Now
 
+- **30 Dec 2026 19:15: a third item for the sixty-eighth: the district-heating heat-only plants floored in 2025**
+  (phase1.md section 138 item 19; commit 9a3f478): `datapipe.build.elc` wrote the floors for 2019-2023 only (the
+  template's five rows); the plants' output fell from 723 PJ in 2023 to 285 in 2025 against Eurostat's 717 (2024),
+  back to 793 in 2030. The 2023 rows repeated for 2025 on 2024's statistics; 153 tests; the three-region check under
+  the 8 GB cap (the 7 GB one was OOM-killed in xl2times this time: the check needs the full 8). The sixty-eighth's
+  batch is complete: the import floors dropped (item 18), the biofuel band's floor on the path (item 17), this.
 - **30 Dec 2026 18:50: the "non increasing import" constraints are floors: dropped** (phase1.md section 138 item 18;
   commit e7c2d71): `UC_Coal_Imp_Growth` and `UC_Oil_Imp_Growth` (Scen_UC-ELC/UCT1, terms dated 2017, LimType LO) keep
   the coal and oil imports of a period at least the previous one's; binding in every v5 solve (the coal floor in 29
