@@ -2859,3 +2859,47 @@ def test_district_heat_plants_floored_in_2025_too():
     y2023 = [r for r in rows[2:] if len(r) > 5 and r[3] == "2023"]
     assert len(y2025) == len(y2023) == 1 + len(elc.COMMODITY)                    # the floor and every fuel's share
     assert {r[5] for r in y2025 if r[1] != "ACT_BND"} == set(elc.COMMODITY.values())   # the share rows carry the fuel only
+
+
+def test_industry_port_heat_and_stocks_on_eurostat():
+    """(section 138 item 20) the IND port's step 1: per branch group and country the demand process's heat coefficients
+    (k) and the existing single-fuel units' stocks (the carriers' factors) so that the units burn Eurostat's fuel: the
+    branch's use less what its other processes burn. k within 0.5-2 (Eurostat's chemicals gas is largely feedstock), the
+    stocks delivering exactly the heat demanded (a 5 % margin), paper untouched"""
+    import pandas as pd
+    from datapipe.build import ind_port as P
+    assert P.GROUP["other"] == ("IOIDEMAND00", "IOI.csv") and P.UNIT.match("IOIPRCGAS00") and P.UNIT.match("IOISTMELC00")
+    assert not P.UNIT.match("IOIMCHGAS00") and not P.UNIT.match("IOIPRCGAS01") and P.PREFIX["IPP"] == "paper"
+    assert (P.K_MIN, P.K_MAX) == (0.5, 2.0) and P.STOCK_MARGIN == 1.05
+    # the table rewrite: the demand's heat coefficients times k, the fuel units' stocks times the carriers' factors,
+    # the electric unit's stock and every other row untouched
+    head = ["", "", "TechName", "Attribute", "CommName", "2010", "AT", "BE", "BG", "", "Service Demand", "AT"]
+    rows = [head,
+            ["", "", "IOIDEMAND00", "INPUT", "IOIPRC", "", "1.0", "2.0", "4.0", "", "", "9.0"],
+            ["", "", "IOIDEMAND00", "INPUT", "IOIHTH", "", "1.0", "2.0", "4.0", "", "", "9.0"],
+            ["", "", "IOIDEMAND00", "INPUT", "IOIELE", "", "1.0", "2.0", "4.0", "", "", "9.0"],
+            ["", "", "IOIPRCGAS00", "STOCK", "-", "", "10.0", "0", "30.0", "", "", "9.0"],
+            ["", "", "IOIPRCELC00", "STOCK", "-", "", "10.0", "20.0", "30.0", "", "", "9.0"],
+            ["", "", "IOIPRCGAS01", "STOCK", "-", "", "10.0", "20.0", "30.0", "", "", "9.0"]]
+    p = pd.DataFrame({"region": ["AT"] * 2 + ["BE"] * 2 + ["BG"] * 2, "group": ["other"] * 6,
+                      "carrier": ["Natural gas", "Coal"] * 3, "k": [1.5, 1.5, 0.5, 0.5, 2.0, 2.0],
+                      "factor": [2.1, 0.0, 1.05, float("nan"), 0.0, 3.15]})
+    out, n = P.apply(rows, p)
+    assert n == 2 * 3 + 2 == 8 and out[0] == head                    # two heat rows x three countries; the gas stock where it is not 0
+    assert [float(out[1][i]) for i in (6, 7, 8)] == [1.5, 1.0, 8.0] and out[1][11] == "9.0"          # the heat: k only, the side table alone
+    assert [out[2][i] for i in (6, 7, 8)] == ["1.5", "1.0", "8.0"] and [out[3][i] for i in (6, 7, 8)] == ["1.0", "2.0", "4.0"]
+    assert float(out[4][6]) == pytest.approx(21.0) and out[4][7] == "0" and float(out[4][8]) == 0.0   # the gas stock: x 2.1, a 0 kept, x 0 (BG's gas factor)
+    assert [out[5][i] for i in (6, 7, 8)] == ["10.0", "20.0", "30.0"] and out[6][6] == "10.0"       # the electric unit and the new one
+    if (P.ROOT / "data" / "JRC_BAU_v5" / "results.parquet").exists():
+        t = P.plan("JRC_BAU_v5")
+        g = t.groupby(["region", "group"])
+        assert t["k"].dropna().between(0.5, 2.0).all() and t["k"].notna().sum() > 100 and "paper" not in set(t["group"])
+        delivered = (t["target"] * t["eff"]).groupby([t["region"], t["group"]]).sum()
+        demanded = g["k"].first() * (g["heat"].first() + g["electric"].first()) - g["electric"].first()
+        r = (delivered / demanded.where(demanded > 0)).dropna()
+        assert len(r) > 60 and r.between(1 - 1e-6, 1 + 1e-6).all()                 # the stocks deliver the heat demanded
+        f = t[t["units"] > 0]
+        assert (f["factor"] >= 0).all() and ((f["units"] * f["factor"]) / P.STOCK_MARGIN - f["target"]).abs().max() < 1e-6
+        eu = t.groupby(["group", "carrier"])[["eurostat", "model", "units", "target"]].sum()
+        assert eu.loc[("other", "Natural gas"), "target"] > eu.loc[("other", "Natural gas"), "units"] > 0     # 1,339 / 1,037 / 935
+        assert eu.loc[("other", "Natural gas"), "target"] < eu.loc[("other", "Natural gas"), "eurostat"]

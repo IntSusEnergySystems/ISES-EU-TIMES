@@ -29,8 +29,9 @@ BRANCH = {"IIS": ("steel", "B_101805"), "IAL": ("nonferrous", "B_101810"), "ICU"
 OTHERS = ("B_101825", "B_101830", "B_101835", "B_101846", "B_101847", "B_101851", "B_101852", "B_101853")
 
 
-def model_use(case: str, year: int = 2019, data: Path = ROOT / "data") -> pd.DataFrame:
-    """region, subsector, carrier, model (PJ): the fuels the industry's branches take in"""
+def model_use(case: str, year: int = 2019, data: Path = ROOT / "data", processes: bool = False) -> pd.DataFrame:
+    """region, subsector, carrier, model (PJ): the fuels the industry's branches take in; by process too with
+    `processes` (datapipe.build.ind_stock separates the existing single-fuel units from the other processes)"""
     sys.path.insert(0, str(ROOT))
     from dashboard import sankey
 
@@ -44,9 +45,10 @@ def model_use(case: str, year: int = 2019, data: Path = ROOT / "data") -> pd.Dat
         f = f[(f["io"] == "in") & (f["p_sector"] == "Industry") & f["c_carrier"].notna() & ~f["process"].str.startswith("IND")]
         f = f[~f["c_carrier"].isin(["Process heat & services", "Heat"])]
         for (proc, carrier), v in f.groupby(["process", "c_carrier"])["pj"].sum().items():
-            rows.append((str(region).upper(), BRANCH.get(proc[:3].upper(), ("other",))[0], carrier, float(v)))
-    m = pd.DataFrame(rows, columns=["region", "subsector", "carrier", "model"])
-    return m.groupby(["region", "subsector", "carrier"], as_index=False)["model"].sum()
+            rows.append((str(region).upper(), BRANCH.get(proc[:3].upper(), ("other",))[0], carrier, proc.upper(), float(v)))
+    cols = ["region", "subsector", "carrier", "process"]
+    m = pd.DataFrame(rows, columns=[*cols, "model"])
+    return m.groupby(cols if processes else cols[:3], as_index=False)["model"].sum()
 
 
 def eurostat_use(year: int = 2019) -> pd.DataFrame:
