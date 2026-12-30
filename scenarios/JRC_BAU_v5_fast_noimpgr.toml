@@ -1,0 +1,7 @@
+description = "Experiment (section 138 item 18): the two 'non increasing import' constraints of Scen_UC-ELC/UCT1 (UC_Coal_Imp_Growth, UC_Oil_Imp_Growth: floors on the coal and oil imports, terms dated 2017) without floor in every period; the v5 rule drops them (model/v5/uc_rebase.csv). On the sixty-sixth BAU the coal floor made the model import 560 PJ of lignite and brown coal it did not use in 2023, the oil floor bound in 22 regions"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/JRC_BAU_v5_fast_noimpgr/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

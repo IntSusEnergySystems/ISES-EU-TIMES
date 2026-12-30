@@ -2364,6 +2364,8 @@ def test_solar_and_wind_generation_on_eurostat():
     assert rules["AU_ELC_WONCAP_*"] == rules["AU_ELC_WOFCAP_*"] == "skip_until:2025"
     # (section 138 item 14) the old target's floor made the charging stations push electricity through and discard it
     assert rules["TUC_EU-ELCTRANSCONS-R"] == "skip_until:2025" and rules["TUC_EU-BIOFUELTARGET*"] == "skip_until:2025"
+    # (section 138 item 18) the "non increasing" import constraints are floors on the imports: dropped, as UC_FORECASTHEAT
+    assert rules["UC_Coal_Imp_Growth"] == rules["UC_Oil_Imp_Growth"] == rules["UC_FORECASTHEAT"] == "drop"
 
 
 def test_existing_fleet_kept_through_the_calibration_years():
@@ -2510,8 +2512,8 @@ def test_industry_gas_held_in_the_calibration_years():
     e = {m: c.transport_bio(s) for m, s in c.CALIBRATION.items()}
     path = f["DE"] * e[2023]["DE"] / e[2019]["DE"]
     lo, hi = rows_by[("UC_CAL_TRABIO", "2023")][0], rows_by[("UC_CAL_TRABIOUP", "2023")][0]
-    assert float(lo[hdr.index("DE")]) == pytest.approx(c.MS_BAND[0] * path, rel=1e-6)
-    assert float(hi[hdr.index("DE")]) == pytest.approx(c.MS_BAND[1] * path, rel=1e-6)
+    assert float(lo[hdr.index("DE")]) == pytest.approx(c.BIO_BAND[0] * path, rel=1e-6)
+    assert float(hi[hdr.index("DE")]) == pytest.approx(c.BIO_BAND[1] * path, rel=1e-6)
 
     # (the sixty-fifth cycle) the buildings' gas, heat, coal and solar thermal heat and transport's gas on their paths,
     # on what is consumed; the solar on Eurostat's change of its solar thermal heat (RA410), a group of the buildings
@@ -2809,9 +2811,10 @@ def test_transport_biofuel_banded_on_its_path():
              2023: pd.Series({"DE": 124.8, "FR": 135.6, "HR": 0.01, "LT": 4.9}),
              2025: pd.Series({"DE": 108.9, "FR": 138.5, "HR": 0.02, "LT": 5.9})}
     b = c.flow_bounds("TRABIO", base, stats)
-    assert b[("DE", "TRABIO", "LO", 2023)] == pytest.approx(c.MS_BAND[0] * 109.2 * 124.8 / 112.2)
-    assert b[("FR", "TRABIO", "UP", 2025)] == pytest.approx(c.MS_BAND[1] * 129.6 * 138.5 / 133.7)
-    assert ("LT", "TRABIO", "LO", 2023) in b and b[("LT", "TRABIO", "LO", 2023)] == pytest.approx(c.MS_BAND[0] * 3.2 * 4.9 / 3.1)
+    assert c.BIO_BAND == (1.0, 1.03)                       # the floor on the path itself (France and Germany at 0.94 with 0.97)
+    assert b[("DE", "TRABIO", "LO", 2023)] == pytest.approx(109.2 * 124.8 / 112.2)
+    assert b[("FR", "TRABIO", "UP", 2025)] == pytest.approx(c.BIO_BAND[1] * 129.6 * 138.5 / 133.7)
+    assert ("LT", "TRABIO", "LO", 2023) in b and b[("LT", "TRABIO", "LO", 2023)] == pytest.approx(3.2 * 4.9 / 3.1)
     assert not any(k[0] in ("HR", "UK") for k in b)            # a reporting gap below 1 TWh: no band; no statistic after 2019
     assert not any(k[3] == 2019 for k in b) and len(b) == 3 * 2 * 2                 # three regions, two milestones, two sides
     # the table: the blenders' certificates, the banded regions alone (a region of the header without a bound would read

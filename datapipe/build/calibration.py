@@ -625,6 +625,9 @@ MS_CONS = {"INDFINOIL": ("INDHFO", "INDLFO", "INDLPG", "INDNAP", "INDRFG"), "IND
 # JRC_BAU_v5_fast_trabio tried it as overrides on the sixty-sixth's fast case (22 regions)
 MS_FLO = {"TRABIO": ("BLD*", "GREENCERT-FIN")}        # (the processes blending, a prefix; the commodity of the band)
 BIO_MIN = 3.6                                          # PJ, the gate's threshold
+BIO_BAND = (1.0, 1.03)                                 # the floor on the path itself: at 0.97 the sixty-seventh fast case put
+                                                       # France and Germany at 0.94 x Eurostat (their 2019 ratio x the floor), as
+                                                       # the 2019 share band sat at its cheap end (BIO_MARGIN_BY_YEAR)
 UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"      # (superseded by Corridor_Bands; unlisted from the workbook)
 # (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
 # x Eurostat in 2023)
@@ -667,7 +670,7 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
     return out
 
 
-def flow_bounds(com: str, base: pd.Series, stats: dict, start: int = 2019, band: tuple = MS_BAND,
+def flow_bounds(com: str, base: pd.Series, stats: dict, start: int = 2019, band: tuple = BIO_BAND,
                 minimum: float = BIO_MIN) -> dict:
     """(region, commodity, lim, milestone) -> PJ: the aggregate of MS_FLO within `band` of the model's path in the
     milestones after `start` (`base`: region -> its value in the base year; `stats`: milestone -> the statistic by
@@ -777,7 +780,7 @@ def write_milestones(case: str = "JRC_BAU_v5", year: int = 2019) -> list[Path]:
     bounds = milestone_bounds(base, stats, year)
     for com, (procs, cert) in MS_FLO.items():            # the blenders' biofuel on its path (section 138 item 17)
         bounds.update(flow_bounds(com, model_base_flows(case, year, procs, cert),
-                                  {m: transport_bio(s) for m, s in CALIBRATION.items()}, year))
+                                  {m: transport_bio(s) for m, s in CALIBRATION.items()}, year, band=BIO_BAND))
     regions = sorted({g for g, _, _, _ in bounds})
     with open(TARGET / MS_SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh, lineterminator="\n").writerows(milestone_sheet(bounds))
