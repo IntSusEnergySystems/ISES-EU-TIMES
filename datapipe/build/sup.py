@@ -225,6 +225,12 @@ def write_v5(balances: pd.DataFrame, years: range, base_year: int = 2019) -> Pat
     t = vedatable.read(TEMPLATE / TABLES["coke"][0], TABLES["coke"][1], TABLES["coke"][2])
     key = t["Comm-IN-A"].where(t["Comm-IN-A"] != "", t["Attribute"])
     filled = _fill(t.assign(_key=key), "_key", coke, base_year, None).drop(columns="_key")
+    # (phase1.md section 138 item 15) the ovens' activity is capped, no longer fixed: the table fixes it at the 2015
+    # values and at a 2030 projection, which with the base year 2019 held the 2015 level through the base period and
+    # interpolated it to 2030: coke over-produced against the 2019-2025 demand and discarded as supply coal (SUPCOA
+    # 131 PJ in Poland in 2023, 78 in Germany; steel's coal 540 PJ above Eurostat in 2019)
+    act = (filled["Attribute"] == "ACT_BND") & (filled["Year"].astype(str) != "0")
+    filled.loc[act, "LimType"] = "UP"
     out.append((TABLES["coke"][1], filled))
     t = vedatable.read(TEMPLATE / TABLES["pipes"][0], TABLES["pipes"][1], TABLES["pipes"][2])
     out.append((TABLES["pipes"][1], _fill(t, "Comm-IN", pipes, base_year, "2010")))

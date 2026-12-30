@@ -2766,3 +2766,24 @@ def test_industry_gap_by_subsector():
         assert {"steel", "paper", "chemicals", "minerals", "nonferrous", "other"} <= set(g.subsector)
         t = g.groupby(["subsector", "carrier"])[["model", "eurostat"]].sum()
         assert t.loc[("steel", "Coal"), "model"] > 1000 and t.loc[("paper", "Bioenergy"), "model"] < 0.5 * t.loc[("paper", "Bioenergy"), "eurostat"]
+
+
+
+def test_coke_ovens_activity_is_capped_not_fixed():
+    """(phase1.md section 138 item 15) the SUP template's coke-oven table fixes the ovens' activity at the 2015 values
+    and at a 2030 projection; with the base year 2019 TIMES held the 2015 level through the base period and interpolated
+    it to 2030: coke over-produced against the 2019-2025 demand and discarded as supply coal (131 PJ in Poland in 2023),
+    steel's coal 540 PJ above Eurostat in 2019. The v5 table caps it (LimType UP on every ACT_BND row)"""
+    import csv
+    from datapipe.build import sup
+
+    def oven_rows(path):        # the coke-oven table's activity rows: ~FI_T layout (LimType, Year, Comm-IN-A, Comm-IN, TechName, ...)
+        rows = list(csv.reader(open(path, newline="", encoding="utf-8")))
+        return [r for r in rows if len(r) > 8 and r[6] == "ACT_BND"]        # the refinery table carries its ACT_BND in column 4
+
+    act = oven_rows(sup.ROOT / "model" / "v5" / "VT_EUReg_SUP_V2p0" / "Builder.csv")
+    old = oven_rows(sup.TEMPLATE / "VEDA_Tables.csv")
+    assert len(act) >= 7 and {r[1] for r in act} >= {"2010", "2015", "2030", "2035"} and len({r[4] for r in act}) == 1
+    assert {r[4] for r in act} == {r[4] for r in old}                     # the template's ovens, by the template's own spelling
+    assert all(r[0] == "UP" for r in act if r[1] != "0")
+    assert any(r[0] == "" for r in old if r[1] == "2030")            # the template's 2030 row: fixed (the table's tag)
