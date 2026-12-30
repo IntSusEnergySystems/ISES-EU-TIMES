@@ -79,12 +79,20 @@ def shares(b: pd.DataFrame, years) -> dict[str, pd.DataFrame]:
     return out
 
 
-def write_v5(balances: pd.DataFrame, years: range, calibration: range = range(2019, 2024), base_year: int = 2019) -> Path:
+def write_v5(balances: pd.DataFrame, years: range, calibration: range = range(2019, 2024), base_year: int = 2019,
+             later: dict | None = None) -> Path:
     """the table into model/v5/VT_EUReg_ELC_V2p0: EFF from `years`, the heat output (ACT_BND LO) and fuel shares of
-    the calibration years in place of 2010-2014, PASTI of the base year from their peak; the 2030 rows kept"""
+    the calibration years in place of 2010-2014, PASTI of the base year from their peak; the 2030 rows kept.
+    `later` (model year -> its statistics' year; default {2025: 2024}, decision D12): the rows of the last calibration
+    year repeated for that model year with the statistics of its year (section 138 item 19: without them the heat-only
+    plants had a floor through 2023 and none in 2025: their output fell from 723 PJ in 2023 to 285 in 2025 against
+    Eurostat's 717 in 2024)"""
     from datapipe.build import vedatable
     sheet, tag = "Dist_Heat.csv", "~FI_T: Share-I~UP"
     t = vedatable.read(TEMPLATE / sheet, tag)
+    stat = dict(later) if later is not None else {2025: 2024}
+    out_later = {y: heat_output(balances, (s,)) for y, s in stat.items()}
+    sh_later = {y: shares(balances, (s,)) for y, s in stat.items()}
     eff, out, sh = efficiency(balances, years), heat_output(balances, calibration), shares(balances, calibration)
     regions = [c for c in eff.index if c in out.columns or c in t.columns]
     t = t.rename(columns={"2010": str(base_year)})
@@ -93,26 +101,41 @@ def write_v5(balances: pd.DataFrame, years: range, calibration: range = range(20
             t[c] = ""
     old_years = {str(y): y2 for y, y2 in zip(range(2010, 2015), calibration)}
     peak = out.max()
+    rows = []
     for i, r in t.iterrows():
+        row = r.copy()
+        kind = None
         if r["Attribute"] == "EFF":
-            t.at[i, str(base_year)] = eff.reindex(regions).mean()
+            row[str(base_year)] = eff.reindex(regions).mean()
             for c in regions:
-                t.at[i, c] = eff.get(c, np.nan)
+                row[c] = eff.get(c, np.nan)
         elif r["Attribute"] == "ACT_BND" and r["Year"] in old_years:
             y = old_years[r["Year"]]
-            t.at[i, "Year"] = str(y)
+            row["Year"] = str(y)
             for c in regions:
-                t.at[i, c] = out.at[y, c] if c in out.columns else np.nan
+                row[c] = out.at[y, c] if c in out.columns else np.nan
+            kind = "ACT_BND"
         elif r["Attribute"] == "PASTI":
-            t.at[i, "Year"] = str(base_year)
+            row["Year"] = str(base_year)
             for c in regions:
-                t.at[i, c] = peak[c] / AFA / 31.536 if c in peak.index and pd.notna(peak[c]) else np.nan
+                row[c] = peak[c] / AFA / 31.536 if c in peak.index and pd.notna(peak[c]) else np.nan
         elif r["Comm-IN"] in sh and r["Year"] in old_years:
             y = old_years[r["Year"]]
-            t.at[i, "Year"] = str(y)
+            row["Year"] = str(y)
             for c in regions:
-                t.at[i, c] = sh[r["Comm-IN"]].at[y, c] if c in sh[r["Comm-IN"]].columns else np.nan
-    return vedatable.write(TEMPLATE.name, [(sheet, tag, 0)], [(tag, t)])
+                row[c] = sh[r["Comm-IN"]].at[y, c] if c in sh[r["Comm-IN"]].columns else np.nan
+            kind = r["Comm-IN"]
+        rows.append(row)
+        if kind is not None and str(max(calibration)) == str(row["Year"]):
+            # the rows of the last calibration year, once more for the later model years on their own statistics
+            for y in sorted(stat):
+                new = row.copy()
+                new["Year"] = str(y)
+                table = out_later[y] if kind == "ACT_BND" else sh_later[y][kind]
+                for c in regions:
+                    new[c] = table.at[stat[y], c] if c in table.columns else np.nan
+                rows.append(new)
+    return vedatable.write(TEMPLATE.name, [(sheet, tag, 0)], [(tag, pd.DataFrame(rows))])
 
 
 def main(argv=None):

@@ -2835,3 +2835,27 @@ def test_transport_biofuel_banded_on_its_path():
         assert f["DE"] == pytest.approx(109.2, abs=0.5) and f["FR"] == pytest.approx(129.6, abs=0.5) and f["HR"] == pytest.approx(2.6, abs=0.2)
         fb = c.flow_bounds("TRABIO", f, {m: c.transport_bio(s) for m, s in c.CALIBRATION.items()})
         assert ("NL", "TRABIO", "LO", 2023) in fb and not any(k[0] in ("HR", "EL", "CY", "EE", "IS") for k in fb) and len({k[0] for k in fb}) == 22
+
+
+def test_district_heat_plants_floored_in_2025_too():
+    """(section 138 item 19) the heat-only district-heating plants (EEHP_DistHeating) are floored at Eurostat's heat
+    output per year; the v5 table had the calibration years 2019-2023 (the template's five rows) and nothing in 2025:
+    the model's output fell from 723 PJ in 2023 to 285 in 2025 against Eurostat's 717 in 2024, back to 793 in 2030.
+    The 2023 rows are repeated for 2025 on 2024's statistics (decision D12): the activity floor and the fuel shares"""
+    import csv
+    from datapipe.build import elc
+    rows = list(csv.reader(open(elc.ROOT / "model" / "v5" / "VT_EUReg_ELC_V2p0" / "Builder.csv", newline="", encoding="utf-8")))
+    head = rows[1]
+    act = [(k, r) for k, r in enumerate(rows) if len(r) > 8 and r[1] == "ACT_BND"]
+    assert [r[3] for _, r in act] == ["2019", "2020", "2021", "2022", "2023", "2025"]
+    assert act[4][0] + 1 == act[5][0]                                          # the 2025 row follows the 2023 one
+    out = elc.heat_output(elc.nrg_bal_c(), (2023, 2024))
+    k23, r23 = act[4]
+    _, r25 = act[5]
+    for c in ("DE", "PL", "FR"):
+        assert abs(float(r25[head.index(c)]) - out.at[2024, c]) < 1e-6 and abs(float(r23[head.index(c)]) - out.at[2023, c]) < 1e-6
+    assert abs(float(r25[head.index("DE")]) - 117.179) < 0.01 and float(r25[head.index("PL")]) < float(r23[head.index("PL")])
+    y2025 = [r for r in rows[2:] if len(r) > 5 and r[3] == "2025"]
+    y2023 = [r for r in rows[2:] if len(r) > 5 and r[3] == "2023"]
+    assert len(y2025) == len(y2023) == 1 + len(elc.COMMODITY)                    # the floor and every fuel's share
+    assert {r[5] for r in y2025 if r[1] != "ACT_BND"} == set(elc.COMMODITY.values())   # the share rows carry the fuel only
