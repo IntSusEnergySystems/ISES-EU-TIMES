@@ -27,18 +27,20 @@ builders of `datapipe/build/` (`all.py` runs them in order), read by the xl2time
 Both v5 cases last solved on the sixty-sixth cycle (24 Dec 2026; read 30 Dec): the buildings' gas, district heat,
 coal and solar thermal heat and transport's gas on their paths (the sixty-fifth), the households' and services' coal
 and transport's gas capped only, the old renewable-electricity-in-transport target from 2030 and the coke ovens'
-activity capped (the sixty-sixth; phase1.md section 138 items 14-16). The sixty-seventh cycle is running (started 30 Dec 14:33): its fast case 347 / 318 / 309; the BAU full solve
-`JRC_BAU_v5-20261230-151434` pending in nic5's queue since 15:29, NetZero after it.
+activity capped (the sixty-sixth; phase1.md section 138 items 14-16). The sixty-seventh cycle (30 Dec): BAU `JRC_BAU_v5-20261230-151434` 36,923,834 (UC slack 122,675), gate 349 / 317 /
+314; the fast case 347 / 318 / 309; its NetZero `JRC_NetZero_v5-20261230-224532` solving. The sixty-eighth cycle
+(started 30 Dec 23:32: the import floors dropped, the biofuel band's floor on the path, the heat-only plants floored in
+2025) is regenerating (`regen_pair.sh 68`): its fast case in about an hour, the full solves after nic5's queue.
 
-| | BAU s66 `JRC_BAU_v5-20261224-074441` | NetZero s66 `JRC_NetZero_v5-20261224-092322` | BAU s65 | s66 fast case |
+| | BAU s67 `JRC_BAU_v5-20261230-151434` | NetZero s66 `JRC_NetZero_v5-20261224-092322` | BAU s66 | s67 fast case |
 |---|--:|--:|--:|--:|
-| objective (MEUR, discounted) | 36,943,105 | 40,994,054 | 37,496,961 | – |
-| UC slack (discounted) | 122,706 | 111,462 | 629,553 | – |
-| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 348 of 532 | 348 of 532 | 347 of 532 | 347 of 531 |
-| 2023 | 306 of 529 | 301 of 530 | 306 of 533 | 309 of 529 |
-| 2025 (against Eurostat 2024) | 303 of 532 | 296 of 533 | 304 of 536 | 302 of 538 |
+| objective (MEUR, discounted) | 36,923,834 | 40,994,054 | 36,943,105 | – |
+| UC slack (discounted) | 122,675 | 111,462 | 122,706 | – |
+| gate: (country, sector, carrier) cells above 1 TWh within 5 % of Eurostat, 2019 | 349 of 532 | 348 of 532 | 348 of 532 | 347 of 531 |
+| 2023 | 317 of 527 | 301 of 530 | 306 of 529 | 318 of 529 |
+| 2025 (against Eurostat 2024) | 314 of 532 | 296 of 533 | 303 of 532 | 309 of 539 |
 
-The dashboard's data (data/JRC_BAU_v5, data/JRC_NetZero_v5) is the sixty-sixth pair's.
+The dashboard's data (data/JRC_BAU_v5, data/JRC_NetZero_v5) is the sixty-seventh BAU's and the sixty-sixth NetZero's.
 
 Cells within 5 % by sector on the sixty-sixth BAU (2019 / 2023 / 2025): agriculture 44 / 37 / 38 of 56 / 49 / 52,
 services 85 / 85 / 78 of 113 / 104 / 102, industry 48 / 30 / 29 of 139 / 126 / 128, households 117 / 120 / 121 of
@@ -193,9 +195,9 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 6. The last results
 
-- Running: the sixty-seventh cycle (`regen_pair.sh 67`, started 30 Dec 14:33; logs tmp/v5-JRC_{BAU,NetZero}.log,
-  tmp/watch_{fast,netzero}_s67.log; its fast case read: tmp/JRC_BAU_v5_fast25_*). When read: tmp/JRC_{BAU,NetZero}_v5_s67_*,
-  data/JRC_BAU_v5_s67.
+- Running: the sixty-eighth cycle (`regen_pair.sh 68`, started 30 Dec 23:32; logs tmp/v5-JRC_{BAU,NetZero}.log,
+  tmp/watch_{fast,netzero}_s68.log) and the sixty-seventh's NetZero (tmp/watch_netzero_s67.log). Read: the sixty-seventh's
+  fast case (tmp/JRC_BAU_v5_fast25_*), its BAU (tmp/JRC_BAU_v5_s67_*, data/JRC_BAU_v5_s67).
 - The experiment of 30 Dec evening (JRC_BAU_v5_fast_noimpgr: the import floors off; gate 347 / 317 / 312):
   data/JRC_BAU_v5_fast_noimpgr, tmp/JRC_BAU_v5_fast_noimpgr_*.
 - The three experiments of 30 Dec (transport's biofuel banded; scenarios/JRC_BAU_v5_fast_trabio*: the first void, the

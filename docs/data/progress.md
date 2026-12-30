@@ -52,6 +52,16 @@ or under `timeout`.
 
 ## Now
 
+- **30 Dec 2026 23:32: the sixty-eighth regeneration started** (`regen_pair.sh 68`): the "non increasing import"
+  constraints dropped (item 18), transport's biofuel band with its floor on the path (item 17), the district-heating
+  heat-only plants floored in 2025 (item 19). To read: tmp/watch_{fast,netzero}_s68.log; `COABRO` and `COALIG` gone from
+  the surplus lists and the objective lower (the sixty-seventh BAU's: 36,923,834), transport's bioenergy cells (France,
+  Germany), the heat-only plants' output in 2025 (285 PJ on the sixty-sixth), the services' heat slack; the gate
+  (s67 BAU: 349 / 317 / 314).
+- **30 Dec 2026 22:40: the sixty-seventh BAU solved**: `JRC_BAU_v5-20261230-151434` 36,923,834 (UC slack 122,675, the
+  same small items, none on the biofuel band), gate 349 / 317 / 314 (s66: 348 / 306 / 303); its fast case 347 / 318 /
+  309. The BAU waited 7 h in nic5's queue. The NetZero `JRC_NetZero_v5-20261230-224532` submitted 22:45, read by its
+  watcher. Results: data/JRC_BAU_v5 (s67), data/JRC_BAU_v5_s67, tmp/*_s67_*.
 - **30 Dec 2026 19:15: a third item for the sixty-eighth: the district-heating heat-only plants floored in 2025**
   (phase1.md section 138 item 19; commit 9a3f478): `datapipe.build.elc` wrote the floors for 2019-2023 only (the
   template's five rows); the plants' output fell from 723 PJ in 2023 to 285 in 2025 against Eurostat's 717 (2024),
