@@ -52,6 +52,20 @@ or under `timeout`.
 
 ## Now
 
+- **30 Dec 2026 14:33: the sixty-seventh regeneration started** (`regen_pair.sh 67`): transport's biofuel as an energy
+  band on the model's path (UC_CAL_TRABIO / UC_CAL_TRABIOUP: the blenders' certificates within 0.97-1.03 x its 2019
+  value x Eurostat's change, 22 regions), the share bands 2019's alone, the corridor re-based on the sixty-sixth BAU's
+  2019. To read: tmp/watch_{fast,netzero}_s67.log; the transport bioenergy cells (6 and 5 of 22 before; with the band
+  live on the fast case: 14 and 16), `UC_CAL_TRABIO`'s slack, the biofuel plants built (HVO and BTL where FAME cannot
+  reach the path), the gate (s66: 348 / 306 / 303; the fast case 347 / 309 / 302, about 347 / 320 / 311 expected).
+- **30 Dec 2026 14:05: the biofuel band settled by three fast experiments** (`JRC_BAU_v5_fast_trabio`, `-2`, `-3`;
+  phase1.md section 138 item 17): a constraint added by parameter overrides alone is never activated (TIMES needs its
+  sets UC_N and UC_R_EACH: 346 / 301 / 285); re-using the diesel's share constraints (activated, with slack) gave 320 /
+  311 in the calibration years but lost 13 cells of 2019 (TIMES filled the new coefficient series back into the re-used
+  constraint's 2019 equation); the added terms at 0 in 2019 kept 2019 but emptied the band (the year index of UC_FLO
+  behaves as a vintage: the 2019 blender stock left it). The sheet has neither problem: no 2019 equation, every
+  vintage. Built, tested (152), checked on three regions (6fef138); the corridor re-based on the sixty-sixth's 2019
+  (anchors moved at most 2.5 %, in single regions).
 - **30 Dec 2026 13:31: the fast experiment `JRC_BAU_v5_fast_trabio` launched** (nic6, overrides on the sixty-sixth's
   fast case; tmp/fast_trabio.log): transport's biofuel as an energy band on the model's path (the blenders'
   `GREENCERT-FIN` within 0.97-1.03 x its 2019 value x Eurostat's change, 22 regions, 2023 and 2025), the share bands

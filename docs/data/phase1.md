@@ -3259,3 +3259,36 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     49 / 52, services 85 / 78 of 104 / 102, households 120 / 121 of 135 / 137, transport 32 / 37 of 73 / 74, industry 30 /
     29 of 126 / 128. Industry is the port's (item 13: gas -73 TWh, coal -83, heat -39 / -64); transport's bioenergy is
     below Eurostat in 17 countries (-24 TWh; item 17); the rest is a few cells each.
+
+17. **Transport's biofuel as an energy band on the model's path** (commit 6fef138; `MS_FLO`, `flow_bounds`,
+    `transport_bio`, `model_base_flows` in `datapipe/build/calibration.py`; the sixty-seventh cycle). On the sixty-sixth,
+    transport's bioenergy was 5 of 22 cells within 5 % in 2023 and in 2025: every blend sat at its share floor (0.98 x
+    Eurostat's share of the model's own blend output), the bioenergy at 0.84-0.94 x Eurostat in 17 countries (-24 TWh),
+    although 2019 is right in 17 of 23. A share of what the model blends cannot hold the energy where the blend output
+    differs from Eurostat's denominator (the bunkers' gas oil is in it: the Netherlands' transport oil at 1.02 x Eurostat
+    in 2023, its bioenergy at 0.56 x). From 2023 the biofuel is banded like every other carrier: the blenders' total
+    biofuel, the certificates of the blending processes (`GREENCERT-FIN` of `BLD*`, PJ; `UC_CAL_TRABIO` and
+    `UC_CAL_TRABIOUP` in Corridor_Bands), within 0.97-1.03 x its 2019 value times Eurostat's change; the statistic is
+    the gate's own (`transport_bio`: the balances of transport with the bunkers under the bioenergy codes of
+    `datapipe.validate`, reproduced to the digit); 22 regions, none where the statistic is below the gate's 1 TWh in a
+    banded year (Croatia's and Greece's 2023-2025 bioenergy is a reporting gap); the share bands (`UC_CAL_BIO*`,
+    `UC_CAL_BIOUP*`) are 2019's alone. The table lists the banded regions only: the coefficient of a term applies to every
+    region of the header, and a region without a bound would read "at most 0". Three experiments as overrides on the
+    sixty-sixth's fast case (12 min each on nic6; `scenarios/JRC_BAU_v5_fast_trabio*`) led there:
+
+    | experiment | 2019 | 2023 | 2025 | what it taught |
+    |---|--:|--:|--:|---|
+    | the sixty-sixth's fast case | 347 | 309 | 302 | |
+    | `trabio`: a new constraint by parameters alone | 346 | 301 | 285 | TIMES never activated it (a UC needs the sets `UC_N` and `UC_R_EACH`, which parameter overrides do not write): only the share bands were switched off |
+    | `trabio2`: the diesel's share constraints re-used (activated, with slack) | 334 | 320 | 311 | the design works in the calibration years (transport's bioenergy 14 and 16 of 22 cells, the band met without slack); but the re-used constraint has a 2019 equation and TIMES filled the new coefficient series back into it: the petrol certificates counted toward the 2019 diesel floor (13 cells of 2019 bioenergy lost, the diesel's at 0.71-0.92 x Eurostat) |
+    | `trabio3`: as `trabio2`, the added terms at 0 in 2019 | 347 | 309 | 307 | the coefficient's year index behaves as a vintage: at 0 in 2019 the whole 2019 blender stock left the 2023 band (Poland's biofuel all in new E85 capacity, 35.8 PJ, none in diesel, 16.6 PJ of slack) |
+
+    In the sheet the terms exist for 2023 and 2025 only; TIMES carries them to every vintage, as for the other bands, and
+    no 2019 equation exists (none of the sheet's bands has a 2019 row in the results: checked). So the sheet should give
+    the second attempt's calibration years with 2019 intact: about 347 / 320 / 311 on the fast case. Two working notes:
+    a constraint added by parameter overrides must re-use one that a workbook activated; and a coefficient series of
+    `UC_FLO` is filled backwards into the periods and vintages where it is undefined, so a 0 written for 2019 removes
+    the base-year stock from a later band. The sixty-seventh cycle (30 Dec 14:33) carries the band and the corridor
+    re-based on the sixty-sixth BAU's 2019 (the anchors moved by at most 2.5 %, in single regions: the sixty-fourth's
+    and the sixty-sixth's 2019). To read: the transport bioenergy cells (6 and 5 of 22 before), `UC_CAL_TRABIO`'s slack,
+    the biofuel plants built (HVO and BTL where the FAME blend cannot reach the path), the total.

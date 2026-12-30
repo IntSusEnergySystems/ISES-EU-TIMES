@@ -27,7 +27,7 @@ builders of `datapipe/build/` (`all.py` runs them in order), read by the xl2time
 Both v5 cases last solved on the sixty-sixth cycle (24 Dec 2026; read 30 Dec): the buildings' gas, district heat,
 coal and solar thermal heat and transport's gas on their paths (the sixty-fifth), the households' and services' coal
 and transport's gas capped only, the old renewable-electricity-in-transport target from 2030 and the coke ovens'
-activity capped (the sixty-sixth; phase1.md section 138 items 14-16). Nothing is running.
+activity capped (the sixty-sixth; phase1.md section 138 items 14-16). The sixty-seventh cycle is running (started 30 Dec 14:33, about 3.5 h).
 
 | | BAU s66 `JRC_BAU_v5-20261224-074441` | NetZero s66 `JRC_NetZero_v5-20261224-092322` | BAU s65 | s66 fast case |
 |---|--:|--:|--:|--:|
@@ -53,7 +53,8 @@ took 1.2-6.8 x its electricity per unit); Romania's transit floors at 0.5 x; the
 in the calibration years (interpolated by TIMES between 2019 and 2030, they bound under the new caps and made the
 sixtieth cycle infeasible); since the sixty-sixth, the old transport-electricity target from 2030 (it made the charging
 stations discard 106 PJ) and the coke ovens capped, not fixed (coke made and discarded: 159-174 PJ; the BAU's objective
--1.5 %). Four cycles to get the bands right: the sixtieth infeasible (the bands as hard bounds), the sixty-first with 135 units of slack on two oil caps
+-1.5 %); the sixty-seventh (30 Dec 14:33, running: `regen_pair.sh 67`): transport's biofuel as an energy band on the
+model's path (section 138 item 17), the corridor re-based on the sixty-sixth's 2019. Four cycles to get the bands right: the sixtieth infeasible (the bands as hard bounds), the sixty-first with 135 units of slack on two oil caps
 (the corridor's floors), the sixty-second clean of them, the sixty-third with industry's oil on consumption (its floor
 had been met with 1,010 PJ of heavy fuel oil made and discarded).
 
@@ -108,29 +109,27 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 4. Open items, in order of value
 
-1. **Transport's biofuel as an energy band on the model's path** (phase1.md section 138 item 17): the fast
-   experiment `JRC_BAU_v5_fast_trabio` (30 Dec, overrides on the sixty-sixth's fast case; tmp/fast_trabio.log,
-   tmp/JRC_BAU_v5_fast_trabio_{diagnose.md,gate_<year>.csv}) bands the blenders' total biofuel (`GREENCERT-FIN` of
-   the BLD* processes, `UC_CAL_TRABIO`) within 0.97-1.03 x its 2019 value times Eurostat's change in 2023 and 2025
-   (22 regions; none below the gate's 1 TWh), and switches the share bands (`UC_CAL_BIO*`, `UC_CAL_BIOUP*`) off
-   there. Why: a share of the model's own blend output cannot hold the bioenergy where the blend output differs from
-   Eurostat's denominator (the Netherlands: transport oil 1.02 x Eurostat, bioenergy 0.56 x; the bunkers' gas oil);
-   the bioenergy cells were 5 of 22 within 5 % in 2023 and 2025 although 2019 is right in 17 of 23. Read it: the
-   transport bioenergy cells (16 expected), the UC slack (`UC_CAL_TRABIO`: where the floor cannot be met), the
-   biofuel plants built. If it holds, write it into `datapipe/build/calibration.py` (a band of a third kind in
-   `band_sheet`: UC_FLO on the blenders' certificate; the base-year value from the solved case as in
-   `model_base_year`; the share sheet's 2023 and 2025 tables dropped: `BIO_YEARS`, `BIO_UP_YEARS`), test, three-region
-   check, and it goes into the sixty-seventh cycle with the next batch. `datapipe.diagnose` lists the slack by
-   constraint, the energy produced and not used, and what is produced above what is consumed by the flows. The method
-   for anything odd: an experiment as overrides on a fast case (12 min on nic6: `./studio.sh new <name> --base
-   JRC_BAU_v5_fast25 --overrides <csv>` with the CSV outside scenarios/, then `datapipe/veda/fast_debug.sh <name>
-   nic6`; the index orders in the DD: UC_RHSRT is region.uc.year.lim, UC_FLO uc.side.region.year.process.commodity.
-   timeslice, COM_BNDPRD region.year.commodity.timeslice.lim). Also for the batch: the coal family produced and not
-   used in the BAU (`COABRO` 120 / 166 PJ, `COALIG` 87 / 99 in 2023 / 2025; `SUPCOA` 54 / 84; none in the NetZero):
-   find the bound that forces the mining (a year-less floor of 702 on the district-heating heat pumps, `EEHP`, is
-   unchecked); the buildings' oil (13 of 18 cells: the 2019 ratios), the services' biomass (2 of 8; its floor's
-   slack in ES, FR, SI), transport's electricity (8 of 15), industry's gas and coal (7 and 5 of 24 and 16: the IND
-   port, item 2).
+1. **Read the sixty-seventh cycle** (tmp/watch_{fast,netzero}_s67.log; tmp/JRC_{BAU,NetZero}_v5_s67_*,
+   data/JRC_BAU_v5_s67): transport's biofuel as an energy band on the model's path (phase1.md section 138 item 17:
+   `UC_CAL_TRABIO`/`UP`, the blenders' certificates within 0.97-1.03 x its 2019 value x Eurostat's change in 22 regions,
+   the share bands 2019's alone), the corridor re-based on the sixty-sixth BAU's 2019. Look first at the transport
+   bioenergy cells (6 and 5 of 22 within 5 % in 2023 / 2025 before; 14 and 16 with the band live on the fast case),
+   `UC_CAL_TRABIO`'s slack in `datapipe.diagnose` (where the floor cannot be met: Sweden, Finland, Norway, the
+   Netherlands, whose 2019 is far from Eurostat), the biofuel plants built, the gate (s66: 348 / 306 / 303; about
+   347 / 320 / 311 expected on the fast case). If the band holds, the next batch for the sixty-eighth: the coal family
+   produced and not used in the BAU (`COABRO` 120 / 166 PJ, `COALIG` 87 / 99 in 2023 / 2025; `SUPCOA` 54 / 84; none in
+   the NetZero): find the bound that forces the mining (a year-less floor of 702 on the district-heating heat pumps,
+   `EEHP`, is unchecked); the buildings' oil (13 of 18 cells: the 2019 ratios), the services' biomass (2 of 8; its
+   floor's slack in ES, FR, SI), transport's electricity (8 of 15); then the IND port (item 2). `datapipe.diagnose`
+   lists the slack by constraint, the energy produced and not used, and what is produced above what is consumed by the
+   flows. The method for anything odd: an experiment as overrides on a fast case (12 min on nic6: `./studio.sh new
+   <name> --base JRC_BAU_v5_fast25 --overrides <csv>` with the CSV outside scenarios/, then `datapipe/veda/fast_debug.sh
+   <name> nic6`; the index orders in the DD: UC_RHSRT is region.uc.year.lim, UC_FLO uc.side.region.year.process.
+   commodity.timeslice, COM_BNDPRD region.year.commodity.timeslice.lim). Two rules learnt on 30 Dec (section 138 item
+   17): a constraint added by parameters alone is never activated (a UC needs the sets UC_N and UC_R_EACH: re-use one a
+   workbook activated, or go through a sheet); and TIMES fills a UC_FLO coefficient series backwards into the periods
+   and vintages where it is undefined, so a value written for 2019 (or a re-used constraint's 2019 equation) reaches
+   into the later bands.
 2. **2019's industry (48 of 139 cells) and therefore its 2023/2025**: the bands keep a calibration year at its 2019
    ratio, so what is wrong in 2019 stays wrong (industry's oil: 1.03 x Eurostat together, 4 of 22 cells); the fix is
    the IND port (decision D11: the template's multi-fuel coefficients by branch on JRC-IDEES 2019, sections 49, 78,
@@ -187,8 +186,10 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 
 ## 6. The last results
 
-- Running: the fast experiment JRC_BAU_v5_fast_trabio on nic6 (submitted 30 Dec 13:31; tmp/fast_trabio.log), read
-  automatically when it is solved (tmp/JRC_BAU_v5_fast_trabio_*).
+- Running: the sixty-seventh cycle (`regen_pair.sh 67`, started 30 Dec 14:33; logs tmp/v5-JRC_{BAU,NetZero}.log,
+  tmp/watch_{fast,netzero}_s67.log). When read: tmp/JRC_{BAU,NetZero}_v5_s67_*, data/JRC_BAU_v5_s67.
+- The three experiments of 30 Dec (transport's biofuel banded; scenarios/JRC_BAU_v5_fast_trabio*: the first void, the
+  constraint never activated): data/JRC_BAU_v5_fast_trabio*, tmp/JRC_BAU_v5_fast_trabio*_{diagnose.md,gate_<year>.csv}.
 - The sixty-sixth pair (24 Dec): data/JRC_BAU_v5 and data/JRC_NetZero_v5 (the dashboard's), data/JRC_BAU_v5_s66,
   data/JRC_BAU_v5_s65, tmp/*_s66_*, tmp/JRC_BAU_v5_s65_* (the sixty-fifth's NetZero was not read: superseded).
 - The sixty-fourth pair (23 Dec): data/JRC_BAU_v5_s64, tmp/*_s64_*; NetZero solved with 3,000 barrier iterations
