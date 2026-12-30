@@ -58,8 +58,10 @@ or under `timeout`.
   regions in 2023 on the sixty-sixth BAU: 560 PJ of lignite imported and not used; 18-27 regions on the NetZero to
   2050). The fast case without them (`JRC_BAU_v5_fast_noimpgr`): gate 347 / 317 / 312 against 347 / 318 / 309. The
   batch for the sixty-eighth is ready (also: the biofuel band's floor on the path itself, BIO_BAND 1.0-1.03, after
-  France and Germany sat at 0.94). Open for the user: which old constraints the published model applied (156 have no
-  term on a published milestone; its results list 54 constraints' equations, the v5's 230).
+  France and Germany sat at 0.94). Most likely the published model's own (TIMES honours terms dated off its
+  milestones, as its accounting constraints dated 2015 show): a correction for the published model, with the question
+  of intent (a cap on the growth of imports would be the same with LimType UP). Inventory of the 283 old constraints:
+  docs/data/v5_old_constraints.csv.
 - **30 Dec 2026 15:50: the sixty-seventh fast case read** (`JRC_BAU_v5_fast25-20261230-151614`): gate 347 / 318 / 309
   (s66: 347 / 309 / 302), the biofuel band met without slack, transport's bioenergy 14 of 22 cells in 2023 (6 before),
   2019 intact. The BAU full solve `JRC_BAU_v5-20261230-151434` has been pending in nic5's queue since 15:29 (as the

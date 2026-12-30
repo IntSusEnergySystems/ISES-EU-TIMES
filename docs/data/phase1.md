@@ -3310,11 +3310,15 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     29 in 2023, 28 in 2025, 31 in 2030 (marginals up to 13 MEUR/PJ), the oil floor in 22 regions in 2023 and 18 in 2030;
     on the NetZero the coal floor in 18-27 regions from 2025 to 2050, the oil floor in 20 in 2023 (marginal up to 6).
     Dropped, like `UC_FORECASTHEAT`: keeping them from 2030 is no option for a NetZero that could not lower its coal
-    imports. Whether the published model ever had them is not settled: its milestones (2010, 2012, 2016, 2020, 2025,
-    2030, 2040, 2050, 2060) do not include 2017 and its results hold no equation of them, but those results list
-    equations for 54 constraints only (the v5's for 230), and 156 of the DD's constraints have no term on a published
-    milestone, so the question "which old constraints did the published model actually apply, and which did the moved
-    base year wake" is open for the user (phase 2, H7). Checked as an experiment on the sixty-seventh fast case
+    imports. They are the published model's own, most likely, not an accident of the moved base year: 2017 is not one of
+    its milestones (2010, 2012, 2016, 2020, 2025, 2030, 2040, 2050, 2060), but TIMES honours terms dated off the
+    milestones, as its accounting constraints dated 2015 and 2006 show (binding in its published results as in the v5
+    ones); harmless while imports grew, the floors bite with the 2019 base year and in the NetZero. A correction to
+    carry back to the published model (the README's list), with the question of intent: a cap on the growth of imports
+    (the descriptions say "non increasing") would be the same constraints with LimType UP. The inventory behind this,
+    `docs/data/v5_old_constraints.csv`: the 283 constraints of the DD that are not the v5's own, with their terms'
+    years, the rebase rule and where they bind on the sixty-sixth pair (211 bind in the BAU; most are definitional or
+    structural, the accounting ones and the CHP backup links). Checked as an experiment on the sixty-seventh fast case
     (`JRC_BAU_v5_fast_noimpgr`: both right-hand sides without floor): the gate unmoved (347 / 317 / 312 against
     347 / 318 / 309, cells at the 1.05 edge only), the objective too; in the fast case the lignite surplus does not
     occur (the full model's finer early periods carry it), so the test of the drop is the sixty-eighth's full solves:
