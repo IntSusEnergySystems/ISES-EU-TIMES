@@ -3292,3 +3292,30 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     re-based on the sixty-sixth BAU's 2019 (the anchors moved by at most 2.5 %, in single regions: the sixty-fourth's
     and the sixty-sixth's 2019). To read: the transport bioenergy cells (6 and 5 of 22 before), `UC_CAL_TRABIO`'s slack,
     the biofuel plants built (HVO and BTL where the FAME blend cannot reach the path), the total.
+    **The sixty-seventh fast case (30 Dec):** 347 / 318 / 309 (the sixty-sixth's 347 / 309 / 302), the band met
+    without slack, transport's bioenergy 14 of 22 cells within 5 % in 2023 (6 before), 2019 intact. The model sat at
+    the band's floor: France and Germany at 0.94 x Eurostat (their 2019 ratio, 0.97 and 0.98, times 0.97), just under
+    the gate's 0.95. The biofuel band's floor is on the path itself since (BIO_BAND 1.0-1.03, commit e7c2d71): the
+    lesson of the 2019 share band (BIO_MARGIN_BY_YEAR) applied here; for the sixty-eighth.
+
+18. **The "non increasing import" constraints are floors** (commit e7c2d71; `UC_Coal_Imp_Growth`,
+    `UC_Oil_Imp_Growth`, `drop` in `model/v5/uc_rebase.csv`; the sixty-eighth cycle). The coal family produced and not
+    used in the sixty-sixth BAU (item 15: `COABRO` 120 / 166 PJ, `COALIG` 87 / 99 in 2023 / 2025, none in the NetZero)
+    is imported, not mined: `IMPCOABRO` and `IMPCOALIG` bring in exactly what is left over (Portugal 50 + 50 PJ, its
+    whole import; Belgium 84 + 99; France 36 + 132; 560 PJ in all in 2023), at 2.5-4.6 MEUR/PJ, and nothing bounds the
+    import processes. What forces them is `Scen_UC-ELC/UCT1.csv`: "Non increasing Coal Import" and "Non increasing Oil
+    Import", `ACT,GROWTH` on `IMPCOA*` and `IMPOIL*`, the terms dated 2017, the right-hand side 0, `LimType LO`: the
+    activity of the import processes in a period at least the previous period's. The direction is the description's
+    opposite, and the constraints bind in every v5 solve: on the sixty-sixth BAU the coal floor in 13 regions in 2019,
+    29 in 2023, 28 in 2025, 31 in 2030 (marginals up to 13 MEUR/PJ), the oil floor in 22 regions in 2023 and 18 in 2030;
+    on the NetZero the coal floor in 18-27 regions from 2025 to 2050, the oil floor in 20 in 2023 (marginal up to 6).
+    Dropped, like `UC_FORECASTHEAT`: keeping them from 2030 is no option for a NetZero that could not lower its coal
+    imports. Whether the published model ever had them is not settled: its milestones (2010, 2012, 2016, 2020, 2025,
+    2030, 2040, 2050, 2060) do not include 2017 and its results hold no equation of them, but those results list
+    equations for 54 constraints only (the v5's for 230), and 156 of the DD's constraints have no term on a published
+    milestone, so the question "which old constraints did the published model actually apply, and which did the moved
+    base year wake" is open for the user (phase 2, H7). Checked as an experiment on the sixty-seventh fast case
+    (`JRC_BAU_v5_fast_noimpgr`: both right-hand sides without floor): the gate unmoved (347 / 317 / 312 against
+    347 / 318 / 309, cells at the 1.05 edge only), the objective too; in the fast case the lignite surplus does not
+    occur (the full model's finer early periods carry it), so the test of the drop is the sixty-eighth's full solves:
+    `COABRO` and `COALIG` must leave the surplus lists, the BAU's objective should fall.

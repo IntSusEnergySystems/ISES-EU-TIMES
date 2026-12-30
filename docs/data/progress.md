@@ -52,6 +52,18 @@ or under `timeout`.
 
 ## Now
 
+- **30 Dec 2026 18:50: the "non increasing import" constraints are floors: dropped** (phase1.md section 138 item 18;
+  commit e7c2d71): `UC_Coal_Imp_Growth` and `UC_Oil_Imp_Growth` (Scen_UC-ELC/UCT1, terms dated 2017, LimType LO) keep
+  the coal and oil imports of a period at least the previous one's; binding in every v5 solve (the coal floor in 29
+  regions in 2023 on the sixty-sixth BAU: 560 PJ of lignite imported and not used; 18-27 regions on the NetZero to
+  2050). The fast case without them (`JRC_BAU_v5_fast_noimpgr`): gate 347 / 317 / 312 against 347 / 318 / 309. The
+  batch for the sixty-eighth is ready (also: the biofuel band's floor on the path itself, BIO_BAND 1.0-1.03, after
+  France and Germany sat at 0.94). Open for the user: which old constraints the published model applied (156 have no
+  term on a published milestone; its results list 54 constraints' equations, the v5's 230).
+- **30 Dec 2026 15:50: the sixty-seventh fast case read** (`JRC_BAU_v5_fast25-20261230-151614`): gate 347 / 318 / 309
+  (s66: 347 / 309 / 302), the biofuel band met without slack, transport's bioenergy 14 of 22 cells in 2023 (6 before),
+  2019 intact. The BAU full solve `JRC_BAU_v5-20261230-151434` has been pending in nic5's queue since 15:29 (as the
+  sixty-fifth's); NetZero follows, read by the watcher (tmp/watch_netzero_s67.log).
 - **30 Dec 2026 14:33: the sixty-seventh regeneration started** (`regen_pair.sh 67`): transport's biofuel as an energy
   band on the model's path (UC_CAL_TRABIO / UC_CAL_TRABIOUP: the blenders' certificates within 0.97-1.03 x its 2019
   value x Eurostat's change, 22 regions), the share bands 2019's alone, the corridor re-based on the sixty-sixth BAU's

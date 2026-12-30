@@ -27,7 +27,8 @@ builders of `datapipe/build/` (`all.py` runs them in order), read by the xl2time
 Both v5 cases last solved on the sixty-sixth cycle (24 Dec 2026; read 30 Dec): the buildings' gas, district heat,
 coal and solar thermal heat and transport's gas on their paths (the sixty-fifth), the households' and services' coal
 and transport's gas capped only, the old renewable-electricity-in-transport target from 2030 and the coke ovens'
-activity capped (the sixty-sixth; phase1.md section 138 items 14-16). The sixty-seventh cycle is running (started 30 Dec 14:33, about 3.5 h).
+activity capped (the sixty-sixth; phase1.md section 138 items 14-16). The sixty-seventh cycle is running (started 30 Dec 14:33): its fast case 347 / 318 / 309; the BAU full solve
+`JRC_BAU_v5-20261230-151434` pending in nic5's queue since 15:29, NetZero after it.
 
 | | BAU s66 `JRC_BAU_v5-20261224-074441` | NetZero s66 `JRC_NetZero_v5-20261224-092322` | BAU s65 | s66 fast case |
 |---|--:|--:|--:|--:|
@@ -110,17 +111,20 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 ## 4. Open items, in order of value
 
 1. **Read the sixty-seventh cycle** (tmp/watch_{fast,netzero}_s67.log; tmp/JRC_{BAU,NetZero}_v5_s67_*,
-   data/JRC_BAU_v5_s67): transport's biofuel as an energy band on the model's path (phase1.md section 138 item 17:
+   data/JRC_BAU_v5_s67; its fast case: 347 / 318 / 309, the band met): transport's biofuel as an energy band on the model's path (phase1.md section 138 item 17:
    `UC_CAL_TRABIO`/`UP`, the blenders' certificates within 0.97-1.03 x its 2019 value x Eurostat's change in 22 regions,
    the share bands 2019's alone), the corridor re-based on the sixty-sixth BAU's 2019. Look first at the transport
    bioenergy cells (6 and 5 of 22 within 5 % in 2023 / 2025 before; 14 and 16 with the band live on the fast case),
    `UC_CAL_TRABIO`'s slack in `datapipe.diagnose` (where the floor cannot be met: Sweden, Finland, Norway, the
    Netherlands, whose 2019 is far from Eurostat), the biofuel plants built, the gate (s66: 348 / 306 / 303; about
-   347 / 320 / 311 expected on the fast case). If the band holds, the next batch for the sixty-eighth: the coal family
-   produced and not used in the BAU (`COABRO` 120 / 166 PJ, `COALIG` 87 / 99 in 2023 / 2025; `SUPCOA` 54 / 84; none in
-   the NetZero): find the bound that forces the mining (a year-less floor of 702 on the district-heating heat pumps,
-   `EEHP`, is unchecked); the buildings' oil (13 of 18 cells: the 2019 ratios), the services' biomass (2 of 8; its
-   floor's slack in ES, FR, SI), transport's electricity (8 of 15); then the IND port (item 2). `datapipe.diagnose`
+   about 347 / 320 / 311 expected on the fast case). **Then launch the sixty-eighth** (`datapipe/veda/slurm/regen_pair.sh
+   68`; built, tested (152), committed e7c2d71): the "non increasing import" constraints dropped (item 18: floors on the
+   coal and oil imports, binding in every v5 solve; 560 PJ of lignite imported and not used on the sixty-sixth BAU; to
+   read: `COABRO` and `COALIG` must leave the surplus lists, the objective should fall, the oil imports free to fall)
+   and the biofuel band's floor on the path itself (France and Germany at 0.94 with 0.97). After it: the buildings' oil
+   (13 of 18 cells: the 2019 ratios), the services' biomass (2 of 8; its floor's slack in ES, FR, SI), transport's
+   electricity (8 of 15); then the IND port (item 2); and for the user's decision, the old constraints the moved base
+   year may have woken (item 18: 156 have no term on a published milestone). `datapipe.diagnose`
    lists the slack by constraint, the energy produced and not used, and what is produced above what is consumed by the
    flows. The method for anything odd: an experiment as overrides on a fast case (12 min on nic6: `./studio.sh new
    <name> --base JRC_BAU_v5_fast25 --overrides <csv>` with the CSV outside scenarios/, then `datapipe/veda/fast_debug.sh
@@ -187,7 +191,10 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
 ## 6. The last results
 
 - Running: the sixty-seventh cycle (`regen_pair.sh 67`, started 30 Dec 14:33; logs tmp/v5-JRC_{BAU,NetZero}.log,
-  tmp/watch_{fast,netzero}_s67.log). When read: tmp/JRC_{BAU,NetZero}_v5_s67_*, data/JRC_BAU_v5_s67.
+  tmp/watch_{fast,netzero}_s67.log; its fast case read: tmp/JRC_BAU_v5_fast25_*). When read: tmp/JRC_{BAU,NetZero}_v5_s67_*,
+  data/JRC_BAU_v5_s67.
+- The experiment of 30 Dec evening (JRC_BAU_v5_fast_noimpgr: the import floors off; gate 347 / 317 / 312):
+  data/JRC_BAU_v5_fast_noimpgr, tmp/JRC_BAU_v5_fast_noimpgr_*.
 - The three experiments of 30 Dec (transport's biofuel banded; scenarios/JRC_BAU_v5_fast_trabio*: the first void, the
   constraint never activated): data/JRC_BAU_v5_fast_trabio*, tmp/JRC_BAU_v5_fast_trabio*_{diagnose.md,gate_<year>.csv}.
 - The sixty-sixth pair (24 Dec): data/JRC_BAU_v5 and data/JRC_NetZero_v5 (the dashboard's), data/JRC_BAU_v5_s66,
