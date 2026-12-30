@@ -3218,3 +3218,44 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     coke, sections 83, 101, 111), the chemicals' gas (306). Electricity matches everywhere but the non-ferrous metals
     (57 PJ) and minerals (36). With the path bands, each of these is kept through 2023 and 2025 (industry's 2019 ratios:
     48 of 139 cells), which is why the port comes first now.
+
+14. **The old renewable-electricity-in-transport target, from 2030** (commit 9a7f0fe; `TUC_EU-ELCTRANSCONS-R`,
+    `skip_until:2025` in `model/v5/uc_rebase.csv`). The published target (part of the transport renewables target) has 125
+    units of slack in 16 regions in 2019 against the historical fleet; from 2020 its floor fought the vehicles' electricity,
+    now held to Eurostat (`UC_CAL_ROADELC`): the model met it by pushing electricity through the charging stations and
+    discarding it, 106 PJ in 2023 (`TRAELC_EV` produced and not used: Spain 63 PJ in 2023 for 2.6 into the cars, Italy
+    47, Portugal, Croatia), the constraint's marginal +57 MEUR/PJ in Spain. The calibration years are on the statistics;
+    the target applies from 2030, like the biofuel targets. On the sixty-sixth the commodity has left the surpluses.
+
+15. **The coke ovens' activity is capped, no longer fixed** (commit c91c869; `datapipe/build/sup.py`, the v5 SUP
+    builder's `Builder.csv`). The SUP template's coke-oven table (`~FI_T: FX`) fixes the ovens' activity at the 2010-2015
+    values and at a 2030 projection (752 PJ in 31 regions); the v5 builder rewrote the inputs from Eurostat but carried
+    those rows untouched, and with the base year 2019 TIMES held the 2015 level through the base period and interpolated
+    it to 2030: coke was made to a 2010-era calibration against the 2019-2025 demand and discarded as supply coal. On the
+    sixty-fifth BAU: `COACOK` 159 / 174 / 144 PJ produced and not used in 2019 / 2023 / 2025, `SUPCOA` 149 / 135 / 180
+    (Poland 131 in 2023, Germany 78), `GASCOG` 44 in 2019; steel's coal 540 PJ above Eurostat in 2019 (item 13). Every
+    dated `ACT_BND` row of the table is `LimType UP` now (checked in the three-region DD: no `FX` left on the activity).
+    The sixty-sixth cycle ran it from the working tree, before it was committed: `COACOK`'s surplus gone, `SUPCOA` 63 /
+    54 / 84, `GASCOG` 10; the BAU's objective 36,943,105 against the sixty-fifth's 37,496,961 (-1.5 %); the gate unmoved
+    (348 / 306 / 303 against 347 / 306 / 304). What remains of the coal family in the BAU: `COABRO` 120 / 166 PJ and
+    `COALIG` 87 / 99 in 2023 / 2025 produced and not used (Belgium, France, Portugal, Sweden...), `SUPCOA` 54 / 84; none
+    of it in the NetZero, which burns no lignite. The bound that forces the mining is not found yet: the fixed activities
+    left after 2019 are the electricity trade links (calibration), the year-less `BRF1` rows, and a year-less floor of 702
+    on the district-heating heat pumps (`EEHP`) is worth a look.
+
+16. **The sixty-fifth and sixty-sixth cycles (24 Dec 2026).** The sixty-fifth (the buildings' gas, district heat, coal
+    and solar thermal heat and transport's gas on their paths; its BAU full solve waited four hours in nic5's queue): BAU
+    `JRC_BAU_v5-20261224-002316` 37,496,961, UC slack 629,553, of which the households' coal floor 103 units in 7 regions
+    (the stoves retire faster than Eurostat's coal use falls), transport's gas 15 (Estonia, Sweden: CNG, Eurostat's up and
+    the model's fleet shrinking), the services' coal 1.8; gate 347 / 306 / 304. Its NetZero (`JRC_NetZero_v5-20261224-070207`)
+    was not read: the sixty-sixth superseded it. The sixty-sixth (those three floors dropped: capped only; items 14 and 15
+    in the model from the working tree): BAU `JRC_BAU_v5-20261224-074441` 36,943,105 (UC slack 122,706), gate 348 / 306 /
+    303 of 532 / 529 / 532; NetZero `JRC_NetZero_v5-20261224-092322` 40,994,054 (111,462), 348 / 301 / 296; the fast case
+    347 / 309 / 302. The households' cells within 5 % in 2023 / 2025 went from 103 / 102 (s64) to 120 / 121, the services'
+    from 62 / 59 to 85 / 78, transport 36 / 33 to 32 / 37, industry 34 / 29 to 30 / 29 (s59, before the path bands: 158 / 136
+    cells in all). The band slack left is small: the services' district heat 6.6 (BE, EE, LU, SK), the services' biomass 5.2
+    (ES, FR, SI), Greece's industrial gas 5.0, Estonia's and Greece's electricity sales cap -5.1, Sweden's households' gas
+    1.7. Where the gate fails now (BAU, cells above 1 TWh within 5 % by sector, 2023 / 2025): agriculture 37 / 38 of
+    49 / 52, services 85 / 78 of 104 / 102, households 120 / 121 of 135 / 137, transport 32 / 37 of 73 / 74, industry 30 /
+    29 of 126 / 128. Industry is the port's (item 13: gas -73 TWh, coal -83, heat -39 / -64); transport's bioenergy is
+    below Eurostat in 17 countries (-24 TWh; item 17); the rest is a few cells each.

@@ -1,0 +1,7 @@
+description = "Experiment (section 138 item 16): transport's biofuel as an energy band on the model's path (UC_CAL_TRABIO: the blenders' GREENCERT-FIN within 0.97-1.03 x its 2019 value times Eurostat's change) in 2023 and 2025, the share bands UC_CAL_BIO*/BIOUP* switched off there: the share of the model's own blend output could not hold the bioenergy where the blend output differed from Eurostat's denominator (17 of 22 cells below Eurostat in 2023)"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/JRC_BAU_v5_fast_trabio/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

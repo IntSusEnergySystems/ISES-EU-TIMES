@@ -157,9 +157,9 @@ On nic6 everything lives in `$GLOBALSCRATCH/TIMES` (`/scratch/ulg/thermlab/squoi
 10. **Phase 1, the updated model** (`docs/data/phase1.md`; running log: `docs/data/progress.md`; handover:
     `docs/data/handover.md`): the base-year templates on 2019 statistics (SUP, ELC, AGR, RSD, COM, IND, TRA), the
     power fleet, prices and demands moved to 2019, the calibration years 2023 and 2025 on Eurostat (decision D12) by
-    bands around the model's own path, the pre-run checks and the gate (`datapipe.validate --carriers`). Sixty-five
-    regeneration cycles so far (the sixty-fifth running) (one is about 3.5 h: xl2times on nic5, the fast case on nic6, the BAU and NetZero
-    solves); the gate at 348 / 277 / 262 cells (2019 / 2023 / 2025) after sixty-four. Next in order: 2019's industry (the IND port,
+    bands around the model's own path, the pre-run checks and the gate (`datapipe.validate --carriers`). Sixty-six
+    regeneration cycles so far (the sixty-sixth solved 24 Dec 2026) (one is about 3.5 h: xl2times on nic5, the fast case on nic6,
+    the BAU and NetZero solves); the gate at 348 / 306 / 303 cells (2019 / 2023 / 2025) after sixty-six (NetZero 348 / 301 / 296). Next in order: 2019's industry (the IND port,
     D11), the ambient-heat band's coverage, the 2020-2024 investments on history, the non-EU countries' statistics,
     then the plan's remaining phase-1 items (driver-based demands, prices, the 2030-2050 policy).
 

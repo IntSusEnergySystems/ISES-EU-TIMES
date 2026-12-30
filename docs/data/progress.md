@@ -52,6 +52,25 @@ or under `timeout`.
 
 ## Now
 
+- **30 Dec 2026 13:31: the fast experiment `JRC_BAU_v5_fast_trabio` launched** (nic6, overrides on the sixty-sixth's
+  fast case; tmp/fast_trabio.log): transport's biofuel as an energy band on the model's path (the blenders'
+  `GREENCERT-FIN` within 0.97-1.03 x its 2019 value x Eurostat's change, 22 regions, 2023 and 2025), the share bands
+  `UC_CAL_BIO*`/`BIOUP*` switched off there. Why: the share of the model's own blend output cannot hold the bioenergy
+  where the blend output differs from Eurostat's denominator (the Netherlands: oil 1.02 x, bioenergy 0.56 x: the
+  bunkers' gas oil); transport's bioenergy is below Eurostat in 17 countries in 2023 (-24 TWh) although 2019 is right
+  in 17 of 23 (5 of 22 cells within 5 % in 2023 and 2025). To read: tmp/JRC_BAU_v5_fast_trabio_{diagnose.md,gate_<year>.csv}:
+  the transport bioenergy cells (16 expected), the `UC_CAL_TRABIO` slack, the biofuel plants built. If it holds: into
+  calibration.py, tests, three-region check, the sixty-seventh cycle.
+- **30 Dec 2026 13:05: the sixty-sixth cycle read, the coke ovens committed** (c91c869; the change had been in the
+  working tree when the sixty-sixth regenerated, so that cycle ran it): BAU `JRC_BAU_v5-20261224-074441` 36,943,105
+  (UC slack 122,706), gate 348 / 306 / 303 of 532 / 529 / 532; NetZero `JRC_NetZero_v5-20261224-092322` 40,994,054
+  (111,462), 348 / 301 / 296; the fast case 347 / 309 / 302. The sixty-fifth's BAU: 37,496,961, UC slack 629,553 (the
+  households' coal 103, transport's gas 15, the services' coal 1.8), gate 347 / 306 / 304; its NetZero not read. Gone in
+  the sixty-sixth: coke produced and not used (159 / 174 / 144 PJ), the charging stations' 106 PJ of discarded
+  electricity, the coal and transport-gas floors' slack; supply coal's surplus halved (149 / 135 / 180 to 63 / 54 / 84
+  PJ); the objective -1.5 %. The gate's failure is industry's now (30 of 126 cells in 2023, 29 of 128 in 2025), then
+  transport's bioenergy (17 countries below Eurostat). Results on disk: data/JRC_BAU_v5 and data/JRC_NetZero_v5 (s66,
+  the dashboard's), data/JRC_BAU_v5_s66, data/JRC_BAU_v5_s65, tmp/*_s66_*. Details: phase1.md section 138 items 14-16.
 - **24 Dec 2026 01:03: the sixty-sixth cycle armed** (`chain_cycle.sh 66`: starts when the sixty-fifth's NetZero is
   submitted): the coal of the buildings and transport's gas capped only (their floors took 103 and 15 units of slack on
   the sixty-fifth fast case). To read first: the sixty-fifth's full solves (BAU `JRC_BAU_v5-20261224-002316` started
