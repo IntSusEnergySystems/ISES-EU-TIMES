@@ -1,0 +1,1009 @@
+parameter,indices,value,unit,comment
+UC_RHSRT,AT.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,AT.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,AT.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,AT.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIODSL.2025.LO,22.693361,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIODSL.2025.LO,22.693361,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIODSL.2025.LO,22.693361,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIODSL.2025.LO,22.693361,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIOUPDSL.2025.UP,24.097074,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIOUPDSL.2025.UP,24.097074,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIOUPDSL.2025.UP,24.097074,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.AT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,AT.UC_CAL_BIOUPDSL.2025.UP,24.097074,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,BE.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,BE.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,BE.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,BE.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIODSL.2025.LO,28.283823,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIODSL.2025.LO,28.283823,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIODSL.2025.LO,28.283823,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIODSL.2025.LO,28.283823,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIOUPDSL.2025.UP,30.033338,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIOUPDSL.2025.UP,30.033338,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIOUPDSL.2025.UP,30.033338,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BE.UC_CAL_BIOUPDSL.2025.UP,30.033338,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,BG.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,BG.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,BG.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,BG.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIODSL.2025.LO,7.145785,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIODSL.2025.LO,7.145785,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIODSL.2025.LO,7.145785,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIODSL.2025.LO,7.145785,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIOUPDSL.2025.UP,7.587792,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIOUPDSL.2025.UP,7.587792,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIOUPDSL.2025.UP,7.587792,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.BG.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,BG.UC_CAL_BIOUPDSL.2025.UP,7.587792,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,CH.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,CH.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,CH.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,CH.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,CY.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,CY.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,CY.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,CY.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,CZ.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,CZ.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,CZ.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,CZ.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIODSL.2025.LO,13.531014,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIODSL.2025.LO,13.531014,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIODSL.2025.LO,13.531014,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIODSL.2025.LO,13.531014,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIOUPDSL.2025.UP,14.367984,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIOUPDSL.2025.UP,14.367984,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIOUPDSL.2025.UP,14.367984,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.CZ.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,CZ.UC_CAL_BIOUPDSL.2025.UP,14.367984,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,DE.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,DE.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,DE.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,DE.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIODSL.2025.LO,102.851156,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIODSL.2025.LO,102.851156,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIODSL.2025.LO,102.851156,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIODSL.2025.LO,102.851156,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIOUPDSL.2025.UP,109.213083,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIOUPDSL.2025.UP,109.213083,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIOUPDSL.2025.UP,109.213083,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DE.UC_CAL_BIOUPDSL.2025.UP,109.213083,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,DK.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,DK.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,DK.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,DK.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIODSL.2025.LO,9.083206,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIODSL.2025.LO,9.083206,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIODSL.2025.LO,9.083206,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIODSL.2025.LO,9.083206,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIOUPDSL.2025.UP,9.645054,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIOUPDSL.2025.UP,9.645054,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIOUPDSL.2025.UP,9.645054,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.DK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,DK.UC_CAL_BIOUPDSL.2025.UP,9.645054,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,EE.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,EE.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,EE.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,EE.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,EL.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,EL.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,EL.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,EL.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,ES.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,ES.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,ES.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,ES.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIODSL.2025.LO,70.420027,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIODSL.2025.LO,70.420027,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIODSL.2025.LO,70.420027,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIODSL.2025.LO,70.420027,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIOUPDSL.2025.UP,74.775905,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIOUPDSL.2025.UP,74.775905,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIOUPDSL.2025.UP,74.775905,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.ES.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,ES.UC_CAL_BIOUPDSL.2025.UP,74.775905,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,FI.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,FI.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,FI.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,FI.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIODSL.2025.LO,14.774914,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIODSL.2025.LO,14.774914,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIODSL.2025.LO,14.774914,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIODSL.2025.LO,14.774914,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIOUPDSL.2025.UP,15.688827,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIOUPDSL.2025.UP,15.688827,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIOUPDSL.2025.UP,15.688827,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FI.UC_CAL_BIOUPDSL.2025.UP,15.688827,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,FR.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,FR.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,FR.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,FR.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIODSL.2025.LO,130.182241,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIODSL.2025.LO,130.182241,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIODSL.2025.LO,130.182241,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIODSL.2025.LO,130.182241,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIOUPDSL.2025.UP,138.234751,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIOUPDSL.2025.UP,138.234751,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIOUPDSL.2025.UP,138.234751,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.FR.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,FR.UC_CAL_BIOUPDSL.2025.UP,138.234751,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,HR.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,HR.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,HR.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,HR.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,HU.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,HU.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,HU.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,HU.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIODSL.2025.LO,11.902416,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIODSL.2025.LO,11.902416,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIODSL.2025.LO,11.902416,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIODSL.2025.LO,11.902416,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIOUPDSL.2025.UP,12.638648,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIOUPDSL.2025.UP,12.638648,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIOUPDSL.2025.UP,12.638648,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.HU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,HU.UC_CAL_BIOUPDSL.2025.UP,12.638648,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,IE.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,IE.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,IE.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,IE.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIODSL.2025.LO,13.253021,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIODSL.2025.LO,13.253021,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIODSL.2025.LO,13.253021,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIODSL.2025.LO,13.253021,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIOUPDSL.2025.UP,14.072796,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIOUPDSL.2025.UP,14.072796,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIOUPDSL.2025.UP,14.072796,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IE.UC_CAL_BIOUPDSL.2025.UP,14.072796,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,IS.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,IS.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,IS.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,IS.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,IT.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,IT.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,IT.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,IT.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIODSL.2025.LO,57.735483,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIODSL.2025.LO,57.735483,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIODSL.2025.LO,57.735483,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIODSL.2025.LO,57.735483,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIOUPDSL.2025.UP,61.306749,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIOUPDSL.2025.UP,61.306749,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIOUPDSL.2025.UP,61.306749,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.IT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,IT.UC_CAL_BIOUPDSL.2025.UP,61.306749,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,LT.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,LT.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,LT.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,LT.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIODSL.2025.LO,5.724721,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIODSL.2025.LO,5.724721,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIODSL.2025.LO,5.724721,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIODSL.2025.LO,5.724721,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIOUPDSL.2025.UP,6.078828,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIOUPDSL.2025.UP,6.078828,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIOUPDSL.2025.UP,6.078828,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LT.UC_CAL_BIOUPDSL.2025.UP,6.078828,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,LU.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,LU.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,LU.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,LU.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIODSL.2025.LO,4.989119,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIODSL.2025.LO,4.989119,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIODSL.2025.LO,4.989119,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIODSL.2025.LO,4.989119,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIOUPDSL.2025.UP,5.297725,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIOUPDSL.2025.UP,5.297725,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIOUPDSL.2025.UP,5.297725,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.LU.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,LU.UC_CAL_BIOUPDSL.2025.UP,5.297725,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,LV.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,LV.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,LV.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,LV.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,MT.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,MT.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,MT.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,MT.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,NL.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,NL.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,NL.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,NL.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIODSL.2025.LO,46.433149,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIODSL.2025.LO,46.433149,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIODSL.2025.LO,46.433149,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIODSL.2025.LO,46.433149,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIOUPDSL.2025.UP,49.305302,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIOUPDSL.2025.UP,49.305302,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIOUPDSL.2025.UP,49.305302,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NL.UC_CAL_BIOUPDSL.2025.UP,49.305302,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,NO.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,NO.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,NO.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,NO.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIODSL.2025.LO,13.822913,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIODSL.2025.LO,13.822913,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIODSL.2025.LO,13.822913,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIODSL.2025.LO,13.822913,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIOUPDSL.2025.UP,14.677939,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIOUPDSL.2025.UP,14.677939,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIOUPDSL.2025.UP,14.677939,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.NO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,NO.UC_CAL_BIOUPDSL.2025.UP,14.677939,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,NONE.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,NONE.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,NONE.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,NONE.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,PL.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,PL.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,PL.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,PL.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIODSL.2025.LO,55.607584,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIODSL.2025.LO,55.607584,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIODSL.2025.LO,55.607584,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIODSL.2025.LO,55.607584,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIOUPDSL.2025.UP,59.047229,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIOUPDSL.2025.UP,59.047229,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIOUPDSL.2025.UP,59.047229,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PL.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PL.UC_CAL_BIOUPDSL.2025.UP,59.047229,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,PT.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,PT.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,PT.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,PT.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIODSL.2025.LO,15.051614,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIODSL.2025.LO,15.051614,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIODSL.2025.LO,15.051614,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIODSL.2025.LO,15.051614,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIOUPDSL.2025.UP,15.982642,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIOUPDSL.2025.UP,15.982642,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIOUPDSL.2025.UP,15.982642,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.PT.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,PT.UC_CAL_BIOUPDSL.2025.UP,15.982642,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,RO.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,RO.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,RO.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,RO.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIODSL.2025.LO,22.227626,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIODSL.2025.LO,22.227626,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIODSL.2025.LO,22.227626,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIODSL.2025.LO,22.227626,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIOUPDSL.2025.UP,23.602531,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIOUPDSL.2025.UP,23.602531,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIOUPDSL.2025.UP,23.602531,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.RO.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,RO.UC_CAL_BIOUPDSL.2025.UP,23.602531,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,SE.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,SE.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,SE.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,SE.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIODSL.2025.LO,11.766492,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIODSL.2025.LO,11.766492,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIODSL.2025.LO,11.766492,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIODSL.2025.LO,11.766492,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIOUPDSL.2025.UP,12.494316,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIOUPDSL.2025.UP,12.494316,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIOUPDSL.2025.UP,12.494316,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SE.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SE.UC_CAL_BIOUPDSL.2025.UP,12.494316,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,SI.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,SI.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,SI.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,SI.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIODSL.2025.LO,3.782849,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIODSL.2025.LO,3.782849,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIODSL.2025.LO,3.782849,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIODSL.2025.LO,3.782849,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIOUPDSL.2025.UP,4.01684,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIOUPDSL.2025.UP,4.01684,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIOUPDSL.2025.UP,4.01684,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SI.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SI.UC_CAL_BIOUPDSL.2025.UP,4.01684,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,SK.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,SK.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,SK.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,SK.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2023.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2023.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2023.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2023.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDDSL.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDGSLE85.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDGSLSP95.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDJET.GREENCERT-FIN.ANNUAL,1,the blenders' certificates: the energy band's terms
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIODSL.2025.LO,6.854136,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIODSL.2025.LO,6.854136,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIODSL.2025.LO,6.854136,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIODSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIODSL.2025.LO,6.854136,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2019.BLDDSL.GREENCERT-FIN.ANNUAL,1,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIOUPDSL.2025.UP,7.278104,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2019.BLDGSLE85.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIOUPDSL.2025.UP,7.278104,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2019.BLDGSLSP95.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIOUPDSL.2025.UP,7.278104,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2019.BLDJET.GREENCERT-FIN.ANNUAL,0,2019: the share band's own terms only
+UC_FLO,UC_CAL_BIOUPDSL.LHS.SK.2025.BLDDSL.TRADST.ANNUAL,0,the diesel output's term off
+UC_RHSRT,SK.UC_CAL_BIOUPDSL.2025.UP,7.278104,0.97 / 1.03 x the path (2019 x Eurostat's change)
+UC_RHSRT,UK.UC_CAL_BIOGSL.2023.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,UK.UC_CAL_BIOUPGSL.2023.UP,1000000.0,the petrol share cap off: the energy band replaces it
+UC_RHSRT,UK.UC_CAL_BIOGSL.2025.LO,-1000000.0,the petrol share floor off: the energy band replaces it
+UC_RHSRT,UK.UC_CAL_BIOUPGSL.2025.UP,1000000.0,the petrol share cap off: the energy band replaces it

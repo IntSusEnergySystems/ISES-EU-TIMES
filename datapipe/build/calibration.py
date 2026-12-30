@@ -440,7 +440,8 @@ def capped(shares: pd.DataFrame, caps: dict = BIO_CAP) -> pd.DataFrame:
 # model/v5/uc_rebase.csv). A share of 0 after a positive one (Greece's and Croatia's diesel in 2023-2024) is a
 # reporting gap and a missing one a country Eurostat no longer covers (the UK after 2019): no cap, and the floor on the
 # last share reported (fill_gaps)
-BIO_UPPER, BIO_UP_YEARS = 1.02, (2019, 2023, 2025)      # (1.03 until the sixty-third: the share's band within the gate's tolerance)
+BIO_UPPER, BIO_UP_YEARS = 1.02, (2019,)                # (1.02 x in 2019, 2023 and 2025 until the sixty-sixth: from 2023 the
+BIO_LO_YEARS = (2019,)                                  # biofuel's energy is banded, MS_FLO; the share bands are 2019's alone)
 # the 2019 floor on Eurostat's share itself: at 0.97 the blend sat at the band's cheap end and the gate's transport
 # bioenergy at 0.92-0.95 in Germany, Denmark, the Netherlands and the UK (the forty-ninth fast case)
 BIO_MARGIN_BY_YEAR = {2019: 1.0}
@@ -477,7 +478,7 @@ def write_biofuel(regions: list[str] | None = None) -> Path:
         rows = list(csv.reader(open(TARGET / BIO_SHEET, newline="", encoding="utf-8")))
         head = next(r for r in rows if "UC_N" in r)
         regions = head[head.index("CSET_CN") + 1:head.index("UC_RHSRT")]
-    shares = biofuel_shares()
+    shares = biofuel_shares({m: s for m, s in CALIBRATION.items() if m in BIO_LO_YEARS})
     upper = shares[[y for y in BIO_UP_YEARS if y in shares.columns]]
     with open(TARGET / BIO_SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(biofuel_sheet(capped(fill_gaps(shares)), regions, upper=upper.where(upper > 0)))
@@ -611,6 +612,19 @@ MS_UC = {"RSDBIO": ("RSD", "BIO", "R_ES-*"), "COMBIO": ("COM", "BIO", "C_ES-*")}
 MS_CONS = {"INDFINOIL": ("INDHFO", "INDLFO", "INDLPG", "INDNAP", "INDRFG"), "INDFINSOLID": ("INDCOA", "INDCOB", "INDCOK", "INDCOL"),
            "INDGAS": ("INDGAS",), "RSDGAS": ("RSDGAS",), "COMGAS": ("COMGAS",), "RSDHET": ("RSDHET",), "COMHET": ("COMHET",),
            "RSDCOA": ("RSDCOA",), "COMCOA": ("COMCOA",), "RSDSOL": ("RSDSOL",), "COMSOL": ("COMSOL",), "TRAGAS": ("TRAGAS",)}
+# (the sixty-seventh cycle, section 138 item 17) transport's biofuel as an energy band on the model's path. The share
+# bands (Biofuel_Calibration) held the biofuel at 0.98 x Eurostat's share of the model's own blend output: a share of
+# what the model blends cannot hold the bioenergy where the blend output differs from Eurostat's denominator (the
+# bunkers' gas oil in it: the Netherlands' transport oil at 1.02 x Eurostat in 2023, its bioenergy at 0.56 x), and on
+# the sixty-sixth every blend sat at its floor, the bioenergy 0.84-0.94 x Eurostat in 17 countries (-24 TWh), 5 of 22
+# cells within 5 % in 2023 and 2025 although 2019 is right in 17 of 23. Banded from 2023: the blenders' total biofuel,
+# the certificates of the blending processes (GREENCERT-FIN, PJ; the gate counts the bio share of what each sector
+# burns of the blends), within MS_BAND of its 2019 value times Eurostat's change; the statistic is the gate's own
+# (datapipe.validate: transport's bioenergy, the bunkers included). No band where the statistic is below the gate's 1
+# TWh in a banded year (Croatia's and Greece's 2023-2025 bioenergy is a reporting gap). The fast case
+# JRC_BAU_v5_fast_trabio tried it as overrides on the sixty-sixth's fast case (22 regions)
+MS_FLO = {"TRABIO": ("BLD*", "GREENCERT-FIN")}        # (the processes blending, a prefix; the commodity of the band)
+BIO_MIN = 3.6                                          # PJ, the gate's threshold
 UC_SHEET, UC_TITLE = "Corridor_Use.csv", "Corridor Use"      # (superseded by Corridor_Bands; unlisted from the workbook)
 # (transport's oil, section 137: the road vehicles of 2020-2025 more efficient than the fleet history kept, road 0.83-0.94
 # x Eurostat in 2023)
@@ -653,6 +667,46 @@ def milestone_bounds(base: pd.Series, stats: dict, start: int = 2019) -> dict:
     return out
 
 
+def flow_bounds(com: str, base: pd.Series, stats: dict, start: int = 2019, band: tuple = MS_BAND,
+                minimum: float = BIO_MIN) -> dict:
+    """(region, commodity, lim, milestone) -> PJ: the aggregate of MS_FLO within `band` of the model's path in the
+    milestones after `start` (`base`: region -> its value in the base year; `stats`: milestone -> the statistic by
+    region), in the regions whose statistic is at least `minimum` in every one of them"""
+    out = {}
+    for g, b in base.items():
+        s0 = stats[start].get(g)
+        values = {m: s.get(g) for m, s in stats.items() if m > start}
+        if s0 is None or s0 <= 0 or any(e is None or e < minimum for e in values.values()):
+            continue
+        for m, e in values.items():
+            path = float(b) * float(e) / float(s0)
+            out[(g, com, "LO", m)] = band[0] * path
+            out[(g, com, "UP", m)] = band[1] * path
+    return out
+
+
+def transport_bio(year: int, path: Path = EUROSTAT) -> pd.Series:
+    """country -> PJ: Eurostat's bioenergy in transport as the gate counts it (datapipe.validate: the balances of the
+    sector, the international aviation and maritime bunkers included, under the carriers' SIEC codes)"""
+    from datapipe.validate import CARRIERS, SECTORS, WITHOUT
+    d = pd.read_parquet(path, columns=["nrg_bal", "siec", "geo", "time", "value"])
+    bal = [b for b in SECTORS["Transport"] if b not in WITHOUT.get("Transport", ())]
+    d = d[(d["time"].astype(int) == year) & d["nrg_bal"].isin(bal) & d["siec"].isin(CARRIERS["Bioenergy"])]
+    return d.groupby("geo")["value"].sum() / 1000
+
+
+def model_base_flows(case: str, year: int, processes: str, commodity: str, data: Path = ROOT / "data") -> pd.Series:
+    """region -> PJ: what the processes whose name starts with `processes` (without its trailing '*') output of
+    `commodity` in a solved case's `year` (VAR_FOut): the blenders' certificates, the base of MS_FLO's path"""
+    r = pd.read_parquet(data / case / "results.parquet", columns=["attribute", "commodity", "process", "period", "region", "value"])
+    for c in ("commodity", "process", "period", "region"):
+        r[c] = r[c].astype(str)
+    r["region"], r["commodity"], r["process"] = r["region"].str.upper(), r["commodity"].str.upper(), r["process"].str.upper()
+    prefix = processes.upper().removesuffix("*")
+    r = r[(r["attribute"] == "VAR_FOut") & (r["period"] == str(year)) & (r["commodity"] == commodity.upper()) & r["process"].str.startswith(prefix)]
+    return r.groupby("region")["value"].sum()
+
+
 # capped only in the calibration years: the solids (their floor took Norway's ferro-alloy reductants, section 121); and,
 # since the sixty-fifth fast case, the households' and the services' coal and transport's gas: the households' coal floor
 # took 103 units of slack in 7 regions (the coal stoves retire faster than Eurostat's coal use falls) and transport's
@@ -688,23 +742,29 @@ def band_sheet(bounds: dict, regions: list[str]) -> list[list[str]]:
     """the bands as UC tables (the road electricity sheet's layout): per aggregate a LO and an UP table, a row per
     milestone, coefficient 1, the bounds in the region columns, the interpolation option on the first row"""
     rows = [["", "~UC_Sets: R_E: AllRegions"], []]
-    for com, (_, _, lims) in MS_AGG.items():
+    for com in (*MS_AGG, *MS_FLO):
+        lims = MS_AGG[com][2] if com in MS_AGG else ("LO", "UP")
         use = com in MS_UC
         procs, attr = (MS_UC[com][2], "UC_FLO") if use else ("IRE", "UC_COMPRD")      # what is consumed / what is produced
         terms = MS_CONS[com] if com in MS_CONS else (com,)                           # the commodities of the band's rows
         if com in MS_CONS:
             procs, attr = "IRE", "UC_COMCON"
+        if com in MS_FLO:                               # the blenders' certificates: a flow of the blending processes
+            procs, attr, terms = MS_FLO[com][0], "UC_FLO", (MS_FLO[com][1],)
+        # the regions of the table: those of the sheet, but for a flow band only the regions banded: the coefficient 1
+        # of a term applies to every region of the header, and a region without a bound would read "at most 0"
+        regs = [g for g in regions if com not in MS_FLO or any(k[:2] == (g, com) for k in bounds)]
         for lim, side, suffix in (("LO", "USE" if use else "LO", ""), ("UP", "UP", "UP")):
             if lim not in lims or (lim == "LO" and com in CAP_ONLY):      # no floor for the capped only: nothing to band
                 continue
             rows += [["", "", "", "", "", f"~UC_T: UC_RHSRT~{lim}"],
-                     ["UC_N", "Pset_PN", "Cset_CN", "Year", attr, f"UC_RHSRT~{lim}~0", *regions]]
+                     ["UC_N", "Pset_PN", "Cset_CN", "Year", attr, f"UC_RHSRT~{lim}~0", *regs]]
             for i, m in enumerate(sorted({m for _, c, l, m in bounds if c == com and l == side})):
                 for k, term in enumerate(terms):
                     rows.append([f"UC_CAL_{com}{suffix}", procs, term, str(m), "1", "1" if i == 0 else "",
-                                 *([""] * len(regions) if k else
+                                 *([""] * len(regs) if k else
                                    [repr(round(float(bounds[(g, com, side, m)]), 6)) if (g, com, side, m) in bounds else ""
-                                    for g in regions])])
+                                    for g in regs])])
             rows.append([])
     return rows
 
@@ -715,6 +775,9 @@ def write_milestones(case: str = "JRC_BAU_v5", year: int = 2019) -> list[Path]:
     base = model_base_year(case, year)
     stats = {m: final_energy(s) for m, s in CALIBRATION.items()}
     bounds = milestone_bounds(base, stats, year)
+    for com, (procs, cert) in MS_FLO.items():            # the blenders' biofuel on its path (section 138 item 17)
+        bounds.update(flow_bounds(com, model_base_flows(case, year, procs, cert),
+                                  {m: transport_bio(s) for m, s in CALIBRATION.items()}, year))
     regions = sorted({g for g, _, _, _ in bounds})
     with open(TARGET / MS_SHEET, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh, lineterminator="\n").writerows(milestone_sheet(bounds))

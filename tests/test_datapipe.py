@@ -1285,20 +1285,11 @@ def test_biofuel_blend_two_sided_in_2019():
     assert float(up["UC_CAL_BIOUPGSL"][5]) == pytest.approx(-c.BIO_UPPER * 0.004)
     sheet = list(csv.reader(open(c.TARGET / c.BIO_SHEET, newline="", encoding="utf-8")))
     assert any(len(r) > 5 and r[5] == "~UC_T: UC_FLO~2019~UP" for r in sheet)
-    # (D12, section 126) two-sided in 2023 and 2025 too, whose transport bioenergy was 1.2-1.8 x Eurostat's: no cap
-    # where the share is a reporting gap (Greece's diesel 0 in 2023) or missing (the UK after 2019), the floor on the
-    # last share reported
-    tag = None
-    by = {}
-    for r in sheet:
-        if len(r) > 5 and r[5].startswith("~UC_T"):
-            tag = r[5]
-        elif len(r) > 4 and r[2] in ("UC_CAL_BIODSL", "UC_CAL_BIOUPDSL") and r[4] != "GREENCERT-FIN":
-            by[tag] = r
-    hs = next(r for r in sheet if "UC_N" in r)
-    assert {"~UC_T: UC_FLO~2023~UP", "~UC_T: UC_FLO~2025~UP", "~UC_T: UC_FLO~2025~LO"} <= set(by)
-    assert by["~UC_T: UC_FLO~2023~UP"][hs.index("EL")] == "" and by["~UC_T: UC_FLO~2023~UP"][hs.index("UK")] == ""
-    assert float(by["~UC_T: UC_FLO~2023~LO"][hs.index("UK")]) == pytest.approx(float(by["~UC_T: UC_FLO~2019~LO"][hs.index("UK")]) * c.BIO_MARGIN)
+    # (D12, section 126: two-sided in 2023 and 2025 too, whose transport bioenergy was 1.2-1.8 x Eurostat's) until the
+    # sixty-sixth; (section 138 item 17) the share bands are 2019's alone now: from 2023 the biofuel's energy is banded
+    # on the model's path (UC_CAL_TRABIO in Corridor_Bands, test_transport_biofuel_banded_on_its_path)
+    tags = [r[5] for r in sheet if len(r) > 5 and r[5].startswith("~UC_T")]
+    assert tags == ["~UC_T: UC_FLO~2019~LO", "~UC_T: UC_FLO~2019~UP"]
     gaps = c.fill_gaps(pd.DataFrame({2019: [0.05, 0.0, 0.04], 2023: [0.0, 0.0, float("nan")], 2025: [0.06, 0.0, 0.03]}))
     assert gaps[2023].tolist() == [0.05, 0.0, 0.04] and gaps[2025].tolist() == [0.06, 0.0, 0.03]
     # the template's floors from 2030 in the overlay (0 in the start year and in 2025); a rerun leaves them
@@ -2480,15 +2471,15 @@ def test_industry_gas_held_in_the_calibration_years():
     bands = list(csv.reader(open(c.TARGET / c.BAND_SHEET, newline="", encoding="utf-8")))
     uh = next(r for r in bands if r and r[0] == "UC_N")
     tags = [r[5] for r in bands if len(r) > 5 and r[5].startswith("~UC_T")]
-    assert tags == [f"~UC_T: UC_RHSRT~{lim}" for com in c.MS_AGG for lim in (("UP",) if com in c.CAP_ONLY else ("LO", "UP"))]
+    assert tags == [f"~UC_T: UC_RHSRT~{lim}" for com in (*c.MS_AGG, *c.MS_FLO) for lim in (("UP",) if com in c.CAP_ONLY else ("LO", "UP"))]
     assert uh[:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_COMCON", "UC_RHSRT~LO~0"] and "UK" not in uh and "CH" not in uh
     rows_by: dict = {}
     for r in bands:
         if r and r[0].startswith("UC_CAL_"):
             rows_by.setdefault((r[0], r[3]), []).append(r)
     attrs = [r[4] for r in bands if r and r[0] == "UC_N"]                  # the tables in MS_AGG's order: LO, UP each
-    assert attrs == [a for com in c.MS_AGG for a in (("UC_COMCON",) if com in c.CAP_ONLY else
-                                                   ("UC_FLO", "UC_FLO") if com in c.MS_UC else
+    assert attrs == [a for com in (*c.MS_AGG, *c.MS_FLO) for a in (("UC_COMCON",) if com in c.CAP_ONLY else
+                                                   ("UC_FLO", "UC_FLO") if com in c.MS_UC or com in c.MS_FLO else
                                                    ("UC_COMCON", "UC_COMCON") if com in c.MS_CONS else ("UC_COMPRD", "UC_COMPRD"))]
     for com, (_, _, lims) in c.MS_AGG.items():
         assert lims == ("LO", "UP")
@@ -2505,6 +2496,23 @@ def test_industry_gas_held_in_the_calibration_years():
             assert rows_by[(f"UC_CAL_{com}{suffix}", "2025")][0][5] == "" and rows_by[(f"UC_CAL_{com}{suffix}", "2023")][0][5] == "1"
         if com not in (*c.CAP_ONLY, *c.MS_UC):
             assert float(rows_by[(f"UC_CAL_{com}", "2023")][0][uh.index("DE")]) < float(rows_by[(f"UC_CAL_{com}UP", "2023")][0][uh.index("DE")])
+    # (section 138 item 17) the blenders' biofuel on its path: the certificates of the BLD* processes, one row per
+    # table, the banded regions alone in the table's header
+    i = next(k for k, r in enumerate(bands) if r and r[0] == "UC_CAL_TRABIO")
+    hdr = bands[i - 1]
+    assert hdr[:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_FLO", "UC_RHSRT~LO~0"] and set(hdr[6:]) <= set(uh[6:])
+    assert "DE" in hdr[6:] and "FR" in hdr[6:] and not {"HR", "EL", "CY", "EE", "IS", "LV", "MT"} & set(hdr[6:])
+    for uc in ("UC_CAL_TRABIO", "UC_CAL_TRABIOUP"):
+        for y in ("2023", "2025"):
+            rr = rows_by[(uc, y)]
+            assert len(rr) == 1 and rr[0][:6] == [uc, "BLD*", "GREENCERT-FIN", y, "1", "1" if y == "2023" else ""]   # the option once
+    f = c.model_base_flows("JRC_BAU_v5", 2019, "BLD*", "GREENCERT-FIN")
+    e = {m: c.transport_bio(s) for m, s in c.CALIBRATION.items()}
+    path = f["DE"] * e[2023]["DE"] / e[2019]["DE"]
+    lo, hi = rows_by[("UC_CAL_TRABIO", "2023")][0], rows_by[("UC_CAL_TRABIOUP", "2023")][0]
+    assert float(lo[hdr.index("DE")]) == pytest.approx(c.MS_BAND[0] * path, rel=1e-6)
+    assert float(hi[hdr.index("DE")]) == pytest.approx(c.MS_BAND[1] * path, rel=1e-6)
+
     # (the sixty-fifth cycle) the buildings' gas, heat, coal and solar thermal heat and transport's gas on their paths,
     # on what is consumed; the solar on Eurostat's change of its solar thermal heat (RA410), a group of the buildings
     assert {"RSDGAS", "COMGAS", "RSDHET", "COMHET", "RSDCOA", "COMCOA", "RSDSOL", "COMSOL", "TRAGAS"} <= set(c.MS_AGG)
@@ -2610,13 +2618,13 @@ def test_e85_in_the_petrol_biofuel_band():
         elif len(r) > 5 and r[2] == "UC_CAL_BIOGSL" and r[4] == "TRAGSLE85":
             by[tag] = r
     hs = next(r for r in sheet if "UC_N" in r)
-    assert set(by) == {"~UC_T: UC_FLO~2019~LO", "~UC_T: UC_FLO~2023~LO", "~UC_T: UC_FLO~2025~LO"}
+    assert set(by) == {"~UC_T: UC_FLO~2019~LO"}                   # the share bands are 2019's alone (section 138 item 17)
     sp95 = {(t, r[4]): r for t, r in _tagged(sheet) if r[2] == "UC_CAL_BIOGSL"}
     for tag, r in by.items():
         assert float(r[hs.index("DE")]) == pytest.approx(float(sp95[(tag, "TRAGSLSP95")][hs.index("DE")]))   # of its output, the same share
-    up = {r[4]: r for t, r in _tagged(sheet) if r[2] == "UC_CAL_BIOUPGSL" and t == "~UC_T: UC_FLO~2025~UP"}
+    up = {r[4]: r for t, r in _tagged(sheet) if r[2] == "UC_CAL_BIOUPGSL" and t == "~UC_T: UC_FLO~2019~UP"}
     assert float(up["TRAGSLE85"][hs.index("DE")]) == pytest.approx(float(up["TRAGSLSP95"][hs.index("DE")]))
-    assert up["TRAGSLE85"][hs.index("UK")] == "" and by["~UC_T: UC_FLO~2025~LO"][hs.index("UK")] != ""
+    assert up["TRAGSLE85"][hs.index("UK")] == up["TRAGSLSP95"][hs.index("UK")] != ""      # the UK has 2019 statistics
 
 
 def test_services_new_electricity_uses_at_the_stock_intensity():
@@ -2787,3 +2795,40 @@ def test_coke_ovens_activity_is_capped_not_fixed():
     assert {r[4] for r in act} == {r[4] for r in old}                     # the template's ovens, by the template's own spelling
     assert all(r[0] == "UP" for r in act if r[1] != "0")
     assert any(r[0] == "" for r in old if r[1] == "2030")            # the template's 2030 row: fixed (the table's tag)
+
+
+def test_transport_biofuel_banded_on_its_path():
+    """(section 138 item 17) the blenders' total biofuel within MS_BAND of its 2019 value x Eurostat's change in 2023 and
+    2025 (flow_bounds: the certificates of the BLD* processes, the gate's statistic with the bunkers), no band where the
+    statistic is below the gate's 1 TWh in a banded year; the share bands are 2019's alone. On the sixty-sixth every blend
+    sat at its share floor and transport's bioenergy stood at 0.84-0.94 x Eurostat in 17 countries (5 of 22 cells)"""
+    import pandas as pd
+    from datapipe.build import calibration as c
+    base = pd.Series({"DE": 109.2, "FR": 129.6, "HR": 2.6, "LT": 3.2, "UK": 17.0})
+    stats = {2019: pd.Series({"DE": 112.2, "FR": 133.7, "HR": 2.6, "LT": 3.1}),
+             2023: pd.Series({"DE": 124.8, "FR": 135.6, "HR": 0.01, "LT": 4.9}),
+             2025: pd.Series({"DE": 108.9, "FR": 138.5, "HR": 0.02, "LT": 5.9})}
+    b = c.flow_bounds("TRABIO", base, stats)
+    assert b[("DE", "TRABIO", "LO", 2023)] == pytest.approx(c.MS_BAND[0] * 109.2 * 124.8 / 112.2)
+    assert b[("FR", "TRABIO", "UP", 2025)] == pytest.approx(c.MS_BAND[1] * 129.6 * 138.5 / 133.7)
+    assert ("LT", "TRABIO", "LO", 2023) in b and b[("LT", "TRABIO", "LO", 2023)] == pytest.approx(c.MS_BAND[0] * 3.2 * 4.9 / 3.1)
+    assert not any(k[0] in ("HR", "UK") for k in b)            # a reporting gap below 1 TWh: no band; no statistic after 2019
+    assert not any(k[3] == 2019 for k in b) and len(b) == 3 * 2 * 2                 # three regions, two milestones, two sides
+    # the table: the blenders' certificates, the banded regions alone (a region of the header without a bound would read
+    # "at most 0"); the other aggregates' tables keep the sheet's regions
+    rows = c.band_sheet({**b, ("UK", "RSDGAS", "LO", 2023): 500.0, ("UK", "RSDGAS", "UP", 2023): 530.0}, ["DE", "FR", "HR", "LT", "UK"])
+    i = next(k for k, r in enumerate(rows) if r and r[0] == "UC_CAL_TRABIO")
+    assert rows[i - 1][:6] == ["UC_N", "Pset_PN", "Cset_CN", "Year", "UC_FLO", "UC_RHSRT~LO~0"] and rows[i - 1][6:] == ["DE", "FR", "LT"]
+    assert rows[i][:6] == ["UC_CAL_TRABIO", "BLD*", "GREENCERT-FIN", "2023", "1", "1"] and float(rows[i][rows[i - 1].index("DE")]) > 0
+    j = next(k for k, r in enumerate(rows) if r and r[0] == "UC_CAL_RSDGAS")
+    assert rows[j - 1][6:] == ["DE", "FR", "HR", "LT", "UK"] and float(rows[j][rows[j - 1].index("UK")]) == 500.0
+    assert c.MS_FLO == {"TRABIO": ("BLD*", "GREENCERT-FIN")} and c.BIO_MIN == 3.6 and c.BIO_LO_YEARS == (2019,) and c.BIO_UP_YEARS == (2019,)
+    # the statistic is the gate's: the Eurostat balance of transport with its bunkers under the bioenergy codes
+    s = c.transport_bio(2019)
+    assert isinstance(s, pd.Series) and s["FR"] == pytest.approx(133.7, abs=0.1) and s["NL"] == pytest.approx(27.4, abs=0.1)
+    assert c.transport_bio(2024)["FR"] > c.transport_bio(2019)["FR"] > 0 and "UK" not in c.transport_bio(2024)
+    if (c.ROOT / "data" / "JRC_BAU_v5" / "results.parquet").exists():
+        f = c.model_base_flows("JRC_BAU_v5", 2019, "BLD*", "GREENCERT-FIN")
+        assert f["DE"] == pytest.approx(109.2, abs=0.5) and f["FR"] == pytest.approx(129.6, abs=0.5) and f["HR"] == pytest.approx(2.6, abs=0.2)
+        fb = c.flow_bounds("TRABIO", f, {m: c.transport_bio(s) for m, s in c.CALIBRATION.items()})
+        assert ("NL", "TRABIO", "LO", 2023) in fb and not any(k[0] in ("HR", "EL", "CY", "EE", "IS") for k in fb) and len({k[0] for k in fb}) == 22

@@ -1,0 +1,7 @@
+description = "Experiment (section 138 item 17), third attempt: transport's biofuel as an energy band on the model's path, as trabio2 (the diesel's share constraints re-used: all blenders' certificates, the diesel output's term off, 0.97-1.03 x the path in 2023 and 2025, the petrol's share constraints off), with the added terms at 0 in 2019: TIMES had filled them back into the 2019 equation of the re-used constraint (13 cells of 2019 transport bioenergy lost in trabio2, 2023 and 2025 +11 and +9). In the sheet the new constraint has no 2019 equation, as the other bands"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/JRC_BAU_v5_fast_trabio3/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

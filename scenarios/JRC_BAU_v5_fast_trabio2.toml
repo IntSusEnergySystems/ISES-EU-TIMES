@@ -1,0 +1,7 @@
+description = "Experiment (section 138 item 17), second attempt: transport's biofuel as an energy band on the model's path. The diesel's share constraints UC_CAL_BIODSL / UC_CAL_BIOUPDSL (activated, with slack) re-used: the certificates of all BLD* processes as their terms, the diesel output's term off, the right-hand side at 0.97-1.03 x the 2019 value x Eurostat's change in 2023 and 2025 (22 regions); the petrol's share constraints off there. The first attempt (JRC_BAU_v5_fast_trabio) added a new constraint by parameters alone: TIMES never activated it (a UC needs its sets UC_N and UC_R_EACH), only the share bands were switched off"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/JRC_BAU_v5_fast_trabio2/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]
