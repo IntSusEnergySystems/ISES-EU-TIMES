@@ -3336,3 +3336,29 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     (`write_v5`'s `later`, decision D12): Germany 117.2 PJ, Poland 88.5, the three-region DD checked. To read on the
     sixty-eighth: the plants' output in 2025, the services' heat slack, the households' and services' heat cells in
     2025 (121 of 137 and 78 of 102 on the sixty-sixth), the objective.
+
+20. **The IND port's step 1: the branches' heat and the existing units on Eurostat's 2019 fuels** (commit d9ed305;
+    `datapipe/build/ind_port.py`; the sixty-ninth cycle). The scope is item 13's and the plan section 49's ("first the
+    subsector's total fuel, then its mix"). The existing single-fuel units (66: `I<branch>(PRC|STM)<fuel>00`, process
+    heat and steam by fuel, in seven branches' files), whose STOCK `ind.py` scales with the branch's activity keeping the
+    template's fuel mix, cannot close the gap alone: a stock burns only what the branch's processes ask for, and the
+    total is the gap: on the sixty-seventh BAU's 2019, all regions together, the other industries burn 1,758 PJ against
+    Eurostat's 2,459 (the units 1,555), Spain's industry 0.63 x Eurostat's fuel. A mix re-based at a constant total (an
+    iterative proportional fit of the units' fuel matrix: the branches keep their heat, the country takes Eurostat's
+    mix) takes the cells that were right by accident (Spain's biomass 1.00 to 0.60, Italy's oil 1.03 to 0.79) and gains
+    none: tried as a diagnostic, not written. So both ends, per branch group (the other industries, chemicals,
+    minerals, non-ferrous metals: the demand processes IOIDEMAND00, ICHDEMAND00, INMDEMAND00, INFDEMAND00) and country:
+    the demand process's heat coefficients (IOIPRC, IOIHTH and their like) multiplied by k, so that the heat the
+    fuel-burning units deliver is what they would deliver burning Eurostat's fuel (the branch's Eurostat use less what
+    its other processes burn: the multi-fuel ones, the machine drives; the negatives at 0), the electric units' heat
+    kept; and the units' stocks by carrier to that fuel (one factor for a carrier's units of the group, a 5 % margin;
+    the delivered heat equals the demanded to the digit). k within 0.5-2: Eurostat's chemicals gas is largely feedstock
+    (Poland's chemicals x 7.8 without the cap) and a branch whose other processes burn more than Eurostat's figure
+    would lose its heat altogether (Switzerland's minerals x 0.00); where the cap bites every carrier keeps the
+    branch's ratio, the mix right and the total short. EU-wide the other industries' units go from 935 to 1,232 PJ of
+    gas, 340 to 452 of oil products, 181 to 278 of biomass (k 1.0-2.0 by country); paper is left to the black-liquor
+    loop (section 98), steel to the furnaces' coefficients (section 83), the countries without units as they are. A
+    manual step after `ind.py` (as the corridor's re-base), not in the chain. The three-region build checked; the base
+    year's feasibility and the gate's industry cells (30 of 126 and 29 of 128 within 5 % in 2023 / 2025 on the
+    sixty-sixth) are for the sixty-ninth's fast case: IMPNRGZ (heat short of its demand) and the industry cells are
+    what to read first.

@@ -52,6 +52,13 @@ or under `timeout`.
 
 ## Now
 
+- **31 Dec 2026 00:15: the IND port's step 1 built** (phase1.md section 138 item 20; commit d9ed305; for the sixty-ninth
+  cycle): `datapipe.build.ind_port` sets, per branch group and country, the demand process's heat coefficients (k,
+  0.5-2) and the existing single-fuel units' stocks so that the units burn Eurostat's 2019 fuel (the other industries'
+  units: gas 935 to 1,232 PJ EU-wide). Found on the way: a stock alone cannot close the gap (the total is the gap:
+  Spain's industry at 0.63 x), and a mix re-based at a constant total loses the cells right by accident. 154 tests,
+  the three-region build checked (under the 8 GB cap; 7 GB is OOM-killed in xl2times since the evening). Untested on a
+  solve: the sixty-ninth's fast case tells (IMPNRGZ, the industry cells).
 - **30 Dec 2026 23:32: the sixty-eighth regeneration started** (`regen_pair.sh 68`): the "non increasing import"
   constraints dropped (item 18), transport's biofuel band with its floor on the path (item 17), the district-heating
   heat-only plants floored in 2025 (item 19). To read: tmp/watch_{fast,netzero}_s68.log; `COABRO` and `COALIG` gone from

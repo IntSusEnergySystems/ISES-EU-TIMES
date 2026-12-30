@@ -127,7 +127,12 @@ Each held to Eurostat's value of the milestone's statistics year (2025: 2024), t
    heat-only plants floored in 2025 (item 19: their output fell from 723 PJ in 2023 to 285 in 2025 against Eurostat's
    717; to read: the plants' output in 2025, the services' heat slack, the heat cells of 2025). After it: the
    buildings' oil (13 of 18 cells: the 2019 ratios), the services' biomass (2 of 8; its floor's slack in ES, FR, SI),
-   transport's electricity (8 of 15); then the IND port (item 2); and for the user (item 18, a correction to carry back to the
+   transport's electricity (8 of 15). **For the sixty-ninth: the IND port's step 1 is built** (item 20; commit d9ed305;
+   `datapipe.build.ind_port`, run by hand after `ind.py`: the demand processes' heat coefficients and the single-fuel
+   units' stocks on Eurostat's 2019 fuels): launch `regen_pair.sh 69` once the sixty-eighth's NetZero is submitted, and
+   read its fast case for IMPNRGZ (heat short of its demand: the stocks and the heat must match) and the industry cells
+   (30 of 126 in 2023 before); then the IND port's step 2 (the multi-fuel processes' coefficients: paper's black-liquor
+   loop, section 98; steel's coal, section 83; the chemicals' feedstock). And for the user (item 18, a correction to carry back to the
    published model): the "non increasing import" constraints are floors; `docs/data/v5_old_constraints.csv` inventories
    the 283 old constraints. `datapipe.diagnose`
    lists the slack by constraint, the energy produced and not used, and what is produced above what is consumed by the
