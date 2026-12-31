@@ -3333,9 +3333,20 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     boilers dropped in 2025 and back by 2030, with the district-heat bands (RSDHET, COMHET) holding the consumption
     and the services' heat floor taking 6.6 units of slack in Belgium, Estonia, Luxembourg and Slovakia. The rows of
     the last calibration year (the floor and every fuel's share) are now repeated for 2025 on 2024's statistics
-    (`write_v5`'s `later`, decision D12): Germany 117.2 PJ, Poland 88.5, the three-region DD checked. To read on the
-    sixty-eighth: the plants' output in 2025, the services' heat slack, the households' and services' heat cells in
-    2025 (121 of 137 and 78 of 102 on the sixty-sixth), the objective.
+    (`write_v5`'s `later`, decision D12): Germany 117.2 PJ, Poland 88.5, the three-region DD checked.
+
+    **The sixty-eighth cycle was infeasible on it (31 Dec).** Its fast case and its BAU ended INFEASIBLE, and the
+    NetZero run after them returned UNSUPPORTED (a failed BAU leaves it no base year); the watcher printed the
+    sixty-seventh's stale numbers. The plants' stock (PASTI) was sized on the peak of 2019-2023, and Eurostat's 2024
+    output is above that peak in nine countries (Spain 2.2 PJ against a stock of 0, Bulgaria +1.9, the Netherlands
+    +1.2, Germany +1.1): a floor the stock cannot deliver. Two fast experiments settled it: the floor off, 346 / 317 /
+    314; the stock re-based on the peak of 2019-2024 (`elc.py` now takes the later years' statistics into the peak,
+    commit 79bbda7), **348 / 321 / 314**, feasible and the best fast case so far. Two lessons: a hard bound goes
+    through a fast case before a cycle, as the bands did (the three-region check builds, it does not solve); and the
+    diagnose files of a failed run are the previous run's (the verdict line first, always). The other two changes of
+    the sixty-eighth (items 17 and 18) were in both experiments: the import floors dropped and the biofuel floor at
+    1.0 gave 346 / 317 / 314 with the heat floor off (the sixty-seventh's fast case: 347 / 318 / 309). The sixty-ninth
+    carries the three again, the stock fixed, and the IND port's step 1 if its experiment holds.
 
 20. **The IND port's step 1: the branches' heat and the existing units on Eurostat's 2019 fuels** (commit d9ed305;
     `datapipe/build/ind_port.py`; the sixty-ninth cycle). The scope is item 13's and the plan section 49's ("first the

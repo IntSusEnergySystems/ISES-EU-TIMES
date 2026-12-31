@@ -52,6 +52,13 @@ or under `timeout`.
 
 ## Now
 
+- **31 Dec 2026 05:05: the sixty-eighth cycle failed, the cause fixed.** Its fast case and BAU were INFEASIBLE and the
+  NetZero after them UNSUPPORTED (no base year from the failed BAU); the watcher printed the sixty-seventh's numbers
+  (the diagnose files of a failed run are the previous run's). Cause: the heat-only plants' 2025 floor against a stock
+  sized on 2019-2023 (Eurostat's 2024 above the peak in nine countries). Fixed in `datapipe.build.elc` (the peak over
+  2019-2024; commit 79bbda7): the fast case with the floor off 346 / 317 / 314, with the stock re-based 348 / 321 / 314.
+  The sixty-ninth carries the sixty-eighth's batch again, with the IND port's step 1 if its experiment
+  (`JRC_BAU_v5_fast_indport`: the heat coefficients and the stocks as overrides) holds.
 - **31 Dec 2026 00:15: the IND port's step 1 built** (phase1.md section 138 item 20; commit d9ed305; for the sixty-ninth
   cycle): `datapipe.build.ind_port` sets, per branch group and country, the demand process's heat coefficients (k,
   0.5-2) and the existing single-fuel units' stocks so that the units burn Eurostat's 2019 fuel (the other industries'

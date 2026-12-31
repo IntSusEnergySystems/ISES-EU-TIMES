@@ -28,9 +28,14 @@ Both v5 cases last solved on the sixty-sixth cycle (24 Dec 2026; read 30 Dec): t
 coal and solar thermal heat and transport's gas on their paths (the sixty-fifth), the households' and services' coal
 and transport's gas capped only, the old renewable-electricity-in-transport target from 2030 and the coke ovens'
 activity capped (the sixty-sixth; phase1.md section 138 items 14-16). The sixty-seventh cycle (30 Dec): BAU `JRC_BAU_v5-20261230-151434` 36,923,834 (UC slack 122,675), gate 349 / 317 /
-314; the fast case 347 / 318 / 309; its NetZero `JRC_NetZero_v5-20261230-224532` solving. The sixty-eighth cycle
-(started 30 Dec 23:32: the import floors dropped, the biofuel band's floor on the path, the heat-only plants floored in
-2025) is regenerating (`regen_pair.sh 68`): its fast case in about an hour, the full solves after nic5's queue.
+314; the fast case 347 / 318 / 309; its NetZero `JRC_NetZero_v5-20261230-224532` was still pending in nic5's queue
+(tmp/watch_netzero_s67.log). The sixty-eighth cycle (30 Dec 23:32) FAILED: fast case and BAU INFEASIBLE (the
+heat-only plants' 2025 floor against a stock sized on 2019-2023; section 138 item 19), the NetZero UNSUPPORTED after
+them; fixed in commit 79bbda7 (the stock on the peak of 2019-2024: fast case 348 / 321 / 314). Nothing is running on
+the cluster except the fast experiments. **Launch the sixty-ninth** (`regen_pair.sh 69`) once the IND port's
+experiment is read (`JRC_BAU_v5_fast_indport`, tmp/fast_indport3.log): it carries the sixty-eighth's batch again and,
+if the experiment holds, the IND port's step 1 (item 20, commit d9ed305); if the experiment fails, put the IND files
+back first (`git checkout 69f4df2 -- model/v5/VT_EUReg_IND_V2p0/`).
 
 | | BAU s67 `JRC_BAU_v5-20261230-151434` | NetZero s66 `JRC_NetZero_v5-20261224-092322` | BAU s66 | s67 fast case |
 |---|--:|--:|--:|--:|
