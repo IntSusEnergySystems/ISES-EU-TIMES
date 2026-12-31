@@ -31,10 +31,11 @@ activity capped (the sixty-sixth; phase1.md section 138 items 14-16). The sixty-
 314; the fast case 347 / 318 / 309; its NetZero `JRC_NetZero_v5-20261230-224532` was still pending in nic5's queue
 (tmp/watch_netzero_s67.log). The sixty-eighth cycle (30 Dec 23:32) FAILED: fast case and BAU INFEASIBLE (the
 heat-only plants' 2025 floor against a stock sized on 2019-2023; section 138 item 19), the NetZero UNSUPPORTED after
-them; fixed in commit 79bbda7 (the stock on the peak of 2019-2024: fast case 348 / 321 / 314). Nothing is running on
-the cluster except the fast experiments. The sixty-ninth (31 Dec 05:36) carries that batch
-again (`regen_pair.sh 69`: the fast case with the fix 348 / 321 / 314). The IND port's step 1 is out of the model: its
-experiment gave no gate gain (item 20).
+them; fixed in commit 79bbda7 (the stock on the peak of 2019-2024). The sixty-ninth (31 Dec 05:36) carries that batch
+again: its fast case 348 / 321 / 314, all three changes verified (no lignite surplus, the heat-only plants at 717 PJ in
+2025, transport's bioenergy 17 of 22 cells); its BAU full solve `JRC_BAU_v5-20261231-061706` is on nic5 since 06:17
+(the queue is long: the sixty-seventh's NetZero, submitted 30 Dec 22:45, was still waiting at 06:50), NetZero after it.
+The IND port's step 1 is out of the model: its experiment gave no gate gain (item 20).
 
 | | BAU s67 `JRC_BAU_v5-20261230-151434` | NetZero s66 `JRC_NetZero_v5-20261224-092322` | BAU s66 | s67 fast case |
 |---|--:|--:|--:|--:|

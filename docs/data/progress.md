@@ -52,6 +52,14 @@ or under `timeout`.
 
 ## Now
 
+- **31 Dec 2026 06:51: the sixty-ninth fast case read** (`JRC_BAU_v5_fast25-20261231-0617xx`): **348 / 321 / 314**
+  (s67: 347 / 318 / 309), the objective 8,276,052, the band slack the same small items. All three of the batch hold:
+  `COABRO` and `COALIG` have left the surplus lists (the import floors dropped; left: SUPCOA 112 / 99 PJ, GASBFG 165 /
+  160, the steel works' gases); the heat-only plants deliver 708 / 714 / 717 PJ in 2019 / 2023 / 2025 (285 in 2025
+  before); transport's bioenergy is within 5 % in 17 of 22 cells in 2023 (6 before the band, 14 with it at 0.97; France
+  and Germany at 0.97). The BAU full solve `JRC_BAU_v5-20261231-061706` runs on nic5 since 06:17 (the queue is long:
+  the sixty-seventh's NetZero, submitted 30 Dec 22:45, was still waiting at 06:50), NetZero after it, both read by the
+  watcher (tmp/watch_netzero_s69.log).
 - **31 Dec 2026 05:36: the sixty-ninth regeneration started** (`regen_pair.sh 69`): the sixty-eighth's batch again with the
   heat-only plants' stock fixed (the import floors dropped, the biofuel band's floor on the path, the heat-only plants
   floored in 2025; the fast case with the fix: 348 / 321 / 314). The IND port's step 1 is NOT in it: its experiment
