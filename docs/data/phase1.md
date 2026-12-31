@@ -3373,3 +3373,16 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     year's feasibility and the gate's industry cells (30 of 126 and 29 of 128 within 5 % in 2023 / 2025 on the
     sixty-sixth) are for the sixty-ninth's fast case: IMPNRGZ (heat short of its demand) and the industry cells are
     what to read first.
+
+    **Its experiment (31 Dec; `JRC_BAU_v5_fast_indport`: the heat coefficients as VDA_FLOP and the stocks as PRC_RESID,
+    on the sixty-eighth's model with the heat-only plants' stock fixed): no gain.** Feasible, the objective +3.3 % (the
+    branches burn the fuel Eurostat says), and the gate 344 / 320 / 315 against 348 / 321 / 314 for the same model
+    without it: the cells flip at the gate's edges both ways (France's bought heat 0.47 to 1.05 gained, Norway's
+    electricity 1.04 to 1.06 lost, Italy's coal 1.15 to 0.96 gained, Slovakia's 0.98 to 0.95 lost), because the
+    industry's gap is not in the single-fuel units: it is the multi-fuel processes' (steel's coal, the cement kilns,
+    the paper machines, the chemicals' feedstock), which keep the template's coefficients, and the countries' totals
+    stay short where k meets its cap. So the files are back to `ind.py`'s (commit 4baf733), the builder and its test
+    stay, and step 1 is not worth a cycle alone: it belongs in step 2, the multi-fuel processes' coefficients, where
+    the gap is. (A first version of the experiment scaled every input of the demand processes, electricity and machine
+    drives included: 534 PJ of machine-drive service and 230 PJ of the chemicals' electricity as dummy imports in
+    2019, the objective 14.9 m. The experiment is only as good as its generator.)

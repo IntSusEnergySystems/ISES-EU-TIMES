@@ -52,6 +52,13 @@ or under `timeout`.
 
 ## Now
 
+- **31 Dec 2026 05:36: the sixty-ninth regeneration started** (`regen_pair.sh 69`): the sixty-eighth's batch again with the
+  heat-only plants' stock fixed (the import floors dropped, the biofuel band's floor on the path, the heat-only plants
+  floored in 2025; the fast case with the fix: 348 / 321 / 314). The IND port's step 1 is NOT in it: its experiment
+  (`JRC_BAU_v5_fast_indport`) solved at +3.3 % with no gate gain (344 / 320 / 315): the industry's gap is the
+  multi-fuel processes' (phase1.md section 138 item 20); the branch files are back to ind.py's (4baf733). To read:
+  tmp/watch_{fast,netzero}_s69.log (the verdict lines first); `COABRO`/`COALIG` gone from the surplus lists, the
+  heat-only plants' output in 2025, France's and Germany's transport bioenergy, the gate.
 - **31 Dec 2026 05:05: the sixty-eighth cycle failed, the cause fixed.** Its fast case and BAU were INFEASIBLE and the
   NetZero after them UNSUPPORTED (no base year from the failed BAU); the watcher printed the sixty-seventh's numbers
   (the diagnose files of a failed run are the previous run's). Cause: the heat-only plants' 2025 floor against a stock
