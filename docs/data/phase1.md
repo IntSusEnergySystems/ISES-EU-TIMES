@@ -3386,3 +3386,19 @@ the sixty-second): the scenarios take `BarIterLimit=3000` since.
     the gap is. (A first version of the experiment scaled every input of the demand processes, electricity and machine
     drives included: 534 PJ of machine-drive service and 230 PJ of the chemicals' electricity as dummy imports in
     2019, the objective 14.9 m. The experiment is only as good as its generator.)
+
+
+    **The map of step 2 (31 Dec, the sixty-seventh BAU's 2019, all regions together, PJ).** The residual after the
+    units (Eurostat less the model, by branch and carrier): the other industries' gas +567, oil +165, biomass +143,
+    coal +53; paper's biomass +555 (the black liquor, section 98) and gas +163; the chemicals' gas +306, coal +78;
+    the minerals' gas +71, oil -68; the non-ferrous metals' gas +27; steel's coal -540 (the model burns more than the
+    statistic: the blast furnaces' coefficients and the old convention's coke, sections 83, 101, 111), oil -54. It sits
+    in few processes. Multi-fuel ones (the fuels a process takes, PJ): the blast furnace IISBLAFUR00 (coal 1,385, oil
+    14) and the finishing mills IISFINPRO00 (coal 196, gas 278, oil 59); the chemicals' ICHOTH-NRG (oil 236, gas 83,
+    coal 30, biomass 13); the other industries' IOIOTH-NRG (gas 87, biomass 61, oil 60, coal 19); the minerals'
+    INMOTH-NRG (coal 59, oil 43), IGHHOLLOW00 (gas 65, oil 25), IGHRECYCL00 (gas 53, oil 16); paper's IPPLOWQUA00
+    (gas 15, biomass 4). Single-fuel ones that are not units: the ammonia plants IAMADVPRO00 and IAMSTDPRO00 (gas 134
+    and 130: feedstock and fuel), the sinter strand IISSINTER00 (coal 82), the pellets IISPELLET00 (39), the mechanical
+    pulp IPPPUPMEC00 (gas 75). Step 2 is the coefficients of these by branch and country on Eurostat's residual, the
+    fuels moved between carriers where a process takes several; steel's coal and paper's biomass are convention
+    questions first (which coke and which black liquor the statistics count), the rest is calibration.
