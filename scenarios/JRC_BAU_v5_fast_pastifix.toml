@@ -1,0 +1,7 @@
+description = "Experiment (section 138 item 19): the district-heating heat-only plants' stock (NCAP_PASTI) sized on the peak of Eurostat's 2019-2024 output instead of 2019-2023, as datapipe.build.elc now writes it; the sixty-eighth's runs were infeasible on the 2025 floor where 2024 exceeds the old peak (nine countries, Spain 2.2 PJ against a stock of 0)"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/JRC_BAU_v5_fast_pastifix/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

@@ -1,0 +1,7 @@
+description = "Experiment (section 138 item 20): the IND port's step 1 as overrides of the demand processes' heat coefficients (VDA_FLOP x k) and the single-fuel units' stocks (NCAP_PASTI x the carriers' factors), on the sixty-eighth's model with the heat-only plants' stock fixed; a solve before the sixty-ninth cycle carries the files"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/JRC_BAU_v5_fast_indport/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

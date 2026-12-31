@@ -100,7 +100,10 @@ def write_v5(balances: pd.DataFrame, years: range, calibration: range = range(20
         if c not in t.columns:
             t[c] = ""
     old_years = {str(y): y2 for y, y2 in zip(range(2010, 2015), calibration)}
-    peak = out.max()
+    # the stock delivers the peak of every calibrated year: PASTI = MAX(ACT_BND LO) / AFA, the later years' statistics
+    # included (the sixty-eighth cycle was infeasible: Eurostat's 2024 output above the 2019-2023 peak in nine
+    # countries, Spain's 2.2 PJ against a stock of 0)
+    peak = pd.concat([out, *out_later.values()]).max()
     rows = []
     for i, r in t.iterrows():
         row = r.copy()

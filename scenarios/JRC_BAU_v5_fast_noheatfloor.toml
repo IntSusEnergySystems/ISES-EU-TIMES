@@ -1,0 +1,7 @@
+description = "Experiment (section 138 item 19): the district-heating heat-only plants' 2025 floor (added for the sixty-eighth) off; the sixty-eighth's fast case and BAU full solve were INFEASIBLE, the stock is sized on the 2019-2023 peak and Eurostat's 2024 output exceeds it in some countries (Germany 117.2 against 116.1)"
+base = "JRC_BAU_v5_fast25"
+overrides = ["scenarios/JRC_BAU_v5_fast_noheatfloor/overrides.csv"]
+
+# [solve]: as the base unless set here, e.g.
+# [solve]
+# options = ["BarHomogeneous=1"]

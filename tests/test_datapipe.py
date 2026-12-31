@@ -2859,6 +2859,11 @@ def test_district_heat_plants_floored_in_2025_too():
     y2023 = [r for r in rows[2:] if len(r) > 5 and r[3] == "2023"]
     assert len(y2025) == len(y2023) == 1 + len(elc.COMMODITY)                    # the floor and every fuel's share
     assert {r[5] for r in y2025 if r[1] != "ACT_BND"} == set(elc.COMMODITY.values())   # the share rows carry the fuel only
+    # the stock delivers every calibrated year's floor: PASTI on the peak of 2019-2024 (Eurostat's 2024 output is above
+    # the 2019-2023 peak in nine countries, Spain's 2.2 PJ against a stock of 0: the sixty-eighth cycle was infeasible)
+    pasti = next(r for r in rows if len(r) > 6 and r[1] == "PASTI")
+    for c in ("DE", "ES", "NL", "BG", "AT"):
+        assert float(pasti[head.index(c)]) * elc.AFA * 31.536 >= float(r25[head.index(c)]) - 1e-6
 
 
 def test_industry_port_heat_and_stocks_on_eurostat():
